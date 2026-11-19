@@ -67,6 +67,7 @@ from gem_schema import (  # noqa: E402
     term_pattern,
 )
 from language_id import normalize_bangla  # noqa: E402
+import batch_checks  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = Path(os.environ.get("TOURISTINBD_DATA_DIR") or (REPO_ROOT / "data"))
@@ -436,6 +437,18 @@ def write_reports(mentions: pd.DataFrame, report: GroundingReport, extractor: st
         "grounding": report.as_dict(),
         "notes": notes,
     }
+    # Drift alarm: compare with the previous run of the same extractor before overwriting it.
+    previous = None
+    if OUT_REPORT_JSON.exists():
+        try:
+            previous = json.loads(OUT_REPORT_JSON.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = None
+    if previous and previous.get("extractor") == extractor:
+        alarm = batch_checks.grounding_drift(previous, payload)
+        if alarm:
+            payload["drift_alarm"] = alarm
+            print(f"\n  DRIFT ALARM: {alarm}")
     OUT_REPORT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_REPORT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
@@ -457,6 +470,8 @@ def write_reports(mentions: pd.DataFrame, report: GroundingReport, extractor: st
         f"- Dropped: {report.dropped} (**{report.drop_rate:.1%}**)",
         "",
     ]
+    if payload.get("drift_alarm"):
+        lines += [f"> **Drift alarm:** {payload['drift_alarm']}", ""]
     if extractor == "gemini":
         lines += [
             "For an LLM extractor the drop rate *is* the hallucination rate on this",

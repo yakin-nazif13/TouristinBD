@@ -228,7 +228,7 @@ def test_synthetic_import() -> None:
         places = synthetic_export(export)
 
         real_before = (DATA_DIR / "processed_reviews.csv").stat().st_mtime_ns
-        result = run_script("add_reviews.py", str(export), "--source", "google_maps", "--name", "synthetic",
+        result = run_script("add_reviews.py", "--accept-warnings", str(export), "--source", "google_maps", "--name", "synthetic",
                             data_dir=data)
         check("the batch imports", result.returncode == 0, (result.stderr or result.stdout)[-400:])
         if result.returncode != 0:
@@ -245,7 +245,7 @@ def test_synthetic_import() -> None:
               str(langs.to_dict()))
 
         # re-importing the same export must be a no-op
-        again = run_script("add_reviews.py", str(export), "--source", "google_maps", "--name", "synthetic",
+        again = run_script("add_reviews.py", "--accept-warnings", str(export), "--source", "google_maps", "--name", "synthetic",
                            "--no-preprocess", data_dir=data)
         check("re-importing the same 10k export adds nothing",
               f"skipped {SYNTH_REVIEWS} row(s) already in the corpus" in again.stdout

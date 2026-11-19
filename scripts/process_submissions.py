@@ -287,7 +287,10 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
     py = sys.executable
     steps: list[tuple[str, list[str]]] = [
         ("add to the dataset", [py, str(SCRIPTS / "add_reviews.py"), str(staging), "--source", "visitor",
-                                "--source-type", "visitor", "--name", batch, "--no-preprocess"]),
+                                "--source-type", "visitor", "--name", batch, "--no-preprocess",
+                                # Each of these was approved by a person already, so a hold
+                                # (e.g. one emoji-only review) is accepted; a reject still stops.
+                                "--accept-warnings"]),
         ("clean the text (phase 2)", [py, str(SCRIPTS / "run_phase2_preprocessing.py")]),
     ]
     if not skip_funnel:

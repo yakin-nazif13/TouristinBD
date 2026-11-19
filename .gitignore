@@ -21,3 +21,7 @@ data/admin_users.json
 
 # Raw district-portal pages (re-fetchable); the parsed table is committed
 data/portal_cache/
+
+# Batches waiting for an owner, and batches taken out with undo (see scripts/batch_checks.py)
+data/held_batches/
+data/batch_trash/

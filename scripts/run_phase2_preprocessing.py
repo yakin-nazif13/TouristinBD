@@ -114,6 +114,9 @@ OPTIONAL_OUTPUT_COLUMNS = [
     "review_text_original",
     "original_language",
     *PROVENANCE_COLUMNS,
+    # Written by scripts/batch_checks.py at import (batches from 2026-11-20 on).
+    "integrity_flags",
+    "text_sha256",
 ]
 
 # Raw column -> output column, for the two that get renamed.

@@ -99,6 +99,15 @@
     </section>
 
     <div id="list"></div>
+
+    <section class="card" id="batchCard">
+      <div class="row"><strong>Data batches</strong></div>
+      <p class="meta">Every batch of scraped reviews is checked before it joins the dataset: broken Bangla or
+        encoding is set aside, missing original text and repeats are flagged. "Held" batches wait for you.
+        Undo never deletes anything; a batch can always be restored.</p>
+      <div id="batchJob"></div>
+      <div id="batchList"></div>
+    </section>
   </section>
 </main>
 
@@ -218,9 +227,75 @@ async function refresh(){
     renderChips();
     renderIngest(summary.ingest);
     renderList(list.items);
+    await loadBatches();
   }catch(err){
     if(err.message !== 'signed out') say(err.message);
   }
+}
+
+/* ---------------- data batches ---------------- */
+const VERDICT = {pass: 'Passed checks', hold: 'Held: needs a look', reject: 'Rejected'};
+let BATCH_POLL = null;
+
+async function loadBatches(){
+  const body = await api('/api/admin/batches');
+  renderBatchJob(body.job);
+  const box = document.getElementById('batchList');
+  if(!body.items.length){ box.replaceChildren(el('div', {class: 'empty'}, 'No batches yet.')); return; }
+  box.replaceChildren(...body.items.map(batchRow));
+}
+
+function renderBatchJob(job){
+  const box = document.getElementById('batchJob');
+  box.replaceChildren();
+  if(!job) return;
+  if(job.state === 'running') box.append(el('div', {class: 'msg info'}, `Applying "${job.action}" to ${job.batch}: re-cleaning the dataset…`));
+  if(job.state === 'done') box.append(el('div', {class: 'msg info'}, `Done: ${job.action} ${job.batch}. Run the full pipeline so gems and the map catch up.`));
+  if(job.state === 'failed') box.append(el('div', {class: 'msg error'}, `Re-cleaning failed after ${job.action} ${job.batch}: ` + (job.detail || '')));
+  const running = job.state === 'running';
+  if(running && !BATCH_POLL) BATCH_POLL = setInterval(() => loadBatches().catch(() => {}), 2000);
+  if(!running && BATCH_POLL){ clearInterval(BATCH_POLL); BATCH_POLL = null; }
+}
+
+function batchRow(b){
+  const slot = el('div', {});
+  const actions = el('div', {class: 'actions'});
+  if(b.spotcheck) actions.append(el('button', {onclick: () => showSpotcheck(slot, b.batch)}, 'Read 20 sample reviews'));
+  const move = (action, label, cls, warning) => el('button', {class: cls, onclick: async (e) => {
+    if(warning && !confirm(warning)) return;
+    e.target.disabled = true;
+    try{
+      await api('/api/admin/batches/' + encodeURIComponent(b.batch) + '/' + action, {method: 'POST'});
+      say(`${label}: ${b.batch}`, 'info');
+      await loadBatches();
+    }catch(err){ if(err.message !== 'signed out') say(err.message); e.target.disabled = false; }
+  }}, label);
+  if(b.state === 'held') actions.append(move('accept', 'Accept into dataset', 'good',
+    'Add this held batch to the dataset? Its warnings stay on record.'));
+  if(b.state === 'in corpus') actions.append(move('undo', 'Undo this batch', 'bad',
+    'Take this batch out of the dataset? It is kept aside and can be restored.'));
+  if(b.state === 'undone') actions.append(move('restore', 'Restore', 'good', null));
+  return el('article', {class: 'card'},
+    el('div', {class: 'row'},
+      el('span', {class: 'place'}, b.batch),
+      el('span', {class: 'badge status'}, b.state),
+      el('span', {class: 'badge'}, b.verdict ? VERDICT[b.verdict] : 'Not checked (imported before checks existed)')),
+    el('div', {class: 'meta'}, `${b.rows} reviews` + (b.quarantined ? ` · ${b.quarantined} set aside as unreadable` : '')),
+    b.reasons.length ? el('div', {class: 'history'}, b.reasons.map(r => el('div', {}, '⚠ ' + r))) : null,
+    actions, slot);
+}
+
+async function showSpotcheck(slot, name){
+  try{
+    const body = await api('/api/admin/batches/' + encodeURIComponent(name) + '/spotcheck');
+    slot.replaceChildren(el('div', {class: 'decide'},
+      el('p', {class: 'meta'}, 'Read these as a person would. Does the original look like real reviewer text, and does the translation match it?'),
+      body.items.map(r => el('div', {},
+        el('div', {class: 'meta'}, r.place_name + ' · ' + (r.original_language || '?') + (r.integrity_flags ? ' · ' + r.integrity_flags : '')),
+        el('div', {class: 'text'}, r.review_text_original || '(no original text)'),
+        r.review_text && r.review_text !== r.review_text_original ? el('div', {class: 'meta'}, 'Translation: ' + r.review_text) : null)),
+      el('div', {class: 'actions'}, el('button', {onclick: () => slot.replaceChildren()}, 'Close'))));
+  }catch(err){ if(err.message !== 'signed out') say(err.message); }
 }
 
 function renderChips(){

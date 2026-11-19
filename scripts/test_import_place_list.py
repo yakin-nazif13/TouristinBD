@@ -319,7 +319,7 @@ def test_end_to_end(tmp: Path) -> None:
          "textTranslated": "", "publishedAtDate": "2026-09-03", "reviewId": "R3"},
     ])
     export.to_csv(tmp / "export.csv", index=False)
-    add = ts.run_script("add_reviews.py", str(tmp / "export.csv"), "--source", "google_maps", "--name", "t1", "--no-preprocess", data_dir=data)
+    add = ts.run_script("add_reviews.py", "--accept-warnings", str(tmp / "export.csv"), "--source", "google_maps", "--name", "t1", "--no-preprocess", data_dir=data)
     check("add_reviews accepts the export", add.returncode == 0, add.stdout[-400:] + add.stderr[-300:])
     batch = pd.read_csv(data / "real_reviews_t1.csv")
     check("a place_id gives the final name whatever the title says", batch.loc[batch.review_id == "R1", "place_name"].iloc[0] == "Kuakata Sea Beach")

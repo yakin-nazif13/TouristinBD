@@ -199,7 +199,7 @@ def test_host_config() -> None:
     ):
         check(f"CI runs {script}", script in ci, "not in the workflow")
     referenced = {
-        line.split("python ")[1].strip()
+        line.split("python ")[1].split()[0]
         for line in ci.splitlines()
         if "run: python scripts/" in line
     }

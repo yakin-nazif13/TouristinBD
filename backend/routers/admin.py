@@ -14,6 +14,8 @@ run can be active at a time.
 from __future__ import annotations
 
 import importlib
+import re
+import subprocess
 import importlib.util
 import sys
 import threading
@@ -248,3 +250,80 @@ def start_ingest(payload: IngestIn, name: str = Depends(require_admin)) -> dict:
 @router.get("/ingest/status")
 def ingest_status(_: str = Depends(require_admin)) -> dict:
     return _job_snapshot()
+
+
+# --- review batches: integrity reports, spot-checks, accept / undo / restore ----
+# Every scraped batch passes scripts/batch_checks.py on its way in. These routes
+# show what the checks found and let an owner reverse any batch. Moving a batch
+# changes which files Phase 2 reads, so each move re-runs Phase 2 in the
+# background; the later pipeline steps run from the pipeline button.
+
+_BATCH_NAME = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+_batch_job: dict = {}
+_batch_lock = threading.Lock()
+
+
+def _batch_checks():
+    scripts = str(REPO_ROOT / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    return importlib.import_module("batch_checks")
+
+
+def _valid_batch(name: str) -> str:
+    if not _BATCH_NAME.match(name or ""):
+        raise HTTPException(status_code=422, detail="A batch name has only letters, digits, - and _.")
+    return name
+
+
+def _rerun_phase2(label: str) -> None:
+    try:
+        result = subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "run_phase2_preprocessing.py")],
+                                cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        state = "done" if result.returncode == 0 else "failed"
+        detail = (result.stdout if result.returncode == 0 else result.stderr or result.stdout)[-600:]
+    except Exception as exc:  # the thread must always finish with a visible result
+        state, detail = "failed", f"{type(exc).__name__}: {exc}"
+    with _batch_lock:
+        _batch_job.update(state=state, detail=detail,
+                          finished_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+
+
+@router.get("/batches")
+def list_batches(_: str = Depends(require_admin)) -> dict:
+    bc = _batch_checks()
+    with _batch_lock:
+        job = dict(_batch_job)
+    return {"items": bc.list_batches(), "ledger": bc.read_ledger().tail(50).to_dict(orient="records"),
+            "job": job or None}
+
+
+@router.get("/batches/{name}/spotcheck")
+def batch_spotcheck(name: str, _: str = Depends(require_admin)) -> dict:
+    bc = _batch_checks()
+    try:
+        sample = bc.read_spotcheck(_valid_batch(name))
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    return {"batch": name, "items": sample.to_dict(orient="records")}
+
+
+@router.post("/batches/{name}/{action}", status_code=202)
+def move_batch(name: str, action: str, owner: str = Depends(require_admin)) -> dict:
+    bc = _batch_checks()
+    fn = {"accept": bc.accept_held, "undo": bc.undo, "restore": bc.restore}.get(action)
+    if fn is None:
+        raise HTTPException(status_code=404, detail="Unknown action. Use accept, undo or restore.")
+    with _batch_lock:
+        if _batch_job.get("state") == "running":
+            raise HTTPException(status_code=409, detail="A batch change is still being applied. Try again shortly.")
+        try:
+            moved = fn(_valid_batch(name), by=owner)
+        except (FileNotFoundError, FileExistsError) as exc:
+            raise HTTPException(status_code=409, detail=str(exc))
+        _batch_job.clear()
+        _batch_job.update(state="running", batch=name, action=action, by=owner,
+                          started_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    threading.Thread(target=_rerun_phase2, args=(f"{action} {name}",), daemon=True).start()
+    return {"batch": name, "action": action, "now_in": moved.parent.name,
+            "next": "Phase 2 is re-running now. Run the pipeline afterwards so gems and the map catch up."}

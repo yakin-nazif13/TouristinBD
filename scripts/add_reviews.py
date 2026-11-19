@@ -46,6 +46,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corpus_schema import PROVENANCE_COLUMNS, SOURCE_TYPES, source_type_of, utc_now_iso  # noqa: E402
+import batch_checks  # noqa: E402
 import place_names  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -383,6 +384,12 @@ def main() -> int:
     )
     parser.add_argument("--dry-run", action="store_true", help="report without writing anything")
     parser.add_argument(
+        "--accept-warnings",
+        action="store_true",
+        help="add a batch the integrity checks put on hold (the reasons stay in its report). "
+        "A rejected batch cannot be forced: fix the export instead.",
+    )
+    parser.add_argument(
         "--no-preprocess", action="store_true", help="skip the Phase 2 re-run afterwards"
     )
     args = parser.parse_args()
@@ -490,8 +497,9 @@ def main() -> int:
     name = args.name or source_path.stem
     safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in name)
     target = DATA_DIR / f"real_reviews_{safe}.csv"
-    if target.exists() and not args.dry_run:
-        print(f"error: {target.name} already exists — pass a different --name")
+    held_target = batch_checks.held_dir(DATA_DIR) / target.name
+    if (target.exists() or held_target.exists()) and not args.dry_run:
+        print(f"error: a batch called {safe!r} already exists — pass a different --name")
         return 1
 
     for note in notes:
@@ -499,12 +507,39 @@ def main() -> int:
     print(f"  {len(df)} new review(s) across {df['place_name'].nunique()} place(s)")
     print(f"    places: {', '.join(sorted(df['place_name'].astype(str).unique())[:6])}")
 
+    # Integrity checks: nothing below this line changes a review's text.
+    print("\nIntegrity checks")
+    kept, quarantined, report = batch_checks.check_batch(df, safe)
+    batch_checks._print_report(report)
+
     if args.dry_run:
-        print(f"\n  --dry-run: would write data/{target.name}, then re-run Phase 2")
+        outcome = {"pass": f"would write data/{target.name}, then re-run Phase 2",
+                   "hold": "would HOLD the batch (re-run with --accept-warnings to add it anyway)",
+                   "reject": "would REJECT the batch; nothing would be written"}[report.verdict]
+        print(f"\n  --dry-run: {outcome}")
         return 0
 
-    df.to_csv(target, index=False)
-    print(f"  wrote data/{target.name}")
+    paths = batch_checks.write_reports(report, kept, quarantined, DATA_DIR)
+    print(f"  report: data/{paths['report'].relative_to(DATA_DIR).as_posix()}")
+    if "quarantine" in paths:
+        print(f"  set aside: data/{paths['quarantine'].relative_to(DATA_DIR).as_posix()}")
+    if "spotcheck" in paths:
+        print(f"  read these {min(batch_checks.SPOTCHECK_SIZE, len(kept))} to spot-check it: "
+              f"data/{paths['spotcheck'].relative_to(DATA_DIR).as_posix()}")
+
+    if report.verdict == "reject":
+        batch_checks.record(safe, "rejected", report, data_dir=DATA_DIR)
+        print("\n  REJECTED: nothing was added. Fix the export and import it again.")
+        return 1
+    if report.verdict == "hold" and not args.accept_warnings:
+        held = batch_checks.hold(kept, report, DATA_DIR)
+        print(f"\n  HELD: saved to data/{held.relative_to(DATA_DIR).as_posix()}, not added to the corpus.")
+        print(f"  To add it after reading the reasons: python scripts/batch_checks.py --accept {safe}")
+        return 2
+
+    kept.to_csv(target, index=False)
+    batch_checks.record(safe, "added", report, file=target.name, data_dir=DATA_DIR)
+    print(f"  wrote data/{target.name}" + (" (warnings accepted)" if report.verdict == "hold" else ""))
 
     if args.no_preprocess:
         print(f"\n  Next: .venv/bin/python {PHASE2.relative_to(REPO_ROOT)}")

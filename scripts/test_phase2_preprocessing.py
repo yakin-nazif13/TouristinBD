@@ -283,7 +283,7 @@ def test_add_reviews(tmp: Path) -> None:
         ]
     ).to_csv(export, index=False)
 
-    result = run_script("add_reviews.py", str(export), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(export), "--source", "google_maps",
                         "--name", "batch2", "--rating-scale", "10", "--dry-run", data_dir=data)
     check("--dry-run exits cleanly", result.returncode == 0, result.stderr[-300:])
     check(
@@ -292,7 +292,7 @@ def test_add_reviews(tmp: Path) -> None:
         "a file was written",
     )
 
-    result = run_script("add_reviews.py", str(export), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(export), "--source", "google_maps",
                         "--name", "batch2", "--rating-scale", "10", data_dir=data)
     check("the import exits cleanly", result.returncode == 0, result.stderr[-400:])
     batch = data / "real_reviews_batch2.csv"
@@ -336,7 +336,7 @@ def test_add_reviews(tmp: Path) -> None:
     )
 
     # Re-importing the same export must be a no-op, not a doubling.
-    result = run_script("add_reviews.py", str(export), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(export), "--source", "google_maps",
                         "--name", "batch3", "--rating-scale", "10", data_dir=data)
     check("re-importing exits cleanly", result.returncode == 0, result.stderr[-300:])
     check(
@@ -345,7 +345,7 @@ def test_add_reviews(tmp: Path) -> None:
         result.stdout[-300:],
     )
 
-    result = run_script("add_reviews.py", str(export), "--name", "batch4", data_dir=data)
+    result = run_script("add_reviews.py", "--accept-warnings", str(export), "--name", "batch4", data_dir=data)
     check(
         "an export with no source is rejected with an explanation",
         result.returncode != 0 and "--source" in result.stdout,
@@ -361,14 +361,14 @@ def test_add_reviews(tmp: Path) -> None:
              "publishedAtDate": "2026-07-05T08:00:00Z", "language": "en", "url": "https://e.g/3"},
         ]
     ).to_csv(other, index=False)
-    result = run_script("add_reviews.py", str(other), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(other), "--source", "google_maps",
                         "--name", "batch2", data_dir=data)
     check(
         "an existing batch name is refused rather than overwritten",
         result.returncode != 0 and "already exists" in result.stdout,
         result.stdout[-200:],
     )
-    result = run_script("add_reviews.py", str(tmp / "nope.csv"), "--source", "x", data_dir=data)
+    result = run_script("add_reviews.py", "--accept-warnings", str(tmp / "nope.csv"), "--source", "x", data_dir=data)
     check("a missing input file is reported", result.returncode != 0, "exited 0")
 
     check(
@@ -400,7 +400,7 @@ def test_add_reviews_keeps_original_language(tmp: Path) -> None:
          "text": "Great archaeological site, the museum is small but worth it.",
          "textTranslated": None, "originalLanguage": "en", "publishedAtDate": "2026-08-02"},
     ]).to_csv(layout_a, index=False)
-    result = run_script("add_reviews.py", str(layout_a), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(layout_a), "--source", "google_maps",
                         "--name", "layout_a", "--no-preprocess", data_dir=data)
     check("layout A imports cleanly", result.returncode == 0, result.stderr[-300:])
     a = pd.read_csv(data / "real_reviews_layout_a.csv")
@@ -421,7 +421,7 @@ def test_add_reviews_keeps_original_language(tmp: Path) -> None:
          "originalText": "বেহুলা লখিন্দরের বাসর ঘর ২ কিমি দক্ষিণে, খুব কম মানুষ যায়।",
          "originalLanguage": "bn", "publishedAtDate": "2026-08-03"},
     ]).to_csv(layout_b, index=False)
-    result = run_script("add_reviews.py", str(layout_b), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(layout_b), "--source", "google_maps",
                         "--name", "layout_b", "--no-preprocess", data_dir=data)
     check("layout B imports cleanly", result.returncode == 0, result.stderr[-300:])
     b = pd.read_csv(data / "real_reviews_layout_b.csv")
@@ -434,7 +434,7 @@ def test_add_reviews_keeps_original_language(tmp: Path) -> None:
         {"title": "Mahasthangarh", "city": "Bogura", "stars": 4,
          "text": "Ancient city ruins with a small but good museum nearby.", "publishedAtDate": "2026-08-05"},
     ]).to_csv(layout_c, index=False)
-    result = run_script("add_reviews.py", str(layout_c), "--source", "google_maps",
+    result = run_script("add_reviews.py", "--accept-warnings", str(layout_c), "--source", "google_maps",
                         "--name", "layout_c", "--no-preprocess", data_dir=data)
     check("layout C imports cleanly", result.returncode == 0, result.stderr[-300:])
     check("layout C: the user is warned the original cannot be recovered",
