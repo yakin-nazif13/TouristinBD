@@ -2,6 +2,8 @@
 
     "Verification queue (nothing auto-publishes)
      States: candidate -> verified | rejected | sensitive
+     (plus `limited`, the master plan's "promote with limits": published with
+     its caution, never offered by the pressure valve as an alternative)
      'sensitive' covers fragile ecology, restricted areas (e.g. parts of the
      Chittagong Hill Tracts needing permits) and private or home businesses.
      Sensitive items stay in the government register but never appear on the

@@ -1,0 +1,42 @@
+{
+  "strata": {
+    "bn": {
+      "target": 150,
+      "picked": 150,
+      "overlap": 25,
+      "available": 4041,
+      "too_short": 126,
+      "too_long": 276,
+      "places": 104
+    },
+    "en": {
+      "target": 150,
+      "picked": 150,
+      "overlap": 25,
+      "available": 10402,
+      "too_short": 296,
+      "too_long": 308,
+      "places": 116
+    },
+    "mixed": {
+      "target": 75,
+      "picked": 75,
+      "overlap": 25,
+      "available": 274,
+      "too_short": 0,
+      "too_long": 44,
+      "places": 71
+    },
+    "bn-latn": {
+      "target": 75,
+      "picked": 75,
+      "overlap": 25,
+      "available": 92,
+      "too_short": 12,
+      "too_long": 0,
+      "places": 47
+    }
+  },
+  "total": 450,
+  "overlap_total": 100
+}

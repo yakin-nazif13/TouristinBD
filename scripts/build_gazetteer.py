@@ -88,6 +88,7 @@ IN_GEOGRAPHY = DATA_DIR / "place_geography.csv"
 IN_VARIANTS = DATA_DIR / "phase4_entity_variants.csv"
 IN_PLACE_LIST = DATA_DIR / "place_names.csv"
 SPELLINGS = DATA_DIR / "place_spellings.csv"
+IN_OFFICIAL_LINKS = DATA_DIR / "official_links.csv"
 CACHE = DATA_DIR / "gazetteer_cache.json"
 OUT_CSV = DATA_DIR / "phase4_gazetteer.csv"
 OUT_REPORT_MD = DATA_DIR / "phase4_gazetteer_report.md"
@@ -354,6 +355,28 @@ def raise_with_place_list(level: str, reason: str, hit: dict | None) -> tuple[st
     return level, reason
 
 
+def load_official_links(path: Path = IN_OFFICIAL_LINKS) -> dict[str, str]:
+    """entity_id -> the official spot(s) it was linked to by reconcile_official_list.py."""
+    if not path.exists():
+        return {}
+    links = pd.read_csv(path, dtype=str)
+    links = links[links["traveller_kind"] == "entity"]
+    return {eid: "; ".join(f"{t} ({d})" for t, d in zip(g["official_title"], g["district"]))
+            for eid, g in links.groupby("traveller_id")}
+
+
+def raise_with_official_list(level: str, reason: str, listed: str | None) -> tuple[str, str]:
+    """V0 means "on no map or list", which a district's own tourist-spot list contradicts.
+
+    Only V0 moves, and only to V1. Being on a district list says the
+    administration knows the place, not that travellers do, so it is no
+    evidence for V2 or V3; the `hidden` term keeps measuring public visibility.
+    """
+    if listed and level == "V0":
+        return "V1", f"on the district's official tourist-spot list as {listed}; absent from OpenStreetMap and Wikidata"
+    return level, reason
+
+
 def propose_spellings(names: list[str], place_list: dict[str, dict],
                       existing: pd.DataFrame | None) -> pd.DataFrame:
     """Near matches to listed places, for a person to accept or reject.
@@ -554,6 +577,7 @@ def main() -> int:
             names_of.setdefault(entity_id, []).append(surface)
     place_list = load_place_list()
     spellings = load_spellings()
+    official = load_official_links()
     print(f"  place list: {len(place_list)} name form(s); {len(spellings)} accepted spelling(s)")
 
     rows = []
@@ -565,6 +589,7 @@ def main() -> int:
         base_level, base_reason = assign_visibility(record)
         hit = match_place_list([name, *names_of.get(str(entity["entity_id"]), [])], place_list, spellings)
         level, reason = raise_with_place_list(base_level, base_reason, hit)
+        level, reason = raise_with_official_list(level, reason, official.get(str(entity["entity_id"])))
         row = {
             "entity_id": entity["entity_id"],
             "name": name,
@@ -614,7 +639,8 @@ def main() -> int:
             "V2_sitelinks": V2_SITELINKS, "V2_importance": V2_IMPORTANCE,
             "maps_V3_reviews": MAPS_V3_REVIEWS, "maps_V2_reviews": MAPS_V2_REVIEWS,
         },
-        "sources": ["nominatim.openstreetmap.org", "wikidata.org", "data/place_names.csv (Google Maps)"],
+        "sources": ["nominatim.openstreetmap.org", "wikidata.org", "data/place_names.csv (Google Maps)",
+                    "data/official_links.csv (district portals; V0 -> V1 only)"],
         "offline": args.offline,
     }
     OUT_REPORT_JSON.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

@@ -390,7 +390,7 @@ def test_journey(tmp: Path) -> None:
 
         queue = pd.read_csv(data / "phase4_verification_queue.csv")
         check("new candidates start as 'candidate' — nothing auto-publishes",
-              set(queue["state"]) <= {"candidate", "verified", "rejected", "sensitive"}
+              set(queue["state"]) <= {"candidate", "verified", "limited", "rejected", "sensitive"}
               and not queue["publishable"].any(), str(queue["state"].value_counts().to_dict()))
         check("the queue's earlier decisions are untouched",
               (queue_before["state"] == "candidate").all() == (queue.loc[queue["entity_id"].isin(queue_before["entity_id"]), "state"] == "candidate").all(), "")

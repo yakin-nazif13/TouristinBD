@@ -1,0 +1,587 @@
+{
+  "generated_at_utc": "2026-11-10T03:54:59Z",
+  "districts": 64,
+  "spots": 783,
+  "status_counts": {
+    "ok": 63,
+    "no list published": 1
+  },
+  "per_district": [
+    {
+      "district": "Barguna",
+      "domain": "barguna.gov.bd",
+      "stated_total": 10,
+      "parsed": 10,
+      "pages": 1,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Barishal",
+      "domain": "barishal.gov.bd",
+      "stated_total": 24,
+      "parsed": 24,
+      "pages": 3,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Bhola",
+      "domain": "bhola.gov.bd",
+      "stated_total": 17,
+      "parsed": 17,
+      "pages": 2,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Jhalokati",
+      "domain": "jhalakathi.gov.bd",
+      "stated_total": 25,
+      "parsed": 25,
+      "pages": 3,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Patuakhali",
+      "domain": "patuakhali.gov.bd",
+      "stated_total": 23,
+      "parsed": 23,
+      "pages": 3,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Pirojpur",
+      "domain": "pirojpur.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Barishal"
+    },
+    {
+      "district": "Bandarban",
+      "domain": "bandarban.gov.bd",
+      "stated_total": 17,
+      "parsed": 17,
+      "pages": 2,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Brahmanbaria",
+      "domain": "brahmanbaria.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Chandpur",
+      "domain": "chandpur.gov.bd",
+      "stated_total": 11,
+      "parsed": 11,
+      "pages": 2,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Chattogram",
+      "domain": "chattogram.gov.bd",
+      "stated_total": 13,
+      "parsed": 13,
+      "pages": 2,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Cox's Bazar",
+      "domain": "coxsbazar.gov.bd",
+      "stated_total": 15,
+      "parsed": 15,
+      "pages": 2,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Cumilla",
+      "domain": "cumilla.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Feni",
+      "domain": "feni.gov.bd",
+      "stated_total": 5,
+      "parsed": 5,
+      "pages": 1,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Khagrachari",
+      "domain": "khagrachhari.gov.bd",
+      "stated_total": 30,
+      "parsed": 30,
+      "pages": 3,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Lakshmipur",
+      "domain": "lakshmipur.gov.bd",
+      "stated_total": 19,
+      "parsed": 19,
+      "pages": 2,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Noakhali",
+      "domain": "noakhali.gov.bd",
+      "stated_total": 4,
+      "parsed": 4,
+      "pages": 1,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Rangamati",
+      "domain": "rangamati.gov.bd",
+      "stated_total": 35,
+      "parsed": 35,
+      "pages": 4,
+      "status": "ok",
+      "division": "Chattogram"
+    },
+    {
+      "district": "Dhaka",
+      "domain": "dhaka.gov.bd",
+      "stated_total": 20,
+      "parsed": 20,
+      "pages": 2,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Faridpur",
+      "domain": "faridpur.gov.bd",
+      "stated_total": 7,
+      "parsed": 7,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Gazipur",
+      "domain": "gazipur.gov.bd",
+      "stated_total": 3,
+      "parsed": 3,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Gopalganj",
+      "domain": "gopalganj.gov.bd",
+      "stated_total": 3,
+      "parsed": 3,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Kishoreganj",
+      "domain": "kishoreganj.gov.bd",
+      "stated_total": 37,
+      "parsed": 37,
+      "pages": 4,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Madaripur",
+      "domain": "madaripur.gov.bd",
+      "stated_total": 10,
+      "parsed": 10,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Manikganj",
+      "domain": "manikganj.gov.bd",
+      "stated_total": 3,
+      "parsed": 3,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Munshiganj",
+      "domain": "munshiganj.gov.bd",
+      "stated_total": 4,
+      "parsed": 4,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Narayanganj",
+      "domain": "narayanganj.gov.bd",
+      "stated_total": 3,
+      "parsed": 3,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Narsingdi",
+      "domain": "narsingdi.gov.bd",
+      "stated_total": 6,
+      "parsed": 6,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Rajbari",
+      "domain": "rajbari.gov.bd",
+      "stated_total": 2,
+      "parsed": 2,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Shariatpur",
+      "domain": "shariatpur.gov.bd",
+      "stated_total": 7,
+      "parsed": 7,
+      "pages": 1,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Tangail",
+      "domain": "tangail.gov.bd",
+      "stated_total": 17,
+      "parsed": 17,
+      "pages": 2,
+      "status": "ok",
+      "division": "Dhaka"
+    },
+    {
+      "district": "Bagerhat",
+      "domain": "bagerhat.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Chuadanga",
+      "domain": "chuadanga.gov.bd",
+      "stated_total": 4,
+      "parsed": 4,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Jashore",
+      "domain": "jashore.gov.bd",
+      "stated_total": 10,
+      "parsed": 10,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Jhenaidah",
+      "domain": "jhenaidah.gov.bd",
+      "stated_total": 13,
+      "parsed": 13,
+      "pages": 2,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Khulna",
+      "domain": "khulna.gov.bd",
+      "stated_total": 14,
+      "parsed": 14,
+      "pages": 2,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Kushtia",
+      "domain": "kushtia.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Magura",
+      "domain": "magura.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Meherpur",
+      "domain": "meherpur.gov.bd",
+      "stated_total": 12,
+      "parsed": 12,
+      "pages": 2,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Narail",
+      "domain": "narail.gov.bd",
+      "stated_total": 1,
+      "parsed": 1,
+      "pages": 1,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Satkhira",
+      "domain": "satkhira.gov.bd",
+      "stated_total": 17,
+      "parsed": 17,
+      "pages": 2,
+      "status": "ok",
+      "division": "Khulna"
+    },
+    {
+      "district": "Jamalpur",
+      "domain": "jamalpur.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Mymensingh"
+    },
+    {
+      "district": "Mymensingh",
+      "domain": "mymensingh.gov.bd",
+      "stated_total": 2,
+      "parsed": 2,
+      "pages": 1,
+      "status": "ok",
+      "division": "Mymensingh"
+    },
+    {
+      "district": "Netrokona",
+      "domain": "netrokona.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Mymensingh"
+    },
+    {
+      "district": "Sherpur",
+      "domain": "sherpur.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Mymensingh"
+    },
+    {
+      "district": "Bogura",
+      "domain": "bogura.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Chapainawabganj",
+      "domain": "chapainawabganj.gov.bd",
+      "stated_total": 13,
+      "parsed": 13,
+      "pages": 2,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Joypurhat",
+      "domain": "joypurhat.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Naogaon",
+      "domain": "naogaon.gov.bd",
+      "stated_total": 14,
+      "parsed": 14,
+      "pages": 2,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Natore",
+      "domain": "natore.gov.bd",
+      "stated_total": 11,
+      "parsed": 11,
+      "pages": 2,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Pabna",
+      "domain": "pabna.gov.bd",
+      "stated_total": 18,
+      "parsed": 18,
+      "pages": 2,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Rajshahi",
+      "domain": "rajshahi.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Sirajganj",
+      "domain": "sirajganj.gov.bd",
+      "stated_total": null,
+      "parsed": 0,
+      "pages": 1,
+      "status": "no list published",
+      "division": "Rajshahi"
+    },
+    {
+      "district": "Dinajpur",
+      "domain": "dinajpur.gov.bd",
+      "stated_total": 6,
+      "parsed": 6,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Gaibandha",
+      "domain": "gaibandha.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Kurigram",
+      "domain": "kurigram.gov.bd",
+      "stated_total": 6,
+      "parsed": 6,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Lalmonirhat",
+      "domain": "lalmonirhat.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Nilphamari",
+      "domain": "nilphamari.gov.bd",
+      "stated_total": 7,
+      "parsed": 7,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Panchagarh",
+      "domain": "panchagarh.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Rangpur",
+      "domain": "rangpur.gov.bd",
+      "stated_total": 40,
+      "parsed": 40,
+      "pages": 4,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Thakurgaon",
+      "domain": "thakurgaon.gov.bd",
+      "stated_total": 40,
+      "parsed": 40,
+      "pages": 4,
+      "status": "ok",
+      "division": "Rangpur"
+    },
+    {
+      "district": "Habiganj",
+      "domain": "habiganj.gov.bd",
+      "stated_total": 9,
+      "parsed": 9,
+      "pages": 1,
+      "status": "ok",
+      "division": "Sylhet"
+    },
+    {
+      "district": "Moulvibazar",
+      "domain": "moulvibazar.gov.bd",
+      "stated_total": 8,
+      "parsed": 8,
+      "pages": 1,
+      "status": "ok",
+      "division": "Sylhet"
+    },
+    {
+      "district": "Sunamganj",
+      "domain": "sunamganj.gov.bd",
+      "stated_total": 23,
+      "parsed": 23,
+      "pages": 3,
+      "status": "ok",
+      "division": "Sylhet"
+    },
+    {
+      "district": "Sylhet",
+      "domain": "sylhet.gov.bd",
+      "stated_total": 15,
+      "parsed": 15,
+      "pages": 2,
+      "status": "ok",
+      "division": "Sylhet"
+    }
+  ]
+}

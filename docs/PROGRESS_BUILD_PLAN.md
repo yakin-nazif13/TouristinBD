@@ -305,17 +305,20 @@ a question.
 .venv\Scripts\python.exe scripts\mine_bangla_place_names.py   # new candidates arrive as `pending`; review them in data\place_names_bn.csv
 .venv\Scripts\python.exe scripts\extract_mentions.py --extractor gazetteer
 .venv\Scripts\python.exe scripts\resolve_entities.py --evaluate
+.venv\Scripts\python.exe scripts\scrape_district_portals.py   # the 64 district portals' tourist-spot lists; cached in data\portal_cache
+.venv\Scripts\python.exe scripts\reconcile_official_list.py   # possible matches arrive as `pending` in data\official_matches_review.csv
+.venv\Scripts\python.exe scripts\discover_unlisted_places.py  # names on no list arrive as `pending` in data\unlisted_place_candidates.csv; accepted ones feed extract_mentions on the next run
 .venv\Scripts\python.exe scripts\build_gazetteer.py           # near-spellings of listed places arrive as `pending` in data\place_spellings.csv; after deciding, re-run resolve_entities and this
 .venv\Scripts\python.exe scripts\score_gems.py
 .venv\Scripts\python.exe scripts\place_attributes.py
 .venv\Scripts\python.exe scripts\translation_loss.py          # new Banglish pairs arrive as `pending` in data\banglish_translation_check.csv
-.venv\Scripts\python.exe scripts	ranslation_loss.py          # new Banglish pairs arrive as `pending` in dataanglish_translation_check.csv
 .venv\Scripts\python.exe scripts\place_connections.py
 .venv\Scripts\python.exe scripts\coverage_gaps.py
 .venv\Scripts\python.exe scripts\analyze_audience.py
 .venv\Scripts\python.exe scripts\verification_queue.py --export-register
+.venv\Scripts\python.exe scripts\fragility_flags.py           # protected areas (OpenStreetMap/WDPA), ECAs, restrictions; cached
 .venv\Scripts\python.exe scripts\build_phase8_database.py
-.venv\Scripts\python.exe -m backend.main      # then open /app/#map for the gem map, /app/#discoveries for the table; API at /api/gems
+.venv\Scripts\python.exe -m backend.main      # then open /app/#map for the gem map, /app/#discoveries to browse by division and district, /app/#valve for alternatives, /officer for the district toolkit; API at /docs
 ```
 Tests: **1,554 across 26 suites**, all passing (test_admin's file-permission check fails on Windows only), about three minutes.
 

@@ -186,6 +186,73 @@ def test_gems() -> None:
           str(code))
 
 
+def test_browse() -> None:
+    """Division -> district browsing (the supervisor's Discoveries revision)."""
+    print("\nbrowse by region")
+    code, regions = get("/api/browse/regions")
+    check("/api/browse/regions returns 200", code == 200, str(code))
+    if code != 200:
+        return
+    divisions = regions["divisions"]
+    districts = [d for div in divisions for d in div["districts"]]
+    check("all 8 divisions are listed", len(divisions) == 8, str(len(divisions)))
+    check("all 64 districts are listed, empty ones included", len(districts) == 64, str(len(districts)))
+    check("every district sits under its own division",
+          all(d["division"] == div["division"] for div in divisions for d in div["districts"]))
+    code, country = get("/api/browse", min_reviews=1)
+    check("the country view counts every place and review",
+          country["summary"] == {"places": regions["total_places"], "reviews": regions["total_reviews"]},
+          f"{country['summary']} vs {regions['total_places']}/{regions['total_reviews']}")
+
+    for k in (1, 2, 3):
+        _, body = get("/api/browse", min_reviews=k)
+        sections = body["sections"]
+        fields = {"go": "review_count", "stay": "review_count", "lesser_known": "n_reviews"}
+        ok = all((item[fields.get(key, "n_reviews")] or 0) >= k
+                 for key, sec in sections.items() for item in sec["items"])
+        check(f"min_reviews={k} holds in every section", ok)
+    _, loose = get("/api/browse", min_reviews=1)
+    _, strict = get("/api/browse", min_reviews=3)
+    check("what the threshold hides is counted, not lost",
+          all(strict["sections"][k]["total"] + strict["sections"][k]["below_threshold"]
+              == loose["sections"][k]["total"] for k in loose["sections"]))
+
+    covered = next(d for d in districts if d["status"] == "covered")
+    _, body = get("/api/browse", district=covered["district"], min_reviews=1)
+    check("a district view is scoped to that district",
+          body["scope"]["level"] == "district" and body["scope"]["division"] == covered["division"])
+    places = {p["place_name"] for p in body["sections"]["go"]["items"] + body["sections"]["stay"]["items"]}
+    check("its places are all in that district",
+          all(p["district"] == covered["district"]
+              for p in body["sections"]["go"]["items"] + body["sections"]["stay"]["items"]))
+    attr_places = {pl for key in ("eat", "do", "getting_there", "tips")
+                   for i in body["sections"][key]["items"] for pl in i["places"]}
+    check("its foods, activities, routes and tips come from that district's places",
+          attr_places <= places, str(sorted(attr_places - places)[:3]))
+    check("only routes and tips can be marked out of date",
+          not any(i["stale"] for key in ("eat", "do") for i in body["sections"][key]["items"]))
+    _, division = get("/api/browse", division=covered["division"], min_reviews=1)
+    check("a district's foods are a subset of its division's",
+          {i["entity_id"] for i in body["sections"]["eat"]["items"]}
+          <= {i["entity_id"] for i in division["sections"]["eat"]["items"]})
+
+    _, gems_body = get("/api/gems", limit=500)
+    official = {g["entity_id"] for g in gems_body["gems"] if g["already_official"]}
+    corpus = {p["place_name"] for p in get("/api/places", limit=500)[1]["items"]}
+    lesser = loose["sections"]["lesser_known"]["items"]
+    check("lesser-known places exclude already famous ones", not {g["entity_id"] for g in lesser} & official)
+    check("lesser-known places exclude places that are reviewed in their own right",
+          not {g["canonical_name"] for g in lesser} & corpus)
+
+    empty = next(d for d in districts if d["status"] == "no data")
+    _, body = get("/api/browse", district=empty["district"])
+    check("a no-data district answers, with nothing in it",
+          body["summary"]["places"] == 0 and not any(s["items"] for s in body["sections"].values()))
+    check("an unknown district is a 404", get("/api/browse", district="Atlantis")[0] == 404)
+    check("an unknown division is a 404", get("/api/browse", division="Atlantis")[0] == 404)
+    check("names ignore case", get("/api/browse", district=covered["district"].upper())[0] == 200)
+
+
 def main() -> None:
     print("Phase 8 — API smoke tests\n")
 
@@ -591,6 +658,7 @@ def main() -> None:
     check("compare rejects a single place", code == 400, str(code))
 
     test_gems()
+    test_browse()
 
     print("\ntranslation loss")
     code, body = get("/api/research/translation-loss")

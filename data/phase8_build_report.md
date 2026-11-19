@@ -1,6 +1,6 @@
 # Phase 8 — Database Build Report
 
-- Built (UTC): 2026-10-27T01:38:40Z
+- Built (UTC): 2026-11-19T21:57:28Z
 - Database: `data/touristinbd.db` (schema version 3)
 
 ## Row counts
@@ -28,6 +28,12 @@
 | local_specialities | 13 |
 | place_connections | 167 |
 | district_coverage | 64 |
+| official_spots | 783 |
+| official_links | 40 |
+| fragility_flags | 128 |
+| place_status | 2 |
+| place_popularity | 100 |
+| unlisted_candidates | 509 |
 
 ## Views
 

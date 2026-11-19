@@ -77,8 +77,8 @@ def test_publishable_rule() -> None:
     check("candidate is NOT publishable", not vq.publishable("candidate"),
           "an unreviewed item defaulting to visible is how a fragile site gets published")
     check("an unknown state is NOT publishable", not vq.publishable("whatever"))
-    check("only one state is publishable at all",
-          [s for s in VERIFICATION_STATES if vq.publishable(s)] == ["verified"],
+    check("only verified and limited are publishable",
+          [s for s in VERIFICATION_STATES if vq.publishable(s)] == ["verified", "limited"],
           str(PUBLISHABLE_STATES))
 
 

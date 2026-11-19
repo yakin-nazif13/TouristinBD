@@ -80,6 +80,9 @@ IN_BANGLA_NAMES = DATA_DIR / "place_names_bn.csv"
 # Foods, activities and transport named in the reviews, each spelling checked
 # against real review text. Only `accept` rows are used.
 IN_LEXICON = DATA_DIR / "food_activity_lexicon.csv"
+# Place names found by their shape, on no list (scripts/discover_unlisted_places.py).
+# Only `accept` rows are used.
+IN_DISCOVERED = DATA_DIR / "unlisted_place_candidates.csv"
 OUT_MENTIONS = DATA_DIR / "phase4_mentions.csv"
 OUT_REPORT_MD = DATA_DIR / "phase4_extraction_report.md"
 OUT_REPORT_JSON = DATA_DIR / "phase4_extraction_report.json"
@@ -168,6 +171,27 @@ def load_bangla_names() -> dict[str, str]:
     if frame.empty:
         return {}
     return dict(zip(frame["bangla"].astype(str), frame["place"].astype(str)))
+
+
+def load_discovered() -> tuple[list[str], dict[str, str]]:
+    """Accepted open-set places: (Latin names, {Bangla spelling: name}).
+
+    Every accepted spelling is added, with the candidate's main spelling as the
+    name it stands for, so "Baluar Char" and "Balur char" resolve to one entity.
+    """
+    frame = _accepted(IN_DISCOVERED)
+    latin: set[str] = set()
+    bangla: dict[str, str] = {}
+    for main, spellings in zip(frame.get("candidate", []), frame.get("spellings", [])):
+        for spelling in {str(main), *str(spellings).split(" | ")}:
+            spelling = spelling.strip()
+            if len(spelling) < 3:
+                continue
+            if has_bengali(spelling):
+                bangla[spelling] = str(main)
+            else:
+                latin.add(spelling)
+    return sorted(latin, key=lambda n: (-len(n), n)), bangla
 
 
 def load_lexicon() -> list[tuple[str, str]]:
@@ -521,7 +545,12 @@ def main() -> int:
     if args.extractor == "gazetteer":
         gazetteer = load_gazetteer(corpus)
         aliases = load_bangla_names()
+        discovered_latin, discovered_bangla = load_discovered()
+        gazetteer = sorted(set(gazetteer) | set(discovered_latin), key=lambda n: (-len(n), n))
+        aliases = {**discovered_bangla, **aliases}
         lexicon = load_lexicon()
+        notes.append(f"{len(discovered_latin) + len(discovered_bangla)} accepted open-set place spelling(s) "
+                     f"({IN_DISCOVERED.name})")
         notes.append(f"gazetteer of {len(gazetteer)} known names (corpus + geography + 3.1 anchors)")
         notes.append(f"{len(aliases)} reviewed Bangla spelling(s) of those names ({IN_BANGLA_NAMES.name})")
         notes.append(f"{len(lexicon)} reviewed food / activity / transport spelling(s) ({IN_LEXICON.name})")

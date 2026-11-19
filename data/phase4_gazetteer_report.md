@@ -12,8 +12,8 @@ Treating an outage as absence would manufacture discoveries.
 
 | level | meaning | entities |
 | --- | --- | --- |
-| V0 | not on any map or list | 3 |
-| V1 | on the map, barely documented | 7 |
+| V0 | not on any map or list | 2 |
+| V1 | on the map, barely documented | 8 |
 | V2 | moderately documented | 18 |
 | V3 | well known / official | 42 |
 
@@ -24,7 +24,6 @@ neither OpenStreetMap nor Wikidata.
 
 - **Gangamati**
 - **Fatrar Chor**
-- **Chor Bijoy**
 
 ## Raised by our own place list
 
@@ -59,6 +58,7 @@ and Wikidata say. Only ever raised, never lowered.
 | I-Badh | V0 | V3 | I-Badh | 2798 |
 | Madhabkunda | V1 | V3 | Madhabkunda Waterfall | 1850 |
 | Varendra Research Museum | V2 | V3 | Varendra Research Museum | 2685 |
+| Chor Bijoy | V0 | V1 | nan |  |
 | Foy's lake | V2 | V3 | Foy's Lake | 1969 |
 | Nafakhum Waterfall | V1 | V2 | Nafakhum Waterfall | 401 |
 | Natore Rajbari | V2 | V3 | Natore Rajbari | 4383 |

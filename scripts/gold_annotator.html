@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Set Annotator</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #dcdad3;
+    --accent: #1f5f8b; --danger: #a23b2a;
+    --place: #cfe3f5; --place-ink: #174a73;
+    --food: #f8dcc4; --food-ink: #7a3d0c;
+    --activity: #d6ecd2; --activity-ink: #2d5a26;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, "Segoe UI", "Nirmala UI", sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+  header h1 { font-size: 17px; margin: 0; }
+  .muted { color: var(--muted); }
+  .bar { flex: 1 1 200px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+  .about { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .about b { color: var(--ink); }
+  #text { font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", system-ui, sans-serif;
+          font-size: 18px; line-height: 2.1; white-space: pre-wrap; word-wrap: break-word; }
+  mark { border-radius: 3px; padding: 1px 0; cursor: pointer; color: inherit; }
+  mark::after { content: attr(data-label); font: 600 10px/1 system-ui, sans-serif;
+                vertical-align: super; margin-left: 2px; }
+  mark.PLACE { background: var(--place); } mark.PLACE::after { color: var(--place-ink); }
+  mark.FOOD { background: var(--food); } mark.FOOD::after { color: var(--food-ink); }
+  mark.ACTIVITY { background: var(--activity); } mark.ACTIVITY::after { color: var(--activity-ink); }
+  mark.selected { outline: 2px solid var(--ink); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.t-PLACE { background: var(--place); } button.t-FOOD { background: var(--food); }
+  button.t-ACTIVITY { background: var(--activity); }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; background: var(--bg); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+  td.surface { font-family: "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif; font-size: 16px; }
+  tr.selected td { background: var(--bg); }
+  select { font: inherit; padding: 2px 4px; }
+  textarea { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; min-height: 48px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  #msg { min-height: 1.5em; font-size: 14px; }
+  #msg.error { color: var(--danger); }
+  .state { font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); }
+  .help summary { cursor: pointer; font-weight: 600; }
+  .help ul { margin: 6px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gold set: <span id="who"></span></h1>
+    <span class="muted" id="progress"></span>
+    <div class="bar"><div id="barfill"></div></div>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <div class="about">Review <b id="pos"></b> &middot; written about <b id="place"></b></div>
+      <span class="state" id="state"></span>
+    </div>
+    <div id="text"></div>
+    <div class="tools">
+      <button class="t-PLACE" data-type="PLACE">Place <kbd>1</kbd></button>
+      <button class="t-FOOD" data-type="FOOD">Food <kbd>2</kbd></button>
+      <button class="t-ACTIVITY" data-type="ACTIVITY">Activity <kbd>3</kbd></button>
+      <span class="muted" style="align-self:center">Select words, then press a key.
+        Click a highlight to pick it; <kbd>R</kbd> = the reviewed place, <kbd>Del</kbd> = remove.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <table id="spans"></table>
+    <div class="muted" id="nospans">No spans marked. If the review names no place, food or activity, that is a valid answer: press Done.</div>
+  </div>
+
+  <div class="card">
+    <textarea id="note" placeholder="Note (optional for Done; required to Skip): anything you were unsure about"></textarea>
+    <div class="row" style="margin-top:8px">
+      <div class="tools" style="margin:0">
+        <button id="prev">&larr; Previous</button>
+        <button id="next">Next &rarr;</button>
+        <button id="todo">Next unfinished</button>
+      </div>
+      <div class="tools" style="margin:0">
+        <button id="skip">Skip (unreadable / not a review)</button>
+        <button class="primary" id="done">Done <kbd>Enter</kbd></button>
+      </div>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <details class="card help">
+    <summary>Quick rules (full guidelines: docs/ANNOTATION_GUIDELINES.md)</summary>
+    <ul>
+      <li><b>Place</b>: a named location a visitor could go to, in Bangladesh: Kuakata, নীলগিরি, Laboni Beach, a named hotel or restaurant. Not "the beach", "the hotel".</li>
+      <li><b>Food</b>: a specific dish, sweet or drink: shutki, কটকটি, bamboo chicken, seven-layer tea. Not "food", "lunch", "খাবার".</li>
+      <li><b>Activity</b>: a specific thing to do: boat ride, trekking, সূর্যাস্ত দেখা, swimming. Not "visit", "enjoy", "ঘুরতে".</li>
+      <li>Mark every occurrence. Mark the longest name ("Kuakata Sea Beach", not "Kuakata" inside it).</li>
+      <li>Leave Bangla case endings out where you can: সাজেকে &rarr; mark সাজেক.</li>
+      <li>Work alone. No AI tools. Don't look at the engine's results or the website's Discoveries tab.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+"use strict";
+const TYPES = ["PLACE", "FOOD", "ACTIVITY"];
+const LABEL = { PLACE: "P", FOOD: "F", ACTIVITY: "A" };
+const EDGE = /[\s.,;:!?()\[\]{}"“”‘’'`\-–—।|*•…]/;
+
+let annotator = "", items = [], records = {}, pos = 0;
+// Spans of the review on screen, in UTF-16 offsets (what the DOM uses).
+// They are converted to code-point offsets (what Python uses) on save.
+let spans = [], selected = -1, dirty = false;
+
+const $ = (id) => document.getElementById(id);
+const item = () => items[pos];
+
+function cpToU16(text, cp) {
+  let u = 0, i = 0;
+  for (const ch of text) { if (i === cp) break; u += ch.length; i++; }
+  return u;
+}
+function u16ToCp(text, u) { return Array.from(text.slice(0, u)).length; }
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function message(text, isError) {
+  $("msg").textContent = text || "";
+  $("msg").className = isError ? "error" : "";
+}
+
+function load(i) {
+  pos = Math.max(0, Math.min(items.length - 1, i));
+  const it = item(), rec = records[it.review_id];
+  spans = (rec ? rec.spans : []).map((s) => ({
+    u0: cpToU16(it.text, s.start), u1: cpToU16(it.text, s.end),
+    type: s.type, reviewed_place: !!s.reviewed_place,
+  }));
+  $("note").value = rec ? rec.note || "" : "";
+  selected = -1; dirty = false;
+  message("");
+  render();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  const it = item(), rec = records[it.review_id];
+  $("who").textContent = annotator;
+  $("pos").textContent = `${pos + 1} of ${items.length}`;
+  $("place").textContent = it.place_name + (it.city ? `, ${it.city}` : "");
+  const done = Object.keys(records).length;
+  $("progress").textContent = `${done} of ${items.length} reviewed`;
+  $("barfill").style.width = `${(100 * done) / items.length}%`;
+  $("state").textContent = dirty ? "unsaved changes" : rec ? (rec.status === "skip" ? "skipped" : "saved") : "not yet reviewed";
+
+  // Text with highlights. The marks' labels come from CSS, so the container's
+  // text stays exactly the review text and selection offsets line up with it.
+  const t = it.text, order = spans.map((s, k) => k).sort((a, b) => spans[a].u0 - spans[b].u0);
+  let html = "", at = 0;
+  for (const k of order) {
+    const s = spans[k];
+    html += escapeHtml(t.slice(at, s.u0));
+    const label = LABEL[s.type] + (s.reviewed_place ? "·R" : "");
+    html += `<mark class="${s.type}${k === selected ? " selected" : ""}" data-k="${k}" data-label="${label}">${escapeHtml(t.slice(s.u0, s.u1))}</mark>`;
+    at = s.u1;
+  }
+  $("text").innerHTML = html + escapeHtml(t.slice(at));
+
+  const table = $("spans");
+  table.innerHTML = "";
+  $("nospans").style.display = spans.length ? "none" : "";
+  for (const k of order) {
+    const s = spans[k], tr = document.createElement("tr");
+    if (k === selected) tr.className = "selected";
+    tr.innerHTML = `<td class="surface">${escapeHtml(t.slice(s.u0, s.u1))}</td>
+      <td><select>${TYPES.map((x) => `<option${x === s.type ? " selected" : ""}>${x}</option>`).join("")}</select></td>
+      <td>${s.type === "PLACE" ? `<label><input type="checkbox"${s.reviewed_place ? " checked" : ""}> the reviewed place</label>` : ""}</td>
+      <td style="text-align:right"><button title="remove">&times;</button></td>`;
+    tr.querySelector("select").onchange = (e) => { s.type = e.target.value; if (s.type !== "PLACE") s.reviewed_place = false; touch(); };
+    const box = tr.querySelector("input");
+    if (box) box.onchange = (e) => { s.reviewed_place = e.target.checked; touch(); };
+    tr.querySelector("button").onclick = () => { spans.splice(k, 1); selected = -1; touch(); };
+    tr.onclick = (e) => { if (e.target.tagName === "TD") { selected = k; render(); } };
+    table.appendChild(tr);
+  }
+}
+
+function touch() { dirty = true; render(); }
+
+function selectionOffsets() {
+  const sel = window.getSelection();
+  if (!sel.rangeCount || sel.isCollapsed) return null;
+  const range = sel.getRangeAt(0), box = $("text");
+  if (!box.contains(range.startContainer) || !box.contains(range.endContainer)) return null;
+  const before = document.createRange();
+  before.selectNodeContents(box);
+  before.setEnd(range.startContainer, range.startOffset);
+  let u0 = before.toString().length, u1 = u0 + range.toString().length;
+  const t = item().text;
+  while (u0 < u1 && EDGE.test(t[u0])) u0++;
+  while (u1 > u0 && EDGE.test(t[u1 - 1])) u1--;
+  // Never split a surrogate pair (emoji): Python would not see half a character.
+  if (u0 > 0 && /[\uDC00-\uDFFF]/.test(t[u0])) u0--;
+  if (/[\uD800-\uDBFF]/.test(t[u1 - 1] || "")) u1++;
+  return u0 < u1 ? [u0, u1] : null;
+}
+
+function addSpan(type) {
+  const off = selectionOffsets();
+  if (!off) { message("Select some words in the review first.", true); return; }
+  const [u0, u1] = off;
+  const clash = spans.findIndex((s) => u0 < s.u1 && s.u0 < u1);
+  if (clash >= 0) {
+    message("That overlaps a span already marked. Remove it first if the new one is the longer, correct name.", true);
+    return;
+  }
+  spans.push({ u0, u1, type, reviewed_place: false });
+  selected = spans.length - 1;
+  window.getSelection().removeAllRanges();
+  message("");
+  touch();
+}
+
+async function save(status) {
+  const it = item(), note = $("note").value.trim();
+  if (status === "skip" && spans.length) { message("Remove the spans before skipping, or press Done instead.", true); return false; }
+  if (status === "skip" && !note) { message("Write in the note why you are skipping this review.", true); $("note").focus(); return false; }
+  const body = {
+    review_id: it.review_id, status, note,
+    spans: spans.map((s) => ({
+      start: u16ToCp(it.text, s.u0), end: u16ToCp(it.text, s.u1),
+      type: s.type, reviewed_place: s.reviewed_place, surface: it.text.slice(s.u0, s.u1),
+    })),
+  };
+  try {
+    const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const out = await r.json();
+    if (!r.ok) { message("Not saved: " + out.error, true); return false; }
+    records[it.review_id] = out.saved;
+    dirty = false;
+    return true;
+  } catch (e) {
+    message("Not saved: the annotation server is not running. Start it again; nothing already saved is lost.", true);
+    return false;
+  }
+}
+
+function leave(to) {
+  if (dirty && !confirm("This review has unsaved changes. Leave without saving?")) return;
+  load(to);
+}
+function nextUnfinished() {
+  for (let k = 1; k <= items.length; k++) {
+    const j = (pos + k) % items.length;
+    if (!records[items[j].review_id]) return j;
+  }
+  return -1;
+}
+async function finish(status) {
+  if (!(await save(status))) return;
+  const j = nextUnfinished();
+  if (j < 0) { render(); message(`All ${items.length} reviews are done. Thank you. Stop the server with Ctrl+C.`); return; }
+  load(j);
+}
+
+document.querySelectorAll("button[data-type]").forEach((b) => (b.onclick = () => addSpan(b.dataset.type)));
+$("text").addEventListener("click", (e) => {
+  if (e.target.tagName === "MARK" && window.getSelection().isCollapsed) { selected = +e.target.dataset.k; render(); }
+});
+$("prev").onclick = () => leave(pos - 1);
+$("next").onclick = () => leave(pos + 1);
+$("todo").onclick = () => { const j = nextUnfinished(); if (j >= 0) leave(j); else message("Everything is reviewed."); };
+$("done").onclick = () => finish("done");
+$("skip").onclick = () => finish("skip");
+$("note").addEventListener("input", () => { if (!dirty) touch(); });
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "1" || k === "p") addSpan("PLACE");
+  else if (k === "2" || k === "f") addSpan("FOOD");
+  else if (k === "3" || k === "a") addSpan("ACTIVITY");
+  else if (k === "r" && selected >= 0 && spans[selected].type === "PLACE") { spans[selected].reviewed_place = !spans[selected].reviewed_place; touch(); }
+  else if ((k === "delete" || k === "backspace") && selected >= 0) { spans.splice(selected, 1); selected = -1; touch(); }
+  else if (k === "enter") finish("done");
+  else return;
+  e.preventDefault();
+});
+window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+fetch("/api/items").then((r) => r.json()).then((data) => {
+  annotator = data.annotator; items = data.items; records = data.records || {};
+  const first = items.findIndex((it) => !records[it.review_id]);
+  load(first < 0 ? 0 : first);
+}).catch(() => message("Could not reach the annotation server.", true));
+</script>
+</body>
+</html>

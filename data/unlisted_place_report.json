@@ -1,0 +1,21 @@
+{
+  "candidates": 509,
+  "new": 394,
+  "known_by": {
+    "new": 394,
+    "reviewed place": 65,
+    "official list": 19,
+    "district (administrative area)": 17,
+    "upazila (administrative area)": 7,
+    "extracted entity": 6,
+    "division (administrative area)": 1
+  },
+  "decisions": {
+    "pending": 394,
+    "known": 115
+  },
+  "gate": {
+    "min_reviews": 2,
+    "min_district_share": 0.6
+  }
+}

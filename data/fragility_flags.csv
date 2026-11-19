@@ -1,0 +1,129 @@
+kind,id,name,district,fragility,protected_areas,managed_areas,eca,restriction,restriction_note,restriction_as_of,suggested_state,lookup,sources
+reviewed_place,Ahsan Manzil Museum,Ahsan Manzil Museum,Dhaka,none,,,,,,,,ok,
+reviewed_place,Lalbagh Fort,Lalbagh Fort,Dhaka,none,,,,,,,,ok,
+reviewed_place,Tara Masjid (Star Mosque),Tara Masjid (Star Mosque),Dhaka,none,,,,,,,,ok,
+reviewed_place,Ramna Park,Ramna Park,Dhaka,none,,,,,,,,ok,
+reviewed_place,Gulshan Society Lake Park,Gulshan Society Lake Park,Dhaka,eca,,,Gulshan-Baridhara Lake,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Hatirjheel Lake,Hatirjheel Lake,Dhaka,none,,,,,,,,ok,
+reviewed_place,National Botanical Garden,National Botanical Garden,Dhaka,managed,,National Botanical Garden (National Botanic Garden),,,,,,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Bangladesh Folk Art & Crafts Foundation (Sonargaon),Bangladesh Folk Art & Crafts Foundation (Sonargaon),Narayanganj,none,,,,,,,,ok,
+reviewed_place,Panam City,Panam City,Narayanganj,none,,,,,,,,ok,
+reviewed_place,Baliati Jamidar Bari,Baliati Jamidar Bari,Manikganj,none,,,,,,,,ok,
+reviewed_place,Bhawal National Park,Bhawal National Park,Gazipur,protected,Bhawal National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Shashi Lodge,Shashi Lodge,Mymensingh,none,,,,,,,,ok,
+reviewed_place,Zainul Abedin Park,Zainul Abedin Park,Mymensingh,none,,,,,,,,ok,
+reviewed_place,Bijoypur Lake,Bijoypur Lake,Netrokona,none,,,,,,,,ok,
+reviewed_place,Sada Matir Pahar (White Clay Hills),Sada Matir Pahar (White Clay Hills),Netrokona,none,,,,,,,,ok,
+reviewed_place,China Matir Pahar,China Matir Pahar,Netrokona,none,,,,,,,,ok,
+reviewed_place,Bijoypur Pahar (border hill),Bijoypur Pahar (border hill),Netrokona,none,,,,,,,,ok,
+reviewed_place,Patenga Sea Beach,Patenga Sea Beach,Chattogram,none,,,,,,,,ok,
+reviewed_place,Naval Sea Beach,Naval Sea Beach,Chattogram,none,,,,,,,,ok,
+reviewed_place,Foy's Lake,Foy's Lake,Chattogram,none,,,,,,,,ok,
+reviewed_place,Ethnological Museum,Ethnological Museum,Chattogram,none,,,,,,,,ok,
+reviewed_place,Mini Bangladesh (Shadhinata Complex),Mini Bangladesh (Shadhinata Complex),Chattogram,none,,,,,,,,ok,
+reviewed_place,Hatir Banglow,Hatir Banglow,Chattogram,none,,,,,,,,ok,
+reviewed_place,Hillview Park & Cafe,Hillview Park & Cafe,Chattogram,none,,,,,,,,ok,
+reviewed_place,Guliakhali Sea Beach,Guliakhali Sea Beach,Chattogram,none,,,,,,,,ok,
+reviewed_place,Chandranath Hill,Chandranath Hill,Chattogram,none,,,,,,,,ok,
+reviewed_place,Mohamaya Lake,Mohamaya Lake,Chattogram,none,,,,,,,,ok,
+reviewed_place,Khoiyachara Waterfalls,Khoiyachara Waterfalls,Chattogram,protected,Baroiyadhala National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Shalban Bihar,Shalban Bihar,Cumilla,none,,,,,,,,ok,
+reviewed_place,Nijhum Dwip,Nijhum Dwip,Noakhali,protected,Nijhum Dweep National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Laboni Point Sea Beach,Laboni Point Sea Beach,Cox's Bazar,eca,,,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Sugondha Sea Beach,Sugondha Sea Beach,Cox's Bazar,eca,,,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Kolatoli Beach,Kolatoli Beach,Cox's Bazar,eca,,,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Himchari Fountain and Hill,Himchari Fountain and Hill,Cox's Bazar,eca,,,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Darianagar Nature & Tourism Center,Darianagar Nature & Tourism Center,Cox's Bazar,protected,Himchari National Park (National Park),,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,OpenStreetMap/WDPA via Overpass; https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Saint Martin's Island West Beach,Saint Martin's Island West Beach,Cox's Bazar,none,,,,,,,,ok,
+reviewed_place,Nilachal Tourist Center,Nilachal Tourist Center,Bandarban,none,,,,,,,,ok,
+reviewed_place,Buddha Dhatu Jadi (Golden Temple),Buddha Dhatu Jadi (Golden Temple),Bandarban,none,,,,,,,,ok,
+reviewed_place,Nilgiri,Nilgiri,Bandarban,none,,,,,,,,ok,
+reviewed_place,Boga Lake,Boga Lake,Bandarban,none,,,,,,,,ok,
+reviewed_place,Nafakhum Waterfall,Nafakhum Waterfall,Bandarban,none,,,,,,,,ok,
+reviewed_place,Debotakhum,Debotakhum,Bandarban,none,,,,,,,,ok,
+reviewed_place,Shuvolong Waterfalls,Shuvolong Waterfalls,Rangamati,none,,,,,,,,ok,
+reviewed_place,Sajek Valley,Sajek Valley,Rangamati,none,,,,capacity-limited,"Peak days have brought about 7,000 tourists against capacity for about 4,000, with people sleeping in cars and mosques; road blockades have shut the road and the district administration has temporarily closed the area.",2026-10,limited,ok,https://www.tbsnews.net/bangladesh/tourists-throng-sajek-valley-night-under-open-sky-557394 https://en.prothomalo.com/bangladesh/local-news/8ns5tjuacr
+reviewed_place,Alutila Cave,Alutila Cave,Khagrachari,none,,,,,,,,ok,
+reviewed_place,Risang Waterfall,Risang Waterfall,Khagrachari,none,,,,,,,,ok,
+reviewed_place,New Zealand Para,New Zealand Para,Khagrachari,none,,,,,,,,ok,
+reviewed_place,Khagrachari HDCH Park,Khagrachari HDCH Park,Khagrachari,none,,,,,,,,ok,
+reviewed_place,Mayung Kopal (Stairs to Heaven),Mayung Kopal (Stairs to Heaven),Khagrachari,none,,,,,,,,ok,
+reviewed_place,Hazrat Shahjalal Mazar Sharif,Hazrat Shahjalal Mazar Sharif,Sylhet,none,,,,,,,,ok,
+reviewed_place,Ali Amjad's Clock,Ali Amjad's Clock,Sylhet,none,,,,,,,,ok,
+reviewed_place,Museum of Rajas' (Hason Raja Museum),Museum of Rajas' (Hason Raja Museum),Sylhet,none,,,,,,,,ok,
+reviewed_place,Osmani Museum,Osmani Museum,Sylhet,none,,,,,,,,ok,
+reviewed_place,Tilagor Eco Park,Tilagor Eco Park,Sylhet,managed,,Tilagorh Eco-Park (Eco Park),,,,,,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Adventure World Family Tourism Park,Adventure World Family Tourism Park,Sylhet,none,,,,,,,,ok,
+reviewed_place,Ratargul Swamp Forest,Ratargul Swamp Forest,Sylhet,none,,,,,,,,ok,
+reviewed_place,Jaflong Zero Point,Jaflong Zero Point,Sylhet,eca,,,Piyain River,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Bichnakandi Tourist Spot,Bichnakandi Tourist Spot,Sylhet,none,,,,,,,,ok,
+reviewed_place,Lala Khal Zero Point,Lala Khal Zero Point,Sylhet,none,,,,,,,,ok,
+reviewed_place,Sreepur (Rangpani) Zero Point,Sreepur (Rangpani) Zero Point,Sylhet,none,,,,,,,,ok,
+reviewed_place,Shreepur Tea Garden,Shreepur Tea Garden,Sylhet,none,,,,,,,,ok,
+reviewed_place,Dibir Haor Shapla Bil,Dibir Haor Shapla Bil,Sylhet,none,,,,,,,,ok,
+reviewed_place,Lawachara National Park,Lawachara National Park,Moulvibazar,protected,Lawachara National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Noor Jahan Tea Garden,Noor Jahan Tea Garden,Moulvibazar,none,,,,,,,,ok,
+reviewed_place,Finlay Tea Estate,Finlay Tea Estate,Moulvibazar,none,,,,,,,,ok,
+reviewed_place,Madhabkunda Waterfall,Madhabkunda Waterfall,Moulvibazar,none,,,,,,,,ok,
+reviewed_place,Hum Hum Waterfall,Hum Hum Waterfall,Moulvibazar,none,,,,,,,,ok,
+reviewed_place,Tanguar Haor,Tanguar Haor,Sunamganj,none,,,,,,,,ok,
+reviewed_place,Varendra Research Museum,Varendra Research Museum,Rajshahi,none,,,,,,,,ok,
+reviewed_place,T-Badh,T-Badh,Rajshahi,none,,,,,,,,ok,
+reviewed_place,I-Badh,I-Badh,Rajshahi,none,,,,,,,,ok,
+reviewed_place,Padma Garden Footbridge,Padma Garden Footbridge,Rajshahi,none,,,,,,,,ok,
+reviewed_place,Rajshahi Central Park & Zoo,Rajshahi Central Park & Zoo,Rajshahi,none,,,,,,,,ok,
+reviewed_place,Puthia Rajbari,Puthia Rajbari,Rajshahi,none,,,,,,,,ok,
+reviewed_place,Natore Rajbari,Natore Rajbari,Natore,none,,,,,,,,ok,
+reviewed_place,Choto Sona Masjid,Choto Sona Masjid,Chapainawabganj,none,,,,,,,,ok,
+reviewed_place,Somapura Mahavihara (Paharpur),Somapura Mahavihara (Paharpur),Naogaon,none,,,,,,,,ok,
+reviewed_place,Mahasthan Archaeological Museum,Mahasthan Archaeological Museum,Bogura,none,,,,,,,,ok,
+reviewed_place,Mahasthangarh Tourism Park,Mahasthangarh Tourism Park,Bogura,none,,,,,,,,ok,
+reviewed_place,Tajhat Palace,Tajhat Palace,Rangpur,none,,,,,,,,ok,
+reviewed_place,Vinno Jogot Amusement Park,Vinno Jogot Amusement Park,Rangpur,none,,,,,,,,ok,
+reviewed_place,Kantajew Temple,Kantajew Temple,Dinajpur,none,,,,,,,,ok,
+reviewed_place,Ramsagar National Park,Ramsagar National Park,Dinajpur,protected,Ramsagar National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Shopnopuri Artificial Amusement Park,Shopnopuri Artificial Amusement Park,Dinajpur,none,,,,,,,,ok,
+reviewed_place,Sixty Dome Mosque,Sixty Dome Mosque,Bagerhat,none,,,,,,,,ok,
+reviewed_place,The Sundarbans,The Sundarbans,Khulna,protected,Sundarbans Reserved Forest; Sundarbans Reserved Forest (Wetland of International Importance),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Sundarbans (Karamjal Wildlife Centre),Sundarbans (Karamjal Wildlife Centre),Bagerhat,protected,Sundarbans Reserved Forest; Sundarbans Reserved Forest (Wetland of International Importance),,Sundarbans,,,,limited,ok,OpenStreetMap/WDPA via Overpass; https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Hiron Point (Nilkamal),Hiron Point (Nilkamal),Khulna,protected,Sundarbans Reserved Forest; Sundarbans Reserved Forest (Wetland of International Importance); Sundarbans South Wildlife Sanctuary (Wildlife Sanctuary); The Sundarbans (World Heritage Site (natural or mixed)),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+reviewed_place,Kotka Sea Beach,Kotka Sea Beach,Bagerhat,protected,Sundarbans East Wildlife Sanctuary (Wildlife Sanctuary); Sundarbans Reserved Forest; The Sundarbans (World Heritage Site (natural or mixed)),,Sundarbans,,,,limited,ok,OpenStreetMap/WDPA via Overpass; https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+reviewed_place,Shilaidaha Rabindra Kuthibari,Shilaidaha Rabindra Kuthibari,Kushtia,none,,,,,,,,ok,
+reviewed_place,Michael Madhusudan Datta Memorial (Sagardari),Michael Madhusudan Datta Memorial (Sagardari),Jashore,none,,,,,,,,ok,
+reviewed_place,Mujibnagar Monument Complex,Mujibnagar Monument Complex,Meherpur,none,,,,,,,,ok,
+reviewed_place,Durga Sagar,Durga Sagar,Barishal,none,,,,,,,,ok,
+reviewed_place,Guthia Baitul Aman Jame Mosque,Guthia Baitul Aman Jame Mosque,Barishal,none,,,,,,,,ok,
+reviewed_place,Bhimruli Floating Guava Market,Bhimruli Floating Guava Market,Jhalokati,none,,,,,,,,ok,
+reviewed_place,Baithakata Floating Market,Baithakata Floating Market,Pirojpur,none,,,,,,,,ok,
+reviewed_place,Kuakata Sea Beach,Kuakata Sea Beach,Patuakhali,none,,,,,,,,ok,
+reviewed_place,Sunset Point Kuakata,Sunset Point Kuakata,Patuakhali,none,,,,,,,,ok,
+reviewed_place,Jhau Bon Kuakata,Jhau Bon Kuakata,Patuakhali,none,,,,,,,,ok,
+reviewed_place,Mangrove Forest Kuakata,Mangrove Forest Kuakata,Patuakhali,protected,Kuakata National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass
+entity,E0003,Bandarban,,none,,,,,,,,ok,
+entity,E0012,Cox's Bazar,,protected,Himchari National Park (National Park),,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,OpenStreetMap/WDPA via Overpass; https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+entity,E0044,Sitakunda,,none,,,,,,,,ok,
+entity,E0002,Bagerhat,,none,,,,,,,,ok,
+entity,E0048,Sreemangal,,none,,,,,,,,ok,
+entity,E0037,Rangamati,,none,,,,,,,,ok,
+entity,E0219,Mahasthangarh,,none,,,,,,,,ok,
+entity,E0218,Lalakhal,,none,,,,,,,,ok,
+entity,E0211,Durgapur,,none,,,,,,,,ok,
+entity,E0031,Mongla,,none,,,,,,,,ok,
+entity,E0197,Birisiri,,none,,,,,,,,ok,
+entity,E0040,Saint Martin,,eca,,,St. Martin's Island,seasonal,"Closed to tourists for nine months from 1 February 2026; a travel pass is required, about 2,000 visitors a day, overnight stays only in December and January. Visitor rules were under review in October 2026.",2026-10,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area; https://bdnews24.com/travelandtourism/251f62b7af10 https://www.daily-sun.com/bangladesh/903055 https://en.ittefaq.com.bd/15152/saint-martin%E2%80%99s-shuts-doors-to-tourists
+entity,E0073,Muradpur,,none,,,,,,,,ok,
+entity,E0042,Sardar Bari,,none,,,,,,,,ok,
+entity,E0016,Gangamati,,unknown,,,,,,,,no exact coordinate (nan),
+entity,E0025,Kaptai,,none,,,,,,,,ok,
+entity,E0036,Pashur,,eca,,,Sundarbans,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+entity,E0030,Madhabpur Lake,,unknown,,,,,,,,no exact coordinate (nan),
+entity,E0013,Fatrar Chor,,unknown,,,,,,,,no exact coordinate (nan),
+entity,E0222,Puthia,,none,,,,,,,,ok,
+entity,E0535,Muktagachha,,none,,,,,,,,ok,
+entity,E0010,Chor Bijoy,,unknown,,,,,,,,no exact coordinate (nan),
+entity,E0014,Fokirhat,,none,,,,,,,,ok,
+entity,E0196,Bhimruli,,unknown,,,,,,,,no exact coordinate (nan),
+entity,E0233,Tetulia,,none,,,,,,,,ok,
+entity,E0403,cox's bazar Beach,,eca,,,Cox's Bazar-Teknaf Peninsula,,,,limited,ok,https://en.wikipedia.org/wiki/Ecologically_Critical_Area
+entity,E0453,varendra museum,,none,,,,,,,,ok,
+entity,E0538,Ramsagar,,protected,Ramsagar National Park (National Park),,,,,,limited,ok,OpenStreetMap/WDPA via Overpass

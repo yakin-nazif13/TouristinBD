@@ -76,18 +76,25 @@ VISIBILITY_HELP = {
 
 # --- verification queue (section 5.7) ------------------------------------
 
-VERIFICATION_STATES = ["candidate", "verified", "rejected", "sensitive"]
+VERIFICATION_STATES = ["candidate", "verified", "limited", "rejected", "sensitive"]
 
+# The master plan's three outcomes for a real place: promote (`verified`),
+# promote with limits (`limited`), don't publicise (`sensitive`).
 VERIFICATION_HELP = {
     "candidate": "extracted and resolved, awaiting a human decision",
-    "verified": "a district officer confirmed it",
+    "verified": "a district officer confirmed it: promote",
+    "limited": "confirmed, but fragile or capacity-limited: publish with its caution, "
+               "never suggested as somewhere to send a crowd",
     "rejected": "a district officer rejected it",
-    "sensitive": "fragile ecology, restricted area or a private/home business",
+    "sensitive": "fragile ecology, restricted area or a private/home business: don't publicise",
 }
 
 # Nothing auto-publishes, and `sensitive` never reaches the tourist side.
-# Section 5.7: sensitive items stay in the government register only.
-PUBLISHABLE_STATES = ["verified"]
+# Section 5.7: sensitive items stay in the government register only. A
+# `limited` place is published, with its caution, but the pressure valve
+# never offers it as an alternative (PROMOTABLE_STATES).
+PUBLISHABLE_STATES = ["verified", "limited"]
+PROMOTABLE_STATES = ["verified"]
 
 # Section 5.5: minimum independent mentions before anything is a candidate.
 MIN_INDEPENDENT_MENTIONS = 2

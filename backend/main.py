@@ -24,17 +24,20 @@ from backend import db
 from backend.routers import (
     admin,
     analytics,
+    browse,
     chat,
     discovery,
     entities,
     gems,
     itinerary,
     meta,
+    officer,
     places,
     research,
     reviews,
     submissions,
     taxonomy,
+    valve,
 )
 
 DESCRIPTION = """
@@ -62,9 +65,12 @@ app = FastAPI(
         {"name": "research", "description": "Phase 5 validation and Phase 6 sensitivity."},
         {"name": "discovery", "description": "Search, preference ranking, place comparison."},
         {"name": "gems", "description": "Hidden-gem register, map points, what each place offers, and how fresh the evidence is."},
+        {"name": "browse", "description": "Division -> district -> where to go, what to eat, what to do, access and tips."},
+        {"name": "valve", "description": "Pressure valve: quieter, non-fragile, public alternatives to a full, closed or out-of-season place."},
         {"name": "itinerary", "description": "Day-by-day trip planning on review evidence."},
         {"name": "chat", "description": "Retrieval-based chatbot built on the discovery endpoints."},
         {"name": "admin", "description": "Owner-only: sign in, approve or reject visitor reviews, add them to the dataset."},
+        {"name": "officer", "description": "Sign-in only: a district's official list, nominations, verification decisions and the brief."},
         {"name": "submissions", "description": "Visitor reviews: saved as pending in their own folder until a person approves them."},
     ],
 )
@@ -103,6 +109,12 @@ def admin_page() -> RedirectResponse:
     return RedirectResponse(url="/app/admin.html")
 
 
+@app.get("/officer", include_in_schema=False)
+def officer_page() -> RedirectResponse:
+    """The district officer's toolkit. Static HTML; every read and decision needs a sign-in."""
+    return RedirectResponse(url="/app/officer.html")
+
+
 @app.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
     """The interface when it is present, the API docs otherwise."""
@@ -118,10 +130,13 @@ app.include_router(research.router)
 app.include_router(discovery.router)
 app.include_router(entities.router)
 app.include_router(gems.router)
+app.include_router(browse.router)
+app.include_router(valve.router)
 app.include_router(itinerary.router)
 app.include_router(chat.router)
 app.include_router(submissions.router)
 app.include_router(admin.router)
+app.include_router(officer.router)
 
 
 def run() -> None:

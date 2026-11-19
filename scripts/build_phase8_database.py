@@ -38,8 +38,10 @@ OUT_REPORT_JSON = DATA_DIR / "phase8_build_report.json"
 # Bumped when the DB schema changes so the API can refuse a stale database.
 # 2 adds the Phase 4 entity layer: mentions, entities and entity_variants.
 # 3 adds the gem register (gems, place_attributes, local_specialities), place
-# coordinates and the evidence-freshness views; place_connections and
-# district_coverage are additive tables within it.
+# coordinates and the evidence-freshness views; place_connections,
+# district_coverage and the official district lists (official_spots,
+# official_links, gems.on_official_list) and the pressure valve's inputs
+# (fragility_flags, place_status, place_popularity) are additive within it.
 # backend/db.py's EXPECTED_SCHEMA_VERSION must be bumped with it, or the API
 # refuses to serve a database it does not understand — which is the intended
 # behaviour, not something to work around.
@@ -77,6 +79,13 @@ INPUTS = {
     "phase4_local_specialities": DATA_DIR / "phase4_local_specialities.csv",
     "phase4_place_connections": DATA_DIR / "phase4_place_connections.csv",
     "coverage_by_district": DATA_DIR / "coverage_by_district.csv",
+    "district_portal_spots": DATA_DIR / "district_portal_spots.csv",
+    "official_register": DATA_DIR / "official_register.csv",
+    "official_links": DATA_DIR / "official_links.csv",
+    "fragility_flags": DATA_DIR / "fragility_flags.csv",
+    "place_status": DATA_DIR / "place_status.csv",
+    "place_names": DATA_DIR / "place_names.csv",
+    "unlisted_candidates": DATA_DIR / "unlisted_place_candidates.csv",
     "phase6_metrics": DATA_DIR / "phase6_sensitivity_metrics.csv",
     "phase6_mappings": DATA_DIR / "phase6_sensitivity_mappings.csv",
     "phase7_statistical_tests": DATA_DIR / "phase7_statistical_tests.json",
@@ -205,6 +214,11 @@ CREATE TABLE reviews (
     source           TEXT,
     review_rating    REAL,
     review_text_clean TEXT,
+    -- The reviewer's own words when they differ from review_text_clean (a
+    -- review Google also translated); NULL otherwise. Mention offsets index
+    -- COALESCE(review_text_original, review_text_clean), so a receipt can
+    -- show exactly the span a claim rests on.
+    review_text_original TEXT,
     review_date      TEXT,
     review_month     TEXT,
     review_year      INTEGER,
@@ -433,7 +447,9 @@ CREATE TABLE gems (
     publishable        INTEGER,
     decided_by         TEXT,
     decided_at_utc     TEXT,
-    decision_reason    TEXT
+    decision_reason    TEXT,
+    on_official_list   INTEGER,        -- linked to a district portal's tourist-spot list
+    official_titles    TEXT            -- those spots, "title (district)", "; "-separated
 );
 
 -- What each place offers: foods, activities, transport and tips, each with a
@@ -468,6 +484,87 @@ CREATE TABLE place_connections (
     n_together         INTEGER,
     example_review_id  TEXT,
     example_sentence   TEXT
+);
+
+-- Each district portal's own দর্শনীয় স্থান list, and the traveller place each
+-- spot was matched to (match = exact | strong | accepted | none). The links
+-- table holds every accepted pairing, since one official spot can cover a
+-- reviewed place and an extracted mention of it.
+CREATE TABLE official_spots (
+    district           TEXT,
+    division           TEXT,
+    title              TEXT,
+    location           TEXT,
+    transportation     TEXT,
+    contact            TEXT,
+    publish_date       TEXT,
+    detail_url         TEXT,
+    match              TEXT,
+    traveller_id       TEXT,
+    traveller_name     TEXT,
+    traveller_kind     TEXT            -- reviewed_place | entity
+);
+CREATE INDEX idx_official_district ON official_spots(district);
+
+CREATE TABLE official_links (
+    district           TEXT,
+    official_title     TEXT,
+    traveller_id       TEXT,
+    traveller_name     TEXT,
+    traveller_kind     TEXT,
+    match              TEXT
+);
+
+-- Protected areas, ECAs and restrictions per place (scripts/fragility_flags.py).
+-- fragility: protected | eca | managed | none | unknown (no exact coordinate).
+CREATE TABLE fragility_flags (
+    kind               TEXT,           -- reviewed_place | entity
+    id                 TEXT,
+    name               TEXT,
+    district           TEXT,
+    fragility          TEXT,
+    protected_areas    TEXT,
+    managed_areas      TEXT,
+    eca                TEXT,
+    restriction        TEXT,
+    suggested_state    TEXT,           -- "limited" when fragile or restricted
+    lookup             TEXT,
+    sources            TEXT
+);
+
+-- Seasons, permits and capacity limits, each with its source and as-of month.
+CREATE TABLE place_status (
+    place              TEXT,
+    status             TEXT,           -- seasonal | capacity-limited | closed
+    months_open        TEXT,           -- "|"-separated month numbers, empty = all year
+    months_overnight   TEXT,
+    daily_cap          INTEGER,
+    permit             TEXT,
+    note               TEXT,
+    as_of              TEXT,
+    source             TEXT
+);
+
+-- Place names on no list, found by their shape (discover_unlisted_places.py);
+-- decision = pending | accept | reject | known.
+CREATE TABLE unlisted_candidates (
+    candidate          TEXT,
+    spellings          TEXT,
+    n_reviews          INTEGER,
+    top_district       TEXT,
+    district_share     REAL,
+    found_in           TEXT,
+    status             TEXT,
+    known_as           TEXT,
+    example_review_id  TEXT,
+    example_sentence   TEXT,
+    decision           TEXT
+);
+
+-- How busy a place is, from its Google Maps review count at import.
+CREATE TABLE place_popularity (
+    place_name           TEXT PRIMARY KEY,
+    google_review_count  INTEGER
 );
 
 -- All 64 districts, including those with no reviewed place: the blind spots.
@@ -994,6 +1091,12 @@ def build_reviews(
         "source_url",
     ]
     out = project(base, cols)
+    original = dict(zip(processed["review_id"].astype(str),
+                        processed.get("review_text_original", pd.Series(index=processed.index, dtype=object))))
+    out["review_text_original"] = [
+        o if isinstance(o, str) and o.strip() and o != c else None
+        for o, c in zip(out["review_id"].astype(str).map(original), out["review_text_clean"])
+    ]
 
     dt = pd.to_datetime(out["review_date"], errors="coerce", format="mixed", utc=True)
     out["review_month"] = dt.dt.strftime("%Y-%m")
@@ -1020,6 +1123,7 @@ def build_reviews(
             "source",
             "review_rating",
             "review_text_clean",
+            "review_text_original",
             "review_date",
             "review_month",
             "review_year",
@@ -1209,6 +1313,7 @@ GEM_COLUMNS = [
     "term_mentions", "term_sentiment", "term_hidden", "term_distinct", "term_recency",
     "maps_place", "maps_review_count", "wikidata_qid", "lat", "lng", "coord_source",
     "near_place", "divisions", "state", "publishable", "decided_by", "decided_at_utc", "decision_reason",
+    "on_official_list", "official_titles",
 ]
 
 
@@ -1216,6 +1321,7 @@ def build_gems(
     scores: pd.DataFrame | None,
     gazetteer: pd.DataFrame | None,
     queue: pd.DataFrame | None,
+    official_links: pd.DataFrame | None,
     mentions: pd.DataFrame,
     reviews: pd.DataFrame,
     places: pd.DataFrame,
@@ -1244,7 +1350,13 @@ def build_gems(
                                     "decided_at_utc", "reason"]).rename(columns={"reason": "decision_reason"})
         decisions["entity_id"] = decisions["entity_id"].astype(str)
         gems = gems.merge(decisions, on="entity_id", how="left")
+    if official_links is not None and not official_links.empty:
+        linked = official_links[official_links["traveller_kind"] == "entity"]
+        titles = (linked.assign(spot=linked["official_title"] + " (" + linked["district"] + ")")
+                  .groupby("traveller_id")["spot"].apply(lambda s: "; ".join(sorted(set(s)))))
+        gems["official_titles"] = gems["entity_id"].map(titles)
     gems = project(gems, GEM_COLUMNS)
+    gems["on_official_list"] = gems["official_titles"].notna().astype(int)
     gems["state"] = gems["state"].fillna("candidate")
     gems["already_official"] = to_bool(gems["already_official"])
     gems["publishable"] = to_bool(gems["publishable"]).fillna(0)
@@ -1450,7 +1562,8 @@ def main() -> None:
 
     gems = build_gems(
         load_csv("phase4_gem_scores", notes), load_csv("phase4_gazetteer", notes),
-        load_csv("phase4_verification_queue", notes), mentions, reviews, places, notes,
+        load_csv("phase4_verification_queue", notes), load_csv("official_links", notes),
+        mentions, reviews, places, notes,
     )
     place_attributes = build_simple(
         load_csv("phase4_place_attributes", notes),
@@ -1476,6 +1589,42 @@ def main() -> None:
         ["district", "division", "places", "reviews", "recent_reviews", "bangla_share", "mentions",
          "gem_candidates", "status", "place_names"],
         "coverage_by_district.csv", notes,
+    )
+    official_spots = build_simple(
+        load_csv("official_register", notes),
+        ["district", "division", "official_title", "location", "detail_url", "match",
+         "traveller_id", "traveller_name", "traveller_kind"],
+        "official_register.csv", notes,
+    ).rename(columns={"official_title": "title"})
+    portal = load_csv("district_portal_spots", notes)
+    if portal is not None and not official_spots.empty:
+        extra = portal[["district", "title", "transportation", "contact", "publish_date"]].drop_duplicates(
+            ["district", "title"])
+        official_spots = official_spots.merge(extra, on=["district", "title"], how="left")
+    official_links = build_simple(
+        load_csv("official_links", notes),
+        ["district", "official_title", "traveller_id", "traveller_name", "traveller_kind", "match"],
+        "official_links.csv", notes,
+    )
+    fragility_flags = build_simple(
+        load_csv("fragility_flags", notes),
+        ["kind", "id", "name", "district", "fragility", "protected_areas", "managed_areas", "eca",
+         "restriction", "suggested_state", "lookup", "sources"],
+        "fragility_flags.csv", notes,
+    )
+    place_status = build_simple(
+        load_csv("place_status", notes),
+        ["place", "status", "months_open", "months_overnight", "daily_cap", "permit", "note", "as_of", "source"],
+        "place_status.csv", notes,
+    )
+    place_popularity = build_simple(
+        load_csv("place_names", notes), ["canonical_name", "google_review_count"], "place_names.csv", notes,
+    ).rename(columns={"canonical_name": "place_name"}).dropna(subset=["place_name"]).drop_duplicates("place_name")
+    unlisted_candidates = build_simple(
+        load_csv("unlisted_candidates", notes),
+        ["candidate", "spellings", "n_reviews", "top_district", "district_share", "found_in", "status",
+         "known_as", "example_review_id", "example_sentence", "decision"],
+        "unlisted_place_candidates.csv", notes,
     )
     gem_report = load_json("phase4_gem_score_report", notes) or {}
     # Small research results travel in metadata, like the Phase 7 tests: they
@@ -1517,6 +1666,12 @@ def main() -> None:
             "local_specialities": write_table(conn, "local_specialities", local_specialities),
             "place_connections": write_table(conn, "place_connections", place_connections),
             "district_coverage": write_table(conn, "district_coverage", district_coverage),
+            "official_spots": write_table(conn, "official_spots", official_spots),
+            "official_links": write_table(conn, "official_links", official_links),
+            "fragility_flags": write_table(conn, "fragility_flags", fragility_flags),
+            "place_status": write_table(conn, "place_status", place_status),
+            "place_popularity": write_table(conn, "place_popularity", place_popularity),
+            "unlisted_candidates": write_table(conn, "unlisted_candidates", unlisted_candidates),
         }
 
         meta_rows = [

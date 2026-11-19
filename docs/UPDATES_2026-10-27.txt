@@ -1,470 +1,431 @@
-TOURISTINBD - WHAT CHANGED ON 27 OCTOBER 2026
-===============================================
+TOURISTINBD - PROGRESS SINCE 6 OCTOBER 2026
+=============================================
+Period covered: 6 October 2026 (last update) to 27 October 2026
+Written for: the supervisor and the team. Plain language, no code.
+Previous update: docs/UPDATES_2026-10-06.txt
 
-Written for the team and the supervisor. Plain language, no code. The work below
-was done by Unaiza on top of the 15,567 Google Maps reviews Yakin collected.
 
-In one paragraph
+IN ONE PARAGRAPH
 ----------------
-The hidden-gem engine now reads Bangla, understands what is a place and what is
-a food or an activity, and no longer calls famous places "hidden". Before this
-work it found no foods, no activities and nothing written in Bangla script, and
-its number-one "gem" was the tip "Best Time to Visit". Now it finds 918 food
-mentions, 2,037 activity mentions and 2,178 mentions written in Bangla, every one
-traceable to the exact sentence in a real review. Each place has a card of what
-it offers, a dozen local food specialities were found (Kushtia kulfi, Bogura
-kotkoti, Sreemangal seven-layer tea...), and every gem now has a point on a map
-and a label saying how recent its evidence is. No review was changed.
+On 6 October the project had 538 reviews, almost all English, and a first
+hidden-gem engine that found 182 mentions. Since then Yakin grew the data to
+14,841 reviews of 116 places (about 30% Bangla or Banglish), added visitor
+review uploads with an admin panel, and made the topic pipeline handle Bangla.
+On top of that data, Unaiza made the hidden-gem engine read Bangla, taught it
+the difference between a place and a food or activity, fixed a serious error
+where famous places were ranked as "undocumented", and built the visible parts
+of the website: a gem map, place cards, a "lost in translation" research panel,
+a map of which places are talked about together, a blind-spot table of the 64
+districts, and a much better search. The engine now finds 7,509 mentions, each
+traced to the exact words of a real review, and the project has its first
+measured research finding: Google's translation keeps only 69% of what Bangla
+reviewers name, and 0 of 10 Banglish reviews keep their meaning.
 
 
-BEFORE AND AFTER (same 14,841 reviews, before = last commit a710338)
-====================================================================
+WHO DID WHAT (commits on GitHub since 6 October)
+=================================================
 
-                                          before      after
-  Mentions found in reviews                2,398      6,938
-    places                                 2,004      3,131
-    foods                                      0        918
-    activities                                 0      2,037
-    transport (CNG, launch, bus...)          104        562
-    tips                                     290        290
-  Mentions written in Bangla script            0      2,178
-  Reviews contributing at least one mention 1,454      3,415
-  Spellings merged into one entity           537 -> 467   809 -> 527
-  Name-merging quality (B-cubed F1)      not run      0.966
-  Gem candidates                              76         54
-    of which are not places (tips etc.)       28          0
-  Places with map coordinates (gazetteer)     46         65
-  Gems with a point on the map           not served   53 of 54
-  "On no map" (V0) places                     12          3
-  Place cards (place + what it offers)         0      1,064 rows, 104 places
-  Local food specialities                      0         12
-  Database tables                             16         19
-  API endpoints for gems and place cards       0          5
-  Tests                              ~1,280 in 23 suites   1,374 in 24 suites
+  date    commit   who     what
+  21 Oct  7982b3f  Yakin   Visitor review uploads, admin panel, stable entity IDs
+  21 Oct  9d8c144  Yakin   Place list import: one final name per place, coordinates
+  25 Oct  a0f0c0f  Yakin   Every review gets a topic; Bangla clustered separately
+  25 Oct  a710338  Yakin   15,567 Google Maps reviews added, pipeline re-run
+  27 Oct  5a71fba  Unaiza  Gem engine reads Bangla, finds foods and activities,
+                           stops calling famous places hidden
+  27 Oct  af0fc9c  Unaiza  Gem map on the website
+  27 Oct  db8128e  Unaiza  Place cards: what each place offers
+  27 Oct  c8b1848  Unaiza  Measured what Google's translation loses
+  27 Oct  c25ac57  Unaiza  Places talked about together, district blind spots,
+                           more Bangla names, better search
+
+  (The visitor-upload work was described in the 6 October note but reached
+   GitHub on 21 October.)
+
+
+SINCE 6 OCTOBER, BY THE NUMBERS
+===============================
+
+                                     6 Oct      after Yakin's     now (27 Oct)
+                                                data (25 Oct)
+  Reviews                              538          14,841           14,841
+  Places reviewed                       27             116              116
+  Bangla or Banglish reviews          0.9%            ~30%             ~30%
+  Mentions found in reviews            182           2,398            7,509
+    places / foods / activities     places only    2,004 / 0 / 0   3,698 / 919 / 2,040
+    written in Bangla script             0               0            2,749
+  Gem candidates                        13              76               54
+    of which are not places              -              28                0
+  "On no map" (V0) places                4              12                3
+  Gems with a point on a map             0               0          53 of 54
+  Place cards (place + what it offers)   0               0    1,064 rows, 104 places
+  Local food specialities found          0               0               13
+  Name-merging quality (B-cubed F1)  0.902         not run            0.966
+  Website tabs                           7               7       8 (+ Gem map)
+  Tests                       1,079 in 21 suites       -     1,554 in 26 suites
 
 Top of the gem ranking
 
-  before                                   after
-  1  Best Time to Visit   (a tip)          1  Gangamati       V0  12 reviews
-  2  Bisnakandi       V0  (5,263 Google    2  Sardar Bari     V1  20 reviews
-                           reviews!)
-  3  Kantaji Temple   V0  (4,827 Google    3  Birisiri        V1  16 reviews
-                           reviews!)
-  4  Sardar Bari      V1                   4  Pashur          V1  10 reviews
-  5  Gangamati        V0   6 reviews       5  Fatrar Chor     V0   3 reviews
-
-Local specialities found (food, district, reviews there / all reviews)
-  Guava (floating market)   Jhalokati     80 / 94
-  Seafood                   Cox's Bazar   68 / 101
-  Bamboo chicken            Rangamati     12 / 13
-  Dried fish (shutki)       Cox's Bazar   12 / 17
-  Kulfi                     Kushtia       10 / 10
-  Lobster                   Cox's Bazar    8 / 11
-  Crab fry                  Chattogram     6 / 9
-  Pineapple                 Moulvibazar    6 / 9
-  Date palm juice           Noakhali       4 / 4
-  Kotkoti                   Bogura         4 / 4
-  Rupchanda (pomfret)       Cox's Bazar    4 / 4
-  Seven-layer tea           Moulvibazar    3 / 3
-  Rule, fixed before looking: at least 3 reviews, at least 60% from one district.
-  Each comes with a real sentence, e.g. "Ate Kushtia's famous Kulfi Malai here,
-  which in one word is amazing to eat, incomparable taste."
+  25 Oct (before Unaiza's work)            27 Oct
+  1  Best Time to Visit  (a tip, not       1  Gangamati       V0  12 reviews
+     a place)                              2  Sardar Bari     V1  20 reviews
+  2  Bisnakandi      V0  (really Bichna-   3  Birisiri        V1  16 reviews
+     kandi: 5,263 Google reviews)          4  Pashur          V1  10 reviews (see
+  3  Kantaji Temple  V0  (really Kantajew:                       problem 11: half
+     4,827 Google reviews)                                       of it is a tree)
+  4  Sardar Bari     V1                    5  Fatrar Chor     V0   3 reviews
+  5  Gangamati       V0   6 reviews
 
 
-WHAT WAS DONE
-=============
+=====================================================================
+PART A - YAKIN'S CONTRIBUTIONS (4 commits, 21-25 October)
+=====================================================================
 
-Part 1 - Places, foods and activities, in Bangla too
-----------------------------------------------------
+A1. Visitor review uploads and an admin panel (7982b3f, 21 Oct)
+   - "Share a review" tab: visitors can send a review of a listed place or a new
+     one, in Bangla, Banglish or English. No name, email or IP is stored.
+   - Every review waits in its own folder until an owner approves it, from a new
+     admin page (/admin) with sign-in; the approver's email and reason are
+     recorded. Approved reviews then go through the whole pipeline.
+   - Entity IDs became stable (data/entity_id_registry.json). Before, adding any
+     place could shuffle IDs, so a "verified" decision could silently move to a
+     different place. Unaiza's later work relied on this: when two IDs were
+     merged, the old ones stayed as pointers and no decision could be lost.
+   - 87 + 117 new tests.
 
-1. Only places are ranked as gems
-   - Before, tips like "Best Time to Visit" and "visit early in the morning" were
-     scored as if they were places, and the tip came first.
-   - Now foods, activities, transport and tips are not gems. They describe the
-     place the review is about, and appear on that place's card.
+A2. One final name per place, with coordinates (9d8c144, 21 Oct)
+   - The 100-place list became data/place_names.csv: one final name per place
+     (Kuakata Beach -> Kuakata Sea Beach), coordinates, and Google's review count.
+   - A collection plan per division for about 9,500 new reviews, with
+     ready-to-run Apify inputs.
+   - Problem he fixed: the export's Google place ID was being dropped before it
+     could be used to match names.
+   - Problem he fixed: "The Sundarbans" topped the gem ranking as an unmatched
+     name because of the word "The".
+   - Unaiza's later fix for famous places wrongly called "hidden" (Part B,
+     problem 5) is built on this file's Google review counts.
 
-2. Foods and activities are found, from real review text
-   - A reviewed word list (data/food_activity_lexicon.csv): about 45 foods and 20
-     activities, each in English, Banglish and Bangla spellings ("fuchka",
-     "ফুচকা"; "boat ride", "নৌকা ভ্রমণ").
-   - Every spelling was checked by counting it in the reviews and reading the
-     sentences before it was accepted.
-   - Words that mislead are kept in the list as REJECTED, with the reason written
-     down, so the decision can be checked:
-       পান   means "get / drink" far more often than betel leaf
-       আম    (mango) would match inside আমি ("I")
-       ভেলা   (raft) is mostly the phrase মেঘের ভেলা, "a raft of clouds"
-       crab   is mostly the red crabs on beaches, not food
+A3. Every review gets a topic; Bangla handled properly (a0f0c0f, 25 Oct)
+   - Problem he fixed: the clustering model (MiniLM) has no Bengali; switched to
+     multilingual-e5-base, and Bangla reviews are clustered as their own group.
+   - Reviews the topic model left unassigned now go to their nearest topic
+     (and are flagged as such).
+   - Topics whose two best preferences are nearly tied are mapped to both.
 
-3. Bangla names of places are recognised
-   - 171 Bangla spellings were mined from the Bangla reviews themselves by matching
-     their sound to known place names. 134 were accepted, 37 rejected with reasons
-     (লোকাল "local" sounds like Lalakhal; পসরা "wares"; বর্ষার "of the monsoon").
-     File: data/place_names_bn.csv.
-   - Bangla word endings are handled: বান্দরবানের, আলুটিলায়, ইলিশের are found as
-     বান্দরবান, আলুটিলা, ইলিশ. A word inside another word is never matched.
-   - A Bangla review mentioning its own place (বান্দরবান in a Bandarban review) is
-     not counted as a discovery, the same rule as for English.
-   - Effect: Gangamati went from 6 to 12 supporting reviews, because half of its
-     evidence was in Bangla and was invisible before.
-
-4. Place cards and local specialities
-   - For each of 104 places: the foods, activities, transport and tips its reviews
-     mention, with counts and one real sentence for each
-     (data/phase4_place_attributes.csv).
-   - The 12 local specialities above (data/phase4_local_specialities.csv).
-
-Part 2 - Famous places no longer called hidden; gems on the database and map
----------------------------------------------------------------------------
-
-5. A serious error found and fixed: famous places were ranked as "undocumented"
-   - Several "V0 - on no map" gems were places we had scraped from Google Maps
-     ourselves: T-Badh (7,902 Google reviews), Bichnakandi (5,263, spelled
-     "Bisnakandi"), Kantajew Temple (4,827, spelled "Kantaji Temple"), Mohamaya
-     Lake, Karamjal, Bijoypur Lake, I-Badh. OpenStreetMap simply spells them
-     differently.
-   - The fix uses what the v2 plan already asks for in section 5.4: a candidate's
-     Google Maps presence and review count. A place on our own place list is on a
-     map, so it is never V0. Its level comes from its Google review count:
-     1,000+ is V3, 100-999 is V2, fewer is V1.
-   - This rule can only make a place LESS hidden, never more, so it removes false
-     discoveries and cannot create new ones.
-   - Spelling differences (Kantaji / Kantajew) are proposed automatically but only
-     used once a person accepts them (data/place_spellings.csv: 5 accepted, each
-     with a reason; one review even says "Kantaji Temple or Kantajew Temple").
-   - 29 places moved up a level. 12 V0 places became 3.
-
-6. How recent the evidence is
-   - The reviews go back to 2011, so a place card could quote a 2017 bus fare.
-   - Every gem now shows the year of its newest evidence and is marked "recent"
-     (a review in the last 3 years) or "old". Old gems stay listed, because the
-     evidence is real, but are flagged "needs recent confirmation". Today: 3 of 54
-     (Hiron Point, Puthia, I-Badh).
-   - Place cards quote a recent review whenever one exists, and transport or tips
-     with no recent review are marked out of date. 326 of the 1,064 card rows
-     have no review from the last 3 years.
-   - The 3-year window is the same one the gem score already used, kept in one
-     place so the two can never disagree.
-   - Checked on the data: 89% of reviews are from 2018 or later and only 11 are
-     older than 2016. The Bangla share has been steady at about 25% every year
-     since 2019, so it does not drift with time.
-
-7. Gems, place cards and specialities are in the database and the API
-   - Database version 3: three new tables (gems, place_attributes,
-     local_specialities), map coordinates for the 100 listed places, and two
-     views that work out freshness automatically.
-   - New API endpoints (all read-only):
-       /api/gems                 ranked gems; filter by level, division, freshness
-       /api/gems/map             map data: gem points and the 100 places
-       /api/gems/{id}            one gem with its sentences, newest first
-       /api/place-attributes     what a place offers, with real sentences
-       /api/local-specialities   the specialities
-   - Every map point says where it came from: OpenStreetMap (36), our Google Maps
-     place list (15), or - for the 3 places on no map at all - "near" the place
-     whose reviews mention them (Gangamati and Fatrar Chor near Kuakata).
-   - Madhabpur Lake has no point: placing it "near" the review that mentions it
-     would have put it in the wrong district, so it is left off and listed as
-     unmapped instead.
-
-8. Other mistakes found and fixed along the way
-   - The name merger crashed on a Bangla/English pair; fixed.
-   - Bangla word endings with য় failed to match because of two ways of writing
-     the same letter; fixed.
-   - Seven duplicate entities were merged (for example "Padma" had two IDs). Their
-     old IDs are kept as pointers, so nothing that refers to them breaks.
+A4. 15,567 Google Maps reviews (a710338, 25 Oct)
+   - Corpus 538 -> 14,841 reviews, 27 -> 116 places, about 30% Bangla or
+     Banglish (was 0.9%). Everything downstream was re-run: 58 topics,
+     20 preferences.
+   - Open item he recorded: the 50-pair human validation sample was regenerated,
+     so the labels made on 6 October no longer match and need redoing.
 
 
-IS THE COLLECTED DATA SAFE?
-===========================
-Yes. Checked against the last commit:
-  - Every review file is byte-for-byte unchanged: processed_reviews.csv (14,841
-    reviews), reviews_with_topics.csv, phase3_language_labels.csv, every raw
-    scrape batch, and the place list (place_names.csv, place_geography.csv,
-    place_aliases.csv).
-  - No file was deleted.
-  - Only files the pipeline generates were regenerated (phase4_*, phase8_*).
-  - The map-lookup cache only grew (70 -> 82 names); no entry removed or changed.
-  - The entity ID registry only grew (540 -> 812 spellings); no ID was lost.
-  - The verification queue had no human decisions yet, so none could be lost.
-  - New files are all reviewed lists or generated outputs.
+=====================================================================
+PART B - UNAIZA'S CONTRIBUTIONS (5 commits, 27 October)
+=====================================================================
+
+Each step: what was built, what went wrong, how it was corrected.
+Screenshots for every step are in docs/screenshots/.
+
+B1. The gem engine reads Bangla and knows a place from a food (5a71fba)
+   What
+   - Only places are ranked as gems. Foods, activities, transport and tips
+     describe the place the review is about and go on its card.
+   - A reviewed food / activity / transport list
+     (data/food_activity_lexicon.csv), each word in English, Banglish and
+     Bangla, checked by reading real sentences. Misleading words are kept as
+     rejected, with the reason: পান means "get/drink" more than betel leaf;
+     আম (mango) hides inside আমি ("I"); ভেলা (raft) is mostly "মেঘের ভেলা",
+     a raft of clouds; "crab" is mostly the red crabs on beaches.
+   - Bangla place names mined from the Bangla reviews themselves
+     (data/place_names_bn.csv). Bangla word endings handled (বান্দরবানের,
+     আলুটিলায়), and a word inside another word is never matched.
+   - Place cards data: 1,064 rows for 104 places, each with a real sentence;
+     13 local food specialities found (Kushtia kulfi 10 of 10 reviews, Bogura
+     kotkoti, Rangamati bamboo chicken, Sreemangal seven-layer tea...).
+   - Gems, place cards, specialities and freshness went into the database
+     (version 3) and five new API endpoints.
+   Result: Gangamati went from 6 to 12 supporting reviews, because half of its
+   evidence was in Bangla and had been invisible.
+
+B2. The gem map (af0fc9c)
+   - A "Gem map" tab: every gem coloured by how well known it is (V0-V3), sized
+     by score, with the 100 reviewed places as grey dots, so the gems are seen
+     lying around the famous places. Approximate points have a dashed ring,
+     old evidence is faded, filters by level and freshness.
+   - Clicking a gem shows its level and why, the five parts of its score, every
+     spelling seen, and the reviewers' own sentences in Bangla and English.
+   - Direct links for a demo: /app/#map, /app/#map/E0016 (Gangamati).
+   - Dark mode removed: it was not maintained and made the map hard to read.
+
+B3. Place cards (db8128e)
+   - Opening a place now shows Food to try, Things to do, Getting there, and
+     Tips, each with how many reviews and which years, and one real sentence.
+     Transport and tips with no review in 3 years are marked "may be out of
+     date". Local specialities are highlighted.
+   - A row of the 13 local specialities at the top of Explore.
+
+B4. What Google's translation loses - a measured research result (c8b1848)
+   - Google gave 285 Bangla reviews (and 10 Banglish) in two versions: the
+     reviewer's words and its English translation. Same review, same day, so
+     translation is the only difference. The same extractor ran on both.
+   - Result: the translation keeps 69% of what the original names (95%
+     interval 60-77%); places 58 of 84. কটকা -> "Katka", সাদা মাটির পাহাড় ->
+     "the white clay hills", বিজয়পুর -> "Vijaypur", so the map no longer
+     finds them. Even with perfect fuzzy matching, at most 83% would survive.
+   - Banglish: Google kept the meaning of 0 of 10. "sei gorom" (so hot) ->
+     "six o'clock"; "Onek onek sundor" (very beautiful) -> "One piece one
+     piece"; a review about buying fuchka -> "I've been working hard for a long
+     time". Judgements are recorded with reasons and can be changed.
+   - Translation lost little-known places more often (41%) than our own Bangla
+     list missed them (0%); Fisher exact p = 0.066, close to but not below
+     0.05, so this is reported as a direction, not a proven result.
+   - Shown on the Overview tab as "Lost in translation".
+
+B5. Places talked about together, blind spots, more Bangla names, search
+    (c25ac57)
+   - 167 links between places mentioned together (Gangamati with Kuakata in 8
+     reviews and with the Sundarbans in 7; Birisiri with Bijoypur Lake in 13),
+     drawn as lines on the gem map.
+   - Blind spots: 32 of Bangladesh's 64 districts have no reviewed place at
+     all, 13 more are thin. Dhaka division has 9 of 13 districts empty, Rangpur
+     6 of 8. Shown under the gem map, district by district.
+   - Bangla names 134 -> 153 accepted; mentions 6,938 -> 7,509.
+   - Search now finds foods, activities and gems in any language and any word
+     order, highlights the matched words, and every result opens something.
 
 
-Part 3 - The gem map on the website
------------------------------------
-Before: the only way to see gems on the website was a table in the Discoveries
-tab (docs/screenshots/2026-10-27_before_gems_only_as_a_table.png).
-After: a new "Gem map" tab (docs/screenshots/2026-10-27_after_gem_map.png and
-2026-10-27_after_gem_evidence.png).
+=====================================================================
+PART C - PROBLEMS I FACED AND HOW I CORRECTED THEM
+=====================================================================
 
-9. What the map shows
-   - Every gem with a point, coloured by how well known it already is: V0 (on no
-     map) pink, V1 orange, V2 blue, V3 grey. Bigger point = higher gem score.
-   - The 100 places our reviews were written about, as small grey dots, so you
-     can see that the gems lie AROUND the famous places, not on them.
-   - A dashed ring marks an approximate point (a V0 place drawn near the place
-     whose reviews mention it). Two gems at the same approximate spot are fanned
-     out slightly so neither hides the other.
-   - A faded point has no review from the last 3 years.
-   - Filters: by level (V3 off by default, so famous places do not crowd the
-     map), reviewed places on/off, recent evidence only.
-   - The one gem with no coordinates anywhere (Madhabpur Lake) is listed under
-     the map instead of being placed somewhere wrong.
+Every one of these was found by checking results against real reviews, not
+assumed. None was fixed by editing a review.
 
-10. Clicking a gem opens its evidence
-   - Its level and why, whether its evidence is recent, the five parts of its
-     score as bars, which places' reviews mention it, every spelling seen
-     (Gangamati: গঙ্গামতি, Gangamati, গঙ্গামাটি), and the reviewers' own
-     sentences, newest first, in Bangla and English.
+ 1. A tip was ranked the number-one hidden gem
+    Problem:  "Best Time to Visit" scored 0.95 and topped the gem list; 28 of 76
+              candidates were tips or transport, not places.
+    Fix:      only places are scored as gems; everything else describes a place.
+    Evidence: 0 non-places among the 54 candidates now.
 
-11. Direct links for the demo
-   - /app/#map opens the map; /app/#map/E0016 opens it on Gangamati's evidence.
-     Any tab works the same way (/app/#discoveries).
+ 2. Bangla reviews were invisible to the gem engine
+    Problem:  every known name was English, so ~4,000 Bangla reviews added 0
+              mentions.
+    Fix:      Bangla spellings mined from the reviews themselves and checked by
+              a person; Bangla word endings handled.
+    Evidence: 2,749 mentions in Bangla script now (was 0).
 
-12. How it is built
-   - Leaflet 1.9.4 with OpenStreetMap tiles, both free. The library is pinned to
-     an exact version and checked against its published fingerprint, so a
-     changed file from the internet is refused. If it cannot load, the tab says
-     so instead of showing a blank box.
-   - The map makes one request (/api/gems/map); the filters work on that copy.
-   - The website is now light-themed only; the dark mode switch was removed.
-   - 44 new checks in the website contract tests (149 now): the tab, the pinned
-     library, and every field the map reads is really returned by the API.
+ 3. Bangla words matched inside other words
+    Problem:  computers treat Bangla vowel signs as word breaks, so আম (mango)
+              matched inside আমি ("I") and দই (curd) inside আনন্দই.
+    Fix:      a Bangla-aware word boundary that allows only real case endings.
+    Evidence: 10 tests on exactly these words.
 
+ 4. The same letter written two ways in Unicode
+    Problem:  য় (and ড়, ঢ়) can be one character or two, and reviews use both.
+              Name endings failed to match, and later, searching কুয়াকাটা found
+              19 or 30 reviews depending on the keyboard.
+    Fix:      text is normalised before matching, and search tries both forms.
+    Evidence: কুয়াকাটা now finds all 47 reviews either way.
 
-Part 4 - Place cards: what each place offers
---------------------------------------------
-Before: opening a place showed its rating, its preference tags and a few
-reviews (docs/screenshots/2026-10-27_before_place_view.png).
-After: the same place also shows what it offers
-(docs/screenshots/2026-10-27_after_place_card.png).
+ 5. Famous places were ranked as "on no map" (the most serious one)
+    Problem:  T-Badh (7,902 Google reviews), Bichnakandi (5,263), Kantajew
+              Temple (4,827), Mohamaya Lake and others were called undocumented
+              V0 gems, only because OpenStreetMap spells them differently.
+    Fix:      a place on our own Google Maps list can never be V0; its level
+              comes from its Google review count (this is what the v2 build plan, section 5.4,
+              asks for). The rule can only make a place less hidden, never more.
+              Near-spellings (Kantaji/Kantajew) are proposed and used only once
+              a person accepts them, each with a reason.
+    Evidence: V0 places 12 -> 3; 29 places corrected.
 
-13. The place card
-   - Four groups: Food to try, Things to do, Getting there and around, Tips from
-     visitors. Each item says how many reviews mention it and in which years, and
-     quotes one real sentence with the year it was written. Recent reviews are
-     quoted whenever there is one.
-   - Transport and tips with no review in the last 3 years are marked "may be
-     out of date - last mentioned <year>". Food and activities are not, since a
-     2018 mention of kulfi is still useful; a 2018 bus fare may not be.
-   - A local speciality is highlighted: "Local speciality: Kulfi - 10 of 10
-     reviews that mention it are from Kushtia".
-   - Long lists show 5 items and a "Show more".
+ 6. Old reviews could mislead visitors
+    Problem:  reviews go back to 2011; a card could quote a 2017 bus fare.
+    Fix:      every gem shows its newest evidence and is marked recent or old;
+              cards quote recent reviews first and mark old transport and tips.
+    Evidence: 3 gems flagged for recent confirmation; 326 card rows marked old.
 
-14. Where it appears
-   - Explore: search, then click a place. A strip of the 12 local specialities
-     sits at the top of Explore; each opens the place they come from.
-   - Gem map: click a grey place dot, then "What it offers".
-   - Direct link: /app/#explore/Kuakata Sea Beach.
+ 7. Gems with no coordinates could be drawn in the wrong place
+    Problem:  an undocumented place has no coordinates by definition; placing
+              Madhabpur Lake "near" the review that mentions it would have put
+              it in the wrong district.
+    Fix:      only V0 places are drawn near their host place, with a dashed ring
+              saying so; Madhabpur Lake is listed as unmapped instead.
 
-15. Honest limits, visible on the cards
-   - The food and activity list matches words, not meaning. "Mango" at the
-     Shilaidaha Kuthibari is the mango garden, not something to eat, and its
-     "speedboat ride" is Tagore's speedboat on display. Every item shows its
-     sentence, so a reader can see this, but the list is not a guarantee.
-   - Tips come from the older tip extractor and repeat themselves ("Bargaining",
-     "bargain", "bargain for a reasonable price" are separate items).
-   - 20 new website checks (169 now), including that a place name with an
-     apostrophe ("Cox's Bazar") cannot break a button.
+ 8. A place name with an apostrophe broke the website
+    Problem:  "Cox's Bazar" inside a button's code ended it early.
+    Fix:      names are passed safely; a test guards it.
 
+ 9. My first translation result was partly wrong
+    Problem:  the first run said 50% survives translation, but it was also
+              counting gaps in our own Bangla name list (সুন্দরবন was missing).
+    Fix:      the name finder was improved (a looser sound match, and the
+              translation pairs themselves), 19 names added after reading
+              sentences, and places compared by sound. Result: 69%.
+    Both numbers are recorded, with the reason the first was too low.
 
-Part 5 - What translation loses (a measured result)
----------------------------------------------------
-The project's rule is to extract from the reviewer's own words, never from a
-translation. This part measures why, on our own data.
+10. The name finder proposed people and ordinary words as places
+    Problem:  মান্নানলাল (Mannanlal Roy, a person) as Mongla; "সময়ও লাগে"
+              ("it also takes time") as Shashi Lodge; কয়েকটি ("several") as
+              Kuakata.
+    Fix:      nothing is used until a person accepts it; 28 such candidates
+              rejected, each with its reason, in data/place_names_bn.csv.
 
-16. The experiment
-   - Google Maps gave 285 Bangla reviews (and 10 Banglish ones) in two versions:
-     what the reviewer wrote, and Google's English translation of it. Same
-     review, same person, same day, so translation is the only difference.
-   - The same extractor was run over both versions, and every place, food,
-     activity and transport mode was checked: found in the original, in the
-     translation, or both? (Tips are left out: their patterns are English-only,
-     so they could only ever fire on the translation, which would be unfair.)
-   - Program: scripts/translation_loss.py. Full write-up:
-     data/translation_loss_report.md. Every pair: data/translation_loss_pairs.csv.
+11. A false gem: Pashur (ranked #4)
+    Problem:  the "talked about together" view showed "trees like Shundari,
+              Pashur, Kewra". পশুর is a mangrove tree as well as a river: 5 of
+              Pashur's 10 reviews mean the tree.
+    Fix:      not changed silently; flagged for the human verification queue,
+              which exists for exactly this.
 
-17. Results (after the Bangla name list was completed in Part 6)
-   - Of what the original names, the translation still names 69%
-     (95% interval 60-77%, bootstrap over reviews). Nearly a third is lost.
-   - Places: 58 of 84 survive translation (69%).
-       কটকা              -> "Katka"           (the map knows it as Kotka)
-       সাদা মাটির পাহাড়    -> "the white clay hills"
-       বিজয়পুর            -> "Vijaypur"        (the map knows Bijoypur)
-       চিনা মাটির পাহাড়    -> "Chinese clay hill"
-   - Even if every respelled name were recovered by fuzzy matching, at most 83%
-     would survive. The rest were turned into descriptions or dropped.
-   - Banglish: Google kept the meaning of 0 of 10. Examples:
-       "sei gorom" ("so hot")                 -> "six o'clock"
-       "Onek onek sundor" ("very beautiful")   -> "One piece one piece"
-       "Ekhane giye akta fuchka kine
-        kheyechilam..." (bought a fuchka here) -> "I've been working hard for a
-                                                  long time..." (fuchka gone)
-     The 10 judgements are in data/banglish_translation_check.csv, each with a
-     reason, and can be changed there. (One person's judgement.)
-   - Why the number moved: the first run (50%) was partly measuring gaps in
-     our own Bangla name list. Once সুন্দরবন, কুয়াকাটা, জাফলং and 16 others
-     were added (Part 6), more places were found in the originals and the
-     comparison became fairer. 69% is the better estimate; both are recorded.
+12. Search looked broken ("bamboo chicken" showed nothing useful)
+    Problem:  search did not know about foods or gems, showed each review by its
+              first sentence (so the match was invisible), and results could not
+              be clicked.
+    Fix:      foods, activities and gems searchable in any language and word
+              order; matched words highlighted; every result opens something.
 
-18. It cuts both ways, and the report says so
-   - Our Bangla name list still misses 15 place mentions that the translation
-     catches (it missed 49 before Part 6). All 15 are well-known places.
-   - Which side misses what: of the places translation lost, 41% were little
-     known (V0-V1); of the places our Bangla list missed, 0%. Translation tends
-     to destroy exactly the local names the gem engine is looking for.
-   - Honest status: Fisher exact test p = 0.066. Close, but not below 0.05 on
-     285 reviews: a strong direction, not yet a proven result. More Bangla
-     data (e.g. YouTube comments) is what would settle it.
-
-19. Where to see it
-   - Website: Overview tab, "Lost in translation" panel
-     (docs/screenshots/2026-10-27_after_lost_in_translation.png).
-   - API: /api/research/translation-loss.
-   - 27 new tests (data pairing, cross-script fairness, the Fisher test checked
-     against a textbook value, reproducible bootstrap, recorded judgements never
-     overwritten) plus 4 API checks.
+13. Smaller fixes
+    - The name merger crashed on a Bangla/English pair.
+    - Seven duplicate entities merged (e.g. "Padma" had two IDs); old IDs kept.
+    - Links like /app/#Map did not work, only /app/#map.
 
 
-Part 6 - Places talked about together, blind spots, and more Bangla names
--------------------------------------------------------------------------
-
-20. More Bangla place names (data/place_names_bn.csv: 134 -> 153 accepted)
-   - The name finder matched by sound, and missed names whose English spelling
-     has letters Bangla does not write: Sundarbans vs সুন্দরবন (the plural s),
-     Jaflong vs জাফলং, Mahasthangarh vs মহাস্থানগড়. It now also compares a
-     looser version of the sound (used only for finding names, so the
-     name-merging score, F1 0.966, is unchanged).
-   - A second source: in reviews Google gave in two versions, the English
-     translation says which place the Bangla review is about. That is how
-     কুয়াকাটা (Kuakata) and কক্সবাজার (Cox's Bazar) were found.
-   - 47 new candidates were checked against real sentences: 19 accepted, 28
-     rejected with a reason, e.g. মান্নানলাল is Mannanlal Roy (a person, not
-     Mongla), "সময়ও লাগে" means "it also takes time", "কয়েকটি" means "several".
-     শশী লজ (Shashi Lodge) was added by hand from a review.
-   - Word endings added so names are found inside sentences: সহ ("with"),
-     ঃ typed as a colon, and কেও ("…too").
-   - Effect: mentions 6,938 -> 7,509 (+571), all still traced to exact text.
-
-21. Places talked about together (data/phase4_place_connections_report.md)
-   - 167 links between 104 places: a place mentioned inside a review of
-     another, or two places named in the same review, each in at least 2
-     reviews, each with a real sentence.
-   - The links that lead to lesser-known places are the gem engine's idea made
-     visible: Gangamati in 8 Kuakata reviews and beside the Sundarbans in 7;
-     Birisiri with Bijoypur Lake (13); Muradpur with Guliakhali (24, "locals
-     call this beach Muradpur beach").
-   - On the website: the Gem map draws these links as purple lines, and a
-     gem's evidence lists what it is "talked about together with".
-
-22. A false gem caught: Pashur (rank #4)
-   - The links showed "trees like Shundari, Pashur, Kewra, Golpata". পশুর is
-     a Sundarbans mangrove tree as well as a river. 5 of Pashur's 10 reviews
-     mean the tree. Not fixed silently: this is exactly what the human
-     verification queue is for, and it should be rejected or split there.
-
-23. Blind spots: where the engine cannot see (data/coverage_report.md)
-   - 32 of Bangladesh's 64 districts have no reviewed place at all; 13 more
-     are thin (under 100 reviews or one place); 19 are covered.
-   - Worst divisions: Dhaka (9 of 13 districts empty), Rangpur (6 of 8),
-     Khulna (5 of 10).
-   - This is the case for the next collection round (YouTube, more places):
-     a district with no data is not a district without gems.
-   - On the website: a "Blind spots" panel under the Gem map, every district
-     coloured no data / thin / covered.
-   - New list: data/bd_districts.csv (all 64 districts and their divisions).
-
-24. Small fix: links like /app/#Map now work as well as /app/#map.
-   - 31 new tests (connections, coverage, wider name mining), 8 API checks and
-     24 website checks.
-
-25. Search fixed (reported: "bamboo chicken" in Explore showed nothing useful)
-   - Case was never the problem: "bamboo chicken" and "BAMBOO CHICKEN" always
-     gave the same results. The real problems were:
-       * search did not know about foods, activities or gems at all;
-       * each review was shown by its first sentence, so the matched words
-         were usually not visible;
-       * review results could not be clicked;
-       * a real Bangla bug: the letter য় (and ড়, ঢ়) can be stored two ways
-         in Unicode, and reviews use both. Typing কুয়াকাটা found 19 or 30
-         reviews depending on the keyboard; it now finds all 47.
-   - Now: foods, activities, transport and gems are searchable by any spelling
-     (English, Banglish or Bangla); words match in any order; matched words
-     are highlighted in a snippet around them; every result opens something:
-     a place card, the place a review is about, the gem on the map, or for a
-     food, every place whose reviews mention it with a real sentence
-     ("Bamboo chicken - a local speciality of Rangamati - Sajek Valley,
-     Boga Lake").
-   - Screenshots: docs/screenshots/2026-10-27_before_search_bamboo_chicken.png
-     and 2026-10-27_after_search_bamboo_chicken.png.
-   - 21 new checks. 1,554 tests in 26 suites now.
-   - Screenshot: docs/screenshots/2026-10-27_after_connections_and_blind_spots.png
+=====================================================================
+PART D - RESULTS WORTH CITING
+=====================================================================
+  - Translation keeps 69% of what Bangla reviewers name (95% CI 60-77%);
+    Banglish meaning kept in 0 of 10. data/translation_loss_report.md
+  - 13 local food specialities, rule fixed in advance (3+ reviews, 60%+ from
+    one district). data/phase4_place_attributes_report.md
+  - 32 of 64 districts have no data. data/coverage_report.md
+  - Gem ranking with all five score parts. data/phase4_gem_score_report.md
+  - Visibility levels and what the place list corrected.
+    data/phase4_gazetteer_report.md
+  - Name merging F1 0.966. data/phase4_resolution_report.md
 
 
-WHAT IS STILL OPEN
-==================
-Needs a person
-  - Look through the three reviewed lists and change any decision you disagree
-    with: data/food_activity_lexicon.csv, data/place_names_bn.csv,
-    data/place_spellings.csv. Re-running the pipeline applies the change.
-  - Muradpur: reviews say it is the local name of Guliakhali beach. Left separate
-    on purpose, because "local name versus official name" is a human call.
-  - Verify the 54 candidates in the verification queue.
-Needs building next
-  - Merge repeated tips, and tell a food from a place named after it
-    ("mango garden"), so place cards need less reading between the lines.
-  - A few duplicates remain: "Hiron Point" / "Hiron Point (Nilkamal)",
-    "varendra museum" / "Varendra Research Museum".
-  - Finding places that are on no list at all from Bangla word patterns
-    (ঘাট, বাজার, চর, টিলা).
+=====================================================================
+PART E - IS THE COLLECTED DATA SAFE?
+=====================================================================
+Yes. Checked against Yakin's last commit (a710338) after every step:
+  - No review file changed: processed_reviews.csv (14,841 reviews),
+    reviews_with_topics.csv, phase3_language_labels.csv, every raw scrape
+    batch, and the place list files.
+  - No file deleted. Only files the pipeline generates were regenerated.
+  - The map-lookup cache and the entity ID registry only grew; no entry was
+    removed and no ID moved to a different place.
+  - Every decision made by a person (accept / reject) is kept when the
+    pipeline re-runs, with its reason.
 
 
-Where to find things
+=====================================================================
+PART F - WHAT I PLAN TO DO NEXT (Unaiza)
+=====================================================================
+In order, before the December deadline.
+
+ 1. Human checks (no code, this week)
+    - Go through the verification queue: reject or split Pashur, decide whether
+      Muradpur is Guliakhali beach, verify the top candidates.
+    - Review the reviewed lists and the 10 Banglish judgements.
+    - Redo the 50-pair human validation (the sample changed with the new data),
+      and get a second person to label it so agreement can be measured.
+
+ 2. Collect data where the engine is blind
+    - YouTube comments and travel blogs, aimed at the 32 empty districts
+      (Dhaka division first, then Rangpur and Khulna) and at Banglish.
+    - This also tests the translation result on more data: p = 0.066 now.
+
+ 3. Topics from the reviewer's own words
+    - For 304 Bangla reviews the topic model still reads Google's translation.
+      Re-run it on the originals (in GitHub Actions, since torch cannot run on
+      this computer) and report how the topics change.
+
+ 4. Better place cards and new gems
+    - Merge repeated tips; tell a food from a place named after it ("mango
+      garden"); merge the remaining duplicates (Hiron Point).
+    - Find places that are on no list at all from Bangla word patterns
+      (...ঘাট, ...বাজার, ...চর, ...টিলা).
+
+ 5. Write-up and demo
+    - Write the translation-loss and gem-score findings for the report.
+    - The officers' dashboard, and saved storage for visitor reviews before the
+      site goes public.
+
+
+HOW TO SEE IT (demo)
 --------------------
-  data/phase4_gem_score_report.md         the gem ranking, with all five parts
-  data/phase4_gazetteer_report.md         visibility levels, and what the place list raised
-  data/phase4_place_attributes_report.md  place cards and local specialities
-  data/phase4_extraction_report.md        mentions by type, Bangla mentions
-  data/phase4_resolution_report.md        spellings merged, F1
-  docs/PROGRESS_BUILD_PLAN.md             how to run everything, in order
+  python -m backend.main, then open http://127.0.0.1:8000/app/
+  - Gem map:        /app/#map      (click Gangamati; the purple lines; blind spots below)
+  - Gangamati:      /app/#map/E0016
+  - Place card:     /app/#explore/Shilaidaha Rabindra Kuthibari   (Kushtia kulfi)
+  - Search:         Explore tab, try "bamboo chicken" or "কুয়াকাটা"
+  - Translation:    Overview tab, bottom panel
+  - API docs:       /docs   (/api/gems, /api/place-attributes, /api/coverage ...)
 
 
-EXACT CHANGES, FILE BY FILE
-===========================
+SCREENSHOTS (docs/screenshots/)
+-------------------------------
+  2026-10-27_before_gems_only_as_a_table.png   before: gems only as a table
+  2026-10-27_after_gem_map.png                 after: the gem map
+  2026-10-27_after_gem_evidence.png            after: one gem's evidence
+  2026-10-27_before_place_view.png             before: a place without its card
+  2026-10-27_after_place_card.png              after: the same place, with its card
+  2026-10-27_after_lost_in_translation.png     the translation result on the site
+  2026-10-27_after_connections_and_blind_spots.png   links and blind spots
+  2026-10-27_before_search_bamboo_chicken.png  before: the search
+  2026-10-27_after_search_bamboo_chicken.png   after: the search
+
+
+EXACT CHANGES, FILE BY FILE (Unaiza's commits)
+==============================================
 New programs
   scripts/mine_bangla_place_names.py   finds Bangla spellings of known places
-  scripts/place_attributes.py          builds place cards and local specialities
-  backend/routers/gems.py              the five new API endpoints
-  scripts/test_entity_typing.py        43 tests: Bangla word edges, lists, outputs
+  scripts/place_attributes.py          place cards and local specialities
+  scripts/translation_loss.py          original vs Google translation comparison
+  scripts/place_connections.py         places talked about together
+  scripts/coverage_gaps.py             the 64-district blind-spot table
+  backend/routers/gems.py              gems, map, place cards, connections,
+                                       coverage, where-to-find endpoints
+  scripts/test_entity_typing.py        43 tests
+  scripts/test_translation_loss.py     27 tests
+  scripts/test_connections_coverage.py 31 tests
 
 Changed programs
-  scripts/gem_schema.py          which types are gems; Bangla word matching; one
-                                 shared 3-year recency window
-  scripts/extract_mentions.py    reads Bangla place names and the food/activity list
-  scripts/resolve_entities.py    applies the three reviewed lists; crash fix
-  scripts/build_gazetteer.py     place-list rule, Google review counts, coordinate
-                                 fallback, spelling proposals
-  scripts/score_gems.py          ranks places only; uses the shared window
-  scripts/build_phase8_database.py  database version 3: gems, place cards,
-                                 specialities, place coordinates, freshness views
-  backend/db.py, backend/main.py expects version 3; registers the new endpoints
-  scripts/test_gazetteer.py      +20 tests for the place-list rule
-  scripts/test_phase8_api.py     +27 tests for the new endpoints
-  scripts/test_resolve_entities.py  own-place check covers Bangla names
-  .github/workflows/ci.yml       runs the new test suite on every push
-  docs/PROGRESS_BUILD_PLAN.md    run order updated
+  scripts/gem_schema.py          which types are gems; Bangla word matching and
+                                 endings; one shared 3-year recency window
+  scripts/extract_mentions.py    reads Bangla names and the food/activity list
+  scripts/resolve_entities.py    applies the reviewed lists; crash fix
+  scripts/build_gazetteer.py     place-list rule, Google review counts,
+                                 coordinates, spelling proposals
+  scripts/score_gems.py          ranks places only
+  scripts/build_phase8_database.py  database version 3 and its new tables
+  backend/db.py                  version 3; search tries both Unicode spellings
+  backend/main.py, models.py     new endpoints registered
+  backend/routers/discovery.py   the new search
+  backend/routers/reviews.py     review filter tries both Unicode spellings
+  backend/routers/research.py    the translation-loss endpoint
+  frontend/index.html            gem map, place cards, translation panel,
+                                 connections, blind spots, search; light only
+  scripts/test_gazetteer.py, test_phase8_api.py, test_phase11_frontend.py,
+  test_resolve_entities.py       new checks for all of the above
+  .github/workflows/ci.yml       runs the three new test suites on every push
+  .gitignore                     keeps docs/screenshots/*.png
+  docs/PROGRESS_BUILD_PLAN.md    run order and test count
 
-New reviewed lists (a decision and, for every reject, a reason on each row)
-  data/food_activity_lexicon.csv
-  data/place_names_bn.csv
-  data/place_spellings.csv
+New reviewed lists (each row has a decision; each reject has a reason)
+  data/food_activity_lexicon.csv     foods, activities, transport words
+  data/place_names_bn.csv            Bangla place names (153 accepted)
+  data/place_spellings.csv           near-spellings of listed places (5)
+  data/banglish_translation_check.csv  the 10 Banglish judgements
+  data/bd_districts.csv              all 64 districts and their divisions
 
 New generated outputs
-  data/phase4_place_attributes.csv, data/phase4_local_specialities.csv,
-  data/phase4_place_attributes_report.md / .json
+  data/phase4_place_attributes.csv, phase4_local_specialities.csv
+  data/translation_loss_pairs.csv, translation_loss_report.md / .json
+  data/phase4_place_connections.csv and report
+  data/coverage_by_district.csv and coverage_report.md / .json
 
-Regenerated outputs (re-run, not hand-edited)
-  data/phase4_mentions.csv, phase4_entities.csv, phase4_entity_variants.csv,
-  phase4_gazetteer.csv, phase4_gem_scores.csv, phase4_verification_queue.csv,
-  phase4_district_register.csv, phase4_audience_comparison.csv, their reports,
-  data/phase8_build_report.md / .json, data/gazetteer_cache.json,
+Regenerated outputs (re-run, never hand-edited)
+  data/phase4_* (mentions, entities, gazetteer, gem scores, queue, reports),
+  data/phase8_build_report.*, data/gazetteer_cache.json,
   data/entity_id_registry.json

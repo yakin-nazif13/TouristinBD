@@ -1,0 +1,41 @@
+district,official_title,traveller_id,traveller_name,traveller_kind,match
+Barishal,দুর্গাসাগর,Durga Sagar,Durga Sagar,reviewed_place,strong
+Patuakhali,চর বিজয়,E0010,Chor Bijoy,entity,exact
+Patuakhali,কুয়াকাটা,Kuakata Sea Beach,Kuakata Sea Beach,reviewed_place,exact
+Patuakhali,কুয়াকাটা,E0115,Kuakata,entity,exact
+Bandarban,নীলাচল,E0032,Nilachal,entity,exact
+Bandarban,বগা লেক,Boga Lake,Boga Lake,reviewed_place,exact
+Bandarban,বগা লেক,E0006,Boga Lake,entity,exact
+Bandarban,নীলগিরি,Nilgiri,Nilgiri,reviewed_place,exact
+Bandarban,নীলগিরি,E0033,Nilgiri,entity,exact
+Chattogram,পতেঙ্গা সমুদ্র সৈকত,Patenga Sea Beach,Patenga Sea Beach,reviewed_place,exact
+Chattogram,পতেঙ্গা সমুদ্র সৈকত,E0138,patenga sea beach,entity,exact
+Cumilla,শালবন বৌদ্ধ বিহার,Shalban Bihar,Shalban Bihar,reviewed_place,exact
+Khagrachari,আলুটিলা পর্যটন কেন্দ্র,E0081,Alutila,entity,exact
+Noakhali,নিঝুম দ্বীপ,Nijhum Dwip,Nijhum Dwip,reviewed_place,exact
+Rangamati,কাপ্তাই লেক,E0025,Kaptai,entity,exact
+Rangamati,সাজেক ভ্যালী,Sajek Valley,Sajek Valley,reviewed_place,strong
+Rangamati,সাজেক ভ্যালী,E0146,Sajek Valley,entity,strong
+Dhaka,আহসান মঞ্জিল,Ahsan Manzil Museum,Ahsan Manzil Museum,reviewed_place,exact
+Dhaka,আহসান মঞ্জিল,E0001,Ahsan Manzil,entity,exact
+Gazipur,ভাওয়াল জাতীয় উদ্যান,Bhawal National Park,Bhawal National Park,reviewed_place,exact
+Manikganj,বালিয়াটি প্রাসাদ,Baliati Jamidar Bari,Baliati Jamidar Bari,reviewed_place,exact
+Khulna,সুন্দরবন,The Sundarbans,The Sundarbans,reviewed_place,strong
+Khulna,সুন্দরবন,E0050,Sundarbans,entity,strong
+Bogura,মহাস্থানগড়,Mahasthangarh Tourism Park,Mahasthangarh Tourism Park,reviewed_place,strong
+Bogura,মহাস্থানগড়,E0219,Mahasthangarh,entity,strong
+Chapainawabganj,ছোট সোনা মসজিদ,Choto Sona Masjid,Choto Sona Masjid,reviewed_place,exact
+Dinajpur,কান্তজীউ মন্দির,E0110,Kantajew Temple,entity,exact
+Dinajpur,রামসাগর,Ramsagar National Park,Ramsagar National Park,reviewed_place,exact
+Rangpur,তাজহাট জমিদার বাড়ি,Tajhat Palace,Tajhat Palace,reviewed_place,exact
+Moulvibazar,মাধবপুর লেইক,E0030,Madhabpur Lake,entity,exact
+Moulvibazar,মাধবকুন্ড জলপ্রপাত,Madhabkunda Waterfall,Madhabkunda Waterfall,reviewed_place,exact
+Moulvibazar,মাধবকুন্ড জলপ্রপাত,E0119,Madhabkunda,entity,exact
+Sunamganj,টাঙ্গুয়ার হাওর,Tanguar Haor,Tanguar Haor,reviewed_place,exact
+Sunamganj,টাঙ্গুয়ার হাওর,E0159,Tanguar Haor,entity,exact
+Sylhet,বিছনাকান্দি,Bichnakandi Tourist Spot,Bichnakandi Tourist Spot,reviewed_place,exact
+Sylhet,বিছনাকান্দি,E0087,Bichnakandi Tourist Spot,entity,exact
+Sylhet,রাতারগুল,E0038,Ratargul,entity,exact
+Sylhet,হযরত শাহজালাল (রঃ) মাজার,Hazrat Shahjalal Mazar Sharif,Hazrat Shahjalal Mazar Sharif,reviewed_place,exact
+Sylhet,লালাখাল,E0218,Lalakhal,entity,exact
+Sylhet,জাফলং,E0024,Jaflong,entity,exact

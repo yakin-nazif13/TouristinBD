@@ -8,6 +8,14 @@ the same read-only views `/api/search`, `/api/recommend`, `/api/compare` and
 Because nothing here is hardcoded to specific place or preference ids, new
 places, cities or preferences added in a later rebuild are picked up with no
 code change — the same forward-compatibility goal as the rest of Phase 8.
+
+Receipts (master plan: "grounded assistant with receipts"). Answers about what
+the hidden-gem engine found carry `receipts`: the review, its place and date,
+and the exact character span the claim rests on, taken from the mentions
+table's stored offsets. `/api/receipts/{review_id}` returns that review split
+around the span, so the page can show the reviewer's own words with the cited
+part marked. Nothing in a reply is generated: every place, food or activity
+named in it is one a real review names, at offsets anyone can check.
 """
 
 from __future__ import annotations
@@ -19,7 +27,10 @@ from typing import Any
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
+from fastapi import HTTPException, Query
+
 from backend import db
+from backend.routers.browse import browse as _browse_impl
 from backend.routers.discovery import _compare_impl, _recommend_impl, _search_impl
 from backend.routers.itinerary import ItineraryRequest, _build_itinerary_impl
 from backend.routers.places import _get_place_impl, _list_places_impl
@@ -77,6 +88,69 @@ class ChatResponse(BaseModel):
     entities: dict[str, Any] = {}
     results: list[dict[str, Any]] = []
     suggestions: list[str] = []
+    # The review spans the reply rests on: review_id, place, date, language,
+    # surface, start, end (code-point offsets into the reviewer's own text).
+    receipts: list[dict[str, Any]] = []
+
+
+EAT_RE = re.compile(r"\b(eat|food|foods|dish|dishes|try|cuisine|speciality|specialty)\b|খাবার|খাওয়া")
+DO_RE = re.compile(r"\b(things to do|what to do|activities|activity|do in|do at|do around)\b|করার")
+ABOUT_RE = re.compile(r"\b(what is|what's|tell me about|about|where is|who knows|heard of)\b|কী|কোথায়")
+RECEIPTS_PER_ITEM = 1
+RECEIPTS_PER_ENTITY = 3
+
+
+def _receipts(conn: sqlite3.Connection, entity_id: str, limit: int,
+              district: str | None = None, division: str | None = None) -> list[dict]:
+    """The most recent mentions of an entity, as checkable spans."""
+    where, params = ["m.entity_id = ?"], [entity_id]
+    if district:
+        where.append("LOWER(p.district) = LOWER(?)")
+        params.append(district)
+    elif division:
+        where.append("LOWER(p.division) = LOWER(?)")
+        params.append(division)
+    return db.rows(
+        conn,
+        "SELECT m.review_id, m.entity_id, m.surface, m.start_offset AS start, m.end_offset AS end, "
+        "       m.sentence, m.language, p.place_name AS place, r.review_date AS date "
+        "FROM mentions m JOIN reviews r ON r.review_id = m.review_id "
+        "LEFT JOIN places p ON p.place_id = r.place_id "
+        f"WHERE {' AND '.join(where)} ORDER BY r.review_date DESC, m.mention_id LIMIT ?",
+        [*params, limit],
+    )
+
+
+def _match_region(conn: sqlite3.Connection, message_lower: str) -> dict | None:
+    """A district or division named in the message, longest name first."""
+    names = []
+    for row in db.rows(conn, "SELECT DISTINCT district, division FROM district_coverage"):
+        names.append((row["district"], "district"))
+        names.append((row["division"], "division"))
+    for name, level in sorted(set(names), key=lambda n: -len(n[0])):
+        if name and re.search(rf"(?<![a-z]){re.escape(name.lower())}(?![a-z])", message_lower):
+            return {"name": name, "level": level}
+    return None
+
+
+def _match_entity(conn: sqlite3.Connection, message: str) -> dict | None:
+    """A place, food or activity the engine found, named in the message.
+
+    Matched on any recorded spelling (Bangla included), longest first, whole
+    words only, and only for entities at least two independent reviews back.
+    """
+    lower = message.lower()
+    rows = db.rows(
+        conn,
+        "SELECT v.surface, e.entity_id, e.canonical_name, e.entity_type FROM entity_variants v "
+        "JOIN entities e ON e.entity_id = v.entity_id JOIN v_entity_evidence x ON x.entity_id = e.entity_id "
+        "WHERE e.entity_type IN ('PLACE', 'FOOD', 'ACTIVITY') AND x.n_reviews >= 2 AND LENGTH(v.surface) >= 4",
+    )
+    for row in sorted(rows, key=lambda r: -len(r["surface"])):
+        surface = row["surface"].lower()
+        if re.search(rf"(?<![\w]){re.escape(surface)}(?![\w])", lower):
+            return row
+    return None
 
 
 def _tokenize(text: str) -> set[str]:
@@ -171,6 +245,8 @@ def _match_preferences(conn: sqlite3.Connection, tokens: set[str]) -> list[dict]
 
 
 SUGGESTIONS = [
+    "what to eat in Bogura",
+    "tell me about Gangamati",
     "best beaches in Cox's Bazar",
     "plan a 4 day trip in Sylhet",
     "tell me about Sundarbans",
@@ -195,6 +271,31 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
         )
     if THANKS_RE.search(lower) and len(tokens) <= 4:
         return ChatResponse(intent="thanks", reply="You're welcome! Anything else you'd like to explore?")
+
+    # "What to eat in Bogura", "things to do in Sylhet": the region browser's
+    # answer, each item with the review span that names it there.
+    wants = "eat" if EAT_RE.search(lower) else "do" if DO_RE.search(lower) else None
+    region = _match_region(conn, lower) if wants else None
+    if wants and region:
+        data = _browse_impl(conn=conn, division=region["name"] if region["level"] == "division" else None,
+                            district=region["name"] if region["level"] == "district" else None, min_reviews=2)
+        items = data["sections"][wants]["items"][: payload.limit]
+        where = f"{region['name']} {region['level']}"
+        if items:
+            noun = "eat" if wants == "eat" else "do"
+            reply = (f"What reviewers of places in {where} say they {'ate' if noun == 'eat' else 'did'}: "
+                     + "; ".join(f"{i['name']} ({i['n_reviews']} reviews)" for i in items) + ".")
+            special = [s["name"] for s in data["local_specialities"]]
+            if wants == "eat" and special:
+                reply += f" Local speciality: {', '.join(special)}."
+        else:
+            reply = f"No {'food' if wants == 'eat' else 'activity'} is mentioned in two or more reviews from {where} yet."
+        receipts = [r for i in items for r in _receipts(
+            conn, i["entity_id"], RECEIPTS_PER_ITEM,
+            district=region["name"] if region["level"] == "district" else None,
+            division=region["name"] if region["level"] == "division" else None)]
+        return ChatResponse(intent=f"region_{wants}", reply=reply, entities={"region": region},
+                            results=items, receipts=receipts)
 
     matched_places = _match_places(conn, lower, tokens)
     matched_cities = _match_cities(conn, lower)
@@ -328,6 +429,32 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
             results=[r.model_dump() for r in recs],
         )
 
+    # A place, food or activity the engine found but that is not itself a
+    # reviewed place ("tell me about Gangamati", "কটকটি"): answered from its
+    # grounded mentions only.
+    # A reviewed place or a city named outright keeps its own, richer answer.
+    strong_place = matched_places and matched_places[0]["_match_score"] >= STRONG_MATCH_SCORE
+    entity = None if strong_place or matched_cities else _match_entity(conn, message)
+    if entity:
+        evidence = db.one(conn, "SELECT n_reviews, n_found_in_places FROM v_entity_evidence WHERE entity_id = ?",
+                          [entity["entity_id"]])
+        places_found = [r["found_in_place"] for r in db.rows(
+            conn, "SELECT found_in_place, COUNT(DISTINCT review_id) AS n FROM v_mention_evidence "
+                  "WHERE entity_id = ? AND found_in_place IS NOT NULL GROUP BY found_in_place "
+                  "ORDER BY n DESC LIMIT 3", [entity["entity_id"]])]
+        gem = db.one(conn, "SELECT visibility, state, already_official FROM gems WHERE entity_id = ?",
+                     [entity["entity_id"]])
+        kind = {"PLACE": "place", "FOOD": "food", "ACTIVITY": "activity"}[entity["entity_type"]]
+        reply = (f"{entity['canonical_name']} ({kind}) is named in {evidence['n_reviews']} review(s), "
+                 f"found in reviews of {', '.join(places_found)}.")
+        if gem and not gem["already_official"]:
+            reply += (" It is a lesser-known place" + (" a person has verified." if gem["state"] == "verified"
+                                                       else " not yet verified by a person."))
+        reply += " Here is what reviewers wrote:"
+        return ChatResponse(intent="entity_info", reply=reply,
+                            entities={"entity_id": entity["entity_id"], "name": entity["canonical_name"]},
+                            receipts=_receipts(conn, entity["entity_id"], RECEIPTS_PER_ENTITY))
+
     if matched_places:
         top = matched_places[0]
         detail = _get_place_impl(conn, str(top["place_id"]), sample_reviews=3)
@@ -385,3 +512,25 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
         "a city, or an interest — for example: \"" + SUGGESTIONS[0] + "\".",
         suggestions=SUGGESTIONS,
     )
+
+
+@router.get("/receipts/{review_id}")
+def receipt(review_id: str, start: int = Query(..., ge=0), end: int = Query(..., ge=1),
+            conn: sqlite3.Connection = Depends(db.get_conn)) -> dict:
+    """A review split around a cited span, in the reviewer's own words.
+
+    Split here rather than in the browser: the offsets are code points, which a
+    JavaScript string (UTF-16) would miscount past an emoji.
+    """
+    row = db.one(conn, "SELECT r.review_id, COALESCE(r.review_text_original, r.review_text_clean) AS text, "
+                       "r.review_text_original IS NOT NULL AS has_translation, r.review_text_clean AS translation, "
+                       "r.review_date, r.review_rating, p.place_name FROM reviews r "
+                       "LEFT JOIN places p ON p.place_id = r.place_id WHERE r.review_id = ?", [review_id])
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"no review {review_id!r}")
+    text = row.pop("text") or ""
+    if end > len(text) or start >= end:
+        raise HTTPException(status_code=400, detail="that span is not inside the review")
+    if not row["has_translation"]:
+        row["translation"] = None
+    return {**row, "before": text[:start], "span": text[start:end], "after": text[end:]}

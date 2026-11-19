@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>District Toolkit · TouristinBD</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#F4F6FB; --panel:#FFFFFF; --card:#FFFFFF; --line:rgba(15,23,42,0.12);
+    --text:#14203A; --dim:#5B6882; --accent:#2F6FE0; --ok:#0C9A73; --bad:#C8364F; --warn:#B96A0E;
+    --input:#F4F6FB; --soft:#EEF2FA;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.55 system-ui,"Segoe UI","Nirmala UI","Noto Sans Bengali",sans-serif;}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;}
+  header h1{font-size:1.05rem;margin:0;}
+  header .who{color:var(--dim);font-size:0.86rem;margin-left:auto;}
+  main{max-width:1180px;margin:0 auto;padding:18px 16px 60px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+  .login{max-width:380px;margin:9vh auto 0;}
+  label{display:block;font-size:0.83rem;color:var(--dim);margin:12px 0 5px;}
+  input,select,textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);padding:7px 13px;}
+  button:hover:not(:disabled){border-color:var(--accent);}
+  button:disabled{opacity:.5;cursor:default;}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  h2{font-size:1.1rem;margin:0 0 4px;}
+  h3{font-size:1rem;margin:0;}
+  .dim{color:var(--dim);font-size:0.86rem;}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;}
+  .stat{background:var(--soft);border-radius:12px;padding:12px 14px;}
+  .stat b{display:block;font-size:1.4rem;}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .grow{flex:1 1 220px;}
+  .badge{font-size:0.72rem;padding:2px 9px;border-radius:999px;border:1px solid var(--dim);color:var(--dim);white-space:nowrap;}
+  .badge.warn{border-color:var(--warn);color:var(--warn);}
+  .badge.ok{border-color:var(--ok);color:var(--ok);}
+  .badge.bad{border-color:var(--bad);color:var(--bad);}
+  .quote{border-left:3px solid var(--ok);padding:2px 0 2px 10px;margin:8px 0;font-size:0.9rem;}
+  .gem{border-top:1px solid var(--line);padding:14px 0;}
+  .gem:first-of-type{border-top:0;}
+  .decide{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
+  .decide input{flex:1 1 220px;width:auto;}
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:0.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);}
+  .bar{height:10px;background:var(--accent);border-radius:5px;min-width:2px;}
+  .msg{padding:10px 14px;border-radius:10px;margin:10px 0;}
+  .msg.error{background:#FDECEF;color:var(--bad);} .msg.ok{background:#E7F6F0;color:var(--ok);}
+  .scroll{overflow-x:auto;}
+  [hidden]{display:none !important;}
+  /* The brief: what an officer prints or saves as PDF */
+  #brief{display:none;}
+  body.brief header, body.brief #panel, body.brief #loginCard{display:none !important;}
+  body.brief #brief{display:block;max-width:820px;margin:0 auto;padding:24px 16px;}
+  #brief h1{font-size:1.4rem;margin:0 0 2px;}
+  #brief h2{margin-top:22px;border-bottom:2px solid var(--text);padding-bottom:4px;}
+  #brief .bn{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",sans-serif;}
+  #brief .tools{margin-bottom:18px;}
+  @media print{
+    #brief .tools{display:none;}
+    body{background:#fff;}
+    #brief{padding:0;}
+    .quote{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>TouristinBD · District toolkit</h1>
+  <span class="who" id="whoami" hidden></span>
+  <button id="briefBtn" hidden onclick="openBrief()">Bilingual brief</button>
+  <button id="logoutBtn" hidden onclick="signOut()">Sign out</button>
+</header>
+
+<main>
+  <div id="message"></div>
+
+  <section class="card login" id="loginCard">
+    <h2>Sign in</h2>
+    <p class="dim">For district officers and the site's owners. The register shows unverified and
+      sensitive places, which never appear on the public site.</p>
+    <form onsubmit="signIn(event)">
+      <label for="loginEmail">Your email</label>
+      <input id="loginEmail" type="email" autocomplete="username" maxlength="254" required>
+      <label for="loginPassword">Shared password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" maxlength="300" required>
+      <div class="row" style="margin-top:14px;"><button class="primary" id="loginBtn" type="submit">Sign in</button></div>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="card">
+      <div class="row">
+        <div class="grow">
+          <label for="districtSelect">District</label>
+          <select id="districtSelect" onchange="loadDistrict(this.value)"></select>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <div class="card">
+      <h2>Places to nominate, limit or protect</h2>
+      <p class="dim">Places found in reviews written in this district, most-mentioned first. Nothing reaches the
+        public site until someone here decides. <b>Verify</b> promotes it; <b>Promote with limits</b> publishes it
+        with its caution but never suggests it to crowds; <b>Sensitive</b> keeps it off the public site; a reason is
+        required for every decision.</p>
+      <div id="candidates"></div>
+    </div>
+
+    <div class="card">
+      <h2>Reviewed places your official list does not include</h2>
+      <p class="dim">Travellers write about these, but the district portal's দর্শনীয় স্থান list does not have them.</p>
+      <div class="scroll" id="notListed"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your official list</h2>
+      <p class="dim">From the district portal. "Not mentioned" means no review in this data names it: it may still
+        be visited, or our data has not reached it.</p>
+      <div class="scroll" id="official"></div>
+    </div>
+
+    <div class="card">
+      <h2>Names on no list (need checking)</h2>
+      <p class="dim">Found by the shape of Bangla place names (…ঘাট, …চর, …ছড়া) in reviews here. Not checked by a person yet.</p>
+      <div class="scroll" id="unlisted"></div>
+    </div>
+
+    <div class="card">
+      <h2>Reviews by year</h2>
+      <div id="trends"></div>
+    </div>
+  </section>
+
+  <section id="brief"></section>
+</main>
+
+<script>
+function resolveApiBase(){
+  const fromQuery = new URLSearchParams(location.search).get('api');
+  if(fromQuery) return fromQuery.replace(/\/$/, '');
+  let stored = null;
+  try{ stored = localStorage.getItem('touristinbd_api'); }catch(e){}
+  if(stored) return stored.replace(/\/$/, '');
+  if(location.protocol === 'http:' || location.protocol === 'https:') return location.origin;
+  return 'http://127.0.0.1:8000';
+}
+const API_BASE = resolveApiBase();
+// The same session as the admin panel: signing in on either signs in on both.
+const TOKEN_KEY = 'touristinbd_admin_token';
+let TOKEN = null, ME = null, DATA = null;
+try{ TOKEN = sessionStorage.getItem(TOKEN_KEY); }catch(e){}
+
+const STATE_LABEL = {candidate: 'awaiting a decision', verified: 'verified', limited: 'promote with limits',
+                     rejected: 'rejected', sensitive: 'sensitive: off the public site'};
+const STATE_CLASS = {verified: 'ok', limited: 'warn', sensitive: 'bad', rejected: 'bad'};
+const DECISIONS = [['verified', 'Verify'], ['limited', 'Promote with limits'], ['sensitive', 'Sensitive'], ['rejected', 'Reject']];
+
+/* Review text is visitor-written: it only ever enters the page as textContent. */
+function el(tag, attrs, ...children){
+  const node = document.createElement(tag);
+  for(const [key, value] of Object.entries(attrs || {})){
+    if(key === 'class') node.className = value;
+    else if(key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if(value !== null && value !== undefined) node.setAttribute(key, value);
+  }
+  for(const child of children.flat()){
+    if(child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+function say(text, kind){
+  const box = document.getElementById('message');
+  box.replaceChildren();
+  if(text) box.append(el('div', {class: 'msg ' + (kind || 'error')}, text));
+}
+async function api(path, options = {}){
+  const headers = Object.assign({}, options.headers || {});
+  if(TOKEN) headers['Authorization'] = 'Bearer ' + TOKEN;
+  if(options.body) headers['Content-Type'] = 'application/json';
+  const response = await fetch(API_BASE + path, Object.assign({}, options, {headers}));
+  const body = await response.json().catch(() => null);
+  if(response.status === 401){
+    endSession(TOKEN ? 'Your session ended. Please sign in again.' : '');
+    throw new Error('signed out');
+  }
+  if(!response.ok){
+    const detail = body && body.detail;
+    throw new Error(typeof detail === 'string' ? detail : (detail ? JSON.stringify(detail) : response.statusText));
+  }
+  return body;
+}
+
+/* ---------------- sign in / out ---------------- */
+function showPanel(on){
+  document.getElementById('loginCard').hidden = on;
+  document.getElementById('panel').hidden = !on;
+  document.getElementById('logoutBtn').hidden = !on;
+  document.getElementById('briefBtn').hidden = !on;
+  const who = document.getElementById('whoami');
+  who.hidden = !on;
+  who.textContent = on && ME ? 'Signed in as ' + ME : '';
+}
+function endSession(message){
+  TOKEN = null; ME = null;
+  try{ sessionStorage.removeItem(TOKEN_KEY); }catch(e){}
+  showPanel(false);
+  if(message) say(message);
+}
+async function signIn(event){
+  event.preventDefault();
+  const button = document.getElementById('loginBtn');
+  button.disabled = true;
+  say('');
+  try{
+    const result = await api('/api/admin/login', {method: 'POST', body: JSON.stringify({
+      email: document.getElementById('loginEmail').value.trim(),
+      password: document.getElementById('loginPassword').value,
+    })});
+    TOKEN = result.token; ME = result.email;
+    try{ sessionStorage.setItem(TOKEN_KEY, TOKEN); }catch(e){}
+    document.getElementById('loginPassword').value = '';
+    await start();
+  }catch(err){
+    if(err.message !== 'signed out') say(err.message);
+  }finally{
+    button.disabled = false;
+  }
+}
+async function signOut(){
+  try{ await api('/api/admin/logout', {method: 'POST'}); }catch(e){}
+  endSession('Signed out.');
+}
+
+/* ---------------- the register ---------------- */
+async function start(){
+  const me = await api('/api/admin/me');
+  ME = me.email || me.name || ME;
+  showPanel(true);
+  const data = await api('/api/officer/districts');
+  const select = document.getElementById('districtSelect');
+  const byDivision = {};
+  for(const d of data.districts) (byDivision[d.division] = byDivision[d.division] || []).push(d);
+  select.replaceChildren(...Object.keys(byDivision).sort().map(div => el('optgroup', {label: div + ' division'},
+    byDivision[div].map(d => el('option', {value: d.district},
+      `${d.district} · ${d.places} reviewed, ${d.official_spots} official, ${d.gem_candidates} candidate(s)`)))));
+  const fromHash = decodeURIComponent(location.hash.replace(/^#(brief\/)?/, ''));
+  const first = data.districts.find(d => d.district.toLowerCase() === fromHash.toLowerCase())
+    || data.districts.slice().sort((a, b) => b.gem_candidates - a.gem_candidates)[0];
+  select.value = first.district;
+  await loadDistrict(first.district);
+  if(location.hash.startsWith('#brief/')) openBrief();
+}
+
+async function loadDistrict(name){
+  say('');
+  try{
+    DATA = await api('/api/officer/district/' + encodeURIComponent(name));
+  }catch(err){
+    if(err.message !== 'signed out') say(err.message);
+    return;
+  }
+  history.replaceState(null, '', '#' + encodeURIComponent(name));
+  const d = DATA;
+  const stats = [
+    [d.district.reviews, 'reviews'], [d.district.places, 'reviewed places'],
+    [d.official_summary.spots, 'on the official list'], [d.official_summary.mentioned, 'of those mentioned by travellers'],
+    [d.candidates.length, 'places found in reviews'], [d.unlisted.length, 'names on no list'],
+  ];
+  document.getElementById('stats').replaceChildren(...stats.map(([v, l]) => el('div', {class: 'stat'}, el('b', {}, v ?? 0), l)));
+  renderCandidates();
+  renderTable('notListed', ['Place', 'Reviews here', 'Google reviews', 'Rating', 'Latest review'],
+    d.reviewed_not_listed.map(p => [p.place_name, p.review_count, p.google_reviews ?? '—', p.avg_review_rating ?? '—', (p.last_review_date || '').slice(0, 10)]),
+    'Every reviewed attraction here is on the official list.');
+  renderTable('official', ['Official spot', 'Travellers call it', 'Reviews mentioning it', 'Source'],
+    d.official.map(o => [o.title, o.traveller_name || 'not mentioned', o.traveller_reviews || 0,
+      o.detail_url ? el('a', {href: o.detail_url, target: '_blank', rel: 'noopener'}, 'portal') : '—']),
+    'This district publishes no tourist-spot list on its portal.');
+  renderTable('unlisted', ['Name', 'Spellings', 'Reviews', 'Example'],
+    d.unlisted.map(u => [u.candidate, u.spellings, u.n_reviews, u.example_sentence]),
+    'None found here yet.');
+  renderTrends();
+}
+
+function renderTable(id, headers, rows, empty){
+  const box = document.getElementById(id);
+  if(!rows.length){ box.replaceChildren(el('p', {class: 'dim'}, empty)); return; }
+  box.replaceChildren(el('table', {}, el('tr', {}, headers.map(h => el('th', {}, h))),
+    rows.map(r => el('tr', {}, r.map(c => el('td', {}, c ?? ''))))));
+}
+
+function renderCandidates(){
+  const box = document.getElementById('candidates');
+  const list = DATA.candidates;
+  if(!list.length){ box.replaceChildren(el('p', {class: 'dim'}, 'No place has been found in reviews written here yet.')); return; }
+  box.replaceChildren(...list.map(c => {
+    const reason = el('input', {type: 'text', maxlength: '500', placeholder: 'Reason (required): what you checked, or what to protect'});
+    const badges = [
+      el('span', {class: 'badge ' + (STATE_CLASS[c.state] || '')}, STATE_LABEL[c.state] || c.state),
+      el('span', {class: 'badge'}, c.visibility + (c.already_official ? ' · already well known' : '')),
+      c.on_official_list ? el('span', {class: 'badge ok'}, 'on your official list') : el('span', {class: 'badge warn'}, 'not on your official list'),
+      ['protected', 'eca'].includes(c.fragility) ? el('span', {class: 'badge bad', title: c.fragility_detail || ''}, 'fragile: ' + (c.fragility_detail || c.fragility)) : null,
+      c.freshness === 'old' ? el('span', {class: 'badge warn'}, 'no recent review') : null,
+    ];
+    const buttons = DECISIONS.map(([state, label]) => el('button', {onclick: () => decide(c, state, reason)}, label));
+    return el('div', {class: 'gem'},
+      el('div', {class: 'row'}, el('h3', {}, c.canonical_name), ...badges),
+      el('p', {class: 'dim'}, `${c.reviews_here} review(s) here mention it · gem score ${c.gem_score ?? '—'} · `
+        + (c.visibility_reason || '') + (c.suggested_state === 'limited' ? ' · suggested: promote with limits' : '')),
+      c.decided_by ? el('p', {class: 'dim'}, `Last decision: ${STATE_LABEL[c.state] || c.state} by ${c.decided_by}, ${String(c.decided_at_utc).slice(0, 10)}: “${c.decision_reason}”`) : null,
+      c.evidence.map(e => el('div', {class: 'quote'}, '“' + (e.sentence || '') + '”',
+        el('div', {class: 'dim'}, `review of ${e.found_in_place || '—'}, ${(e.review_date || '').slice(0, 4)}`))),
+      el('div', {class: 'decide'}, reason, ...buttons));
+  }));
+}
+
+async function decide(candidate, state, reasonInput){
+  const reason = reasonInput.value.trim();
+  if(reason.length < 3){ reasonInput.focus(); say('Write a reason first: the next officer needs to know why.'); return; }
+  try{
+    const result = await api('/api/officer/decide', {method: 'POST', body: JSON.stringify({entity_id: candidate.entity_id, state, reason})});
+    say(`${candidate.canonical_name}: ${STATE_LABEL[result.state] || result.state}. ${result.note}`, 'ok');
+    await loadDistrict(DATA.district.district);
+  }catch(err){
+    if(err.message !== 'signed out') say(err.message);
+  }
+}
+
+function renderTrends(){
+  const box = document.getElementById('trends');
+  const rows = DATA.trends;
+  if(!rows.length){ box.replaceChildren(el('p', {class: 'dim'}, 'No reviews with a date here.')); return; }
+  const max = Math.max(...rows.map(r => r.reviews));
+  box.replaceChildren(el('table', {}, el('tr', {}, ['Year', 'Reviews', '', 'In Bangla or Banglish'].map(h => el('th', {}, h))),
+    rows.map(r => el('tr', {}, el('td', {}, r.year), el('td', {}, r.reviews),
+      el('td', {style: 'width:50%'}, el('div', {class: 'bar', style: `width:${(100 * r.reviews / max).toFixed(1)}%`})),
+      el('td', {}, r.bangla_or_banglish || 0)))));
+}
+
+/* ---------------- the bilingual brief ---------------- */
+function openBrief(){
+  const d = DATA;
+  if(!d) return;
+  history.replaceState(null, '', '#brief/' + encodeURIComponent(d.district.district));
+  const name = d.district.district;
+  const proposed = d.candidates.filter(c => !c.already_official && c.state !== 'rejected' && c.state !== 'sensitive');
+  const never = d.official.filter(o => o.match === 'none');
+  const fragile = d.candidates.filter(c => ['protected', 'eca'].includes(c.fragility) || c.state === 'sensitive' || c.state === 'limited');
+  const heading = (bn, en) => el('h2', {}, el('span', {class: 'bn'}, bn), ' · ', en);
+  const today = new Date().toISOString().slice(0, 10);
+  const brief = document.getElementById('brief');
+  brief.replaceChildren(
+    el('div', {class: 'tools row'}, el('button', {class: 'primary', onclick: () => window.print()}, 'Print or save as PDF'),
+      el('button', {onclick: closeBrief}, 'Back to the toolkit')),
+    el('h1', {}, el('span', {class: 'bn'}, `${name} জেলা: পর্যটন স্থান বিষয়ক সংক্ষিপ্ত প্রতিবেদন`)),
+    el('div', {style: 'font-size:1.1rem;font-weight:600;'}, `${name} district: tourism destinations brief`),
+    el('p', {class: 'dim'}, `Prepared ${today} by TouristinBD from ${d.district.reviews} traveller reviews and the district portal's tourist-spot list. `
+      + 'Assembled automatically from review data; verify before official use.'),
+    heading('জেলা সারসংক্ষেপ', 'District summary'),
+    el('ul', {},
+      el('li', {}, `${d.district.places} reviewed place(s), ${d.district.reviews} reviews (${d.district.status}).`),
+      el('li', {}, `${d.official_summary.spots} spot(s) on the official list; travellers in this data mention ${d.official_summary.mentioned}.`),
+      el('li', {}, `${proposed.length} place(s) found in reviews; ${proposed.filter(c => !c.on_official_list).length} not on the official list.`),
+      el('li', {}, `${d.unlisted.length} further name(s) on no list, not yet checked.`)),
+    heading('মনোনয়নের জন্য প্রস্তাবিত স্থান', 'Places proposed for nomination'),
+    proposed.length ? el('div', {}, proposed.slice(0, 8).map(c => el('div', {style: 'margin:10px 0;'},
+      el('b', {}, c.canonical_name), ` · ${c.reviews_here} review(s) · ${STATE_LABEL[c.state] || c.state}`
+        + (c.on_official_list ? ' · already on the official list' : ' · not on the official list')
+        + (['protected', 'eca'].includes(c.fragility) ? ` · fragile (${c.fragility_detail || c.fragility})` : ''),
+      c.evidence.slice(0, 1).map(e => el('div', {class: 'quote'}, '“' + (e.sentence || '') + '”'))))) : el('p', {}, 'None yet.'),
+    heading('সরকারি তালিকায় নেই এমন পর্যালোচিত স্থান', 'Reviewed places not on the official list'),
+    d.reviewed_not_listed.length ? el('ul', {}, d.reviewed_not_listed.map(p => el('li', {},
+      `${p.place_name}: ${p.review_count} reviews here` + (p.google_reviews ? `, ${p.google_reviews} on Google Maps` : '')))) : el('p', {}, 'None.'),
+    heading('সংবেদনশীল ও সুরক্ষিত এলাকা', 'Fragile and protected places'),
+    fragile.length ? el('ul', {}, fragile.map(c => el('li', {},
+      `${c.canonical_name}: ${c.fragility_detail || STATE_LABEL[c.state] || c.fragility}`))) : el('p', {}, 'None flagged among the places found here.'),
+    heading('সরকারি তালিকার যে স্থানগুলো পর্যালোচনায় আসেনি', 'Official spots travellers do not mention'),
+    never.length ? el('p', {class: 'bn'}, never.map(o => o.title).join(' · ')) : el('p', {}, 'Every official spot is mentioned.'),
+    heading('তথ্যের সীমাবদ্ধতা', 'Limits of this brief'),
+    el('ul', {},
+      el('li', {}, 'Reviews come from Google Maps and visitor uploads; they over-represent places already on Google Maps.'),
+      el('li', {}, '"Not mentioned" means not in this data, not unvisited.'),
+      el('li', {}, 'Unverified places are proposals only; nothing here is published until an officer decides.')),
+  );
+  document.body.classList.add('brief');
+  window.scrollTo(0, 0);
+}
+function closeBrief(){
+  document.body.classList.remove('brief');
+  history.replaceState(null, '', '#' + encodeURIComponent(DATA.district.district));
+}
+
+if(TOKEN){ start().catch(err => { if(err.message !== 'signed out') say(err.message); }); }
+</script>
+</body>
+</html>

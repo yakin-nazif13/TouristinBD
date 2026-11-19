@@ -38,6 +38,7 @@ SAMPLE_PARAMS = {
     "/api/compare": "?places=Lalbagh Fort,Ahsan Manzil Museum&sample_reviews=2",
     "/api/itinerary": "?days=3&pace=standard&include_stays=true&preferences=P02",
     "/api/place-attributes": "?place=Kuakata Sea Beach",
+    "/api/pressure-valve": "?place=Sajek Valley",
 }
 
 
@@ -301,6 +302,25 @@ def test_connections_and_coverage() -> None:
         check(f"coverage district has {field}", field in cov["districts"][0], "missing")
 
 
+def test_browse_page() -> None:
+    print("\nfrontend — discover by region")
+    for element in ("browseTree", "browseSections", "browseOutput", "browsePlace", "discoveryMinReviews",
+                    "discoveryResearch"):
+        check(f"#{element} is present", f'id="{element}"' in HTML)
+    listed = re.search(r"const BROWSE_SECTIONS = \[(.*?)\];", HTML, re.S)
+    keys = re.findall(r"\['(\w+)'", listed.group(1)) if listed else []
+    check("the page offers every section the API returns, plus Everything",
+          set(keys) == {"all", "go", "stay", "eat", "do", "getting_there", "tips"}, str(keys))
+    body = client.get("/api/browse").json()
+    check("the API returns every section the page renders",
+          {"go", "stay", "eat", "do", "getting_there", "tips", "lesser_known"} <= set(body["sections"]))
+    check("regions reach onclick through data attributes", "selectRegion(this.dataset)" in HTML)
+    check("the threshold drives the region view", 'id="discoveryMinReviews" onchange="loadBrowse()"' in HTML)
+    check("a district can be linked to (#discoveries/Moulvibazar)",
+          "name === 'discoveries' && ref" in HTML.split("function showTabFromHash")[1][:500])
+    check("the research table is kept, loaded when opened", "discoveryResearch').addEventListener('toggle'" in HTML)
+
+
 def main() -> None:
     print("Phase 11 — frontend/API contract tests")
     health = client.get("/health").json()
@@ -316,6 +336,7 @@ def main() -> None:
     test_gem_map()
     test_place_cards()
     test_connections_and_coverage()
+    test_browse_page()
 
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     if FAILED:

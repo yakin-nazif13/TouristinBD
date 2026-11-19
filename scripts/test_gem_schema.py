@@ -69,10 +69,10 @@ def test_vocabulary() -> None:
     check("the four visibility levels are those of 5.4",
           VISIBILITY_LEVELS == ["V0", "V1", "V2", "V3"], str(VISIBILITY_LEVELS))
     check("the four queue states are those of 5.7",
-          VERIFICATION_STATES == ["candidate", "verified", "rejected", "sensitive"],
+          VERIFICATION_STATES == ["candidate", "verified", "limited", "rejected", "sensitive"],
           str(VERIFICATION_STATES))
     # Section 5.7: sensitive items stay in the government register only.
-    check("only `verified` is publishable", PUBLISHABLE_STATES == ["verified"],
+    check("only `verified` and `limited` are publishable", PUBLISHABLE_STATES == ["verified", "limited"],
           str(PUBLISHABLE_STATES))
     check("`sensitive` is never publishable", "sensitive" not in PUBLISHABLE_STATES)
     check("5.5's independent-mention minimum is at least 2", MIN_INDEPENDENT_MENTIONS >= 2,

@@ -1,0 +1,288 @@
+TOURISTINBD - PROGRESS SINCE 27 OCTOBER 2026
+==============================================
+Period covered: 27 October 2026 (last update) to 10 November 2026
+Written for: the supervisor and the team. Plain language, no code.
+Previous update: docs/UPDATES_2026-10-27.txt
+
+Status of this work: built and tested on Unaiza's computer; not yet on GitHub
+(being reviewed item by item before it is committed).
+
+
+IN ONE PARAGRAPH
+----------------
+The Discoveries page now works the way sir asked: pick a division, then a
+district, and see where to go, where to stay, what to eat, what to do, how to
+get there and travellers' tips, each with a real review sentence. We also
+collected every district's official tourist-spot list from the 64 government
+district portals (783 spots) and compared it with what travellers write: only
+20 of our 100 reviewed places, and 11 of 38 lesser-known places, are on their
+own district's list. The engine can now find place names that are on no list
+at all, from how Bangla names places (...ঘাট, চর..., ...ছড়া): 394 candidates.
+The chat now shows its sources: every answer about a place, food or activity
+points to the exact words in a real review. Two features for the demo are
+built and in final testing: a "pressure valve" that suggests quieter places
+when Sajek or Saint Martin is full or closed, and a toolkit for district
+officers with a printable Bangla/English brief.
+
+
+BEFORE AND AFTER
+================
+
+                                              27 Oct          10 Nov
+  Discoveries page                    one table + threshold    division -> district
+                                                              -> go / stay / eat /
+                                                              do / getting there / tips
+  Government tourist-spot lists used            0              783 spots, 64 districts
+  Reviewed places on their district's list   not known         20 of 100
+  Lesser-known places on an official list    not known         11 of 38
+  Places on no list (candidates)                0              394 (need checking)
+  Chat answers that cite the review words       0              every answer about a
+                                                              place, food or activity
+  Questions the chat understands in Bangla     no              yes (e.g. কটকটি কোথায়
+                                                              পাওয়া যায়?)
+  Verification outcomes                  verify / reject /     + "promote with limits"
+                                         sensitive
+  Annotation tools for the gold set            none            guidelines, 450-review
+                                                              sample, browser and
+                                                              terminal annotators,
+                                                              agreement scoring
+  Tests                                  1,554 in 26 suites    about 1,740 in 29 suites,
+                                                              all passing; one more
+                                                              suite in final testing
+
+
+=====================================================================
+WHAT WAS BUILT
+=====================================================================
+
+1. Discoveries by division and district (the revision sir asked for)
+   - Left side: the 8 divisions; click one to open its districts. Right side:
+     what that region offers, in six groups: Where to go, Where to stay, What
+     to eat, What to do, Getting there, Tips. Chips at the top show one group
+     at a time.
+   - The 1 / 2 / 3 / 5 review threshold is kept and applies to every group.
+     When it hides something the page says how much ("16 more mentioned in
+     fewer reviews; lower the minimum to see them").
+   - Every item shows one real sentence from a review and the place it came
+     from; clicking opens that place's card or the evidence.
+   - Districts with no reviewed place are still listed, marked "no data", and
+     explain that they are a blind spot. 32 of 64 districts are like this.
+   - Under "Where to go", a second list: lesser-known places that visitors to
+     this region mention. Famous places are kept out of it (Cox's Bazar was
+     appearing under Patuakhali only because Kuakata reviews mention it).
+   - The old all-in-one table is kept, folded away at the bottom, as a
+     "research view".
+   Direct links: /app/#discoveries/Moulvibazar, /app/#discoveries/Sylhet
+
+2. The government's own tourist-spot lists (a research finding)
+   - Every district portal (<district>.gov.bd) has a "দর্শনীয় স্থান" page.
+     We collected all 64: 783 official spots, each with its location, how to
+     get there and a link back to the portal page.
+   - Checked: every portal states its own total ("মোট ৪০ এন্ট্রি"), and for
+     all 63 portals that publish a list, the number we collected matches it
+     exactly. Sirajganj's page exists but says "কোনো তথ্য পাওয়া যায়নি".
+   - The official names are in Bangla and most review names are in English,
+     so they are matched by sound, within the same district, after words like
+     জলপ্রপাত / waterfall and মসজিদ / mosque are set aside.
+   - Results:
+       * only 20 of our 100 reviewed places are on their own district's
+         list, though travellers review all of them;
+       * 11 of 38 lesser-known places (gem candidates) are on an official
+         list; 27 are not;
+       * travellers in our data mention 29 of the 783 official spots.
+     The first is the sturdy finding: real tourist demand the official lists
+     do not record. The last mostly reflects how few places our data covers
+     yet, and is reported that way.
+   - It corrected one label: Chor Bijoy was "on no map or list" (V0), but
+     Patuakhali's list has চর বিজয়, so it is now V1.
+
+3. Places on no list at all
+   - Until now the engine could only find names already on some list. Bangla
+     place names are built from a few place words (ঘাট, বাজার, চর, টিলা, বিল,
+     ছড়া, খালী, কান্দি, পুর...), so names nobody has listed can be recognised
+     by their shape, in Bangla and in Banglish ("Char Osman").
+   - To keep ordinary words out (দুপুর, "noon", ends in -পুর), a name needs at
+     least 2 reviews, and most of them from one district.
+   - Results: 509 names pass; 115 are already known (a reviewed place, an
+     official spot, or a district / upazila name); 394 are new, for example
+     খৈয়াছড়া ঝর্ণা, রুইলুই পাড়া, কংলাক পাহাড়, শাপলা বিল, Baluar Char,
+     নীলাদ্রি লেক, হাম্মাম ঝর্না, রাজকান্দি.
+   - None is used until a person accepts it. How many are real places is the
+     number we will report once they are checked: [pending human review].
+
+4. The chat shows its sources ("receipts")
+   - New questions it answers: "what to eat in Bogura", "things to do in
+     Sylhet", "tell me about Gangamati", and in Bangla, "কটকটি কোথায় পাওয়া যায়?".
+   - Every such answer lists the reviews it rests on. "Show the review" opens
+     the reviewer's own text with the exact words highlighted, and Google's
+     translation beside it when the review was in Bangla.
+   - Nothing in these answers is generated: every place, food or activity
+     named is one a real review names, at a position anyone can check. This is
+     the side-by-side we planned against ChatGPT for the pitch.
+
+5. Pressure valve: "too crowded, closed or out of season?" (in final testing)
+   - A new Alternatives tab. Pick a place (Sajek, Saint Martin, or any busy
+     place) and it suggests 2-3 places nearby that offer a similar trip, with
+     a review sentence, how to get there and when to go.
+   - It never suggests: a place inside a protected area or an Ecologically
+     Critical Area, a place restricted that month, or a place busier than the
+     one you started from. It says what it left out and why.
+   - Saint Martin's season and travel pass and Sajek's capacity are recorded
+     with the news sources from our master plan, marked to re-check before the
+     demo.
+
+6. District officer toolkit (in final testing)
+   - A sign-in page at /officer for district officers. For one district:
+       * its official list, and how much travellers mention each spot;
+       * places travellers review that the list does not include;
+       * lesser-known places found in its reviews, with the reviewers' words,
+         whether they are fragile, and buttons to Verify, Promote with limits,
+         mark Sensitive, or Reject (a reason is required, and every decision
+         is kept with who made it and when);
+       * names on no list from that district;
+       * reviews per year.
+   - A one-click bilingual brief (Bangla and English headings) that prints or
+     saves as PDF.
+
+7. Fragility flags and "promote with limits"
+   - Each place is checked against the protected areas in OpenStreetMap
+     (national parks, wildlife sanctuaries, reserved forests, Ramsar and World
+     Heritage sites, from the official world database), the Ecologically
+     Critical Areas, and recorded restrictions. A place we cannot check is
+     "unknown", never "not protected".
+   - The verification queue gained a third outcome for real but fragile
+     places, "promote with limits": shown to the public with its caution, but
+     never suggested as somewhere to send a crowd.
+
+8. Annotation tools, ready for when the data is final
+   - Guidelines for marking places, foods and activities in reviews
+     (docs/ANNOTATION_GUIDELINES.md), a 450-review sample balanced across
+     Bangla, Banglish, English and mixed, with 100 reviews both of us mark.
+   - Two ways to annotate (a browser page, or VS Code's terminal), and a
+     script that measures how much we agree (Cohen's kappa).
+   - We are waiting for the new data before annotating, so we only do it once.
+
+
+=====================================================================
+PROBLEMS FOUND AND HOW THEY WERE CORRECTED
+=====================================================================
+
+ 1. Matching names across two scripts joined different places
+    Problem:  setting aside words like "palace" and "park" made Bhawal's palace
+              and Bhawal National Park both just "Bhawal"; a bare town
+              ("Rangamati") matched "Rangamati Park".
+    Fix:      the kind of place is remembered (palace, park, lake, temple,
+              island, forest...). Different kinds are never matched
+              automatically; those go to a person. 30 such pairs are waiting.
+
+ 2. The sound key is too loose across districts
+    Problem:  গোয়াইনঘাট (Sylhet) "matched" a palace in Kishoreganj; "ছিলো চর"
+              ("was a char") matched an official spot in Jhalokati.
+    Fix:      a name with a district on record only matches in that district.
+
+ 3. Two portals' lists were cut short
+    Problem:  Chapainawabganj gave 4 of 13 spots and Lalmonirhat 1 of 8,
+              because some descriptions contain whole tables.
+    Fix:      rows are read by the portal's own row markers; both now match
+              their stated totals, and a test guards it.
+
+ 4. The chat's new answers jumped ahead of old ones
+    Problem:  "Cox's Bazar" (a city) was answered as a gem, not as a city.
+    Fix:      a city or reviewed place named outright keeps its own answer.
+
+ 5. Receipts pointed at the wrong words in translated reviews
+    Problem:  the database kept only Google's English, but positions in a
+              Bangla review refer to the reviewer's own words (51 of the first
+              2,000 mentions were off).
+    Fix:      the reviewer's original text is now stored too, and a test checks
+              that every receipt cuts out exactly the words quoted.
+
+ 6. The protected-area check depends on a busy public service
+    Problem:  OpenStreetMap's Overpass server was overloaded for most of the
+              morning; the first run saved nothing.
+    Fix:      it now retries, falls back to mirror servers, saves as it goes,
+              and resumes where it stopped.
+
+
+=====================================================================
+KNOWN ERRORS (not fixed yet)
+=====================================================================
+  - Some foods are matched from other meanings: "banana" from "banana
+    spiders" (Lawachara); "mango" and "jackfruit" from the trees in Tajhat
+    Palace's garden. The food word list needs these rejected.
+  - Lesser-known places are listed under the district of the reviews that
+    mention them, so Sitakunda (Chattogram) appears under Moulvibazar. The page
+    says "mentioned by visitors here", not "located here".
+  - On a phone, every tab runs off the right edge of the screen (this was
+    already the case before this work).
+
+
+=====================================================================
+NUMBERS WAITING FOR HUMAN CHECKS (left blank on purpose)
+=====================================================================
+  These need the gold set, which we annotate after the new data arrives:
+  - how well each method finds places (the baseline comparison) [pending]
+  - how often each method invents a place [pending]
+  - how much the two annotators agree (kappa) [pending]
+  - how many of the 394 "no list" names are real places [pending]
+  - decisions on the 54 gem candidates (none made yet)
+
+
+=====================================================================
+WHAT IS NEXT
+=====================================================================
+  Unaiza
+   1. Finish testing the pressure valve and the officer toolkit; screenshots.
+   2. Fix the phone layout; reject the wrong food words.
+   3. With approval: the "Do AI chatbots know Bangladesh's hidden places?"
+      test (uses paid API quota, so it needs a go-ahead first).
+  Yakin
+   4. New data: YouTube comments and travel blogs, aimed at the 32 empty
+      districts and at Banglish.
+  Both, after the new data
+   5. Annotate the gold set (about 3-4 hours each), then the comparison tables.
+   6. Go through the candidates waiting for a decision.
+
+
+HOW TO SEE IT (demo)
+--------------------
+  .venv\Scripts\python.exe -m backend.main, then open http://127.0.0.1:8000/app/
+  - Discoveries by district:  /app/#discoveries/Moulvibazar
+  - A blind-spot district:    /app/#discoveries/Habiganj
+  - Chat with sources:        Chat tab: "what to eat in Bogura",
+                              "tell me about Gangamati", "কটকটি কোথায় পাওয়া যায়?"
+                              then "show the review"
+  - Pressure valve:           /app/#valve/Sajek Valley        (in testing)
+  - Officer toolkit:          /officer  (needs the admin sign-in; in testing)
+  - Official-list comparison: data/official_register_report.md
+  - Names on no list:         data/unlisted_place_report.md
+
+
+SCREENSHOTS (docs/screenshots/)
+-------------------------------
+  2026-11-10_after_discoveries_by_district.png  Moulvibazar: go, eat, do, tips
+  2026-11-10_after_discoveries_division.png     Rangpur, with its empty districts
+  2026-11-10_after_discoveries_blind_spot.png   a district with no data
+  (the 27 Oct "before" view of the same page:
+   2026-10-27_before_gems_only_as_a_table.png)
+
+
+WHERE THINGS ARE (for the team)
+-------------------------------
+  New programs
+    scripts/scrape_district_portals.py   the 64 official tourist-spot lists
+    scripts/reconcile_official_list.py   official lists vs what travellers write
+    scripts/discover_unlisted_places.py  names on no list, by their shape
+    scripts/fragility_flags.py           protected areas, ECAs, restrictions
+    scripts/gold_set.py, gold_terminal.py, gold_agreement.py   annotation
+    backend/routers/browse.py            division -> district browsing
+    backend/routers/valve.py             pressure valve
+    backend/routers/officer.py           officer toolkit
+    frontend/officer.html                officer toolkit page
+  Lists a person decides on (each row: pending / accept / reject + reason)
+    data/official_matches_review.csv     30 possible official-list matches
+    data/unlisted_place_candidates.csv   394 names on no list
+  Reviewed source files
+    data/ecologically_critical_areas.csv  ECAs, with sources
+    data/place_status.csv                 Saint Martin and Sajek restrictions,
+                                          with sources and an as-of month

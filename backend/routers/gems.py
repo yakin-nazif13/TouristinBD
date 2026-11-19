@@ -44,7 +44,7 @@ GEM_FIELDS = """
     wikidata_qid, lat, lng, coord_source, near_place, divisions, state, publishable,
     term_mentions, term_sentiment, term_hidden, term_distinct, term_recency,
     first_evidence_date, last_evidence_date, last_evidence_year, n_recent_reviews,
-    recent_since, freshness, needs_recent_confirmation
+    recent_since, freshness, needs_recent_confirmation, on_official_list, official_titles
 """
 
 
@@ -85,7 +85,7 @@ def list_gems(
     visibility: str | None = Query(None, description="Comma-separated levels, e.g. V0,V1"),
     division: str | None = Query(None, description="Division of the reviews it was found in"),
     freshness: str | None = Query(None, pattern="^(recent|old)$"),
-    state: str | None = Query(None, description="candidate, verified, rejected or sensitive"),
+    state: str | None = Query(None, description="candidate, verified, limited, rejected or sensitive"),
     hidden_only: bool = Query(False, description="Leave out places already well known (V3)"),
     mapped_only: bool = Query(False, description="Only gems with a point on the map"),
     min_score: float = Query(0.0, ge=0.0, le=1.0),

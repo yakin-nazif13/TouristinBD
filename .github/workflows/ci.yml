@@ -64,6 +64,17 @@ jobs:
       - name: Phase 4 — entity resolution (BUILD_PLAN 5.3)
         run: python scripts/test_resolve_entities.py
 
+      # The 64 district portals' tourist-spot lists: the scrape matches each
+      # portal's own stated total, and no match joins two kinds of place.
+      # Parsing is tested on fixtures, so CI never fetches the portals.
+      - name: Official district lists — scrape and reconciliation
+        run: python scripts/test_official_list.py
+
+      # Place names on no list, found by Bangla toponym shapes; only a
+      # person's `accept` lets one reach the extractor.
+      - name: Open-set place discovery
+        run: python scripts/test_open_set.py
+
       # Bangla word boundaries, Bangla self-mentions, and the reviewed
       # food / activity and Bangla place-name lists.
       - name: Phase 4 — entity typing and Bangla names (BUILD_PLAN 5.1, 5.2)
@@ -73,6 +84,11 @@ jobs:
       # across scripts, and the interval and significance test.
       - name: Phase 4 — translation loss (BUILD_PLAN 4.4)
         run: python scripts/test_translation_loss.py
+
+      # The answer key every extractor is scored against: the stratified
+      # sample, grounded human spans, and the agreement statistics.
+      - name: Gold set — sample, annotation records, agreement
+        run: python scripts/test_gold_set.py
 
       - name: Phase 4 — place connections, district coverage, wider name mining
         run: python scripts/test_connections_coverage.py
@@ -129,6 +145,11 @@ jobs:
 
       - name: Phase 11 — frontend contract tests
         run: python scripts/test_phase11_frontend.py
+
+      # Never suggest a fragile, restricted or busier place; every receipt cuts
+      # out exactly the words quoted; officer routes refuse without a sign-in.
+      - name: Pressure valve, fragility, receipts, officer toolkit
+        run: python scripts/test_valve_officer.py
 
       - name: Phase 12 — deployment configuration tests
         run: python scripts/test_phase12_deployment.py

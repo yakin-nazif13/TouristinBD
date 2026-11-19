@@ -1,0 +1,527 @@
+{
+  "summary": {
+    "official_spots": 783,
+    "official_districts_with_list": 63,
+    "official_matched": 29,
+    "official_matched_by": {
+      "exact": 27,
+      "strong": 2
+    },
+    "official_never_mentioned": 754,
+    "reviewed_places": 100,
+    "reviewed_places_on_official_list": 20,
+    "gem_candidates": 38,
+    "gem_candidates_on_official_list": 11,
+    "possible_matches_pending": 30,
+    "portal_status": {
+      "ok": 63,
+      "no list published": 1
+    }
+  },
+  "by_district": [
+    {
+      "division": "Barishal",
+      "district": "Barguna",
+      "official_spots": 10,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Barishal",
+      "district": "Barishal",
+      "official_spots": 24,
+      "matched": 1,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Barishal",
+      "district": "Bhola",
+      "official_spots": 17,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Barishal",
+      "district": "Jhalokati",
+      "official_spots": 25,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Barishal",
+      "district": "Patuakhali",
+      "official_spots": 23,
+      "matched": 2,
+      "reviewed_places": 4,
+      "reviewed_not_listed": 3
+    },
+    {
+      "division": "Barishal",
+      "district": "Pirojpur",
+      "official_spots": 8,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Chattogram",
+      "district": "Bandarban",
+      "official_spots": 17,
+      "matched": 3,
+      "reviewed_places": 6,
+      "reviewed_not_listed": 4
+    },
+    {
+      "division": "Chattogram",
+      "district": "Brahmanbaria",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Chandpur",
+      "official_spots": 11,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Chattogram",
+      "official_spots": 13,
+      "matched": 1,
+      "reviewed_places": 11,
+      "reviewed_not_listed": 10
+    },
+    {
+      "division": "Chattogram",
+      "district": "Cox's Bazar",
+      "official_spots": 15,
+      "matched": 0,
+      "reviewed_places": 6,
+      "reviewed_not_listed": 6
+    },
+    {
+      "division": "Chattogram",
+      "district": "Cumilla",
+      "official_spots": 8,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Feni",
+      "official_spots": 5,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Khagrachari",
+      "official_spots": 30,
+      "matched": 1,
+      "reviewed_places": 5,
+      "reviewed_not_listed": 5
+    },
+    {
+      "division": "Chattogram",
+      "district": "Lakshmipur",
+      "official_spots": 19,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Noakhali",
+      "official_spots": 4,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Chattogram",
+      "district": "Rangamati",
+      "official_spots": 35,
+      "matched": 2,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Dhaka",
+      "district": "Dhaka",
+      "official_spots": 20,
+      "matched": 1,
+      "reviewed_places": 7,
+      "reviewed_not_listed": 6
+    },
+    {
+      "division": "Dhaka",
+      "district": "Faridpur",
+      "official_spots": 7,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Gazipur",
+      "official_spots": 3,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Gopalganj",
+      "official_spots": 3,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Kishoreganj",
+      "official_spots": 37,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Madaripur",
+      "official_spots": 10,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Manikganj",
+      "official_spots": 3,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Munshiganj",
+      "official_spots": 4,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Narayanganj",
+      "official_spots": 3,
+      "matched": 0,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 2
+    },
+    {
+      "division": "Dhaka",
+      "district": "Narsingdi",
+      "official_spots": 6,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Rajbari",
+      "official_spots": 2,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Shariatpur",
+      "official_spots": 7,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Dhaka",
+      "district": "Tangail",
+      "official_spots": 17,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Khulna",
+      "district": "Bagerhat",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 3,
+      "reviewed_not_listed": 3
+    },
+    {
+      "division": "Khulna",
+      "district": "Chuadanga",
+      "official_spots": 4,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Khulna",
+      "district": "Jashore",
+      "official_spots": 10,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Khulna",
+      "district": "Jhenaidah",
+      "official_spots": 13,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Khulna",
+      "district": "Khulna",
+      "official_spots": 14,
+      "matched": 1,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Khulna",
+      "district": "Kushtia",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Khulna",
+      "district": "Magura",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Khulna",
+      "district": "Meherpur",
+      "official_spots": 12,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Khulna",
+      "district": "Narail",
+      "official_spots": 1,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Khulna",
+      "district": "Satkhira",
+      "official_spots": 17,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Mymensingh",
+      "district": "Jamalpur",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Mymensingh",
+      "district": "Mymensingh",
+      "official_spots": 2,
+      "matched": 0,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 2
+    },
+    {
+      "division": "Mymensingh",
+      "district": "Netrokona",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 4,
+      "reviewed_not_listed": 4
+    },
+    {
+      "division": "Mymensingh",
+      "district": "Sherpur",
+      "official_spots": 8,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Bogura",
+      "official_spots": 9,
+      "matched": 1,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Chapainawabganj",
+      "official_spots": 13,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Joypurhat",
+      "official_spots": 8,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Naogaon",
+      "official_spots": 14,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Natore",
+      "official_spots": 11,
+      "matched": 0,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Pabna",
+      "official_spots": 18,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rajshahi",
+      "district": "Rajshahi",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 6,
+      "reviewed_not_listed": 6
+    },
+    {
+      "division": "Rangpur",
+      "district": "Dinajpur",
+      "official_spots": 6,
+      "matched": 2,
+      "reviewed_places": 3,
+      "reviewed_not_listed": 2
+    },
+    {
+      "division": "Rangpur",
+      "district": "Gaibandha",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rangpur",
+      "district": "Kurigram",
+      "official_spots": 6,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rangpur",
+      "district": "Lalmonirhat",
+      "official_spots": 8,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rangpur",
+      "district": "Nilphamari",
+      "official_spots": 7,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rangpur",
+      "district": "Panchagarh",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Rangpur",
+      "district": "Rangpur",
+      "official_spots": 40,
+      "matched": 1,
+      "reviewed_places": 2,
+      "reviewed_not_listed": 1
+    },
+    {
+      "division": "Rangpur",
+      "district": "Thakurgaon",
+      "official_spots": 40,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Sylhet",
+      "district": "Habiganj",
+      "official_spots": 9,
+      "matched": 0,
+      "reviewed_places": 0,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Sylhet",
+      "district": "Moulvibazar",
+      "official_spots": 8,
+      "matched": 2,
+      "reviewed_places": 5,
+      "reviewed_not_listed": 4
+    },
+    {
+      "division": "Sylhet",
+      "district": "Sunamganj",
+      "official_spots": 23,
+      "matched": 1,
+      "reviewed_places": 1,
+      "reviewed_not_listed": 0
+    },
+    {
+      "division": "Sylhet",
+      "district": "Sylhet",
+      "official_spots": 15,
+      "matched": 5,
+      "reviewed_places": 13,
+      "reviewed_not_listed": 11
+    }
+  ]
+}
