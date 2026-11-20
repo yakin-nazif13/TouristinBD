@@ -125,18 +125,43 @@ def set_key(name: str, value: str) -> None:
     _request("PUT", f"/actions/secrets/{name}", {"encrypted_value": encrypted, "key_id": key["key_id"]})
 
 
-# --- settings -------------------------------------------------------------------
+# --- small JSON files in the repository -------------------------------------------
+DECISIONS_FILE = "data/batch_decisions.json"
+
+
+def read_json(path: str, missing=None) -> tuple:
+    """A JSON file in the repository and its version (needed to save it back)."""
+    try:
+        body = _request("GET", f"/contents/{path}?ref={config()['branch']}")
+    except GitHubError as exc:
+        if missing is not None and "cannot find" in str(exc):
+            return missing, None
+        raise
+    return json.loads(base64.b64decode(body["content"]).decode("utf-8")), body.get("sha")
+
+
+def write_json(path: str, value, sha: str | None, message: str) -> None:
+    content = base64.b64encode((json.dumps(value, indent=2) + "\n").encode("utf-8")).decode("utf-8")
+    payload = {"message": message[:200], "content": content, "branch": config()["branch"]}
+    if sha:
+        payload["sha"] = sha
+    _request("PUT", f"/contents/{path}", payload)
+
+
 def read_settings() -> tuple[dict, str | None]:
-    """The settings file on GitHub and its version (needed to save it back)."""
-    body = _request("GET", f"/contents/{SETTINGS_FILE}?ref={config()['branch']}")
-    text = base64.b64decode(body["content"]).decode("utf-8")
-    return json.loads(text), body.get("sha")
+    return read_json(SETTINGS_FILE)
 
 
 def save_settings(settings: dict, sha: str | None, by: str) -> None:
-    content = base64.b64encode((json.dumps(settings, indent=2) + "\n").encode("utf-8")).decode("utf-8")
-    payload = {"message": f"Pipeline settings changed by {by[:100]} in the admin panel",
-               "content": content, "branch": config()["branch"]}
-    if sha:
-        payload["sha"] = sha
-    _request("PUT", f"/contents/{SETTINGS_FILE}", payload)
+    write_json(SETTINGS_FILE, settings, sha, f"Pipeline settings changed by {by[:100]} in the admin panel")
+
+
+def queue_batch_decision(batch: str, action: str, by: str) -> int:
+    """Record accept / undo / restore for the next pipeline run to apply. Returns how many are waiting."""
+    from datetime import datetime, timezone
+
+    decisions, sha = read_json(DECISIONS_FILE, missing=[])
+    decisions.append({"batch": batch, "action": action, "by": by[:100],
+                      "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "applied": None})
+    write_json(DECISIONS_FILE, decisions, sha, f"Batch {action} of {batch} requested by {by[:100]} in the admin panel")
+    return sum(1 for d in decisions if not d.get("applied"))

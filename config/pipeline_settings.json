@@ -5,12 +5,17 @@
   "refresh_research": true,
   "sensitivity_analysis": false,
   "weekly_schedule": false,
+  "weekly_may_spend": false,
   "sources": {
     "google_maps": true,
-    "booking": false,
     "youtube": false,
-    "openstreetmap": true
+    "openstreetmap": true,
+    "booking": false,
+    "tripadvisor": false,
+    "agoda": false
   },
+  "youtube_places_per_run": 20,
+  "youtube_transcripts": false,
   "districts": [],
   "monthly_cap_usd": 4.0
 }

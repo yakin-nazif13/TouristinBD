@@ -53,8 +53,16 @@ DEFAULT_SETTINGS = {
     "sensitivity_analysis": False,
     # Run every Sunday on its own (the workflow checks this before doing anything).
     "weekly_schedule": False,
+    # A weekly run cannot ask for a confirmation; this lets it spend Apify credit
+    # anyway, always within monthly_cap_usd.
+    "weekly_may_spend": False,
     # Phase 5 collectors read these.
-    "sources": {"google_maps": True, "booking": False, "youtube": False, "openstreetmap": True},
+    "sources": {"google_maps": True, "youtube": False, "openstreetmap": True,
+                "booking": False, "tripadvisor": False, "agoda": False},
+    # YouTube: places searched per run (100 quota units each; the free quota is 10,000 a day).
+    "youtube_places_per_run": 20,
+    # YouTube transcripts are often refused from cloud servers and Bangla auto-captions are rough.
+    "youtube_transcripts": False,
     "districts": [],
     "monthly_cap_usd": 4.0,
 }
@@ -75,7 +83,21 @@ def steps() -> list[Step]:
     py = [sys.executable]
     s = lambda name, *args: py + [str(SCRIPTS / name), *args]  # noqa: E731
     return [
+        Step("apply_decisions", "Carry out batch decisions made in the admin panel", s("batch_checks.py", "--apply-decisions")),
         Step("verify_text", "Check no collected review has been altered", s("batch_checks.py", "--verify"), gate=True),
+        # Collection: each export goes through add_reviews.py's integrity checks.
+        Step("collect_osm", "Update places to eat from OpenStreetMap (monthly)", s("collect_osm.py", "--monthly"),
+             uses="internet", setting="sources.openstreetmap"),
+        Step("collect_google_maps", "Collect new Google Maps reviews", s("collect_google_maps.py"),
+             uses="paid", setting="sources.google_maps"),
+        Step("collect_youtube", "Collect YouTube comments", s("collect_youtube.py"),
+             uses="internet", setting="sources.youtube"),
+        Step("collect_booking", "Collect Booking.com reviews", s("collect_apify_reviews.py", "booking"),
+             uses="paid", setting="sources.booking"),
+        Step("collect_tripadvisor", "Collect TripAdvisor reviews", s("collect_apify_reviews.py", "tripadvisor"),
+             uses="paid", setting="sources.tripadvisor"),
+        Step("collect_agoda", "Collect Agoda reviews", s("collect_apify_reviews.py", "agoda"),
+             uses="paid", setting="sources.agoda"),
         Step("clean", "Clean the reviews and detect languages", s("run_phase2_preprocessing.py")),
         Step("label_language", "Label Bangla, Banglish and English", s("run_phase3_language_pipeline.py")),
         # Topics: found, named and validated together, or not at all (see DEFAULT_SETTINGS).
@@ -150,12 +172,16 @@ def load_settings(path: Path = SETTINGS_PATH) -> dict:
 def validate_settings(settings: dict) -> list[str]:
     """Plain-language problems with a settings dict (empty list = fine)."""
     problems = []
-    for key in ("online_lookups", "refresh_topics", "refresh_research", "sensitivity_analysis", "weekly_schedule"):
+    for key in ("online_lookups", "refresh_topics", "refresh_research", "sensitivity_analysis", "weekly_schedule",
+                "weekly_may_spend", "youtube_transcripts"):
         if not isinstance(settings.get(key), bool):
             problems.append(f"{key} must be on or off")
     cap = settings.get("monthly_cap_usd")
     if not isinstance(cap, (int, float)) or not 0 <= cap <= 50:
         problems.append("the monthly limit must be between $0 and $50")
+    per_run = settings.get("youtube_places_per_run")
+    if not isinstance(per_run, int) or not 1 <= per_run <= 90:
+        problems.append("YouTube places per run must be between 1 and 90 (the daily quota allows about 95 searches)")
     model = settings.get("gemini_model")
     if not isinstance(model, str) or not 3 <= len(model) <= 80 or any(c.isspace() for c in model):
         problems.append("the AI model name must be one word, e.g. gemini-3.5-flash")
@@ -167,13 +193,21 @@ def validate_settings(settings: dict) -> list[str]:
     return problems
 
 
+def setting_on(settings: dict, key: str) -> bool:
+    """A switch, including nested ones written as 'sources.google_maps'."""
+    value = settings
+    for part in key.split("."):
+        value = value.get(part) if isinstance(value, dict) else None
+    return bool(value)
+
+
 def plan(settings: dict, allow_paid: bool) -> list[tuple[Step, str | None]]:
     """Every step with the reason it will be skipped, or None if it runs."""
     out = []
     for step in steps():
         reason = None
         needed = (step.setting,) if isinstance(step.setting, str) else (step.setting or ())
-        if not all(settings.get(key) for key in needed):
+        if not all(setting_on(settings, key) for key in needed):
             reason = "switched off in settings" if step.setting != ("refresh_topics", "refresh_research")                 or settings.get("refresh_topics") else "only runs when topics are refreshed"
         elif step.uses == "paid" and not allow_paid:
             reason = "uses AI quota and the run was not confirmed"
@@ -188,19 +222,57 @@ def estimate(settings: dict) -> dict:
     if summary.exists():
         topics = max(sum(1 for _ in summary.open(encoding="utf-8")) - 1, 0)
     ai_calls = topics if settings.get("refresh_topics") else 0
+    apify_usd, collection_notes = collection_estimate(settings)
     minutes = 15 + (15 if settings.get("refresh_topics") else 0)         + (10 if settings.get("refresh_topics") and settings.get("sensitivity_analysis") else 0)
     return {
         "ai_calls": ai_calls,
         "ai_model": settings.get("gemini_model") if ai_calls else None,
-        "apify_usd": 0.0,          # Phase 5: collection runs add their cost here
+        "apify_usd": apify_usd,
+        "collection": collection_notes,
         "internet_lookups": bool(settings.get("online_lookups")),
-        "minutes": minutes,
-        "needs_confirmation": ai_calls > 0,
-        "plain": (f"About {minutes} minutes on GitHub's computers. "
+        "minutes": minutes + (15 if apify_usd else 0),
+        "needs_confirmation": ai_calls > 0 or apify_usd > 0,
+        "plain": (f"About {minutes + (15 if apify_usd else 0)} minutes on GitHub's computers. "
                   + (f"Topics are re-found and re-named: about {ai_calls} AI calls to {settings.get('gemini_model')} "
                      "(free-tier quota). " if ai_calls else "Topics stay as they are; no AI calls. ")
-                  + "No Apify credit."),
+                  + (f"Collection: at most ${apify_usd:.2f} of Apify credit (usually much less, since only new "
+                     "reviews are asked for). " if apify_usd else "No Apify credit. ")
+                  + " ".join(collection_notes)).strip(),
     }
+
+
+def collection_estimate(settings: dict) -> tuple[float, list[str]]:
+    """The most the collectors would spend this run, and a plain note per source."""
+    notes: list[str] = []
+    usd = 0.0
+    try:
+        import collection as col
+        import collect_apify_reviews as other
+        import collect_google_maps as gm
+        import collect_youtube as yt
+    except Exception:  # a collector's config is broken: say so instead of guessing
+        return 0.0, ["(collection estimate unavailable: check config/collectors.json)"]
+    state = col.load_state()
+    remaining = col.remaining_budget(settings, state)
+    if setting_on(settings, "sources.google_maps"):
+        p = gm.plan(settings, state, remaining)
+        if p["will_run"]:
+            usd += p["estimated_usd"]
+            remaining -= p["estimated_usd"]
+            notes.append(f"Google Maps: {p['places']} places, up to {p['reviews_per_place']} new reviews each.")
+        else:
+            notes.append(f"Google Maps skipped: {p['why_not']}.")
+    for source in ("booking", "tripadvisor", "agoda"):
+        if setting_on(settings, f"sources.{source}"):
+            p = other.plan(source, settings, state, remaining)
+            if p["will_run"]:
+                usd += p["estimated_usd"]
+                remaining -= p["estimated_usd"]
+            notes.append(f"{source}: {p['pages']} pages." if p["will_run"] else f"{source} skipped: {p['why_not']}.")
+    if setting_on(settings, "sources.youtube"):
+        e = yt.estimate(settings, state)
+        notes.append(f"YouTube: {e['places']} places, about {e['quota_units']} of the free daily quota.")
+    return round(usd, 2), notes
 
 
 def corpus_counts() -> dict:

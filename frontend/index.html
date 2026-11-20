@@ -1139,7 +1139,7 @@ function renderNear(b){
     : empty(`No quiet spots within ${num(b.radius_km)} km that we can stand behind yet. Try a wider area.`);
   const held = Object.values(b.held_back).flat();
   const heldNote = held.length ? `<div class="near-held">We left out ${held.length} nearby place${held.length === 1 ? '' : 's'}
-    that ${held.length === 1 ? 'is' : 'are'} protected, closed this month, or limited by local officers: ${escapeHtml(held.join(', '))}.</div>` : '';
+    that ${held.length === 1 ? 'is' : 'are'} protected, closed (this month or for good), or limited by local officers: ${escapeHtml(held.join(', '))}.</div>` : '';
 
   const food = b.local_food.length ? b.local_food.map(f => `<div class="near-item">
       <div class="name">${escapeHtml(f.food)}${f.kind === 'known for it here' ? '<span class="status-badge ok">known for it here</span>' : ''}</div>

@@ -1,0 +1,49 @@
+{
+  "_about": "Which Apify actors the collectors run, with what input, and roughly what they cost. Actors change their input field names and prices over time: when a run is refused or the bill looks different, fix it here (no code change). Prices are estimates used only for the warning before a run and for staying under the monthly limit; the real cost of every run is read back from Apify and recorded in data/collection_state.json.",
+  "google_maps_reviews": {
+    "actor": "compass/google-maps-reviews-scraper",
+    "input": {"reviewsSort": "newest", "reviewsOrigin": "all", "personalData": false},
+    "languages": ["en", "bn"],
+    "_languages": "'bn' is the run that returns Bangla and Banglish exactly as the reviewer wrote them",
+    "max_reviews_per_place": 50,
+    "since_field": "reviewsStartDate",
+    "usd_per_1000_reviews": 1.0
+  },
+  "google_maps_places": {
+    "actor": "compass/crawler-google-places",
+    "input": {"maxReviews": 0, "maxImages": 0, "language": "en", "includeWebResults": false},
+    "_purpose": "Monthly check of every listed place: permanently or temporarily closed, rating and review count. No reviews, so it is cheap.",
+    "every_days": 30,
+    "usd_per_1000_places": 4.0
+  },
+  "booking_reviews": {
+    "actor": "voyager/booking-reviews-scraper",
+    "setting": "booking",
+    "targets_file": "config/targets_booking.csv",
+    "input_list_field": "startUrls",
+    "input": {"maxReviewsPerHotel": 30, "sortReviewsBy": "f_recent_desc"},
+    "rating_scale": 10,
+    "usd_per_1000_reviews": 2.0,
+    "_note": "Needs hotel URLs in config/targets_booking.csv (columns: place_name,url). Input field names not yet confirmed on a live run."
+  },
+  "tripadvisor_reviews": {
+    "actor": "maxcopell/tripadvisor-reviews",
+    "setting": "tripadvisor",
+    "targets_file": "config/targets_tripadvisor.csv",
+    "input_list_field": "startUrls",
+    "input": {"maxItemsPerQuery": 30, "reviewRatings": ["ALL_REVIEW_RATINGS"], "reviewsLanguages": ["ALL_REVIEW_LANGUAGES"]},
+    "rating_scale": 5,
+    "usd_per_1000_reviews": 2.0,
+    "_note": "Needs attraction or restaurant URLs in config/targets_tripadvisor.csv. Input field names not yet confirmed on a live run."
+  },
+  "agoda_reviews": {
+    "actor": "knagymate/fast-agoda-scraper",
+    "setting": "agoda",
+    "targets_file": "config/targets_agoda.csv",
+    "input_list_field": "startUrls",
+    "input": {"maxReviews": 30},
+    "rating_scale": 10,
+    "usd_per_1000_reviews": 2.0,
+    "_note": "Needs hotel URLs in config/targets_agoda.csv. Actor and field names not yet confirmed on a live run; check the actor page before the first run."
+  }
+}

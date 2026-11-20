@@ -85,6 +85,7 @@ INPUTS = {
     "fragility_flags": DATA_DIR / "fragility_flags.csv",
     "place_status": DATA_DIR / "place_status.csv",
     "eat_listings": DATA_DIR / "eat_listings.csv",
+    "place_closures": DATA_DIR / "place_closures.csv",
     "place_names": DATA_DIR / "place_names.csv",
     "unlisted_candidates": DATA_DIR / "unlisted_place_candidates.csv",
     "phase6_metrics": DATA_DIR / "phase6_sensitivity_metrics.csv",
@@ -565,6 +566,19 @@ CREATE TABLE eat_listings (
     source_url         TEXT,
     licence            TEXT,
     last_edit          TEXT
+);
+
+-- Google's own closed / open marks per listed place, checked monthly
+-- (scripts/collect_google_maps.py). A permanently closed place is never suggested.
+CREATE TABLE place_closures (
+    place_id            TEXT,
+    place_name          TEXT,
+    google_title        TEXT,
+    permanently_closed  INTEGER,
+    temporarily_closed  INTEGER,
+    google_rating       REAL,
+    google_review_count INTEGER,
+    checked_at          TEXT
 );
 
 -- Place names on no list, found by their shape (discover_unlisted_places.py);
@@ -1645,6 +1659,12 @@ def main() -> None:
          "district", "division", "source", "source_url", "licence", "last_edit"],
         "eat_listings.csv", notes,
     )
+    place_closures = build_simple(
+        load_csv("place_closures", notes),
+        ["place_id", "place_name", "google_title", "permanently_closed", "temporarily_closed",
+         "google_rating", "google_review_count", "checked_at"],
+        "place_closures.csv", notes,
+    )
     place_popularity = build_simple(
         load_csv("place_names", notes), ["canonical_name", "google_review_count"], "place_names.csv", notes,
     ).rename(columns={"canonical_name": "place_name"}).dropna(subset=["place_name"]).drop_duplicates("place_name")
@@ -1699,6 +1719,7 @@ def main() -> None:
             "fragility_flags": write_table(conn, "fragility_flags", fragility_flags),
             "place_status": write_table(conn, "place_status", place_status),
             "eat_listings": write_table(conn, "eat_listings", eat_listings),
+            "place_closures": write_table(conn, "place_closures", place_closures),
             "place_popularity": write_table(conn, "place_popularity", place_popularity),
             "unlisted_candidates": write_table(conn, "unlisted_candidates", unlisted_candidates),
         }

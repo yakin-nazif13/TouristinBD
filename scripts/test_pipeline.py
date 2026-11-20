@@ -58,6 +58,7 @@ def test_topic_rule() -> None:
     print("\nTopics are found, named and validated together, or not at all")
     off = rp.load_settings()
     off["refresh_topics"] = False
+    off["sources"] = {k: False for k in off["sources"]}  # no paid collection either
     skipped = {s.id for s, reason in rp.plan(off, allow_paid=True) if reason}
     check("with topics off, finding and naming topics are both skipped", {"find_topics", "name_topics"} <= skipped)
     check("...and so are the research steps that need them", {"validation", "statistics", "sensitivity"} <= skipped)
@@ -158,6 +159,7 @@ def test_admin_routes() -> None:
         check("bad settings are refused with a plain reason", bad.status_code == 422 and "$50" in bad.text)
 
         fake.settings["refresh_topics"] = False
+        fake.settings["sources"] = {k: False for k in fake.settings["sources"]}
         r = client.post("/api/admin/pipeline/run", headers=h, json={})
         check("a normal run starts without a question", r.status_code == 202 and fake.calls[-1] == ("start_run", "owner@example.com", False))
         fake.settings["refresh_topics"] = True
@@ -167,6 +169,9 @@ def test_admin_routes() -> None:
               and "needs_confirmation" in r.text)
         r = client.post("/api/admin/pipeline/run", headers=h, json={"confirm": True})
         check("once confirmed it starts, allowed to use the quota", r.status_code == 202 and fake.calls[-1] == ("start_run", "owner@example.com", True))
+        r = client.post("/api/admin/pipeline/run", headers=h, json={"free_only": True})
+        check("'Refresh without collecting' starts without a question and may not spend",
+              r.status_code == 202 and fake.calls[-1] == ("start_run", "owner@example.com", False))
         steps = client.get("/api/admin/pipeline/runs/7", headers=h).json()
         check("a run's steps can be read", steps["steps"][0]["name"] == "Score hidden-gem candidates")
         admin_auth.sessions.revoke(token)

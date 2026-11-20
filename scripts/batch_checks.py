@@ -345,6 +345,35 @@ def restore(batch: str, data_dir: Path | None = None, by: str = "command line") 
     return dst
 
 
+def decisions_path(data_dir: Path | None = None) -> Path:
+    return (data_dir or DATA_DIR) / "batch_decisions.json"
+
+
+def apply_decisions(data_dir: Path | None = None) -> list[str]:
+    """Carry out accept / undo / restore decisions made in the admin panel of the
+    live site (which cannot move files itself). Each is marked done or failed."""
+    path = decisions_path(data_dir)
+    if not path.exists():
+        return []
+    decisions = json.loads(path.read_text(encoding="utf-8"))
+    actions = {"accept": accept_held, "undo": undo, "restore": restore}
+    done = []
+    for d in decisions:
+        if d.get("applied"):
+            continue
+        fn = actions.get(d.get("action"))
+        try:
+            if fn is None:
+                raise ValueError("unknown action")
+            fn(d["batch"], data_dir, by=d.get("by", "admin panel"))
+            d["applied"] = "done " + datetime.now(timezone.utc).isoformat(timespec="seconds")
+        except (FileNotFoundError, FileExistsError, ValueError) as exc:
+            d["applied"] = f"failed: {exc}"
+        done.append(f"{d.get('action')} {d.get('batch')}: {d['applied']}")
+    path.write_text(json.dumps(decisions, indent=2) + "\n", encoding="utf-8")
+    return done
+
+
 def list_batches(data_dir: Path | None = None) -> list[dict]:
     """Every batch the system knows about: in the corpus, held, or undone, with its last report."""
     root = data_dir or DATA_DIR
@@ -424,7 +453,13 @@ def main() -> int:
     parser.add_argument("--accept", metavar="BATCH", help="move a held batch into the corpus")
     parser.add_argument("--undo", metavar="BATCH", help="take a batch out of the corpus (kept in data/batch_trash/)")
     parser.add_argument("--restore", metavar="BATCH", help="put an undone batch back")
+    parser.add_argument("--apply-decisions", action="store_true",
+                        help="carry out accept/undo/restore decisions queued from the live site's admin panel")
     args = parser.parse_args()
+    if args.apply_decisions:
+        done = apply_decisions()
+        print("\n".join(done) if done else "no batch decisions waiting")
+        return 0
     for action, fn in (("accept", accept_held), ("undo", undo), ("restore", restore)):
         name = getattr(args, action)
         if name:

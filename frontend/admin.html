@@ -107,7 +107,10 @@
         half an hour. Results are saved only if every test passes, and the live site updates by itself.</p>
       <div id="pipelineConn"></div>
       <div id="pipelineEstimate" class="text"></div>
-      <div class="actions"><button class="primary" id="pipelineRun" onclick="runPipeline(false)">Run the pipeline now</button></div>
+      <div class="actions">
+        <button class="primary" id="pipelineRun" onclick="runPipeline(false)">Collect new reviews and refresh</button>
+        <button id="pipelineFree" onclick="runPipeline(false, true)">Refresh without collecting (free)</button>
+      </div>
       <div id="pipelineRuns"></div>
       <details style="margin-top:14px;"><summary><strong>Settings</strong></summary><div id="pipelineSettings"></div></details>
       <details style="margin-top:10px;"><summary><strong>API keys</strong></summary><div id="pipelineKeys"></div></details>
@@ -255,8 +258,12 @@ const TOGGLES = [
   ['refresh_research', 'When topics are refreshed, also refresh the numbers on "How it works"'],
   ['sensitivity_analysis', 'Re-test topics at smaller sizes (adds about 10 minutes)'],
   ['weekly_schedule', 'Run by itself every Sunday at 2 am'],
+  ['weekly_may_spend', 'Let the weekly run spend Apify credit (never more than the monthly limit)'],
+  ['youtube_transcripts', 'Also read YouTube transcripts (often refused from cloud servers; Bangla captions are rough)'],
 ];
-const SOURCES = {google_maps: 'Google Maps', booking: 'Booking.com', youtube: 'YouTube', openstreetmap: 'OpenStreetMap'};
+const SOURCES = {google_maps: 'Google Maps (Apify)', youtube: 'YouTube comments (free quota)', openstreetmap: 'OpenStreetMap places to eat (free, monthly)',
+  booking: 'Booking.com (Apify, needs config/targets_booking.csv)', tripadvisor: 'TripAdvisor (Apify, needs config/targets_tripadvisor.csv)',
+  agoda: 'Agoda (Apify, needs config/targets_agoda.csv)'};
 const STEP_MARK = {completed: '✓', in_progress: '…', queued: '○', waiting: '○', pending: '○'};
 let PIPELINE = null;
 
@@ -276,6 +283,7 @@ async function loadPipeline(){
     p.error ? el('div', {class: 'msg error'}, p.error) : null);
   document.getElementById('pipelineEstimate').textContent = 'A run now: ' + p.estimate.plain;
   document.getElementById('pipelineRun').disabled = !p.connected;
+  document.getElementById('pipelineFree').disabled = !p.connected;
   renderRuns(p.runs || []);
   renderPipelineSettings(p.settings);
   renderKeys(p.keys, p.key_help);
@@ -316,10 +324,10 @@ async function showRunSteps(slot, id){
   }catch(err){ if(err.message !== 'signed out') say(err.message); }
 }
 
-async function runPipeline(confirmed){
+async function runPipeline(confirmed, freeOnly){
   say('');
   try{
-    const r = await api('/api/admin/pipeline/run', {method: 'POST', body: JSON.stringify({confirm: confirmed})});
+    const r = await api('/api/admin/pipeline/run', {method: 'POST', body: JSON.stringify({confirm: confirmed, free_only: !!freeOnly})});
     say('Started. ' + r.next, 'info');
     setTimeout(() => loadPipeline().catch(() => {}), 4000);
   }catch(err){
@@ -344,6 +352,7 @@ function renderPipelineSettings(s){
   const cap = el('input', {type: 'number', id: 'setCap', min: '0', max: '50', step: '0.5', value: String(s.monthly_cap_usd ?? 4)});
   const districts = el('input', {type: 'text', id: 'setDistricts', maxlength: '600', value: (s.districts || []).join(', '),
     placeholder: 'Empty = every district'});
+  const ytPlaces = el('input', {type: 'number', id: 'setYtPlaces', min: '1', max: '90', step: '1', value: String(s.youtube_places_per_run ?? 20)});
   const save = el('button', {class: 'primary', onclick: async () => {
     const next = JSON.parse(JSON.stringify(s));
     box.querySelectorAll('input[data-key]').forEach(i => { next[i.dataset.key] = i.checked; });
@@ -352,6 +361,7 @@ function renderPipelineSettings(s){
     next.gemini_model = model.value.trim();
     next.monthly_cap_usd = Number(cap.value);
     next.districts = districts.value.split(',').map(d => d.trim()).filter(Boolean);
+    next.youtube_places_per_run = Number(ytPlaces.value);
     save.disabled = true;
     try{
       const r = await api('/api/admin/pipeline/settings', {method: 'PUT', body: JSON.stringify({settings: next})});
@@ -365,7 +375,8 @@ function renderPipelineSettings(s){
     el('div', {class: 'grid'},
       el('div', {}, el('label', {}, 'AI model name (change when the old one retires)'), model),
       el('div', {}, el('label', {}, 'Monthly limit for paid collection (US$)'), cap),
-      el('div', {}, el('label', {}, 'Districts to collect (comma-separated)'), districts)),
+      el('div', {}, el('label', {}, 'Districts to collect (comma-separated)'), districts),
+      el('div', {}, el('label', {}, 'YouTube: places searched per run (1-90)'), ytPlaces)),
     el('div', {class: 'actions'}, save));
 }
 

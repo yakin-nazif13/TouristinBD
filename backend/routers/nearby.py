@@ -190,7 +190,9 @@ def near(
         conn, "SELECT place_name, google_review_count FROM place_popularity")} \
         if _table_exists(conn, "place_popularity") else {}
 
-    held_back = {"fragile": [], "closed_this_month": [], "officer_limited": []}
+    closed_for_good = {str(r["place_name"]).lower() for r in _rows(
+        conn, "SELECT place_name FROM place_closures WHERE permanently_closed = 1 AND place_name IS NOT NULL")}         if _table_exists(conn, "place_closures") else set()
+    held_back = {"fragile": [], "closed_this_month": [], "officer_limited": [], "closed_permanently": []}
     spots: list[dict] = []
 
     # 1. gems: verified first, then awaiting a check
@@ -236,6 +238,9 @@ def near(
         name = p["place_name"]
         if picked and name.lower() == picked.lower():
             continue  # where you already are is not a suggestion
+        if name.lower() in closed_for_good:
+            held_back["closed_permanently"].append(name)
+            continue
         if any(k and (_key(name).startswith(k) or k.startswith(_key(name))) for k in gem_keys):
             continue
         google = popularity.get(name)
@@ -319,6 +324,6 @@ def near(
         "getting_around": around[:MAX_ITEMS],
         "held_back": {k: sorted(set(v)) for k, v in held_back.items()},
         "rules": ("Verified gems first, then gems not yet checked, then quieter reviewed places. Nothing in a "
-                  "protected area or ECA, nothing an officer limited, nothing closed this month. Quotes come "
+                  "protected area or ECA, nothing an officer limited, nothing closed this month or for good. Quotes come "
                   "from real reviews; places to eat name their source and licence."),
     }

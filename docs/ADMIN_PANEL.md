@@ -85,7 +85,25 @@ what places offer → fragility → official lists → queue → database → te
 (`.github/workflows/pipeline.yml`), because the topic model needs more than a free web host has, and
 saves results only when every test passes. Render then rebuilds the live site from the new data.
 
-- **A normal run** keeps the current topics, takes about 15 minutes and costs nothing.
+- **Two buttons.** *Collect new reviews and refresh* runs the collectors first and shows the most it could
+  spend before asking. *Refresh without collecting (free)* never spends anything.
+- **Collectors** (switch each on or off under Settings → Sources):
+  - *Google Maps* (Apify): only reviews newer than the last collection (`data/collection_state.json`), an
+    English and a Bangla pass (the Bangla pass returns reviews exactly as written), and once a month a check
+    of which places Google marks permanently closed; those are never suggested on the site.
+  - *YouTube* (free daily quota): comments on travel videos about a rotating set of places; optionally the
+    passages of transcripts that name a listed place.
+  - *OpenStreetMap* (free, monthly): every named restaurant and café in Bangladesh, for "Places to eat".
+  - *Booking.com, TripAdvisor, Agoda* (Apify): list the pages to collect in `config/targets_<source>.csv`
+    (columns `place_name,url`). Their actor input fields are not yet confirmed on a live run.
+  - Actor names, inputs and prices are in `config/collectors.json`: when an actor changes its fields or
+    prices, edit that file, not the code.
+- **Money.** Before any Apify run, this month's real spend is read from the Apify account; a run that would
+  pass the monthly limit asks for fewer reviews or is skipped. Every run's real cost is recorded in
+  `data/collection_state.json`. A weekly run spends only if *Let the weekly run spend* is on.
+- **Every collected batch** goes through the integrity checks; a held batch waits in the panel. On the live
+  site, Accept / Undo / Restore are recorded on GitHub and carried out at the start of the next run.
+- **A free refresh** keeps the current topics and takes about 15 minutes.
 - **"Re-find and re-name topics with AI"** (Settings) also re-runs BERTopic, names the topics with Gemini
   (about one AI call per topic) and refreshes the research numbers. These only run together: new topics
   with old names would point the names at the wrong topics. The panel shows the cost and asks first.

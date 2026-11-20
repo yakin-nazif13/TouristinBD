@@ -315,6 +315,15 @@ def move_batch(name: str, action: str, owner: str = Depends(require_admin)) -> d
     fn = {"accept": bc.accept_held, "undo": bc.undo, "restore": bc.restore}.get(action)
     if fn is None:
         raise HTTPException(status_code=404, detail="Unknown action. Use accept, undo or restore.")
+    if gh.configured():
+        # The live site's disk is not the repository: record the decision on GitHub,
+        # and the next pipeline run carries it out (scripts/batch_checks.py --apply-decisions).
+        try:
+            waiting = gh.queue_batch_decision(_valid_batch(name), action, owner)
+        except gh.GitHubError as exc:
+            raise HTTPException(status_code=502, detail=str(exc))
+        return {"batch": name, "action": action, "queued": True, "waiting": waiting,
+                "next": "Recorded. It is carried out at the start of the next pipeline run."}
     with _batch_lock:
         if _batch_job.get("state") == "running":
             raise HTTPException(status_code=409, detail="A batch change is still being applied. Try again shortly.")
@@ -379,6 +388,8 @@ class KeyIn(BaseModel):
 
 class RunIn(BaseModel):
     confirm: bool = False
+    # "Refresh without collecting": never spends, never needs a confirmation.
+    free_only: bool = False
 
 
 @router.get("/pipeline")
@@ -434,12 +445,16 @@ def save_pipeline_key(name: str, payload: KeyIn, _: str = Depends(require_admin)
 @router.post("/pipeline/run", status_code=202)
 def start_pipeline(payload: RunIn, owner: str = Depends(require_admin)) -> dict:
     rp = _pipeline()
+    if not gh.configured():
+        # Say what is missing before showing any cost: nothing could start anyway.
+        raise HTTPException(status_code=409, detail="GitHub is not connected yet: set GITHUB_TOKEN and GITHUB_REPO "
+                                                    "on the server (see the handover guide).")
     try:
         settings, _sha, _source = _current_settings()
         cost = rp.estimate(settings)
-        if cost["needs_confirmation"] and not payload.confirm:
+        if cost["needs_confirmation"] and not payload.confirm and not payload.free_only:
             raise HTTPException(status_code=409, detail={"needs_confirmation": True, "estimate": cost})
-        gh.start_run(owner, allow_paid=bool(payload.confirm and cost["needs_confirmation"]))
+        gh.start_run(owner, allow_paid=bool(payload.confirm and cost["needs_confirmation"] and not payload.free_only))
     except gh.GitHubError as exc:
         raise HTTPException(status_code=409 if not gh.configured() else 502, detail=str(exc))
     return {"started": True, "by": owner, "estimate": cost,

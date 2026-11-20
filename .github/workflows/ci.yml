@@ -167,6 +167,11 @@ jobs:
       - name: One-click pipeline and its admin routes
         run: python scripts/test_pipeline.py
 
+      # Collectors with every outside service replaced: budget, new-reviews-only,
+      # Bangla kept as written, closed places hidden, live-site batch decisions.
+      - name: Collectors (OpenStreetMap, Google Maps, YouTube, other Apify sources)
+        run: python scripts/test_collectors.py
+
       - name: Phase 12 — deployment configuration tests
         run: python scripts/test_phase12_deployment.py
 

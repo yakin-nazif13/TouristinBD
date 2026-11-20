@@ -24,3 +24,5 @@ uvicorn[standard]
 httpx
 # Encrypts API keys the admin panel saves to GitHub secrets (sealed box, libsodium).
 pynacl
+# YouTube transcripts (optional collector setting); pure Python.
+youtube-transcript-api
