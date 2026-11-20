@@ -92,6 +92,8 @@ class ReviewSummary(BaseModel):
     source: str | None = None
     review_rating: float | None = None
     review_text_clean: str | None = None
+    # What the reviewer wrote, before any platform translation (Bangla stays Bangla).
+    review_text_original: str | None = None
     review_date: str | None = None
     detected_language: str | None = None
     topic_id: int | None = None

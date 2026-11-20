@@ -100,6 +100,16 @@ def _best_quote(conn: sqlite3.Connection, entity_id: str, place_name: str | None
             "year": best["review_year"]}
 
 
+def _near_quote(conn: sqlite3.Connection, entity_id: str, place_names: list[str]) -> dict | None:
+    """A quote about `entity_id` from a review of one of these places, so a food
+    shown at Sajek is never illustrated by a sentence written about a beach."""
+    for name in [n for n in place_names if n]:
+        quote = _best_quote(conn, entity_id, name, min_rating=0)
+        if quote:
+            return quote
+    return None
+
+
 def _place_quote(conn: sqlite3.Connection, place_name: str) -> dict | None:
     """A well-rated sentence from a review of this place, for places with no gem entity."""
     for row in _rows(conn,
@@ -224,6 +234,8 @@ def near(
         if p["distance_km"] > radius_km:
             break
         name = p["place_name"]
+        if picked and name.lower() == picked.lower():
+            continue  # where you already are is not a suggestion
         if any(k and (_key(name).startswith(k) or k.startswith(_key(name))) for k in gem_keys):
             continue
         google = popularity.get(name)
@@ -258,7 +270,7 @@ def near(
             food.append({"food": s["name"], "kind": "known for it here", "district": s["district"],
                          "reviews": s["reviews_in_district"], "share_here": s["share"],
                          "where": [w for w in str(s["places"] or "").split("|") if w],
-                         "quote": _best_quote(conn, s["entity_id"], min_rating=0)})
+                         "quote": _near_quote(conn, s["entity_id"], str(s["places"] or "").split("|"))})
     if near_places:
         names = [p["place_name"] for p in near_places[:12]]
         marks = ",".join("?" * len(names))
@@ -269,7 +281,7 @@ def near(
                 continue
             seen.add(a["name"])
             food.append({"food": a["name"], "kind": "mentioned nearby", "reviews": a["reviews"],
-                         "where": a["at"].split("|"), "quote": _best_quote(conn, a["entity_id"], min_rating=0)})
+                         "where": a["at"].split("|"), "quote": _near_quote(conn, a["entity_id"], a["at"].split("|"))})
 
     # 4. places to eat
     eat: list[dict] = []
@@ -284,8 +296,14 @@ def near(
 
     # 5. getting around: how people reach the nearest reviewed places
     around: list[dict] = []
+    seen_quotes: set[str] = set()
     for p in near_places[:4]:
-        for a in _attributes(conn, p["place_name"], "ACCESS", 2):
+        for a in _attributes(conn, p["place_name"], "ACCESS", 3):
+            text = (a["quote"] or {}).get("text")
+            if text and text in seen_quotes:
+                continue  # two names for one vehicle, quoting the same sentence
+            if text:
+                seen_quotes.add(text)
             around.append({"place": p["place_name"], **a})
 
     return {

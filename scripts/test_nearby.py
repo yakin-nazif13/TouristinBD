@@ -99,6 +99,22 @@ def test_answers() -> None:
         check(f"{label}: every place to eat names its source and licence",
               all(e["source"] and e["licence"] for e in b["eat_nearby"]))
 
+    finlay = client.get("/api/near", params={"place": "Finlay Tea Estate"}).json()
+    check("the place you are at is not suggested to you", all(s["name"] != "Finlay Tea Estate" for s in finlay["hidden_spots"]))
+    with sqlite3.connect(DB) as conn:
+        for label, body in (("Sajek", sajek), ("Srimangal", body)):
+            for f in body["local_food"]:
+                q = f.get("quote")
+                if not q:
+                    continue
+                place = conn.execute("SELECT p.place_name FROM reviews r JOIN places p ON p.place_id = r.place_id "
+                                     "WHERE r.review_id = ?", (q["review_id"],)).fetchone()[0]
+                check(f"{label}: the quote for {f['food']} comes from a review of a place it lists",
+                      place in f["where"], f"{place} not in {f['where']}")
+    for label, b in (("Sajek", sajek), ("Srimangal", body)):
+        quotes = [a["quote"]["text"] for a in b["getting_around"] if a["quote"]]
+        check(f"{label}: no directions sentence is shown twice", len(quotes) == len(set(quotes)))
+
     ctg = client.get("/api/near", params={"lat": 22.335, "lng": 91.832}).json()
     check("Chattogram has places to eat nearby", len(ctg["eat_nearby"]) > 0)
     check("places to eat are nearest first",

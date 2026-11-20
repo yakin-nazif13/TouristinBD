@@ -382,6 +382,34 @@
 
   footer{margin-top:48px;color:var(--text-dim);font-size:0.8rem;text-align:center;line-height:1.7;border-top:1px solid var(--line);padding-top:24px;}
 
+  /* ---------------- Near me (home) ---------------- */
+  .near-ask{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;}
+  .near-ask select{min-width:240px;max-width:100%;}
+  .near-radius{display:flex;gap:6px;align-items:center;}
+  .near-radius select{min-width:0;}
+  .near-where{margin:18px 0 4px;font-size:0.95rem;}
+  .near-where strong{font-family:'Sora',sans-serif;}
+  .near-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px;}
+  .near-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 8px;}
+  .near-card > h3{margin:0 0 4px;font-size:1.08rem;display:flex;gap:8px;align-items:center;}
+  .near-card > .muted{margin:0 0 10px;font-size:0.84rem;}
+  .near-item{padding:12px 0;border-top:1px solid var(--line-soft);}
+  .near-item:first-of-type{border-top:none;}
+  .near-item .name{font-weight:600;font-size:0.98rem;}
+  .near-item .meta{color:var(--text-dim);font-size:0.8rem;margin-top:2px;}
+  .near-item .quote{margin:8px 0 4px;}
+  .near-item .sub{font-size:0.84rem;margin-top:6px;}
+  .near-item .sub b{font-weight:600;}
+  .near-item .actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;}
+  .status-badge{display:inline-block;font-size:0.68rem;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle;
+    border:1px solid var(--line);color:var(--text-dim);font-weight:500;}
+  .status-badge.ok{border-color:var(--leaf);color:var(--leaf);}
+  .status-badge.wait{border-color:var(--marigold);color:var(--marigold);}
+  .near-empty{color:var(--text-dim);font-size:0.88rem;padding:10px 0 14px;}
+  .near-held{margin-top:14px;font-size:0.82rem;color:var(--text-dim);}
+  .credit{font-size:0.74rem;color:var(--text-dim);}
+  @media (max-width:640px){ .near-grid{grid-template-columns:1fr;} .near-ask select{min-width:0;width:100%;} }
+
   /* The site is light only: these override the darker defaults above. */
   html[data-theme="light"]{
     --bg-deep:#EEF1F8;
@@ -442,53 +470,58 @@
 <div class="app-shell">
 
   <aside class="side-rail">
-    <div class="rail-logo" onclick="showTab('overview')" title="TouristinBD — Overview" role="button" tabindex="0">🧭</div>
+    <div class="rail-logo" onclick="showTab('near')" title="TouristinBD — Near me" role="button" tabindex="0">🧭</div>
 
-    <nav class="tabs">
-      <button class="active" data-tab="overview" title="Overview">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span>
+    <nav class="tabs" aria-label="Sections">
+      <button class="active" data-tab="near" title="Near me">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/></svg></span>
         <span class="num">01</span>
-        <span class="tab-label">Overview</span>
+        <span class="tab-label">Near me</span>
       </button>
-      <button data-tab="chat" title="Chat">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.8a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.6 3a8.4 8.4 0 0 1 8.4 8.4z"/></svg></span>
-        <span class="num">02</span>
-        <span class="tab-label">Chat</span>
-      </button>
-      <button data-tab="itinerary" title="Itinerary Builder">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8 19h5.5A4.5 4.5 0 0 0 18 14.5v0A4.5 4.5 0 0 0 13.5 10H10A4.5 4.5 0 0 1 5.5 5.5v0"/></svg></span>
-        <span class="num">03</span>
-        <span class="tab-label">Itinerary Builder</span>
-      </button>
-      <button data-tab="compare" title="Compare">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/></svg></span>
-        <span class="num">04</span>
-        <span class="tab-label">Compare</span>
-      </button>
-      <button data-tab="explore" title="Explore">
-        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2l-2 5.6-5.6 2 2-5.6z"/></svg></span>
-        <span class="num">05</span>
-        <span class="tab-label">Explore</span>
-      </button>
-      <button data-tab="discoveries" title="Discoveries">
+      <button data-tab="discoveries" title="Explore by region">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 6.3H21l-5.4 3.9 2 6.3L12 15.6 6.4 19.5l2-6.3L3 9.3h6.9z"/></svg></span>
-        <span class="num">06</span>
-        <span class="tab-label">Discoveries</span>
+        <span class="num">02</span>
+        <span class="tab-label">Explore by region</span>
       </button>
-      <button data-tab="map" title="Gem map">
+      <button data-tab="map" title="Map of hidden places">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-        <span class="num">07</span>
-        <span class="tab-label">Gem map</span>
+        <span class="num">03</span>
+        <span class="tab-label">Map of hidden places</span>
       </button>
-      <button data-tab="valve" title="Alternatives">
+      <button data-tab="chat" title="Ask a question">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.8a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.6 3a8.4 8.4 0 0 1 8.4 8.4z"/></svg></span>
+        <span class="num">04</span>
+        <span class="tab-label">Ask a question</span>
+      </button>
+      <button data-tab="itinerary" title="Plan a trip">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8 19h5.5A4.5 4.5 0 0 0 18 14.5v0A4.5 4.5 0 0 0 13.5 10H10A4.5 4.5 0 0 1 5.5 5.5v0"/></svg></span>
+        <span class="num">05</span>
+        <span class="tab-label">Plan a trip</span>
+      </button>
+      <button data-tab="valve" title="Too crowded?">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h10"/><path d="M10 6l6 6-6 6"/><path d="M20 4v16"/></svg></span>
-        <span class="num">08</span>
-        <span class="tab-label">Alternatives</span>
+        <span class="num">06</span>
+        <span class="tab-label">Too crowded?</span>
       </button>
-      <button data-tab="share" title="Share a review">
+      <button data-tab="explore" title="Search">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
+        <span class="num">07</span>
+        <span class="tab-label">Search</span>
+      </button>
+      <button data-tab="compare" title="Compare places">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/></svg></span>
+        <span class="num">08</span>
+        <span class="tab-label">Compare places</span>
+      </button>
+      <button data-tab="share" title="Tell us what locals know">
         <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
         <span class="num">09</span>
-        <span class="tab-label">Share a review</span>
+        <span class="tab-label">Tell us what locals know</span>
+      </button>
+      <button data-tab="overview" title="How it works">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/></svg></span>
+        <span class="num">10</span>
+        <span class="tab-label">How it works</span>
       </button>
     </nav>
 
@@ -502,9 +535,9 @@
   <header class="top">
     <div class="brand">
       <h1>TouristinBD</h1>
-      <span class="tag">Bangladeshi travel preferences, mapped from real reviews</span>
+      <span class="tag">What a local would tell you, from real travellers' reviews in Bangla and English</span>
     </div>
-    <span class="live-flag mono" id="statusFlag">CONNECTING TO API…</span>
+    <span class="live-flag mono" id="statusFlag">CONNECTING…</span>
 
     <div class="banner" id="apiBanner">
       <strong>Can't reach the API.</strong>
@@ -521,19 +554,53 @@
       </div>
     </div>
 
+  </header>
+
+  <!-- NEAR ME: the home page -->
+  <section class="panel" id="tab-near">
+    <h2>Where are you?</h2>
+    <p class="muted">
+      Tell us where you are and we'll tell you what a local would: the quiet spots nearby, the food
+      this area is known for, where to eat, and how people get around. Every answer comes from what
+      real travellers wrote.
+    </p>
+    <div class="near-ask">
+      <button class="primary-btn" id="nearLocate" type="button" onclick="nearFromLocation()">📍 Use my location</button>
+      <span class="muted small">or</span>
+      <select id="nearPlace" onchange="nearFromPlace()" aria-label="Choose a place">
+        <option value="">Choose a place you're at…</option>
+      </select>
+      <label class="muted small near-radius">within
+        <select id="nearRadius" onchange="nearAgain()">
+          <option value="25">25 km</option>
+          <option value="50" selected>50 km</option>
+          <option value="100">100 km</option>
+        </select>
+      </label>
+    </div>
+    <div id="nearStatus" class="muted small" role="status" aria-live="polite"></div>
+    <div id="nearResults"></div>
+    <div id="nearDetail"></div>
+  </section>
+
+  <!-- HOW IT WORKS: the research numbers live here, not on the tourist pages -->
+  <section class="panel" id="tab-overview" style="display:none;">
+    <h2>How it works</h2>
+    <p class="muted">
+      TouristinBD reads public travel reviews from Google Maps and Booking.com (in Bangla, Banglish
+      and English, kept in the reviewer's own words), finds the places, foods and routes people
+      mention, checks how well known each place already is, and passes anything that looks like a
+      hidden gem to a person to verify before it is recommended. This page shows the numbers behind
+      that, for anyone who wants to check our work.
+    </p>
     <div class="ticker-frame">
       <span class="ticker-label">PREFERENCE FEED</span>
       <div class="ticker-track" id="tickerTrack"></div>
     </div>
-  </header>
-
-  <!-- OVERVIEW -->
-  <section class="panel" id="tab-overview">
-    <h2>What's in the corpus</h2>
-    <p class="muted">
-      Live numbers from the pipeline: scraped reviews (Phase 1) → cleaned and language-tagged
-      (Phase 2) → BERTopic topics (Phase 3) → LLM preference taxonomy (Phase 4) → validated
-      (Phase 5) and sensitivity-tested (Phase 6). Nothing on this page is mock data.
+    <h3 style="margin-top:22px;">What's in the dataset</h3>
+    <p class="muted small">
+      Live numbers from the pipeline: scraped reviews → cleaned and language-tagged → BERTopic topics
+      → LLM preference taxonomy → validated and sensitivity-tested. Nothing on this page is mock data.
     </p>
     <div class="stat-grid" id="statGrid"></div>
     <div class="split" id="overviewCards"></div>
@@ -543,11 +610,9 @@
 
   <!-- CHAT -->
   <section class="panel" id="tab-chat" style="display:none;">
-    <h2>Ask about Bangladeshi travel</h2>
+    <h2>Ask a question</h2>
     <p class="muted">
-      Retrieval-based, not generative: your question is classified into an intent and answered
-      from the review database, so every reply can be traced back to rows you can inspect in the
-      other tabs.
+      Ask in plain words: where to go, what to eat, how to get somewhere, or a trip plan. Every answer comes from what travellers actually wrote.
     </p>
     <div class="chat-window" id="chatWindow"></div>
     <div class="chip-row" id="chatSuggestions"></div>
@@ -560,11 +625,9 @@
 
   <!-- ITINERARY -->
   <section class="panel" id="tab-itinerary" style="display:none;">
-    <h2>Build an itinerary from review evidence</h2>
+    <h2>Plan a trip</h2>
     <p class="muted">
-      Places are ranked by how much of their review evidence maps to the preferences you pick,
-      then grouped by district and division so consecutive days stay near each other. Every stop
-      shows what backs it.
+      Pick what you enjoy and how many days you have. You get a day-by-day plan with nearby places kept together, and each stop shows why it was chosen.
     </p>
     <div class="interest-grid" id="interestGrid"><span class="muted">Loading preferences…</span></div>
     <div class="form-row">
@@ -586,10 +649,9 @@
 
   <!-- COMPARE -->
   <section class="panel" id="tab-compare" style="display:none;">
-    <h2>Compare destinations</h2>
+    <h2>Compare places</h2>
     <p class="muted">
-      Two to four places side by side on their real review evidence — ratings, sentiment split,
-      which preferences each one actually demonstrates, and what visitors wrote.
+      Put two to four places side by side: how travellers rated them, what each is good for, and what people wrote.
     </p>
     <div class="compare-select">
       <select id="cmp1"></select>
@@ -603,11 +665,9 @@
 
   <!-- EXPLORE -->
   <section class="panel" id="tab-explore" style="display:none;">
-    <h2>Explore places, preferences and reviews</h2>
+    <h2>Search</h2>
     <p class="muted">
-      One search across places, cities, preferences, topics and review text — the same
-      <span class="mono">/api/search</span> endpoint the chatbot falls back to. Open a
-      place to see what it offers: food, things to do, how to get there, and visitors' tips.
+      Search places, towns, foods and reviews. Open a place to see what it offers: food, things to do, how to get there, and travellers' tips.
     </p>
     <div id="specialityStrip"></div>
     <div class="form-row">
@@ -623,11 +683,9 @@
 
   <!-- DISCOVERIES: browse by division and district (supervisor's revision) -->
   <section class="panel" id="tab-discoveries" style="display:none;">
-    <h2>Discover by region</h2>
+    <h2>Explore by region</h2>
     <p class="muted">
-      Pick a division, then a district, to see where to go, where to stay, what to eat, what
-      to do, how to get there and travellers' tips, all from what reviewers actually wrote.
-      Everything opens to the reviewer's own sentence; nothing here is generated text.
+      Pick a division, then a district, to see where to go, where to stay, what to eat, what to do, how to get there and travellers' tips, all from what reviewers actually wrote.
     </p>
     <div class="form-row">
       <label>Minimum independent reviews
@@ -703,12 +761,9 @@
 
   <!-- GEM MAP (Phase 4 gem register on a map) -->
   <section class="panel" id="tab-map" style="display:none;">
-    <h2>Hidden gems on the map</h2>
+    <h2>Map of hidden places</h2>
     <p class="muted">
-      Every coloured point is a place found inside reviews of <em>somewhere else</em>, scored
-      by the gem engine. Colour is how well known it already is, from V0 (on no map or list)
-      to V3 (famous). Grey dots are the places our reviews were written about. Click a point
-      for the reviewers' own sentences.
+      Coloured points are lesser-known places that travellers mentioned while writing about somewhere else. The colour shows how well known a place already is, from barely on any map to famous. Grey dots are the places reviews were written about. Click a point to read what travellers said.
     </p>
     <p class="muted small">
       A dashed ring means the point is approximate: a V0 place has no coordinates of its own,
@@ -745,17 +800,22 @@
 
   <!-- SHARE A REVIEW (visitor uploads) -->
   <section class="panel" id="tab-share" style="display:none;">
-    <h2>Share your review</h2>
+    <h2>Tell us what locals know</h2>
     <p class="muted">
-      Been somewhere in Bangladesh? Tell us about it — in Bangla, Banglish or English.
-      A person reads every review before it is added to the dataset, so it will not
-      appear straight away. Places that are not listed are welcome too: those are
-      often the ones nobody has written about yet.
+      A hidden spot, a dish worth trying, the cheapest way to get somewhere, or just a review —
+      in Bangla, Banglish or English. Much of what locals know is not online anywhere, so this is
+      how it reaches other travellers. A person reads everything before it is used, so it will not
+      appear straight away.
     </p>
     <p class="muted small">
       We do not ask for, or store, your name, email or any other personal detail.
     </p>
     <form class="share-form" id="shareForm" onsubmit="submitReview(event)" novalidate>
+      <label>What are you telling us about?
+        <select id="shareKind" onchange="onShareKindChange()">
+          <option value="review">A review of a place</option>
+        </select>
+      </label>
       <label>Place
         <select id="sharePlace" onchange="onSharePlaceChange()"></select>
       </label>
@@ -768,7 +828,7 @@
           <datalist id="shareDistricts"></datalist>
         </label>
       </div>
-      <label>Your rating
+      <label id="shareRatingRow">Your rating
         <select id="shareRating">
           <option value="5">★★★★★  Excellent</option>
           <option value="4">★★★★☆  Good</option>
@@ -790,10 +850,10 @@
   </section>
 
   <footer>
-    TouristinBD — capstone project. Live data from the FastAPI backend over
-    <span class="mono" id="footerApi"></span>.<br>
-    Pipeline: Apify scrapes → cleaning &amp; language detection → BERTopic → 4-stage LLM
-    preference classification → bidirectional validation → SQLite + API → this interface.<br>
+    TouristinBD — a capstone project. Everything here comes from real travellers' reviews,
+    and hidden places are checked by a person before we recommend them.
+    <button class="link-btn" onclick="showTab('overview')">How it works →</button><br>
+    <span class="small" style="opacity:.6;">Data server: <span class="mono" id="footerApi"></span></span><br>
     <a href="/admin" rel="nofollow" style="color:inherit;opacity:.6;font-size:.85em;">Owner login</a>
   </footer>
   </div>
@@ -884,7 +944,7 @@ function voiceInput(targetId, onDone){
 }
 
 /* ---------------------------- tabs ---------------------------- */
-const TABS = ['overview','chat','itinerary','compare','explore','discoveries','map','valve','share'];
+const TABS = ['near','discoveries','map','chat','itinerary','valve','explore','compare','share','overview'];
 document.querySelectorAll('nav.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
@@ -941,6 +1001,10 @@ function showTabFromHash(){
   if(name === 'explore' && ref) openPlace(decodeURIComponent(ref));
   if(name === 'discoveries' && ref) browseTo(decodeURIComponent(ref));
   if(name === 'valve' && ref) valveFor(decodeURIComponent(ref));
+  if(name === 'near' && ref){
+    NEAR_LAST = {place: decodeURIComponent(ref)};
+    loadNear();
+  }
 }
 window.addEventListener('hashchange', showTabFromHash);
 
@@ -953,22 +1017,162 @@ async function boot(){
   const banner = document.getElementById('apiBanner');
   document.getElementById('footerApi').textContent = API_BASE;
   document.getElementById('apiInput').value = API_BASE;
-  flag.textContent = 'CONNECTING TO API…';
+  flag.textContent = 'CONNECTING…';
   flag.classList.remove('offline');
   try{
     const health = await api('/health');
     if(health.database !== 'ready') throw new Error(health.detail || 'database not ready');
-    flag.textContent = `LIVE DATA · SCHEMA v${health.schema_version} · BUILT ${(health.built_at_utc || '').slice(0, 10)}`;
+    flag.textContent = `LIVE · UPDATED ${(health.built_at_utc || '').slice(0, 10)}`;
+    flag.title = `Database schema v${health.schema_version}, built ${health.built_at_utc || ''}`;
     banner.style.display = 'none';
   }catch(err){
-    flag.textContent = 'API OFFLINE — SHOWING NOTHING RATHER THAN FAKE DATA';
+    flag.textContent = "API OFFLINE — CAN'T REACH THE SERVER";
     flag.classList.add('offline');
     banner.style.display = 'block';
     banner.querySelector('strong').textContent = `Can't reach the API at ${API_BASE} (${err.message}).`;
     return;
   }
-  await Promise.all([loadOverview(), loadItineraryOptions(), loadPlaces()]);
+  await Promise.all([loadNearPlaces(), loadOverview(), loadItineraryOptions(), loadPlaces()]);
   startChat();
+}
+
+/* --------------------------- near me --------------------------- */
+// The home page: where are you -> hidden spots, local food, places to eat,
+// getting around. Everything shown comes from /api/near, which only quotes
+// real reviews and never suggests a famous, fragile or closed place as hidden.
+let NEAR_LAST = null;   // {lat, lng} or {place}
+
+async function loadNearPlaces(){
+  const select = document.getElementById('nearPlace');
+  try{
+    const data = await api('/api/near/places');
+    const byDivision = {};
+    data.items.forEach(p => { (byDivision[p.division || 'Other'] = byDivision[p.division || 'Other'] || []).push(p); });
+    select.innerHTML = `<option value="">Choose a place you're at…</option>` + Object.keys(byDivision).sort().map(d =>
+      `<optgroup label="${escapeHtml(d)}">${byDivision[d].map(p =>
+        `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}${p.district ? ' · ' + escapeHtml(p.district) : ''}</option>`).join('')}</optgroup>`).join('');
+    if(NEAR_LAST && NEAR_LAST.place) select.value = NEAR_LAST.place;   // keep a place chosen from a link
+  }catch(err){
+    select.innerHTML = '<option value="">Could not load places</option>';
+  }
+}
+
+function nearFromLocation(){
+  const status = document.getElementById('nearStatus');
+  if(!navigator.geolocation){
+    status.textContent = "This browser can't share its location. Choose a place instead.";
+    return;
+  }
+  status.textContent = 'Finding where you are…';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      NEAR_LAST = {lat: pos.coords.latitude.toFixed(5), lng: pos.coords.longitude.toFixed(5)};
+      document.getElementById('nearPlace').value = '';
+      loadNear();
+    },
+    err => {
+      status.textContent = err.code === 1
+        ? 'Location sharing was turned down. Choose a place instead.'
+        : "We couldn't get your location. Choose a place instead.";
+    },
+    {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
+}
+
+function nearFromPlace(){
+  const place = document.getElementById('nearPlace').value;
+  if(!place) return;
+  NEAR_LAST = {place};
+  loadNear();
+}
+
+function nearAgain(){ if(NEAR_LAST) loadNear(); }
+
+async function loadNear(){
+  const status = document.getElementById('nearStatus');
+  const out = document.getElementById('nearResults');
+  status.textContent = 'Asking what locals would say…';
+  out.innerHTML = '';
+  document.getElementById('nearDetail').innerHTML = '';
+  try{
+    const body = await api('/api/near' + qs({...NEAR_LAST, radius_km: document.getElementById('nearRadius').value}));
+    status.textContent = '';
+    out.innerHTML = renderNear(body);
+  }catch(err){
+    status.textContent = '';
+    out.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function nearQuote(q){
+  return q && q.text ? `<div class="quote" lang="${q.language === 'bn' ? 'bn' : 'en'}">“${escapeHtml(q.text)}”</div>` : '';
+}
+
+function nearSpot(s){
+  const badge = s.kind === 'gem'
+    ? `<span class="status-badge ${s.verified ? 'ok' : 'wait'}">${escapeHtml(s.status)}</span>`
+    : `<span class="status-badge">${escapeHtml(s.status)}</span>`;
+  const how = (s.getting_there || []).find(g => g.quote) || (s.getting_there || [])[0];
+  const tip = (s.tips || []).find(t => t.quote);
+  const closed = s.restriction ? `<div class="sub warn">⚠ ${escapeHtml(s.restriction.note || s.restriction.status)}</div>` : '';
+  const open = s.kind === 'place'
+    ? `<button class="link-btn" data-place="${escapeHtml(s.name)}" onclick="openPlace(this.dataset.place, 'nearDetail')">What it offers →</button>`
+    : `<a class="link-btn" href="#map/${encodeURIComponent(s.entity_id)}">See it on the map →</a>`;
+  return `<div class="near-item">
+    <div class="name">${escapeHtml(s.name)}${badge}</div>
+    <div class="meta">${num(s.distance_km, 1)} km away${s.near ? ' · near ' + escapeHtml(s.near) : ''}</div>
+    ${nearQuote(s.why)}
+    ${how ? `<div class="sub"><b>Getting there:</b> ${escapeHtml(how.what)}${how.quote ? ' — ' + escapeHtml(how.quote.text) : ''}</div>` : ''}
+    ${tip ? `<div class="sub"><b>Tip:</b> ${escapeHtml(tip.quote.text)}</div>` : ''}
+    ${closed}
+    <div class="actions">${open}</div>
+  </div>`;
+}
+
+function renderNear(b){
+  const w = b.where;
+  const where = w.picked_place
+    ? `At <strong>${escapeHtml(w.picked_place)}</strong>${w.district ? ', ' + escapeHtml(w.district) + ' district' : ''}`
+    : `Near <strong>${escapeHtml(w.nearest_place || 'you')}</strong>${w.district ? ', ' + escapeHtml(w.district) + ' district' : ''}`;
+  const empty = (text) => `<div class="near-empty">${text}</div>`;
+
+  const spots = b.hidden_spots.length ? b.hidden_spots.map(nearSpot).join('')
+    : empty(`No quiet spots within ${num(b.radius_km)} km that we can stand behind yet. Try a wider area.`);
+  const held = Object.values(b.held_back).flat();
+  const heldNote = held.length ? `<div class="near-held">We left out ${held.length} nearby place${held.length === 1 ? '' : 's'}
+    that ${held.length === 1 ? 'is' : 'are'} protected, closed this month, or limited by local officers: ${escapeHtml(held.join(', '))}.</div>` : '';
+
+  const food = b.local_food.length ? b.local_food.map(f => `<div class="near-item">
+      <div class="name">${escapeHtml(f.food)}${f.kind === 'known for it here' ? '<span class="status-badge ok">known for it here</span>' : ''}</div>
+      <div class="meta">${f.where && f.where.length ? 'Mentioned at ' + escapeHtml(f.where.slice(0, 3).join(', ')) : ''}</div>
+      ${nearQuote(f.quote)}
+    </div>`).join('') : empty('Reviewers have not written about food around here yet.');
+
+  const eat = b.eat_nearby.length ? b.eat_nearby.map(e => `<div class="near-item">
+      <div class="name">${escapeHtml(e.name)}</div>
+      <div class="meta">${num(e.distance_km, 1)} km away${e.price ? ' · ' + escapeHtml(e.price) : ''}${e.hours ? ' · ' + escapeHtml(e.hours) : ''}</div>
+      ${e.description ? `<div class="sub">${escapeHtml(String(e.description).slice(0, 220))}</div>` : ''}
+      <div class="credit">From <a href="${escapeHtml(e.source_url || '#')}" target="_blank" rel="noopener">${escapeHtml(e.source)}</a> (${escapeHtml(e.licence)})</div>
+    </div>`).join('') : empty("We don't have places to eat listed near here yet.");
+
+  const around = b.getting_around.length ? b.getting_around.map(a => `<div class="near-item">
+      <div class="name">${escapeHtml(a.what)} <span class="muted small">to ${escapeHtml(a.place)}</span></div>
+      ${a.quote ? nearQuote(a.quote) : '<div class="meta">Travellers mention it, without details.</div>'}
+    </div>`).join('') : empty('No directions from travellers near here yet.');
+
+  return `<p class="near-where">${where} · within ${num(b.radius_km)} km</p>
+    <div class="near-grid">
+      <div class="near-card"><h3>🗺️ Hidden spots nearby</h3>
+        <p class="muted">Quieter places travellers recommend. Places marked "not yet checked" come from reviews and are waiting for our team.</p>
+        ${spots}${heldNote}</div>
+      <div class="near-card"><h3>🍲 Local food</h3>
+        <p class="muted">What this area is known for, and what people eat here.</p>${food}</div>
+      <div class="near-card"><h3>🍽️ Places to eat</h3>
+        <p class="muted">Nearest first.</p>${eat}</div>
+      <div class="near-card"><h3>🚌 Getting around</h3>
+        <p class="muted">How travellers reached places near here, in their words.</p>${around}</div>
+    </div>
+    <p class="muted small" style="margin-top:16px;">Know a spot, a dish or a shortcut we're missing?
+      <button class="link-btn" onclick="showTab('share')">Tell us what locals know →</button></p>`;
 }
 
 /* -------------------------- overview -------------------------- */
@@ -1582,15 +1786,17 @@ async function openPlace(placeRef, targetId = 'placeDetail'){
         <p class="muted small">
           ${escapeHtml(p.city || '—')}${p.district ? ' · ' + escapeHtml(p.district) + ' district' : ''}
           ${p.division ? ' · ' + escapeHtml(p.division) + ' division' : ''}${p.category ? ' · ' + escapeHtml(p.category) : ''}
-          · ${num(p.avg_review_rating, 2)}★ from ${p.review_count} reviews
-          (${p.positive_reviews} positive, ${p.negative_reviews} negative)
+          · ${num(p.avg_review_rating, 1)}★, based on ${p.review_count} reviews
         </p>
-        <div style="margin:10px 0;">${detail.preferences.map(pref =>
-          `<span class="tag-pill">${escapeHtml(pref.preference_label || pref.preference_id)} · ${pref.review_count}rv</span>`).join('') || '<span class="muted small">No mapped preference yet.</span>'}</div>
         <div id="${escapeHtml(targetId)}Offers"><p class="loading">Loading what it offers…</p></div>
-        <p class="muted small" style="margin:16px 0 6px;">Sample reviews:</p>
-        ${detail.sample_reviews.map(r =>
-          `<div class="quote">“${escapeHtml((r.review_text_clean || '').slice(0, 260))}” — ${num(r.review_rating, 1)}★${r.preference_label ? ' · ' + escapeHtml(r.preference_label) : ''}</div>`).join('')}
+        <p class="muted small" style="margin:16px 0 6px;">What travellers wrote, in their own words:</p>
+        ${detail.sample_reviews.map(r => {
+          const own = r.review_text_original || r.review_text_clean || '';
+          const translated = r.review_text_original && r.review_text_clean && r.review_text_clean !== r.review_text_original;
+          return `<div class="quote">“${escapeHtml(own.slice(0, 260))}” — ${num(r.review_rating, 0)}★` +
+            (translated ? `<div class="muted small" style="margin-top:4px;">In English: ${escapeHtml(r.review_text_clean.slice(0, 260))}</div>` : '') +
+            `</div>`;
+        }).join('')}
       </div>`;
     out.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     const offers = document.getElementById(targetId + 'Offers');
@@ -2318,6 +2524,9 @@ async function loadShareOptions(){
   try{
     const opts = await api('/api/submissions/options');
     SHARE_LIMITS = opts.limits || SHARE_LIMITS;
+    if(opts.kinds) document.getElementById('shareKind').innerHTML =
+      opts.kinds.map(k => `<option value="${escapeHtml(k.value)}">${escapeHtml(k.label)}</option>`).join('');
+    onShareKindChange();
     select.innerHTML = '<option value="">Choose a place…</option>' +
       opts.places.map(p => `<option value="${escapeHtml(p.place_name)}">${escapeHtml(p.place_name)}${p.city ? ' — ' + escapeHtml(p.city) : ''}</option>`).join('') +
       `<option value="${NEW_PLACE}">➕ A place not listed…</option>`;
@@ -2330,6 +2539,22 @@ async function loadShareOptions(){
     select.innerHTML = '<option value="">Could not load places</option>';
     showShareStatus(err.message, true);
   }
+}
+
+// A tip about a dish or a route does not rate the place, so the stars only
+// show for a review; the prompt changes with what is being shared.
+const SHARE_PROMPTS = {
+  review: ['What was it like? How did you get there? Anything other visitors should know?', 'Send review'],
+  hidden_spot: ['Where exactly is it, what makes it special, and how do you get there?', 'Send hidden spot'],
+  local_food: ['Which dish, where to get it, roughly what it costs, and when it is best.', 'Send food tip'],
+  getting_there: ['Which transport, from where, the fare, and anything to watch out for.', 'Send tip'],
+};
+function onShareKindChange(){
+  const kind = document.getElementById('shareKind').value || 'review';
+  const [prompt, button] = SHARE_PROMPTS[kind] || SHARE_PROMPTS.review;
+  document.getElementById('shareRatingRow').style.display = kind === 'review' ? '' : 'none';
+  document.getElementById('shareText').placeholder = prompt;
+  document.getElementById('shareSubmit').textContent = button;
 }
 
 function onSharePlaceChange(){
@@ -2371,7 +2596,9 @@ async function submitReview(event){
         place_name: placeName,
         is_new_place: isNew,
         district: isNew ? district : null,
-        rating: Number(document.getElementById('shareRating').value),
+        kind: document.getElementById('shareKind').value || 'review',
+        rating: document.getElementById('shareKind').value === 'review'
+          ? Number(document.getElementById('shareRating').value) : null,
         review_text: text,
         website: document.getElementById('shareWebsite').value,
       }),

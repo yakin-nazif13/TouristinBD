@@ -18,7 +18,7 @@ PREFERENCE_TOPIC_FILTER = (
 
 REVIEW_SUMMARY_SELECT = """
     v.review_id, v.place_id, v.place_name, v.city, v.source, v.review_rating,
-    r.review_text_clean, v.review_date, v.detected_language, v.topic_id,
+    r.review_text_clean, r.review_text_original, v.review_date, v.detected_language, v.topic_id,
     v.interpreted_label, v.preference_id, v.preference_label, v.preference_type
 """
 

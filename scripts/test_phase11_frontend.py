@@ -39,6 +39,7 @@ SAMPLE_PARAMS = {
     "/api/itinerary": "?days=3&pace=standard&include_stays=true&preferences=P02",
     "/api/place-attributes": "?place=Kuakata Sea Beach",
     "/api/pressure-valve": "?place=Sajek Valley",
+    "/api/near": "?place=Sajek Valley",
 }
 
 
