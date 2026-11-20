@@ -68,8 +68,8 @@ confident-looking split that means nothing.
 | Trekking and hiking | 100 | 0 | 3.4% | 0.0% | no |
 | Rangamati | 95 | 0 | 3.2% | 0.0% | no |
 | Khagrachari | 90 | 0 | 3.0% | 0.0% | no |
-| Sundarbans | 73 | 0 | 2.5% | 0.0% | no |
 | Boat ride | 73 | 1 | 2.5% | 14.3% | no |
+| Sundarbans | 73 | 0 | 2.5% | 0.0% | no |
 | Sreemangal | 71 | 0 | 2.4% | 0.0% | no |
 | Engine boat (trawler) | 64 | 0 | 2.1% | 0.0% | no |
 

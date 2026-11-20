@@ -1,6 +1,6 @@
 # Phase 2 — preprocessing report
 
-Generated: 2026-11-20T00:49:25Z
+Generated: 2026-11-20T02:02:26Z
 
 - Inputs: real_reviews_all_trimmed.csv, real_reviews_bangla_runs.csv, real_reviews_batch1.csv, real_reviews_booking_batch1.csv
 - Output: `data/processed_reviews.csv` — **14841 reviews** across 116 places (from 16107 raw rows)

@@ -279,21 +279,21 @@
         "comparable": false
       },
       {
-        "group": "Sundarbans",
-        "domestic_mentions": 73,
-        "foreign_mentions": 0,
-        "unknown_mentions": 43,
-        "domestic_share": 0.0245,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "Boat ride",
         "domestic_mentions": 73,
         "foreign_mentions": 1,
         "unknown_mentions": 330,
         "domestic_share": 0.0245,
         "foreign_share": 0.1429,
+        "comparable": false
+      },
+      {
+        "group": "Sundarbans",
+        "domestic_mentions": 73,
+        "foreign_mentions": 0,
+        "unknown_mentions": 43,
+        "domestic_share": 0.0245,
+        "foreign_share": 0.0,
         "comparable": false
       },
       {
@@ -450,19 +450,19 @@
         "comparable": false
       },
       {
-        "group": "Jackfruit",
+        "group": "Dried fish (shutki)",
         "domestic_mentions": 16,
         "foreign_mentions": 0,
-        "unknown_mentions": 4,
+        "unknown_mentions": 7,
         "domestic_share": 0.0054,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Dried fish (shutki)",
+        "group": "Jackfruit",
         "domestic_mentions": 16,
         "foreign_mentions": 0,
-        "unknown_mentions": 7,
+        "unknown_mentions": 4,
         "domestic_share": 0.0054,
         "foreign_share": 0.0,
         "comparable": false
@@ -522,15 +522,6 @@
         "comparable": false
       },
       {
-        "group": "Muradpur",
-        "domestic_mentions": 11,
-        "foreign_mentions": 0,
-        "unknown_mentions": 17,
-        "domestic_share": 0.0037,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "Paharpur",
         "domestic_mentions": 11,
         "foreign_mentions": 0,
@@ -549,11 +540,11 @@
         "comparable": false
       },
       {
-        "group": "Ratargul",
-        "domestic_mentions": 10,
+        "group": "Muradpur",
+        "domestic_mentions": 11,
         "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0034,
+        "unknown_mentions": 17,
+        "domestic_share": 0.0037,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -562,6 +553,15 @@
         "domestic_mentions": 10,
         "foreign_mentions": 0,
         "unknown_mentions": 27,
+        "domestic_share": 0.0034,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Alutila",
+        "domestic_mentions": 10,
+        "foreign_mentions": 0,
+        "unknown_mentions": 9,
         "domestic_share": 0.0034,
         "foreign_share": 0.0,
         "comparable": false
@@ -576,19 +576,19 @@
         "comparable": false
       },
       {
-        "group": "Alutila",
+        "group": "Ratargul",
         "domestic_mentions": 10,
         "foreign_mentions": 0,
-        "unknown_mentions": 9,
+        "unknown_mentions": 1,
         "domestic_share": 0.0034,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Hilsa (ilish)",
+        "group": "Shashi Lodge",
         "domestic_mentions": 9,
         "foreign_mentions": 0,
-        "unknown_mentions": 1,
+        "unknown_mentions": 7,
         "domestic_share": 0.003,
         "foreign_share": 0.0,
         "comparable": false
@@ -603,10 +603,10 @@
         "comparable": false
       },
       {
-        "group": "Shashi Lodge",
+        "group": "Hilsa (ilish)",
         "domestic_mentions": 9,
         "foreign_mentions": 0,
-        "unknown_mentions": 7,
+        "unknown_mentions": 1,
         "domestic_share": 0.003,
         "foreign_share": 0.0,
         "comparable": false
@@ -657,10 +657,10 @@
         "comparable": false
       },
       {
-        "group": "Bichnakandi Tourist Spot",
+        "group": "Lobster",
         "domestic_mentions": 6,
         "foreign_mentions": 0,
-        "unknown_mentions": 61,
+        "unknown_mentions": 6,
         "domestic_share": 0.002,
         "foreign_share": 0.0,
         "comparable": false
@@ -675,11 +675,20 @@
         "comparable": false
       },
       {
-        "group": "Lobster",
+        "group": "Bichnakandi Tourist Spot",
         "domestic_mentions": 6,
         "foreign_mentions": 0,
-        "unknown_mentions": 6,
+        "unknown_mentions": 61,
         "domestic_share": 0.002,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Ice cream",
+        "domestic_mentions": 5,
+        "foreign_mentions": 0,
+        "unknown_mentions": 17,
+        "domestic_share": 0.0017,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -688,6 +697,24 @@
         "domestic_mentions": 5,
         "foreign_mentions": 0,
         "unknown_mentions": 3,
+        "domestic_share": 0.0017,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Nilgiri",
+        "domestic_mentions": 5,
+        "foreign_mentions": 0,
+        "unknown_mentions": 8,
+        "domestic_share": 0.0017,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Rupchanda (pomfret)",
+        "domestic_mentions": 5,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
         "domestic_share": 0.0017,
         "foreign_share": 0.0,
         "comparable": false
@@ -711,29 +738,29 @@
         "comparable": false
       },
       {
-        "group": "Ice cream",
-        "domestic_mentions": 5,
+        "group": "Kantajew Temple",
+        "domestic_mentions": 4,
         "foreign_mentions": 0,
-        "unknown_mentions": 17,
-        "domestic_share": 0.0017,
+        "unknown_mentions": 20,
+        "domestic_share": 0.0013,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Rupchanda (pomfret)",
-        "domestic_mentions": 5,
+        "group": "Best Time to Visit",
+        "domestic_mentions": 4,
         "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0017,
+        "unknown_mentions": 28,
+        "domestic_share": 0.0013,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Nilgiri",
-        "domestic_mentions": 5,
+        "group": "Bamboo chicken",
+        "domestic_mentions": 4,
         "foreign_mentions": 0,
-        "unknown_mentions": 8,
-        "domestic_share": 0.0017,
+        "unknown_mentions": 10,
+        "domestic_share": 0.0013,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -747,10 +774,10 @@
         "comparable": false
       },
       {
-        "group": "Bamboo chicken",
+        "group": "Bhorta",
         "domestic_mentions": 4,
         "foreign_mentions": 0,
-        "unknown_mentions": 10,
+        "unknown_mentions": 0,
         "domestic_share": 0.0013,
         "foreign_share": 0.0,
         "comparable": false
@@ -774,33 +801,6 @@
         "comparable": false
       },
       {
-        "group": "Bhorta",
-        "domestic_mentions": 4,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0013,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best Time to Visit",
-        "domestic_mentions": 4,
-        "foreign_mentions": 0,
-        "unknown_mentions": 28,
-        "domestic_share": 0.0013,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Kantajew Temple",
-        "domestic_mentions": 4,
-        "foreign_mentions": 0,
-        "unknown_mentions": 20,
-        "domestic_share": 0.0013,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "Parasailing",
         "domestic_mentions": 4,
         "foreign_mentions": 0,
@@ -810,10 +810,10 @@
         "comparable": false
       },
       {
-        "group": "Sada Matir Pahar",
+        "group": "Tea stalls",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 1,
+        "unknown_mentions": 29,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -837,19 +837,19 @@
         "comparable": false
       },
       {
-        "group": "Tea stalls",
+        "group": "Doi (curd)",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 29,
+        "unknown_mentions": 0,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Malai (kulfi malai, malai cha)",
+        "group": "Ghol (buttermilk)",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 3,
+        "unknown_mentions": 0,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -864,6 +864,15 @@
         "comparable": false
       },
       {
+        "group": "Muktagachha",
+        "domestic_mentions": 3,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.001,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
         "group": "Mohamaya Lake",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
@@ -873,10 +882,28 @@
         "comparable": false
       },
       {
-        "group": "Muktagachha",
+        "group": "Madhabpur Lake",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.001,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Horse riding",
+        "domestic_mentions": 3,
+        "foreign_mentions": 0,
+        "unknown_mentions": 36,
+        "domestic_share": 0.001,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Jet ski",
+        "domestic_mentions": 3,
+        "foreign_mentions": 0,
+        "unknown_mentions": 5,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -909,91 +936,28 @@
         "comparable": false
       },
       {
-        "group": "Madhabpur Lake",
+        "group": "Sada Matir Pahar",
         "domestic_mentions": 3,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.001,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Horse riding",
-        "domestic_mentions": 3,
-        "foreign_mentions": 0,
-        "unknown_mentions": 36,
-        "domestic_share": 0.001,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Doi (curd)",
-        "domestic_mentions": 3,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.001,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Jet ski",
-        "domestic_mentions": 3,
-        "foreign_mentions": 0,
-        "unknown_mentions": 5,
-        "domestic_share": 0.001,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Ghol (buttermilk)",
-        "domestic_mentions": 3,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.001,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Hill food (pahari khabar)",
-        "domestic_mentions": 2,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0007,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Bijoypur Lake",
-        "domestic_mentions": 2,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0007,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Guliakhali Sea Beach",
-        "domestic_mentions": 2,
-        "foreign_mentions": 0,
-        "unknown_mentions": 7,
-        "domestic_share": 0.0007,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Fatrar Chor",
-        "domestic_mentions": 2,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
-        "domestic_share": 0.0007,
+        "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Jhal muri",
+        "group": "Malai (kulfi malai, malai cha)",
+        "domestic_mentions": 3,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.001,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Dal",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 9,
+        "unknown_mentions": 3,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1008,10 +972,10 @@
         "comparable": false
       },
       {
-        "group": "Kabab",
+        "group": "Bijoypur Lake",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 2,
+        "unknown_mentions": 0,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1035,15 +999,6 @@
         "comparable": false
       },
       {
-        "group": "Karamjal",
-        "domestic_mentions": 2,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0007,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "Roasted corn",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
@@ -1062,6 +1017,15 @@
         "comparable": false
       },
       {
+        "group": "Date palm juice",
+        "domestic_mentions": 2,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.0007,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
         "group": "Khichuri",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
@@ -1071,7 +1035,34 @@
         "comparable": false
       },
       {
-        "group": "Balish mishti (Netrokona)",
+        "group": "Karamjal",
+        "domestic_mentions": 2,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0007,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Guliakhali Sea Beach",
+        "domestic_mentions": 2,
+        "foreign_mentions": 0,
+        "unknown_mentions": 7,
+        "domestic_share": 0.0007,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Jhal muri",
+        "domestic_mentions": 2,
+        "foreign_mentions": 0,
+        "unknown_mentions": 9,
+        "domestic_share": 0.0007,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Hill food (pahari khabar)",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1080,10 +1071,10 @@
         "comparable": false
       },
       {
-        "group": "Bamboo raft ride",
+        "group": "Kabab",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 8,
+        "unknown_mentions": 2,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1107,25 +1098,34 @@
         "comparable": false
       },
       {
-        "group": "Date palm juice",
+        "group": "Fatrar Chor",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 3,
+        "unknown_mentions": 1,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Dal",
+        "group": "Bamboo raft ride",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 3,
+        "unknown_mentions": 8,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "bargaining",
+        "group": "Balish mishti (Netrokona)",
+        "domestic_mentions": 2,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0007,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Hiron Point",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 2,
@@ -1134,7 +1134,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit Paharpur is between October",
+        "group": "Loitta fish",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1143,7 +1143,25 @@
         "comparable": false
       },
       {
+        "group": "go early in the morning to",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
         "group": "best time to visit R",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride to the Padma chars and",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1161,7 +1179,7 @@
         "comparable": false
       },
       {
-        "group": "take a boat ride to the Padma chars and",
+        "group": "best time to visit Paharpur is between October",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1170,28 +1188,64 @@
         "comparable": false
       },
       {
-        "group": "boat from Mongla",
+        "group": "Sonargaon",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 91,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Banana",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 14,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Ramsagar",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Mezbani",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Pickle",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 10,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit this place is during Rainy",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "I-Badh",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go early in the morning to",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Hiron Point",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
         "domestic_share": 0.0003,
         "foreign_share": 0.0,
         "comparable": false
@@ -1201,6 +1255,15 @@
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 7,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargaining",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
         "domestic_share": 0.0003,
         "foreign_share": 0.0,
         "comparable": false
@@ -1224,33 +1287,6 @@
         "comparable": false
       },
       {
-        "group": "Ramsagar",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "I-Badh",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Visit early morning or during",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "Take a train from Dhaka to Khulna Railway",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
@@ -1260,28 +1296,19 @@
         "comparable": false
       },
       {
-        "group": "Sonargaon",
+        "group": "Beef",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
-        "unknown_mentions": 91,
+        "unknown_mentions": 3,
         "domestic_share": 0.0003,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "Loitta fish",
+        "group": "boat from Mongla",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
-        "unknown_mentions": 0,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Mezbani",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 0,
+        "unknown_mentions": 1,
         "domestic_share": 0.0003,
         "foreign_share": 0.0,
         "comparable": false
@@ -1296,7 +1323,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit this place is during Rainy",
+        "group": "Visit early morning or during",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1314,34 +1341,7 @@
         "comparable": false
       },
       {
-        "group": "Pickle",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 10,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Banana",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 14,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Beef",
-        "domestic_mentions": 1,
-        "foreign_mentions": 0,
-        "unknown_mentions": 3,
-        "domestic_share": 0.0003,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a rickshaw directly to Panam Nagar",
+        "group": "carry inside your bag",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1350,7 +1350,7 @@
         "comparable": false
       },
       {
-        "group": "BEST Time to visit here is in Winter season",
+        "group": "carry lot of food and drinks and",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1359,7 +1359,7 @@
         "comparable": false
       },
       {
-        "group": "Badam cha",
+        "group": "carry much mineral water and",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1368,7 +1368,7 @@
         "comparable": false
       },
       {
-        "group": "Bargain politely",
+        "group": "carry our tradition",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1377,7 +1377,7 @@
         "comparable": false
       },
       {
-        "group": "Bargain the price with them",
+        "group": "bus from Chittagong to Comilla",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1386,322 +1386,7 @@
         "comparable": false
       },
       {
-        "group": "Bargaining",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat and go to inside of the lake",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat and go to the waterfall side",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat around the bends of these",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride before sunset",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride during flow tide",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time is the evening time till 8PM",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit I think in rainy season",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat across the lake to reach a",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG to travel from Chapai",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG to reach the basement of",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG or auto from there",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG or Auto to reach the",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG from Sitakunda or Mirsharai",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a CNG",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "patenga sea beach",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go in winter or during migration",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go in winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go in the morning there",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go in the morning",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go in Winter otherwise it",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go early morning or evening",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go early morning",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit it is afternonn of winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit is the winter season November",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit is early morning or late",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit is during or just after the",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry a parasol to walk around",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry Umbrella if it is sunny day or",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Bus from new market or train station",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Bus from Chittagong or Dhaka to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Milk tea",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Lawachara National Park",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Puthia",
+        "group": "bus from Barisal",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 3,
@@ -1710,7 +1395,7 @@
         "comparable": false
       },
       {
-        "group": "Chor Bijoy",
+        "group": "carry out an extensive excavation in",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1719,16 +1404,7 @@
         "comparable": false
       },
       {
-        "group": "Chanachur",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry your umbrella and water and a",
+        "group": "boat from the reserve bazaar and visit it",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1737,7 +1413,7 @@
         "comparable": false
       },
       {
-        "group": "Carry water but don't litter",
+        "group": "boat from remakri towards Nafakhum may",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1746,7 +1422,7 @@
         "comparable": false
       },
       {
-        "group": "Carry some water and light snacks",
+        "group": "boat from kaptai station",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1755,7 +1431,7 @@
         "comparable": false
       },
       {
-        "group": "Fokirhat",
+        "group": "boat from here",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1764,25 +1440,7 @@
         "comparable": false
       },
       {
-        "group": "Fast food and pizza",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 9,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Duck curry",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Ramna park",
+        "group": "bus from Dhaka to Shunamgonj",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1791,7 +1449,7 @@
         "comparable": false
       },
       {
-        "group": "Take a boat ride on the Piain River",
+        "group": "bus From Dhaka",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1800,7 +1458,7 @@
         "comparable": false
       },
       {
-        "group": "Take a boat ride on the Padma River to",
+        "group": "carry extra pair of dress so that",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1809,43 +1467,7 @@
         "comparable": false
       },
       {
-        "group": "Take a CNG or Auto",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "T-badh",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 5,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Pashur",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 11,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Paan",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Natore Rajbari",
+        "group": "carry enough water and food cause",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1854,7 +1476,7 @@
         "comparable": false
       },
       {
-        "group": "Bhimruli",
+        "group": "carry enough water and be physically",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1863,7 +1485,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit this waterfall is June",
+        "group": "carry drinking water and some snacks",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1872,7 +1494,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit this place is rainy season",
+        "group": "carry drinking water",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1881,16 +1503,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit this place is during winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit there is August",
+        "group": "carry cap",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1899,7 +1512,7 @@
         "comparable": false
       },
       {
-        "group": "take a bus from Dhaka to Fakirapul or",
+        "group": "carry boats on the far side of the",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1908,7 +1521,7 @@
         "comparable": false
       },
       {
-        "group": "take a bus from Dhaka to Bagerhat",
+        "group": "carry insect repellent for a more",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1917,7 +1530,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit is during cultural fairs or",
+        "group": "boat from ghat which costs 750 and entry",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1926,7 +1539,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit in the rainy season",
+        "group": "carry forward the escort",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1935,7 +1548,7 @@
         "comparable": false
       },
       {
-        "group": "Carry drinking water and foods",
+        "group": "carry for a long time",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1944,7 +1557,7 @@
         "comparable": false
       },
       {
-        "group": "Carry at least two photocopies of",
+        "group": "carry foods with You",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1953,7 +1566,16 @@
         "comparable": false
       },
       {
-        "group": "Seven-layer tea",
+        "group": "carry food then monkeys will follow",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "carry food",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 3,
@@ -1962,790 +1584,16 @@
         "comparable": false
       },
       {
-        "group": "Sajek Valley",
+        "group": "carry flare to enter the cave",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
-        "unknown_mentions": 4,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Kachagolla",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 4,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Nafakhum Waterfall",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry all your plastic waste and",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry a stick for support",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Carry a small pack with you for",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit during rainy season to see it",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Go early in the day to avoid",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Foy's lake",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Take a bus from Sylhet's Kadamtali bus",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Take a bus from Khagrachari or local",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Take a bus from Gulistan",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Take a bus",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Street food",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 70,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Squid",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Somapura Mahavihara",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 6,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a rickshaw",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a cng or battery operated riksha",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus to Sharupkathi then take auto",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus to Badalgachi and then a CNG",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus or an auto",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus or a CNG to Kacchaptali",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus from Nathullabad bus terminal",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus from Dhaka to Kurigram",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain as sellers claim price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain and settle the price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain and it costs around 700",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain and bring it down to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain all you can while",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain about the boat fair from",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a bus from Dhaka and reach to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat to travel and roam around the",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat to roam on the Padma River",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat to reach the main beach",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Visit early morning",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Visit early in the morning to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Visit early in the morning on a",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Visit Early morning or late",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Varendra Research Museum",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Tetulia",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for this",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for the lowest price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for the boat price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for the accommodation",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for seafood",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for prices usually they",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for low price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for each good you buy",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain for a reasonable price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain beforehand",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain before you take any boat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain before taking the ride",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain before hiring boat as",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain before having any",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain before buying sea food",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain at all the nearby shops",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargaining and drama",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with them much",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with them",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with the vendors",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with the pilot of the",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with the local shop",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with the boatman",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with everyone",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain with boatman",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain to rent a boat or buy",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain to fix the boat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain souvenirs",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain prices before motorcycle",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain lot for reasonable price",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain if you really interested",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargain hard for fair deals",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit for pleasant weather is from",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Sajek is during the winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Sajek",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Ratargul is in rainy season",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Ratargul",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Lalakhal is during the rainy",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Kuakata is during the cooler",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Jaflong is from November to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Jaflong is during the monsoon",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Guliakhali Sea Beach is from",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit Bichanakandi is from June to",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time is December to mid January for",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargaining with guide and",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bargaining skills mostly",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
         "unknown_mentions": 1,
         "domestic_share": 0.0,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
-        "group": "bargaining is essential to get",
+        "group": "carry plenty of drinking water",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2754,7 +1602,7 @@
         "comparable": false
       },
       {
-        "group": "bargaining before buying",
+        "group": "carry photocopies of your National",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2763,7 +1611,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit such kind of places",
+        "group": "carry pack lunch in case of long day",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2772,7 +1620,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit is in the morning or late",
+        "group": "carry high price shoes or Sleepers",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2844,7 +1692,16 @@
         "comparable": false
       },
       {
-        "group": "best time to visit is definitely during the",
+        "group": "best time to visit this place",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 6,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit this park is winter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2853,7 +1710,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit is between November and March",
+        "group": "best time to visit there",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2862,7 +1719,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit is between February to April",
+        "group": "bus from Dhaka heading towards Rajshahi",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2871,7 +1728,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit is any day without weekends",
+        "group": "best time to visit the markets is the months",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2880,7 +1737,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit in Winter",
+        "group": "best time to visit the floating market is",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2889,7 +1746,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit here is January",
+        "group": "best time to visit such kind of places",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2898,25 +1755,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit from October to February",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from Bangabir point avoid stressfull",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visiting there",
+        "group": "best time to visit is in the morning or late",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -2979,15 +1818,6 @@
         "comparable": false
       },
       {
-        "group": "best time to visit this place in early morning",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "best time to visit this place during the rainy",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
@@ -2997,304 +1827,7 @@
         "comparable": false
       },
       {
-        "group": "best time to visit this place",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 6,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit this park is winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit there",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "best time to visit the monastery complex is in",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit the markets is the months",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "best time to visit the floating market is",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Dhaka heading towards Rajshahi",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Dhaka and reach to Shaturia",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Cox's Bazar",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Chittagong to Comilla",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Barisal",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 3,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus From Dhaka",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from the reserve bazaar and visit it",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from remakri towards Nafakhum may",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from kaptai station",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from here",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from ghat which costs 750 and entry",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from ferry ghat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from Thanchi",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from Tahirpur to Tagerhat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from Mongla Ferry Ghat",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "boat from Khulna or Mongla",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from dhaka",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from any part of the country",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Sylhet's Kadamtali bus station",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Sylhet city to Hadarpar",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Sobhanighat in Sylhet city",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Rajshahi",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Nathullabad bus terminal or opt",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Mohakhali in Dhaka towards",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Khagrachari or local jeep",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Gulisthan to Mograpara",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Gulistan",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "bus from Dhaka to Shunamgonj",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3339,7 +1872,7 @@
         "comparable": false
       },
       {
-        "group": "carry drinking water",
+        "group": "carry first aid kit cause God forbid",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3348,7 +1881,7 @@
         "comparable": false
       },
       {
-        "group": "carry cap",
+        "group": "bus from Dhaka and reach to Shaturia",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3357,7 +1890,646 @@
         "comparable": false
       },
       {
-        "group": "carry boats on the far side of the",
+        "group": "bus from Cox's Bazar",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Sylhet city to Hadarpar",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Sobhanighat in Sylhet city",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Rajshahi",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Sylhet's Kadamtali bus station",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Mohakhali in Dhaka towards",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Khagrachari or local jeep",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Gulisthan to Mograpara",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Gulistan",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "carry a bamboo stick",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from there to Dhaka",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from the main city of Bandarban",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from srimongol to kamalganj",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from natore or rajshahi city",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from dhaka",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from any part of the country",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bus from Nathullabad bus terminal or opt",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in winter when the weather is",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in winter season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in winter only",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in winter",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in the morning or late afternoon",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in Winter",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early to avoid crowds",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "patenga sea beach",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go in winter or during migration",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit this place in early morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go in the morning there",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go in the morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go in Winter otherwise it",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early morning or evening",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat across the lake to reach a",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG to travel from Chapai",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG to reach the basement of",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG or auto from there",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go in winter",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time is April to October as the flow",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best Time to Visit Winter",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best Time to Visit Monsoon",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best Time to Visit July",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best Time to Visit Early morning or late",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit from 4",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit during rainy season to see it",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit at sunset time",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit after 5",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit The dry season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bargaining at stalls",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit Late afternoon to sunset",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus or a CNG to Kacchaptali",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early morning like 10 am",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early in the morning when",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early in the morning or",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 5,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early in the morning for",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early in the morning and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit early in the morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "varendra museum",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a rickshaw or van inside to visit the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit Rainy season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "engine boat from kaptai boat station",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "engine boat from Parzatan Corporation",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "engine boat from Mongla",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "cox's bazar Beach",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "carry your trash back",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early in the morning or",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early in the morning and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early in the morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "go early in the evening",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG or Auto to reach the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "get off at Surma Bridge before entering",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "get off at Sitakunda Bazar",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3438,7 +2610,16 @@
         "comparable": false
       },
       {
-        "group": "carry a bamboo stick",
+        "group": "go early",
+        "domestic_mentions": 0,
+        "foreign_mentions": 1,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.1429,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG from Sitakunda or Mirsharai",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3447,7 +2628,7 @@
         "comparable": false
       },
       {
-        "group": "bus from there to Dhaka",
+        "group": "Best time to visit I think in rainy season",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3456,7 +2637,7 @@
         "comparable": false
       },
       {
-        "group": "bus from the main city of Bandarban",
+        "group": "Best time to visit there is August",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3465,7 +2646,7 @@
         "comparable": false
       },
       {
-        "group": "bus from srimongol to kamalganj",
+        "group": "Best time to visit it is afternonn of winter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3474,7 +2655,7 @@
         "comparable": false
       },
       {
-        "group": "bus from natore or rajshahi city",
+        "group": "Best time to visit is the winter season November",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3483,7 +2664,7 @@
         "comparable": false
       },
       {
-        "group": "carry much mineral water and",
+        "group": "Best time to visit is early morning or late",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3492,7 +2673,7 @@
         "comparable": false
       },
       {
-        "group": "carry lot of food and drinks and",
+        "group": "Best time to visit is during or just after the",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3501,7 +2682,7 @@
         "comparable": false
       },
       {
-        "group": "carry inside your bag",
+        "group": "Best time to visit is during cultural fairs or",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3510,7 +2691,7 @@
         "comparable": false
       },
       {
-        "group": "carry insect repellent for a more",
+        "group": "Best time to visit in the rainy season",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3519,7 +2700,7 @@
         "comparable": false
       },
       {
-        "group": "carry high price shoes or Sleepers",
+        "group": "Bhimruli",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3528,7 +2709,7 @@
         "comparable": false
       },
       {
-        "group": "carry forward the escort",
+        "group": "engine boat from the Mongla Ferry Ghat through",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3537,7 +2718,7 @@
         "comparable": false
       },
       {
-        "group": "carry for a long time",
+        "group": "Best time to visit this place is rainy season",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3546,109 +2727,10 @@
         "comparable": false
       },
       {
-        "group": "carry foods with You",
+        "group": "Best time to visit this place is during winter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry food then monkeys will follow",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry food",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 3,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry flare to enter the cave",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry first aid kit cause God forbid",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry extra pair of dress so that",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry enough water and food cause",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry enough water and be physically",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry drinking water and some snacks",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry you up",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry with me",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry water and snacks",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
+        "unknown_mentions": 2,
         "domestic_share": 0.0,
         "foreign_share": 0.0,
         "comparable": false
@@ -3682,6 +2764,654 @@
       },
       {
         "group": "carry the stories of a thousand",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus or an auto",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "carry water and snacks",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "get off at Mograpara and take an auto and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "get off at Fokirhat Bazar and take a CNG",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit this waterfall is June",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry Umbrella if it is sunny day or",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Lawachara National Park",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Nafakhum Waterfall",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Milk tea",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Fokirhat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Fast food and pizza",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 9,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Duck curry",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Go in the morning to beat the crowd",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Go early or before sunset to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargaining and drama",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a CNG",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride into the sea with the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride during flow tide",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride before sunset",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat around the bends of these",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat and go to the waterfall side",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat and go to inside of the lake",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bargain the price with them",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride to see the other",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Go early in the day to avoid",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Varendra Research Museum",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Paan",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Natore Rajbari",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Puthia",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Pashur",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 11,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Ramna park",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Seven-layer tea",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 3,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Sajek Valley",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 4,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Kachagolla",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 4,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry a parasol to walk around",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Foy's lake",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Hiron Point (Nilkamal)",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Honey",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bus from new market or train station",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bus from Chittagong or Dhaka to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry drinking water and foods",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry at least two photocopies of",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry all your plastic waste and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry a stick for support",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Carry a small pack with you for",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Lalbagh Fort",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 5,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bargain politely",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus from Dhaka to Kurigram",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus from Dhaka to Fakirapul or",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus from Dhaka to Bagerhat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus from Dhaka and reach to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat to travel and roam around the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus from Nathullabad bus terminal",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat to reach the main beach",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a rickshaw it will cost 30tk or walk on",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride to enjoy the view and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a rickshaw",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a cng or battery operated riksha",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus to Sharupkathi then take auto",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus to Badalgachi and then a CNG",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Bargaining",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat to roam on the Padma River",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Badam cha",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "BEST Time to visit here is in Winter season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "visit in winter you can take a walk",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time is the evening time till 8PM",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a rickshaw directly to Panam Nagar",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride to Bichanakandi",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride through the calm waters",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride there",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride on the curved water",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3726,150 +3456,6 @@
         "comparable": false
       },
       {
-        "group": "carry plenty of drinking water",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry photocopies of your National",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry pack lunch in case of long day",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry out an extensive excavation in",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry our tradition",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride through the calm waters",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride there",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride on the curved water",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride into the sea with the",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "get off at Fokirhat Bazar and take a CNG",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "engine boat from the Mongla Ferry Ghat through",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "engine boat from kaptai boat station",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "engine boat from Parzatan Corporation",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "engine boat from Mongla",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "cox's bazar Beach",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "carry your trash back",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
         "group": "carry your own water",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
@@ -3888,7 +3474,7 @@
         "comparable": false
       },
       {
-        "group": "carry your own drinking water with",
+        "group": "Chor Bijoy",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3915,16 +3501,7 @@
         "comparable": false
       },
       {
-        "group": "go early in the morning or",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 3,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go early in the morning and",
+        "group": "carry you up",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3933,7 +3510,7 @@
         "comparable": false
       },
       {
-        "group": "go early in the morning",
+        "group": "carry with me",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -3942,52 +3519,7 @@
         "comparable": false
       },
       {
-        "group": "go early in the evening",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "go early",
-        "domestic_mentions": 0,
-        "foreign_mentions": 1,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.1429,
-        "comparable": false
-      },
-      {
-        "group": "get off at Surma Bridge before entering",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "get off at Sitakunda Bazar",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "get off at Mograpara and take an auto and",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Honey",
+        "group": "Chanachur",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 2,
@@ -3996,7 +3528,7 @@
         "comparable": false
       },
       {
-        "group": "Hiron Point (Nilkamal)",
+        "group": "Carry your umbrella and water and a",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4005,25 +3537,7 @@
         "comparable": false
       },
       {
-        "group": "Lalbagh Fort",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 5,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Cycling",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 17,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride to the precise Zero",
+        "group": "Carry water but don't litter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4032,169 +3546,7 @@
         "comparable": false
       },
       {
-        "group": "take a boat ride to see the other",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride to enjoy the view and",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a boat ride to Bichanakandi",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time to visit Late afternoon to sunset",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in winter season",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in winter only",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 3,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in the morning or late afternoon",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in Winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit early to avoid crowds",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit early morning like 10 am",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit early in the morning when",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best time is April to October as the flow",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best Time to Visit Winter",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 2,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best Time to Visit Monsoon",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best Time to Visit July",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Best Time to Visit Early morning or late",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit in winter you can take a walk",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 1,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "take a rickshaw it will cost 30tk or walk on",
+        "group": "Carry some water and light snacks",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4212,7 +3564,16 @@
         "comparable": false
       },
       {
-        "group": "Go in the morning to beat the crowd",
+        "group": "Cycling",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 17,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "carry your own drinking water with",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4221,7 +3582,7 @@
         "comparable": false
       },
       {
-        "group": "Go early or before sunset to",
+        "group": "bargaining is essential to get",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4230,16 +3591,7 @@
         "comparable": false
       },
       {
-        "group": "visit early in the morning or",
-        "domestic_mentions": 0,
-        "foreign_mentions": 0,
-        "unknown_mentions": 5,
-        "domestic_share": 0.0,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "visit early in the morning for",
+        "group": "best time to visit Sajek is during the winter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4248,7 +3600,7 @@
         "comparable": false
       },
       {
-        "group": "visit early in the morning and",
+        "group": "best time to visit Sajek",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4257,7 +3609,403 @@
         "comparable": false
       },
       {
-        "group": "visit early in the morning",
+        "group": "best time to visit Ratargul is in rainy season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Ratargul",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Lalakhal is during the rainy",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Kuakata is during the cooler",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit is definitely during the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit is between November and March",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Visit Early morning or late",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit is any day without weekends",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit in Winter",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit here is January",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit from October to February",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit for pleasant weather is from",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain before buying sea food",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain at all the nearby shops",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain as sellers claim price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain and settle the price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain and it costs around 700",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit is between February to April",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from ferry ghat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from Thanchi",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from Tahirpur to Tagerhat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from Mongla Ferry Ghat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from Khulna or Mongla",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "boat from Bangabir point avoid stressfull",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visiting there",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargaining before buying",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a boat ride to the precise Zero",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargaining skills mostly",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with them",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with the vendors",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with the pilot of the",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with the local shop",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Jaflong is from November to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Jaflong is during the monsoon",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Guliakhali Sea Beach is from",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit Bichanakandi is from June to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time is December to mid January for",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargaining with guide and",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with them much",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain to fix the boat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain souvenirs",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain prices before motorcycle",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain lot for reasonable price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Street food",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 70,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Squid",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 2,
@@ -4266,7 +4014,7 @@
         "comparable": false
       },
       {
-        "group": "varendra museum",
+        "group": "Somapura Mahavihara",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4275,7 +4023,7 @@
         "comparable": false
       },
       {
-        "group": "take a rickshaw or van inside to visit the",
+        "group": "Take a boat ride on the Piain River",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4284,7 +4032,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit from 4",
+        "group": "Take a boat ride on the Padma River to",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4293,7 +4041,7 @@
         "comparable": false
       },
       {
-        "group": "Bargaining at stalls",
+        "group": "bargain and bring it down to",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4302,7 +4050,16 @@
         "comparable": false
       },
       {
-        "group": "visit in winter when the weather is",
+        "group": "T-badh",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 5,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Tetulia",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4311,7 +4068,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit at sunset time",
+        "group": "Take a bus from Sylhet's Kadamtali bus",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4320,7 +4077,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit after 5",
+        "group": "Take a bus from Khagrachari or local",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4329,7 +4086,7 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit The dry season",
+        "group": "Take a bus from Gulistan",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4338,7 +4095,250 @@
         "comparable": false
       },
       {
-        "group": "Best time to visit Rainy season",
+        "group": "Take a bus",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 6,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Visit early morning",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Visit early in the morning to",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Visit early in the morning on a",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Take a CNG or Auto",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 2,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain all you can while",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain about the boat fair from",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for low price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for each good you buy",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for a reasonable price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain beforehand",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain before you take any boat",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain before taking the ride",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain before hiring boat as",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain before having any",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain to rent a boat or buy",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain hard for fair deals",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for this",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for the lowest price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for the boat price",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for the accommodation",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for seafood",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain for prices usually they",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with the boatman",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with everyone",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain with boatman",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "bargain if you really interested",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,

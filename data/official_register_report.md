@@ -37,7 +37,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Kuakata | Bagerhat, Chattogram, Cox's Bazar, Patuakhali | কুয়াকাটা (Patuakhali, exact) |
 | Lalakhal | Moulvibazar, Sylhet | লালাখাল (Sylhet, exact) |
 | Madhabpur Lake | Chattogram, Moulvibazar | মাধবপুর লেইক (Moulvibazar, exact) |
-| Mahasthangarh | Bogura, Naogaon, Rajshahi | মহাস্থানগড় (Bogura, exact) |
+| Mahasthangarh | Bogura, Naogaon, Rajshahi | মহাস্থানগড় (Bogura, strong) |
 | Mongla | Bagerhat, Khulna | no |
 | Muktagachha | Mymensingh | no |
 | Muradpur | Chattogram | no |
@@ -54,7 +54,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Sitakunda | Chattogram, Moulvibazar, Sylhet | no |
 | Sonargaon | Narayanganj | no |
 | Sreemangal | Moulvibazar, Patuakhali, Sunamganj | no |
-| Sundarbans | Bagerhat, Chattogram, Jhalokati, Khulna, Kushtia, Moulvibazar, Netrokona, Noakhali, Patuakhali, Rangpur, Sunamganj, Sylhet | সুন্দরবন (Khulna, strong) |
+| Sundarbans | Bagerhat, Chattogram, Jhalokati, Khulna, Kushtia, Moulvibazar, Netrokona, Noakhali, Patuakhali, Rangpur, Sunamganj, Sylhet | সুন্দরবন (Khulna, exact) |
 | T-badh | Rajshahi | no |
 
 ## Reviewed places their district does not list

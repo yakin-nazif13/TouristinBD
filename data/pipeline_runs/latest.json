@@ -1,0 +1,23 @@
+{
+  "finished_at_utc": "2026-11-20T02:04:22+00:00",
+  "requested_by": "Unaiza",
+  "before": {
+    "reviews": 14841,
+    "places_mentioned": 539,
+    "gem_candidates": 54,
+    "local_specialities": 15
+  },
+  "after": {
+    "reviews": 14841,
+    "places_mentioned": 539,
+    "gem_candidates": 54,
+    "local_specialities": 15
+  },
+  "settings": {
+    "online_lookups": true,
+    "refresh_topics": false,
+    "gemini_model": "gemini-3.5-flash",
+    "refresh_research": true,
+    "sensitivity_analysis": false
+  }
+}
