@@ -172,3 +172,31 @@ Engine boat (trawler),ACCESS,engine boat,accept,
 Engine boat (trawler),ACCESS,trawler,accept,
 Engine boat (trawler),ACCESS,ট্রলার,accept,
 Engine boat (trawler),ACCESS,ইঞ্জিন নৌকা,accept,
+Hog plum (amra),FOOD,আমড়া,accept,"8 reviews, 7 at Bhimruli floating market (Jhalokati); the fruit sold there"
+Hog plum (amra),FOOD,amra,reject,3 of 7 reviews are Banglish 'amra' = 'we'
+Balish mishti (Netrokona),FOOD,বালিশ মিষ্টি,accept,"2 reviews, both Netrokona: 'নেত্রকোণার বিখ্যাত বালিশ মিষ্টি'"
+Hill food (pahari khabar),FOOD,পাহাড়ি খাবার,accept,2 reviews (Bandarban): food served at hill cottages
+Squid,FOOD,squid,accept,"2 reviews, Cox's Bazar street food"
+"Malai (kulfi malai, malai cha)",FOOD,malai,accept,"3 reviews: Kushtia's kulfi malai, malai cha"
+"Malai (kulfi malai, malai cha)",FOOD,মালাই,accept,"2 reviews, Kushtia: kulfi malai outside Kuthibari"
+Beef,FOOD,beef,accept,"4 reviews, all about eating beef at local hotels"
+Dal,FOOD,dal,accept,"5 reviews; 4 are the lentil dish with rice (1 is Dal Lake, a known false hit)"
+Dal,FOOD,ডাল,reject,"mostly 'tree branch' (গাছের ডাল), not lentils"
+Chanachur,FOOD,chanachur,accept,2 reviews: snacks to carry on treks
+Peanuts (badam),FOOD,বাদাম,accept,"9 reviews; mostly peanuts sold by hawkers (2 are trees: বাদাম গাছ, কাজু বাদাম)"
+Peanuts (badam),FOOD,peanut,accept,3 reviews: snacks to carry
+Peanuts (badam),FOOD,badam,reject,"overlaps 'badam cha', already a concept; 1 of 2 hits is the tea"
+Ice cream,FOOD,ice cream,accept,16 reviews: sold or served at the place
+Ice cream,FOOD,আইসক্রিম,accept,5 reviews: sold or served at the place
+Milk tea,FOOD,milk tea,accept,2 reviews: tea stalls
+Fast food and pizza,FOOD,fast food,accept,5 reviews: food shops at the place
+Fast food and pizza,FOOD,pizza,accept,2 reviews: named pizza shops near the place
+Koral fish,FOOD,কোরাল,reject,"mostly coral reef (কোরাল রীফ) on Saint Martin, not the koral fish"
+Crab (kakra) curry,FOOD,kakra,reject,"'lal kakra dhora': catching the red crabs on the beach, not food"
+Grilled chicken,FOOD,grill,reject,"a shrine's iron grill, not food"
+Honey (modhu),FOOD,modhu,reject,"'Modhu Mela', the fair for poet Madhusudan, not honey"
+Mishti (sweets),FOOD,মিষ্টি,reject,"mostly the adjective 'pleasant' (মিষ্টি সকাল), not sweets"
+Oyster,FOOD,ঝিনুক,reject,"oyster-shell handicrafts (ঝিনুকের সামগ্রী), not food"
+Oyster,FOOD,oyster,reject,"'Oysters lake', a place name"
+Puri,FOOD,পুরি,reject,typo for পুরো ('whole')
+Puri,FOOD,puri,reject,1 of 2 is the place 'Swapna Puri'

@@ -5,10 +5,10 @@ spelling variants split one place's evidence, and section 5.5 needs 2-3
 independent mentions before anything becomes a candidate — so this step is
 what stops variants suppressing the gems the project is looking for.
 
-- Distinct surface forms in: **821**
-- Entities out: **527**
-- Entities with more than one variant: **117**
-  - of which substantive (not just letter case): **100**
+- Distinct surface forms in: **839**
+- Entities out: **539**
+- Entities with more than one variant: **121**
+  - of which substantive (not just letter case): **104**
   - case-only: 17
 
 Weights (fixed in advance): {'phonetic': 0.4, 'string': 0.25, 'containment': 0.2, 'geography': 0.15}, merge threshold 0.72.
@@ -71,6 +71,7 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Kantajew Temple | Kantajew Temple, Kantajew temple, Kantaji Temple | 24 |
 | Fried fish | Fish Fry, fish fry, fried fish, ভাজা মাছ, মাছ ভাজা | 23 |
 | Dried fish (shutki) | Shutki, dried fish, shutki, শুঁটকি, শুটকি | 23 |
+| Ice cream | Ice cream, ice cream, আইসক্রিম | 22 |
 | Jackfruit | jackfruit, কাঁঠাল | 20 |
 | Kaptai | Kaptai, Kaptai Lake, Kaptai lake, কাপ্তাই, কাপ্তাই লেক, কাপ্তায় | 20 |
 | Gangamati | Gangamati, গঙ্গামতি, গঙ্গামাটি | 20 |
@@ -80,6 +81,7 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Shashi Lodge | Shashi Lodge, Shoshi Lodge, শশী লজ | 16 |
 | Bamboo chicken | Bamboo Chicken, Bamboo chicken, bamboo chicken, বাঁশ মুরগি, ব্যাম্বু চিকেন | 14 |
 | Parasailing | Parasailing, parasailing, প্যারাসেইলিং | 14 |
+| Peanuts (badam) | peanut, বাদাম | 14 |
 | Shrimp | prawn, shrimp, চিংড়ি | 14 |
 | Biryani | Biriyani, biriyani, biryani, kacchi, বিরিয়ানি | 13 |
 | Kolatoli Beach | Kolatoli Beach, kolatoli beach, কলাতলি বিচ, কলাতলি বীচ, কলাতলী বিচ, কলাতলী বীচেও | 13 |
@@ -95,10 +97,12 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Guliakhali Sea Beach | Guliakhali Sea Beach, Guliyakhali, guliyakhali, গুলিয়াখালি সি বিচ | 9 |
 | Cable car | cable car, ক্যাবল কার | 9 |
 | Pineapple | pineapple, আনারস | 9 |
+| Fast food and pizza | PizZa, fast food, pizza | 9 |
 | China Matir Pahar | China Matir Pahar, China Matir pahar, চিনা মাটির পাহাড়, চীনা মাটির পাহাড় | 9 |
 | Jet ski | jet ski, জেট স্কি | 8 |
 | Chandranath | Chandranath, Chandranath Hill, চন্দ্রনাথ | 8 |
 | Roasted corn | corn, ভুট্টা | 7 |
+| Malai (kulfi malai, malai cha) | Malai, মালাই | 6 |
 | Papaya | Papaya, papaya, পেঁপে | 6 |
 | Kotka | Kotka, Kotka Sea Beach, কটকা, কোটকা | 6 |
 | Rupchanda (pomfret) | Rupchanda, রূপচাঁদা | 6 |

@@ -4,8 +4,8 @@ Foods, activities, transport and tips found in reviews, attached to the place
 each review is about. Places alone are ranked as gems; these describe them.
 Every row in `phase4_place_attributes.csv` carries a sentence from a real review.
 
-- Place / attribute pairs: **1064** across **104** places
-- With no review in the last 3 years (shown as old on a card): ACCESS 71, ACTIVITY 63, FOOD 93, TIP 99
+- Place / attribute pairs: **1110** across **104** places
+- With no review in the last 3 years (shown as old on a card): ACCESS 71, ACTIVITY 63, FOOD 110, TIP 99
 
 ## Food — most reviewed
 
@@ -21,11 +21,11 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 | Mango | 29 | 10 |
 | Chotpoti | 28 | 12 |
 | Fried fish | 22 | 9 |
+| Ice cream | 21 | 11 |
 | Dried fish (shutki) | 17 | 8 |
 | Jackfruit | 16 | 8 |
 | Banana | 14 | 11 |
 | Shrimp | 14 | 10 |
-| Bamboo chicken | 13 | 2 |
 
 ## Activity — most reviewed
 
@@ -83,8 +83,10 @@ which foods pass. A food reviewed everywhere is not anywhere's speciality.
 | Lobster | Cox's Bazar | 8 / 11 | Saint Martins Island, Kolatoli Beach, Saint Martin's Island West Beach, Sugondha Sea Beach | Food & Hospitality The island is famous for its fresh seafood, particularly locally caught lobsters, crabs, and fish. |
 | Crab fry | Chattogram | 6 / 9 | Patenga Sea Beach, Naval Sea Beach | The well-paved walkways are accessible for children and the elderly, and there are plenty of food options (like the famous spicy crab fry... |
 | Pineapple | Moulvibazar | 6 / 9 | Lawachara National Park, Noor Jahan Tea Garden, Srimangal Tea Garden | অনিচ্ছা স্বত্তেও আমরা আনারস ও পাহাড়ী কলা খেয়েছিলাম তবে স্বাদের তুলনায় না খাওয়ার পরামর্শ থাকবে। |
+| Hog plum (amra) | Jhalokati | 5 / 6 | Bhimruli Floating Guava Market | কারো নৌকায় পেয়ারা, কারো নৌকায় আমড়া, কারো নৌকায় সুপারি। |
 | Date palm juice | Noakhali | 4 / 4 | Nijhum Dwip | And at the end every one should try date palm juice (Khejurer Rosh) at least once there, it is so delicious. |
 | Kotkoti (Mahasthan sweet) | Bogura | 4 / 4 | Mahasthan Archaeological Museum, Mahasthangarh Tourism Park | One of them named 'kotkoti', seems & tastes like Baklava. |
+| Malai (kulfi malai, malai cha) | Kushtia | 4 / 5 | Shilaidaha Rabindra Kuthibari | Ate Kushtia's famous Kulfi Malai here, which in one word is amazing to eat, incomparable taste. |
 | Rupchanda (pomfret) | Cox's Bazar | 4 / 4 | Kolatoli Beach, Saint Martin's Island West Beach, Saint Martins Island, Sugondha Sea Beach | ​বিচিত্র খাবার: স্থানীয় সুস্বাদু শুঁটকি ভরতা, রকমারি সি-ফুড (রূপচাঁদা, লবস্টার, কাঁকড়া ফ্রাই) এবং বাজেটবান্ধব ভাত-মাছের হোটেলের সবচেয়ে ব... |
 | Seven-layer tea | Moulvibazar | 3 / 3 | Srimangal Tea Garden, Finlay Tea Estate | You’ll also find small local tea stalls nearby where you can taste fresh tea or the famous Seven Layer Tea of Sreemangal — it adds a fun,... |
 

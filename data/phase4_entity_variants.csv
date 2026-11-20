@@ -67,6 +67,7 @@ E0208,Carry insect repellent and be,1,cr insct rplnt and b,True
 E0209,Carry some water and light snacks,1,cr sm btr and lgt sncks,True
 E0008,Carry water but don't litter,1,cr btr bt dnt ltr,True
 E0210,Carry your umbrella and water and a,1,cr yr umbrl and btr and a,True
+E0543,Chanachur,2,cncr,True
 E0010,Chor Bijoy,1,cr bj,True
 E0092,Choto Sona Masjid,0,ct sn msjd,True
 E0011,Civic Inn,0,cbc in,True
@@ -135,6 +136,8 @@ E0029,Lawachara,1,lbcr,False
 E0029,Lawachara National Park,1,lbcr ntnl prk,True
 E0120,Mahasthan Archaeological Museum,0,mhstn arclgcl msm,True
 E0121,Mahasthangarh Tourism Park,0,mhstngrh trsm prk,True
+E0544,Malai,3,ml,True
+E0544,মালাই,3,ml,False
 E0122,Mangrove Forest Kuakata,0,mngrb frst kt,True
 E0123,Mayung Kopal (Stairs to Heaven),0,mng kpl strs t hbn,True
 E0124,Michael Madhusudan Datta Memorial (Sagardari),0,mcl mdsdn dt mrl sgrdr,True
@@ -280,6 +283,7 @@ E0277,bargaining before buying,1,brgng bfr bng,True
 E0278,bargaining is essential to get,1,brgng is esntl t gt,True
 E0057,bargaining skills mostly,1,brgng skls mstl,True
 E0279,bargaining with guide and,1,brgng bt gd and,True
+E0545,beef,4,bf,True
 E0280,best time is December to mid January for,1,bst tm is dcmbr t md jnr fr,True
 E0281,best time to visit Bichanakandi is from June to,1,bst tm t bst bcnknd is frm jn t,True
 E0282,best time to visit Guliakhali Sea Beach is from,1,bst tm t bst glkl s bc is frm,True
@@ -454,6 +458,7 @@ E0496,corn,5,crn,True
 E0496,ভুট্টা,2,bt,False
 E0403,cox's bazar Beach,1,cks bjr bc,True
 E0497,cruise,11,crs,True
+E0546,dal,5,dl,True
 E0498,date palm juice,2,dt plm jc,True
 E0498,Khejurer Rosh,1,kjr rs,False
 E0498,খেজুরের রস,2,kjr rs,False
@@ -511,6 +516,9 @@ E0505,horse ride,15,hrs rd,False
 E0505,horse riding,19,hrs rdng,True
 E0505,Horse ride,3,hrs rd,False
 E0505,Horse riding,2,hrs rdng,False
+E0547,ice cream,14,ic crm,True
+E0547,Ice cream,3,ic crm,False
+E0547,আইসক্রিম,5,askrm,False
 E0506,jackfruit,6,jckfrt,False
 E0506,কাঁঠাল,14,ktl,True
 E0507,jet ski,5,jt sk,True
@@ -537,6 +545,7 @@ E0512,লবস্টার,6,lbstr,True
 E0513,mango,27,mng,True
 E0513,Mango,4,mng,False
 E0513,আমের,1,amr,False
+E0548,milk tea,2,mlk t,True
 E0514,paan,1,pn,False
 E0514,Rongila Pan,1,rngl pn,True
 E0515,parasailing,8,prslng,True
@@ -544,6 +553,8 @@ E0515,Parasailing,2,prslng,False
 E0515,প্যারাসেইলিং,4,pjrsln,False
 E0138,patenga sea beach,1,ptng s bc,True
 E0138,Patenga Sea Beach,0,ptng s bc,False
+E0549,peanut,3,pnt,False
+E0549,বাদাম,11,bdm,True
 E0516,pickle,11,pckl,True
 E0517,picnic,348,pcnc,True
 E0517,Picnic,20,pcnc,False
@@ -551,6 +562,9 @@ E0517,পিকনিক,145,pknk,False
 E0517,PICNIC,1,pcnc,False
 E0518,pineapple,5,pnpl,True
 E0518,আনারস,4,anrs,False
+E0550,pizza,2,pj,False
+E0550,fast food,5,fst fd,True
+E0550,PizZa,2,pj,False
 E0519,prawn,2,prbn,False
 E0519,shrimp,5,srmp,False
 E0519,চিংড়ি,7,cnr,True
@@ -577,6 +591,7 @@ E0524,Speedboat,1,spdbt,False
 E0524,স্পিডবোট,24,spdbt,True
 E0524,Speed Boat,2,spd bt,False
 E0524,স্পিড বোট,7,spd bt,False
+E0551,squid,2,skd,True
 E0525,sugarcane juice,3,sgrcn jc,True
 E0525,আখের রস,1,akr rs,False
 E0526,swimming,117,sbmng,True
@@ -651,6 +666,7 @@ E0529,watching the sunset,14,btcng t snst,False
 E0529,সূর্যাস্ত দেখা,24,srjst dk,True
 E0529,watch the sunset,10,btc t snst,False
 E0529,Watching the sunset,2,btcng t snst,False
+E0552,আমড়া,8,amr,True
 E0001,Ahsan Manzil,5,ahsn mnjl,False
 E0001,আহসান মঞ্জিল,7,ahsn mnjl,True
 E0001,Ahsan Manzil Museum,0,ahsn mnjl msm,False
@@ -725,6 +741,7 @@ E0137,padma,11,pdm,False
 E0137,Padma Garden Footbridge,0,pdm grdn ftbrdg,False
 E0221,Paharpur,19,phrpr,True
 E0221,পাহাড়পুর,6,phrpr,False
+E0553,পাহাড়ি খাবার,2,phr kbr,True
 E0532,পিঠা,2,pt,True
 E0013,ফাতরার চর,2,ftr cr,True
 E0013,Fatrar Chor,1,ftr cr,False
@@ -737,6 +754,7 @@ E0003,bandarban,28,bndrbn,False
 E0003,বান্দরবান,217,bndrbn,False
 E0003,বান্দরবন,33,bndrbn,False
 E0003,বান্দারবান,3,bndrbn,False
+E0554,বালিশ মিষ্টি,2,bls mst,True
 E0088,বিজয়পুর লেক,2,bjpr lk,True
 E0088,Bijoypur Lake,0,bjpr lk,False
 E0197,বিরিশিরি,39,brsr,True

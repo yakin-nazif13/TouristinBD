@@ -73,6 +73,8 @@ OPTIONAL = [
     # Multilingual provenance (see resolve_text_columns).
     "review_text_original",
     "original_language",
+    # Visitor submissions: review | hidden_spot | local_food | getting_there.
+    "submission_kind",
     # Collection provenance (BUILD_PLAN 3.5), stamped below when the export
     # does not carry them.
     *PROVENANCE_COLUMNS,

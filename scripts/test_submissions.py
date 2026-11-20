@@ -141,7 +141,8 @@ def test_storage(subs, uploads: Path) -> None:
     on_disk = json.loads(saved.read_text(encoding="utf-8"))
     check("the Bangla is saved exactly as typed", on_disk["review_text"] == BANGLA, "")
     allowed = {"id", "submitted_at_utc", "status", "place_name", "is_new_place", "district", "rating",
-               "review_text", "geography", "text_hash", "decisions"}
+               "review_text", "geography", "text_hash", "decisions",
+               "kind"}  # review | hidden_spot | local_food | getting_there: what it is, not who sent it
     check("only the expected fields are stored — no name, email or IP", set(on_disk) == allowed,
           str(set(on_disk) ^ allowed))
     try:

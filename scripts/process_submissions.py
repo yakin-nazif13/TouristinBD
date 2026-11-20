@@ -278,6 +278,8 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
             "text": r["review_text"],
             "textTranslated": "",
             "publishedAtDate": r["submitted_at_utc"],
+            # review | hidden_spot | local_food | getting_there (backend/submissions.py)
+            "submission_kind": r.get("kind") or "review",
         })
     work = submissions.upload_dir() / ".work"
     work.mkdir(parents=True, exist_ok=True)

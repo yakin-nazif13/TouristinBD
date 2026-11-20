@@ -117,6 +117,8 @@ OPTIONAL_OUTPUT_COLUMNS = [
     # Written by scripts/batch_checks.py at import (batches from 2026-11-20 on).
     "integrity_flags",
     "text_sha256",
+    # Visitor submissions only: review | hidden_spot | local_food | getting_there.
+    "submission_kind",
 ]
 
 # Raw column -> output column, for the two that get renamed.

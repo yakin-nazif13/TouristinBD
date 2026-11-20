@@ -39,6 +39,15 @@ MIN_PLACE, MAX_PLACE = 3, 120
 MIN_DISTRICT, MAX_DISTRICT = 2, 60
 MAX_LINKS = 1
 DEFAULT_MAX_PENDING = 500
+# What a visitor is telling us. A review rates a place; the other kinds are the
+# local knowledge that is often not online anywhere ("what would a local tell
+# me?"). Every kind waits for a person's approval in the admin panel.
+KINDS = {
+    "review": "A review of a place",
+    "hidden_spot": "A hidden spot only locals know",
+    "local_food": "A local food or dish worth trying here",
+    "getting_there": "How to get there, or a tip",
+}
 
 
 class SubmissionError(ValueError):
@@ -107,6 +116,7 @@ def validate(
     rating: object,
     review_text: object,
     known_places: dict[str, str],
+    kind: object = "review",
 ) -> dict:
     """Return a cleaned submission, or raise SubmissionError with a plain message.
 
@@ -114,12 +124,18 @@ def validate(
     database, so a visitor can only attach a review to a place that exists unless
     they say it is a new one.
     """
-    try:
-        stars = int(rating)
-    except (TypeError, ValueError):
-        raise SubmissionError("Please choose a rating from 1 to 5 stars.") from None
-    if not 1 <= stars <= 5:
-        raise SubmissionError("Please choose a rating from 1 to 5 stars.")
+    kind = str(kind or "review")
+    if kind not in KINDS:
+        raise SubmissionError("Please choose what you are telling us about.")
+    if kind != "review" and rating in (None, ""):
+        stars = None  # a tip about a dish or a route does not rate the place
+    else:
+        try:
+            stars = int(rating)
+        except (TypeError, ValueError):
+            raise SubmissionError("Please choose a rating from 1 to 5 stars.") from None
+        if not 1 <= stars <= 5:
+            raise SubmissionError("Please choose a rating from 1 to 5 stars.")
 
     text = clean_text(review_text)
     if len(text) < MIN_TEXT:
@@ -135,7 +151,7 @@ def validate(
     proper = known_places.get(name.lower())
     if proper:
         return {"place_name": proper, "is_new_place": False, "district": None,
-                "rating": stars, "review_text": text}
+                "rating": stars, "review_text": text, "kind": kind}
 
     if not is_new_place:
         raise SubmissionError(
@@ -147,7 +163,7 @@ def validate(
     if not MIN_DISTRICT <= len(area) <= MAX_DISTRICT:
         raise SubmissionError("Please tell us which district the place is in.")
     return {"place_name": name, "is_new_place": True, "district": area,
-            "rating": stars, "review_text": text}
+            "rating": stars, "review_text": text, "kind": kind}
 
 
 # --- saving and loading ---------------------------------------------------

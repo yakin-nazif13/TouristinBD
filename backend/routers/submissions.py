@@ -27,7 +27,8 @@ class SubmissionIn(BaseModel):
     place_name: str = Field(..., min_length=1, max_length=300)
     is_new_place: bool = False
     district: str | None = Field(None, max_length=200)
-    rating: int = Field(..., ge=1, le=5)
+    rating: int | None = Field(None, ge=1, le=5)
+    kind: str = Field("review", max_length=40)
     review_text: str = Field(..., min_length=1, max_length=8000)
     # A field real visitors never see. Bots that fill in every input fill this one.
     website: str | None = Field(None, max_length=500)
@@ -57,6 +58,7 @@ def submission_options(conn: sqlite3.Connection = Depends(db.get_conn)) -> dict:
     return {
         "places": places,
         "districts": districts,
+        "kinds": [{"value": k, "label": v} for k, v in submissions.KINDS.items()],
         "limits": {
             "min_text": submissions.MIN_TEXT,
             "max_text": submissions.MAX_TEXT,
@@ -84,7 +86,7 @@ def submit_review(
     try:
         clean = submissions.validate(
             payload.place_name, payload.is_new_place, payload.district,
-            payload.rating, payload.review_text, _known_places(conn),
+            payload.rating, payload.review_text, _known_places(conn), payload.kind,
         )
         record = submissions.save_pending(clean)
     except submissions.DuplicateSubmission as exc:

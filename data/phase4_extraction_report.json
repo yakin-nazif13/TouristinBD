@@ -1,33 +1,34 @@
 {
   "extractor": "gazetteer",
   "n_reviews": 14841,
-  "n_mentions": 7509,
-  "reviews_with_a_mention": 3597,
+  "n_mentions": 7587,
+  "reviews_with_a_mention": 3620,
   "by_entity_type": {
     "ACCESS": 562,
     "ACTIVITY": 2040,
-    "FOOD": 919,
+    "FOOD": 997,
     "PLACE": 3698,
     "TIP": 290
   },
-  "distinct_surfaces": 725,
+  "distinct_surfaces": 743,
   "grounding": {
-    "candidates": 7509,
-    "kept": 7509,
+    "candidates": 7587,
+    "kept": 7587,
     "dropped": 0,
     "drop_rate": 0.0,
     "by_match_kind": {
-      "exact": 7509
+      "exact": 7587
     },
     "dropped_reasons": {},
     "dropped_examples": []
   },
   "notes": [
+    "0 accepted open-set place spelling(s) (unlisted_place_candidates.csv)",
     "gazetteer of 178 known names (corpus + geography + 3.1 anchors)",
     "153 reviewed Bangla spelling(s) of those names (place_names_bn.csv)",
-    "157 reviewed food / activity / transport spelling(s) (food_activity_lexicon.csv)"
+    "173 reviewed food / activity / transport spelling(s) (food_activity_lexicon.csv)"
   ],
-  "bangla_script_mentions": 2749,
+  "bangla_script_mentions": 2780,
   "concepts": [
     {
       "entity_type": "FOOD",
@@ -101,6 +102,13 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Ice cream",
+      "reviews": 21,
+      "mentions": 22,
+      "spellings": "ice cream, আইসক্রিম"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Dried fish (shutki)",
       "reviews": 17,
       "mentions": 23,
@@ -140,6 +148,13 @@
       "reviews": 12,
       "mentions": 14,
       "spellings": "কফি"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Peanuts (badam)",
+      "reviews": 12,
+      "mentions": 14,
+      "spellings": "peanut, বাদাম"
     },
     {
       "entity_type": "FOOD",
@@ -192,10 +207,24 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Fast food and pizza",
+      "reviews": 7,
+      "mentions": 9,
+      "spellings": "fast food, pizza"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Hilsa (ilish)",
       "reviews": 6,
       "mentions": 10,
       "spellings": "hilsa, ইলিশ"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Hog plum (amra)",
+      "reviews": 6,
+      "mentions": 8,
+      "spellings": "আমড়া"
     },
     {
       "entity_type": "FOOD",
@@ -206,10 +235,31 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Dal",
+      "reviews": 5,
+      "mentions": 5,
+      "spellings": "dal"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Malai (kulfi malai, malai cha)",
+      "reviews": 5,
+      "mentions": 6,
+      "spellings": "malai, মালাই"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Roasted corn",
       "reviews": 5,
       "mentions": 7,
       "spellings": "corn, ভুট্টা"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Beef",
+      "reviews": 4,
+      "mentions": 4,
+      "spellings": "beef"
     },
     {
       "entity_type": "FOOD",
@@ -276,6 +326,20 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Balish mishti (Netrokona)",
+      "reviews": 2,
+      "mentions": 2,
+      "spellings": "বালিশ মিষ্টি"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Chanachur",
+      "reviews": 2,
+      "mentions": 2,
+      "spellings": "chanachur"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Duck curry",
       "reviews": 2,
       "mentions": 2,
@@ -287,6 +351,13 @@
       "reviews": 2,
       "mentions": 3,
       "spellings": "ঘোল"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Hill food (pahari khabar)",
+      "reviews": 2,
+      "mentions": 2,
+      "spellings": "পাহাড়ি খাবার"
     },
     {
       "entity_type": "FOOD",
@@ -304,6 +375,13 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Milk tea",
+      "reviews": 2,
+      "mentions": 2,
+      "spellings": "milk tea"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Paan",
       "reviews": 2,
       "mentions": 2,
@@ -315,6 +393,13 @@
       "reviews": 2,
       "mentions": 2,
       "spellings": "পিঠা"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Squid",
+      "reviews": 2,
+      "mentions": 2,
+      "spellings": "squid"
     },
     {
       "entity_type": "FOOD",

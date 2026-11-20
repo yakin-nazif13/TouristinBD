@@ -374,6 +374,12 @@ def resolve(groups: dict[str, dict], embeddings=None, threshold: float = MERGE_T
             # things (the kotkoti shop and the kotkoti sweet).
             if a["entity_type"] != b["entity_type"]:
                 continue
+            # A person already tied each of these to a different name (the
+            # reviewed lists): similarity must not overrule that. Without this,
+            # "Badam Cha" (the tea) sounds like "বাদাম" (peanuts) and merges.
+            ta, tb = a.get("target"), b.get("target")
+            if ta and tb and ta.lower() != tb.lower():
+                continue
             score, signals = pair_score(a, b, embeddings)
             if score >= threshold:
                 union.union(left, right)

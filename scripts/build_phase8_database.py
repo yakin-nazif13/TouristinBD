@@ -84,6 +84,7 @@ INPUTS = {
     "official_links": DATA_DIR / "official_links.csv",
     "fragility_flags": DATA_DIR / "fragility_flags.csv",
     "place_status": DATA_DIR / "place_status.csv",
+    "eat_listings": DATA_DIR / "eat_listings.csv",
     "place_names": DATA_DIR / "place_names.csv",
     "unlisted_candidates": DATA_DIR / "unlisted_place_candidates.csv",
     "phase6_metrics": DATA_DIR / "phase6_sensitivity_metrics.csv",
@@ -543,6 +544,27 @@ CREATE TABLE place_status (
     note               TEXT,
     as_of              TEXT,
     source             TEXT
+);
+
+-- Places to eat and drink with coordinates (scripts/import_eat_listings.py),
+-- each with its source and licence: Wikivoyage (CC BY-SA 4.0), later OpenStreetMap.
+CREATE TABLE eat_listings (
+    listing_id         TEXT PRIMARY KEY,
+    name               TEXT,
+    kind               TEXT,           -- eat | drink
+    description        TEXT,
+    address            TEXT,
+    directions         TEXT,
+    hours              TEXT,
+    price              TEXT,
+    lat                REAL,
+    lng                REAL,
+    district           TEXT,
+    division           TEXT,
+    source             TEXT,
+    source_url         TEXT,
+    licence            TEXT,
+    last_edit          TEXT
 );
 
 -- Place names on no list, found by their shape (discover_unlisted_places.py);
@@ -1617,6 +1639,12 @@ def main() -> None:
         ["place", "status", "months_open", "months_overnight", "daily_cap", "permit", "note", "as_of", "source"],
         "place_status.csv", notes,
     )
+    eat_listings = build_simple(
+        load_csv("eat_listings", notes),
+        ["listing_id", "name", "kind", "description", "address", "directions", "hours", "price", "lat", "lng",
+         "district", "division", "source", "source_url", "licence", "last_edit"],
+        "eat_listings.csv", notes,
+    )
     place_popularity = build_simple(
         load_csv("place_names", notes), ["canonical_name", "google_review_count"], "place_names.csv", notes,
     ).rename(columns={"canonical_name": "place_name"}).dropna(subset=["place_name"]).drop_duplicates("place_name")
@@ -1670,6 +1698,7 @@ def main() -> None:
             "official_links": write_table(conn, "official_links", official_links),
             "fragility_flags": write_table(conn, "fragility_flags", fragility_flags),
             "place_status": write_table(conn, "place_status", place_status),
+            "eat_listings": write_table(conn, "eat_listings", eat_listings),
             "place_popularity": write_table(conn, "place_popularity", place_popularity),
             "unlisted_candidates": write_table(conn, "unlisted_candidates", unlisted_candidates),
         }

@@ -127,6 +127,7 @@ const TOKEN_KEY = 'touristinbd_admin_token';
 let TOKEN = null, ME = null, DIVISIONS = [], FILTER = 'pending', COUNTS = {}, POLL = null;
 try{ TOKEN = sessionStorage.getItem(TOKEN_KEY); }catch(e){}
 
+const KIND_LABEL = {hidden_spot: 'HIDDEN SPOT TIP', local_food: 'LOCAL FOOD TIP', getting_there: 'GETTING THERE TIP'};
 const STATUSES = [['pending','Pending'],['approved','Approved'],['rejected','Rejected'],['ingested','Added to dataset']];
 
 /* Everything below builds elements with textContent. Visitor text is never put
@@ -319,7 +320,8 @@ function card(r){
   const place = el('div', {class: 'row'},
     el('span', {class: 'place'}, r.place_name),
     r.is_new_place ? el('span', {class: 'badge'}, 'NEW PLACE · ' + (r.district || '?')) : null,
-    el('span', {class: 'stars', title: r.rating + ' of 5'}, stars(r.rating)),
+    r.kind && r.kind !== 'review' ? el('span', {class: 'badge'}, KIND_LABEL[r.kind] || r.kind) : null,
+    r.rating ? el('span', {class: 'stars', title: r.rating + ' of 5'}, stars(r.rating)) : null,
     el('span', {class: 'badge status'}, r.status));
   const history = (r.decisions || []).map(d =>
     el('div', {}, el('strong', {}, (d.state === 'approved' ? 'Approved' : 'Rejected') + ' by ' + d.by),

@@ -38,6 +38,7 @@ from backend.routers import (
     submissions,
     taxonomy,
     valve,
+    nearby,
 )
 
 DESCRIPTION = """
@@ -132,6 +133,7 @@ app.include_router(entities.router)
 app.include_router(gems.router)
 app.include_router(browse.router)
 app.include_router(valve.router)
+app.include_router(nearby.router)
 app.include_router(itinerary.router)
 app.include_router(chat.router)
 app.include_router(submissions.router)

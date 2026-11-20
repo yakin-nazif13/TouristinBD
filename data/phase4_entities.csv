@@ -48,6 +48,7 @@ E0221,Paharpur,PLACE,2,25,20,Bogura|Chattogram|Cumilla|Rajshahi,Chattogram|Rajsh
 E0110,Kantajew Temple,PLACE,3,24,19,Chattogram|Dinajpur|Rajshahi,Chattogram|Rajshahi|Rangpur,bn|en|mixed
 E0500,Fried fish,FOOD,5,23,22,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en|mixed
 E0523,Dried fish (shutki),FOOD,5,23,17,Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
+E0547,Ice cream,FOOD,3,22,21,Chattogram|Dhaka|Khagrachari|Kushtia|Mymensingh|Narayanganj|Rajshahi,Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi,bn|en
 E0016,Gangamati,PLACE,3,20,12,Bagerhat|Patuakhali,Barishal|Khulna,bn|en
 E0025,Kaptai,PLACE,6,20,19,Bandarban|Chattogram|Rangamati|Sunamganj,Chattogram|Sylhet,bn|en|other
 E0506,Jackfruit,FOOD,2,20,16,Barishal|Chattogram|Gazipur|Khagrachari|Kushtia|Moulvibazar|Rangpur|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Rangpur|Sylhet,bn|en|mixed
@@ -60,6 +61,7 @@ E0484,Bamboo chicken,FOOD,5,14,13,Bandarban|Rangamati,Chattogram,bn|en
 E0515,Parasailing,ACTIVITY,3,14,14,Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
 E0519,Shrimp,FOOD,3,14,14,Chattogram|Cox's Bazar|Jhalokati|Noakhali|Patuakhali|Sylhet,Barishal|Chattogram|Sylhet,bn|en
 E0530,Coffee,FOOD,1,14,12,Bandarban|Chattogram|Cox's Bazar|Dhaka|Natore|Rangpur,Chattogram|Dhaka|Rajshahi|Rangpur,bn
+E0549,Peanuts (badam),FOOD,2,14,12,Bagerhat|Cox's Bazar|Dinajpur|Jashore|Moulvibazar|Mymensingh|Rajshahi|Sylhet,Chattogram|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en
 E0033,Nilgiri,PLACE,3,13,10,Bandarban|Chattogram|Khagrachari,Chattogram,bn|en|mixed
 E0113,Kolatoli Beach,PLACE,6,13,11,Cox's Bazar,Chattogram,bn|en
 E0475,Biryani,FOOD,5,13,11,Bandarban|Cumilla|Dhaka|Jhalokati|Mymensingh|Narayanganj|Natore|Rangamati|Sylhet,Barishal|Chattogram|Dhaka|Mymensingh|Rajshahi|Sylhet,bn|en
@@ -78,21 +80,25 @@ E0091,China Matir Pahar,PLACE,4,9,8,Netrokona,Mymensingh,bn|en
 E0476,Crab fry,FOOD,5,9,9,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en
 E0491,Cable car,ACTIVITY,2,9,9,Dinajpur|Rangpur,Rangpur,bn|en|mixed
 E0518,Pineapple,FOOD,2,9,9,Bandarban|Moulvibazar|Rangamati,Chattogram|Sylhet,bn|en
+E0550,Fast food and pizza,FOOD,3,9,7,Dhaka|Kushtia|Mymensingh|Rajshahi,Dhaka|Khulna|Mymensingh|Rajshahi,en
 E0009,Chandranath,PLACE,3,8,8,Chattogram,Chattogram,bn|en
 E0035,Panam City,PLACE,3,8,8,Narayanganj,Dhaka,bn|en
 E0507,Jet ski,ACTIVITY,2,8,8,Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
+E0552,Hog plum (amra),FOOD,1,8,6,Cox's Bazar|Jhalokati,Barishal|Chattogram,bn|en
 E0496,Roasted corn,FOOD,2,7,5,Bandarban|Cox's Bazar|Khagrachari|Rajshahi,Chattogram|Rajshahi,bn|en
 E0062,best time to visit this place,TIP,1,6,6,Cumilla|Khagrachari|Naogaon|Netrokona|Noakhali|Sylhet,Chattogram|Mymensingh|Rajshahi|Sylhet,en
 E0114,Kotka,PLACE,4,6,5,Bagerhat|Khulna,Khulna,bn|en
 E0239,bargain,TIP,1,6,5,Cox's Bazar|Narayanganj|Patuakhali|Sylhet,Barishal|Chattogram|Dhaka|Sylhet,en
 E0482,Papaya,FOOD,3,6,6,Bandarban|Chattogram|Rangamati,Chattogram,bn|en
 E0539,Rupchanda (pomfret),FOOD,2,6,4,Cox's Bazar,Chattogram,bn|en
+E0544,"Malai (kulfi malai, malai cha)",FOOD,2,6,5,Chattogram|Kushtia,Chattogram|Khulna,bn|en
 E0028,Lalbagh Fort,PLACE,1,5,5,Chattogram|Dhaka,Chattogram|Dhaka,en
 E0030,Madhabpur Lake,PLACE,3,5,4,Chattogram|Moulvibazar,Chattogram|Sylhet,bn|en|mixed
 E0157,T-badh,PLACE,3,5,4,Rajshahi,Rajshahi,en
 E0236,visit early in the morning or,TIP,2,5,5,Chattogram|Cox's Bazar|Dhaka|Narayanganj|Sylhet,Chattogram|Dhaka|Sylhet,en
 E0498,Date palm juice,FOOD,3,5,4,Noakhali,Chattogram,bn|en
 E0511,Kotkoti (Mahasthan sweet),FOOD,2,5,4,Bogura,Rajshahi,bn|en|mixed
+E0546,Dal,FOOD,1,5,5,Bandarban|Chattogram|Sunamganj|Sylhet,Chattogram|Sylhet,bn|bn-latn|en
 E0006,Boga Lake,PLACE,2,4,4,Bandarban,Chattogram,bn|en
 E0126,Mohamaya Lake,PLACE,3,4,4,Chattogram,Chattogram,bn|en
 E0144,Sada Matir Pahar,PLACE,3,4,4,Netrokona,Mymensingh,bn|en
@@ -101,6 +107,7 @@ E0479,Kachagolla,FOOD,2,4,2,Natore,Rajshahi,en
 E0510,Kabab,FOOD,4,4,4,Chattogram|Cox's Bazar|Mymensingh|Narayanganj,Chattogram|Dhaka|Mymensingh,bn|en
 E0525,Sugarcane juice,FOOD,2,4,4,Bandarban|Khagrachari|Rajshahi,Chattogram|Rajshahi,bn|en
 E0533,Bhorta,FOOD,1,4,4,Bandarban|Chattogram|Rangamati|Sylhet,Chattogram|Sylhet,bn
+E0545,Beef,FOOD,1,4,4,Netrokona|Sunamganj|Sylhet,Mymensingh|Sylhet,bn|en
 E0007,carry water,TIP,2,3,3,Chattogram|Narayanganj,Chattogram|Dhaka,en
 E0013,Fatrar Chor,PLACE,2,3,3,Patuakhali,Barishal,bn|en
 E0017,go early,TIP,2,3,3,Chattogram|Cox's Bazar|Moulvibazar,Chattogram|Sylhet,en
@@ -147,6 +154,11 @@ E0514,Paan,FOOD,2,2,2,Cox's Bazar|Natore,Chattogram|Rajshahi,en
 E0532,Pitha,FOOD,1,2,2,Khagrachari|Mymensingh,Chattogram|Mymensingh,bn
 E0537,Rasmalai,FOOD,1,2,1,Jhalokati,Barishal,bn
 E0542,Lemon sherbet,FOOD,1,2,1,Khagrachari,Chattogram,bn
+E0543,Chanachur,FOOD,1,2,2,Chattogram|Moulvibazar,Chattogram|Sylhet,en
+E0548,Milk tea,FOOD,1,2,2,Mymensingh|Narayanganj,Dhaka|Mymensingh,en
+E0551,Squid,FOOD,1,2,2,Cox's Bazar|Patuakhali,Barishal|Chattogram,en
+E0553,Hill food (pahari khabar),FOOD,1,2,2,Bandarban|Rangamati,Chattogram,bn
+E0554,Balish mishti (Netrokona),FOOD,1,2,2,Netrokona,Mymensingh,bn
 E0008,Carry water but don't litter,TIP,1,1,1,Bagerhat,Khulna,en
 E0010,Chor Bijoy,PLACE,1,1,1,Patuakhali,Barishal,en
 E0014,Fokirhat,PLACE,1,1,1,Chattogram,Chattogram,en

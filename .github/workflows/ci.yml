@@ -157,6 +157,11 @@ jobs:
       - name: Pressure valve, fragility, receipts, officer toolkit
         run: python scripts/test_valve_officer.py
 
+      # "I'm here, what would a local tell me?": never a famous, fragile or
+      # closed place as hidden; directions quotes must carry something useful.
+      - name: Near me — hidden spots, local food, places to eat, getting there
+        run: python scripts/test_nearby.py
+
       - name: Phase 12 — deployment configuration tests
         run: python scripts/test_phase12_deployment.py
 
