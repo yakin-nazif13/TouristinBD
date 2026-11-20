@@ -54,7 +54,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Sitakunda | Chattogram, Moulvibazar, Sylhet | no |
 | Sonargaon | Narayanganj | no |
 | Sreemangal | Moulvibazar, Patuakhali, Sunamganj | no |
-| Sundarbans | Bagerhat, Chattogram, Jhalokati, Khulna, Kushtia, Moulvibazar, Netrokona, Noakhali, Patuakhali, Rangpur, Sunamganj, Sylhet | সুন্দরবন (Khulna, exact) |
+| Sundarbans | Bagerhat, Chattogram, Jhalokati, Khulna, Kushtia, Moulvibazar, Netrokona, Noakhali, Patuakhali, Rangpur, Sunamganj, Sylhet | সুন্দরবন (Khulna, strong) |
 | T-badh | Rajshahi | no |
 
 ## Reviewed places their district does not list

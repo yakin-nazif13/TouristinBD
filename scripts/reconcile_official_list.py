@@ -230,6 +230,10 @@ def reconcile(official: pd.DataFrame, names: pd.DataFrame,
     for row in names.itertuples():
         for d in row.districts:
             by_district.setdefault(d, []).append(row)
+    # A fixed order, so that equally good matches are always resolved the same
+    # way on every machine (set order changes from run to run in Python).
+    for candidates in by_district.values():
+        candidates.sort(key=lambda c: (str(c.kind), str(c.id), str(c.form)))
 
     matches, proposals, links = [], [], []
     for spot in official.itertuples():
@@ -276,9 +280,10 @@ def reconcile(official: pd.DataFrame, names: pd.DataFrame,
     register = pd.DataFrame(matches)
     review = pd.DataFrame(proposals, columns=["district", "official_title", "traveller_id", "traveller_name",
                                               "traveller_kind", "matched_form", "score", "decision", "reason"])
-    review = (review.sort_values("score", ascending=False)
+    review = (review.sort_values(["score", "traveller_id", "matched_form"], ascending=[False, True, True], kind="stable")
               .drop_duplicates(["district", "official_title", "traveller_id"])
-              .sort_values(["district", "official_title", "score"], ascending=[True, True, False]))
+              .sort_values(["district", "official_title", "score", "traveller_id"],
+                           ascending=[True, True, False, True], kind="stable"))
     links = pd.DataFrame(links, columns=["district", "official_title", "traveller_id", "traveller_name",
                                          "traveller_kind", "match"]).drop_duplicates(
         ["district", "official_title", "traveller_id"])

@@ -160,7 +160,8 @@ def compare(mentions: pd.DataFrame, audience: pd.DataFrame, group_column: str) -
         rows.append(row)
     frame = pd.DataFrame(rows)
     if not frame.empty:
-        frame = frame.sort_values("domestic_mentions", ascending=False)
+        # Name breaks ties, so equal counts come out in the same order on every machine.
+        frame = frame.sort_values(["domestic_mentions", "group"], ascending=[False, True], kind="stable")
     return frame
 
 
