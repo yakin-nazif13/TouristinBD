@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-23T15:31:02Z",
+  "generated_at_utc": "2026-11-20T00:49:25Z",
   "inputs": [
     "real_reviews_all_trimmed.csv",
     "real_reviews_bangla_runs.csv",
@@ -64,7 +64,5 @@
     "dropped as an exact duplicate of an earlier review: 'nice place'",
     "dropped as an exact duplicate of an earlier review: 'historical'"
   ],
-  "warnings": [
-    "4177 review(s) have no topic assignment yet. They will load with topic_id NULL — counted in ratings and totals, but contributing no preference evidence to recommendations or itineraries. Re-run Phase 3 (and then Phase 4) to cluster them."
-  ]
+  "warnings": []
 }

@@ -24,44 +24,44 @@ confident-looking split that means nothing.
 
 | group | domestic | foreign | domestic share | foreign share | comparable |
 | --- | --- | --- | --- | --- | --- |
-| PLACE | 1782 | 0 | 60.5% | 0.0% | no |
-| ACTIVITY | 539 | 4 | 18.3% | 57.1% | no |
-| FOOD | 339 | 2 | 11.5% | 28.6% | no |
-| ACCESS | 277 | 0 | 9.4% | 0.0% | no |
+| PLACE | 1782 | 0 | 59.8% | 0.0% | no |
+| ACTIVITY | 539 | 4 | 18.1% | 57.1% | no |
+| FOOD | 372 | 2 | 12.5% | 28.6% | no |
+| ACCESS | 277 | 0 | 9.3% | 0.0% | no |
 | TIP | 11 | 1 | 0.4% | 14.3% | no |
 
 ## By division
 
 | group | domestic | foreign | domestic share | foreign share | comparable |
 | --- | --- | --- | --- | --- | --- |
-| Chattogram | 1489 | 5 | 50.5% | 71.4% | yes |
-| Sylhet | 380 | 2 | 12.9% | 28.6% | no |
-| Khulna | 326 | 0 | 11.1% | 0.0% | no |
-| Barishal | 230 | 0 | 7.8% | 0.0% | no |
-| Rajshahi | 206 | 0 | 7.0% | 0.0% | no |
-| Mymensingh | 125 | 0 | 4.2% | 0.0% | no |
-| Rangpur | 99 | 0 | 3.4% | 0.0% | no |
+| Chattogram | 1499 | 5 | 50.3% | 71.4% | yes |
+| Sylhet | 384 | 2 | 12.9% | 28.6% | no |
+| Khulna | 331 | 0 | 11.1% | 0.0% | no |
+| Barishal | 236 | 0 | 7.9% | 0.0% | no |
+| Rajshahi | 208 | 0 | 7.0% | 0.0% | no |
+| Mymensingh | 128 | 0 | 4.3% | 0.0% | no |
+| Rangpur | 102 | 0 | 3.4% | 0.0% | no |
 | Dhaka | 93 | 0 | 3.1% | 0.0% | no |
 
 ## By visibility
 
 | group | domestic | foreign | domestic share | foreign share | comparable |
 | --- | --- | --- | --- | --- | --- |
-| V3 | 1386 | 0 | 47.0% | 0.0% | no |
-| unknown | 1166 | 7 | 39.6% | 100.0% | yes |
-| V2 | 317 | 0 | 10.8% | 0.0% | no |
-| V1 | 64 | 0 | 2.2% | 0.0% | no |
+| V3 | 1386 | 0 | 46.5% | 0.0% | no |
+| unknown | 1199 | 7 | 40.2% | 100.0% | yes |
+| V2 | 317 | 0 | 10.6% | 0.0% | no |
+| V1 | 64 | 0 | 2.1% | 0.0% | no |
 | V0 | 15 | 0 | 0.5% | 0.0% | no |
 
 ## By entity
 
 | group | domestic | foreign | domestic share | foreign share | comparable |
 | --- | --- | --- | --- | --- | --- |
-| Cox's Bazar | 318 | 0 | 10.8% | 0.0% | no |
-| Bandarban | 262 | 0 | 8.9% | 0.0% | no |
+| Cox's Bazar | 318 | 0 | 10.7% | 0.0% | no |
+| Bandarban | 262 | 0 | 8.8% | 0.0% | no |
 | CNG auto-rickshaw | 160 | 0 | 5.4% | 0.0% | no |
 | Picnic | 154 | 0 | 5.2% | 0.0% | no |
-| Sitakunda | 149 | 0 | 5.1% | 0.0% | no |
+| Sitakunda | 149 | 0 | 5.0% | 0.0% | no |
 | Padma | 139 | 0 | 4.7% | 0.0% | no |
 | Bagerhat | 133 | 0 | 4.5% | 0.0% | no |
 | Guava | 124 | 0 | 4.2% | 0.0% | no |
@@ -71,7 +71,7 @@ confident-looking split that means nothing.
 | Sundarbans | 73 | 0 | 2.5% | 0.0% | no |
 | Boat ride | 73 | 1 | 2.5% | 14.3% | no |
 | Sreemangal | 71 | 0 | 2.4% | 0.0% | no |
-| Engine boat (trawler) | 64 | 0 | 2.2% | 0.0% | no |
+| Engine boat (trawler) | 64 | 0 | 2.1% | 0.0% | no |
 
 ## What this does and does not establish
 
@@ -87,4 +87,4 @@ p-value that means nothing.
 - 4641/14841 reviews could be labelled (31.3%); user_location is supplied by Booking.com but not by Google Maps
 - no entity_type group has at least 5 mentions from both audiences, so no comparison is reported for it
 - no entity group has at least 5 mentions from both audiences, so no comparison is reported for it
-- 4554 of 7509 mentions sit in reviews that cannot be labelled. user_location comes from Booking.com, whose reviews are about hotels and rarely name another place, while almost every mention comes from a Google Maps review, which supplies no location. The source that identifies the reviewer is not the source that carries the evidence.
+- 4599 of 7587 mentions sit in reviews that cannot be labelled. user_location comes from Booking.com, whose reviews are about hotels and rarely name another place, while almost every mention comes from a Google Maps review, which supplies no location. The source that identifies the reviewer is not the source that carries the evidence.

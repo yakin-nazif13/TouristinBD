@@ -22,3 +22,5 @@ scipy
 fastapi
 uvicorn[standard]
 httpx
+# Encrypts API keys the admin panel saves to GitHub secrets (sealed box, libsodium).
+pynacl

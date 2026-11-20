@@ -86,6 +86,6 @@ renormalised, so a missing term never acts as a zero.
 
 ## Notes
 
-- `distinct` computed lexically (TF-IDF) for 7509 mention(s)
-- 381 non-place entit(ies) not scored (ACCESS 101, ACTIVITY 17, FOOD 46, TIP 217); they are attributes of a place, see phase4_place_attributes.csv
+- `distinct` computed lexically (TF-IDF) for 7587 mention(s)
+- 393 non-place entit(ies) not scored (ACCESS 101, ACTIVITY 17, FOOD 58, TIP 217); they are attributes of a place, see phase4_place_attributes.csv
 - 35 candidate(s) are already official (V3), and the highest of them (Ahsan Manzil, 0.62) outranks 5 candidate(s) that are not — `mentions` saturates for a much-reviewed famous place. Use already_official to filter the register; the weights were not retuned after seeing this.

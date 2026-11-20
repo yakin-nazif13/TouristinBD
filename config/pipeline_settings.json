@@ -1,0 +1,16 @@
+{
+  "online_lookups": true,
+  "refresh_topics": false,
+  "gemini_model": "gemini-3.5-flash",
+  "refresh_research": true,
+  "sensitivity_analysis": false,
+  "weekly_schedule": false,
+  "sources": {
+    "google_maps": true,
+    "booking": false,
+    "youtube": false,
+    "openstreetmap": true
+  },
+  "districts": [],
+  "monthly_cap_usd": 4.0
+}

@@ -14,6 +14,7 @@ run can be active at a time.
 from __future__ import annotations
 
 import importlib
+import json
 import re
 import subprocess
 import importlib.util
@@ -327,3 +328,127 @@ def move_batch(name: str, action: str, owner: str = Depends(require_admin)) -> d
     threading.Thread(target=_rerun_phase2, args=(f"{action} {name}",), daemon=True).start()
     return {"batch": name, "action": action, "now_in": moved.parent.name,
             "next": "Phase 2 is re-running now. Run the pipeline afterwards so gems and the map catch up."}
+
+
+# --- the pipeline: settings, keys, estimate, run, progress ---------------------
+# The "Run the pipeline" button. Runs happen on GitHub Actions (.github/workflows/
+# pipeline.yml), because the research steps need more than a free web host has.
+# Settings live in config/pipeline_settings.json in the repository; keys live in
+# GitHub's encrypted secrets and never come back to this server.
+from backend import github_actions as gh  # noqa: E402
+
+
+def _pipeline():
+    scripts = str(REPO_ROOT / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    return importlib.import_module("run_pipeline")
+
+
+def _clean_settings(raw: dict) -> dict:
+    rp = _pipeline()
+    clean = json.loads(json.dumps(rp.DEFAULT_SETTINGS))
+    for key, value in (raw or {}).items():
+        if key not in clean:
+            continue  # unknown keys are dropped, never stored
+        if isinstance(clean[key], dict) and isinstance(value, dict):
+            clean[key].update({k: v for k, v in value.items() if k in clean[key]})
+        else:
+            clean[key] = value
+    problems = rp.validate_settings(clean)
+    if problems:
+        raise HTTPException(status_code=422, detail="; ".join(problems))
+    return clean
+
+
+def _current_settings() -> tuple[dict, str | None, str]:
+    """Settings, their GitHub version, and where they came from."""
+    if gh.configured():
+        stored, sha = gh.read_settings()
+        return _clean_settings(stored), sha, "github"
+    return _pipeline().load_settings(), None, "local file"
+
+
+class SettingsIn(BaseModel):
+    settings: dict
+
+
+class KeyIn(BaseModel):
+    value: str = Field(..., min_length=1, max_length=400)
+
+
+class RunIn(BaseModel):
+    confirm: bool = False
+
+
+@router.get("/pipeline")
+def pipeline_overview(_: str = Depends(require_admin)) -> dict:
+    rp = _pipeline()
+    out: dict = {"connected": gh.configured(), "repo": gh.config()["repo"] or None, "error": None,
+                 "keys": None, "runs": [], "key_help": gh.KEY_NAMES}
+    try:
+        settings, _sha, source = _current_settings()
+    except gh.GitHubError as exc:
+        settings, source, out["error"] = rp.load_settings(), "local file", str(exc)
+    out.update(settings=settings, settings_source=source, estimate=rp.estimate(settings),
+               steps=[{"id": s.id, "label": s.label, "uses": s.uses, "skip": reason}
+                      for s, reason in rp.plan(settings, allow_paid=False)])
+    if gh.configured() and not out["error"]:
+        try:
+            out["keys"] = gh.keys_set()
+            out["runs"] = gh.recent_runs(8)
+        except gh.GitHubError as exc:
+            out["error"] = str(exc)
+    return out
+
+
+@router.put("/pipeline/settings")
+def save_pipeline_settings(payload: SettingsIn, owner: str = Depends(require_admin)) -> dict:
+    clean = _clean_settings(payload.settings)
+    rp = _pipeline()
+    if gh.configured():
+        try:
+            _old, sha = gh.read_settings()
+            gh.save_settings(clean, sha, owner)
+        except gh.GitHubError as exc:
+            raise HTTPException(status_code=502, detail=str(exc))
+        where = "saved to GitHub"
+    else:
+        rp.SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        rp.SETTINGS_PATH.write_text(json.dumps(clean, indent=2) + "\n", encoding="utf-8")
+        where = "saved to this computer (GitHub is not connected)"
+    return {"settings": clean, "estimate": rp.estimate(clean), "saved": where}
+
+
+@router.put("/pipeline/keys/{name}")
+def save_pipeline_key(name: str, payload: KeyIn, _: str = Depends(require_admin)) -> dict:
+    if name not in gh.KEY_NAMES:
+        raise HTTPException(status_code=404, detail="That is not one of the keys the pipeline uses.")
+    try:
+        gh.set_key(name, payload.value)
+    except gh.GitHubError as exc:
+        raise HTTPException(status_code=502 if gh.configured() else 409, detail=str(exc))
+    return {"name": name, "set": True}   # the value is never sent back
+
+
+@router.post("/pipeline/run", status_code=202)
+def start_pipeline(payload: RunIn, owner: str = Depends(require_admin)) -> dict:
+    rp = _pipeline()
+    try:
+        settings, _sha, _source = _current_settings()
+        cost = rp.estimate(settings)
+        if cost["needs_confirmation"] and not payload.confirm:
+            raise HTTPException(status_code=409, detail={"needs_confirmation": True, "estimate": cost})
+        gh.start_run(owner, allow_paid=bool(payload.confirm and cost["needs_confirmation"]))
+    except gh.GitHubError as exc:
+        raise HTTPException(status_code=409 if not gh.configured() else 502, detail=str(exc))
+    return {"started": True, "by": owner, "estimate": cost,
+            "next": "The run takes about half an hour. Its steps appear below as GitHub works through them."}
+
+
+@router.get("/pipeline/runs/{run_id}")
+def pipeline_run_steps(run_id: int, _: str = Depends(require_admin)) -> dict:
+    try:
+        return {"run_id": run_id, "steps": gh.run_steps(run_id)}
+    except gh.GitHubError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))

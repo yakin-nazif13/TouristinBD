@@ -162,6 +162,11 @@ jobs:
       - name: Near me — hidden spots, local food, places to eat, getting there
         run: python scripts/test_nearby.py
 
+      # The one-click pipeline: steps in order, topics only with names, the
+      # workflow matching the step list, keys encrypted and never returned.
+      - name: One-click pipeline and its admin routes
+        run: python scripts/test_pipeline.py
+
       - name: Phase 12 — deployment configuration tests
         run: python scripts/test_phase12_deployment.py
 

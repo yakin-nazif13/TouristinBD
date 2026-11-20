@@ -14,3 +14,5 @@ uvicorn[standard]
 pandas
 # Used by fastapi.testclient, so the smoke tests can run against a deployment.
 httpx
+# Encrypts API keys the admin panel saves to GitHub secrets (sealed box, libsodium).
+pynacl

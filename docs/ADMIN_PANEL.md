@@ -74,6 +74,45 @@ Your email on every decision comes from your login. It cannot be typed in or cha
 |---|---|---|
 | `TOURISTINBD_ADMIN_USERS_FILE` | where the owner accounts are stored | `data/admin_users.json` |
 | `TOURISTINBD_UPLOADS_DIR` | where visitor reviews are stored | `data/visitor_uploads` |
+| `GITHUB_REPO` | the repository the pipeline button runs on | (unset: button off) |
+| `GITHUB_TOKEN` | lets the button start runs, save keys and save settings | (unset: button off) |
+| `GITHUB_BRANCH` | the branch runs use | `main` |
+
+## The "Run the pipeline" button
+
+One click refreshes everything (clean → language → mentions → spelling merge → map check → gem score →
+what places offer → fragility → official lists → queue → database → tests). It runs on GitHub Actions
+(`.github/workflows/pipeline.yml`), because the topic model needs more than a free web host has, and
+saves results only when every test passes. Render then rebuilds the live site from the new data.
+
+- **A normal run** keeps the current topics, takes about 15 minutes and costs nothing.
+- **"Re-find and re-name topics with AI"** (Settings) also re-runs BERTopic, names the topics with Gemini
+  (about one AI call per topic) and refreshes the research numbers. These only run together: new topics
+  with old names would point the names at the wrong topics. The panel shows the cost and asks first.
+- **Weekly schedule**: a switch in Settings; GitHub checks it every Sunday at 2 am Bangladesh time.
+- **AI model name** is a setting: when Google retires a model, type the new name there; no code change.
+- From a terminal, the same steps: `python scripts/run_pipeline.py --list | --estimate | (no flag = run all)`.
+  After changing the step list in `run_pipeline.py`, run `python scripts/run_pipeline.py --write-workflow`.
+
+### Connecting it to GitHub (once)
+
+The server needs two environment variables (on Render: Dashboard → the service → Environment):
+
+| Variable | Value |
+|---|---|
+| `GITHUB_REPO` | `owner/name`, e.g. `yakin-nazif13/TouristinBD` |
+| `GITHUB_TOKEN` | a GitHub token for that repository (below) |
+
+Making the token, by whoever owns the repository (fine-grained tokens can only reach repositories their
+creator owns): GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+Generate new token → *Repository access*: only this repository → *Permissions*: **Actions: Read and write**,
+**Secrets: Read and write**, **Contents: Read and write** (Metadata: read is added automatically) → set an
+expiry date and put a reminder in the calendar to renew it. A collaborator who is not the owner can use a
+classic token with the `repo` and `workflow` scopes instead.
+
+**API keys** (Apify, YouTube, Gemini) are then pasted in the panel under *API keys*. They are encrypted on
+the server with the repository's public key and stored as GitHub secrets: the server never keeps them,
+and nobody can read them back, only replace them. Each new maintainer pastes their own.
 
 ## Before a public launch
 - **Use HTTPS.** Over plain `http://` a password and token can be read in transit. Local use is fine;

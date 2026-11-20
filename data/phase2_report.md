@@ -1,6 +1,6 @@
 # Phase 2 — preprocessing report
 
-Generated: 2026-10-23T15:31:02Z
+Generated: 2026-11-20T00:49:25Z
 
 - Inputs: real_reviews_all_trimmed.csv, real_reviews_bangla_runs.csv, real_reviews_batch1.csv, real_reviews_booking_batch1.csv
 - Output: `data/processed_reviews.csv` — **14841 reviews** across 116 places (from 16107 raw rows)
@@ -8,10 +8,6 @@ Generated: 2026-10-23T15:31:02Z
 - By source: {'google_maps': 14603, 'booking.com': 238}
 - By detected language: {'en': 10333, 'bn': 3591, 'bn-en-mixed': 845, 'id': 19, 'sl': 11, 'sq': 7, 'no': 5, 'fr': 4, 'hr': 4, 'et': 3, 'sv': 3, 'nl': 2, 'de': 2, 'af': 2, 'fi': 2, 'ko': 1, 'unknown': 1, 'tr': 1, 'ar': 1, 'ro': 1, 'es': 1, 'so': 1, 'sk': 1}
 - Original-language text kept for 14303 reviews; 318 of them were machine-translated by the platform
-
-## Warnings
-
-- 4177 review(s) have no topic assignment yet. They will load with topic_id NULL — counted in ratings and totals, but contributing no preference evidence to recommendations or itineraries. Re-run Phase 3 (and then Phase 4) to cluster them.
 
 ## Notes
 

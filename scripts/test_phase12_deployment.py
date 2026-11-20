@@ -40,6 +40,8 @@ THIRD_PARTY = {
     "pandas": "pandas",
     "httpx": "httpx",
     "numpy": "pandas",
+    # backend/github_actions.py encrypts API keys for GitHub secrets.
+    "nacl": "pynacl",
 }
 # Imported only by the research pipeline (Phases 3-7), which the deployment
 # never runs — they must stay out of the slim requirements file.

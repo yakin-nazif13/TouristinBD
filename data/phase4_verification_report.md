@@ -13,9 +13,10 @@ visible to the public.
 | state | meaning | count | tourist-visible |
 | --- | --- | --- | --- |
 | candidate | extracted and resolved, awaiting a human decision | 54 | no |
-| verified | a district officer confirmed it | 0 | yes |
+| verified | a district officer confirmed it: promote | 0 | yes |
+| limited | confirmed, but fragile or capacity-limited: publish with its caution, never suggested as somewhere to send a crowd | 0 | yes |
 | rejected | a district officer rejected it | 0 | no |
-| sensitive | fragile ecology, restricted area or a private/home business | 0 | no |
+| sensitive | fragile ecology, restricted area or a private/home business: don't publicise | 0 | no |
 
 `sensitive` is not a soft rejection. The item stays in the district register
 with its evidence and never reaches the tourist side — fragile ecology,

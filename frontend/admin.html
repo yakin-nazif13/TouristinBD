@@ -100,6 +100,20 @@
 
     <div id="list"></div>
 
+    <section class="card" id="pipelineCard">
+      <div class="row"><strong>Run the pipeline</strong></div>
+      <p class="meta">One click refreshes everything: cleans the reviews, finds topics, places, foods and routes,
+        scores hidden gems, rebuilds the website's data and tests it. It runs on GitHub's computers and takes about
+        half an hour. Results are saved only if every test passes, and the live site updates by itself.</p>
+      <div id="pipelineConn"></div>
+      <div id="pipelineEstimate" class="text"></div>
+      <div class="actions"><button class="primary" id="pipelineRun" onclick="runPipeline(false)">Run the pipeline now</button></div>
+      <div id="pipelineRuns"></div>
+      <details style="margin-top:14px;"><summary><strong>Settings</strong></summary><div id="pipelineSettings"></div></details>
+      <details style="margin-top:10px;"><summary><strong>API keys</strong></summary><div id="pipelineKeys"></div></details>
+      <details style="margin-top:10px;"><summary><strong>Steps in a run</strong></summary><ol class="steps" id="pipelineSteps"></ol></details>
+    </section>
+
     <section class="card" id="batchCard">
       <div class="row"><strong>Data batches</strong></div>
       <p class="meta">Every batch of scraped reviews is checked before it joins the dataset: broken Bangla or
@@ -228,10 +242,153 @@ async function refresh(){
     renderChips();
     renderIngest(summary.ingest);
     renderList(list.items);
-    await loadBatches();
+    await Promise.all([loadBatches(), loadPipeline()]);
   }catch(err){
     if(err.message !== 'signed out') say(err.message);
   }
+}
+
+/* ---------------- the pipeline ---------------- */
+const TOGGLES = [
+  ['online_lookups', 'Check places against OpenStreetMap and Wikidata (free, needs internet)'],
+  ['refresh_topics', 'Re-find and re-name topics with AI, and refresh the research numbers (uses AI quota; asks before each run)'],
+  ['refresh_research', 'When topics are refreshed, also refresh the numbers on "How it works"'],
+  ['sensitivity_analysis', 'Re-test topics at smaller sizes (adds about 10 minutes)'],
+  ['weekly_schedule', 'Run by itself every Sunday at 2 am'],
+];
+const SOURCES = {google_maps: 'Google Maps', booking: 'Booking.com', youtube: 'YouTube', openstreetmap: 'OpenStreetMap'};
+const STEP_MARK = {completed: '✓', in_progress: '…', queued: '○', waiting: '○', pending: '○'};
+let PIPELINE = null;
+
+async function loadPipeline(){
+  try{
+    PIPELINE = await api('/api/admin/pipeline');
+  }catch(err){
+    if(err.message !== 'signed out') document.getElementById('pipelineConn').replaceChildren(el('div', {class: 'msg error'}, err.message));
+    return;
+  }
+  const p = PIPELINE;
+  const conn = document.getElementById('pipelineConn');
+  conn.replaceChildren(
+    p.connected
+      ? el('p', {class: 'meta'}, 'Connected to GitHub: ' + p.repo + '. Settings are ' + (p.settings_source === 'github' ? 'stored in the repository.' : 'read locally.'))
+      : el('div', {class: 'msg error'}, 'GitHub is not connected yet, so the button cannot start a run. The server needs GITHUB_TOKEN and GITHUB_REPO (see the handover guide). Settings below are saved on this computer until then.'),
+    p.error ? el('div', {class: 'msg error'}, p.error) : null);
+  document.getElementById('pipelineEstimate').textContent = 'A run now: ' + p.estimate.plain;
+  document.getElementById('pipelineRun').disabled = !p.connected;
+  renderRuns(p.runs || []);
+  renderPipelineSettings(p.settings);
+  renderKeys(p.keys, p.key_help);
+  document.getElementById('pipelineSteps').replaceChildren(...p.steps.map(s =>
+    el('li', {}, el('span', {class: s.skip ? '' : 'ok'}, s.skip ? '·' : '✓'),
+       el('span', {}, s.label + (s.uses === 'paid' ? ' (paid quota)' : s.uses === 'internet' ? ' (internet)' : '')),
+       s.skip ? el('span', {class: 'meta'}, 'skipped: ' + s.skip) : null)));
+}
+
+function renderRuns(runs){
+  const box = document.getElementById('pipelineRuns');
+  if(!runs.length){ box.replaceChildren(el('p', {class: 'meta'}, 'No runs yet.')); return; }
+  box.replaceChildren(el('p', {class: 'meta', style: 'margin-top:14px;'}, 'Recent runs'), ...runs.map(r => {
+    const slot = el('div', {});
+    const state = r.status !== 'completed' ? 'running' : (r.conclusion === 'success' ? 'finished, results saved' : 'stopped: ' + (r.conclusion || 'unknown'));
+    return el('div', {class: 'history'},
+      el('div', {class: 'row'},
+        el('span', {class: 'badge status'}, state),
+        el('span', {}, (r.title || 'Pipeline run') + ' · ' + (r.started_at || '').replace('T', ' ').slice(0, 16) + ' UTC'),
+        el('button', {onclick: () => showRunSteps(slot, r.id)}, 'Show steps'),
+        r.url ? el('a', {href: r.url, target: '_blank', rel: 'noopener'}, 'Open on GitHub') : null),
+      slot);
+  }));
+  if(runs.some(r => r.status !== 'completed') && !PIPE_POLL) PIPE_POLL = setInterval(() => loadPipeline().catch(() => {}), 20000);
+  if(!runs.some(r => r.status !== 'completed') && PIPE_POLL){ clearInterval(PIPE_POLL); PIPE_POLL = null; }
+}
+let PIPE_POLL = null;
+
+async function showRunSteps(slot, id){
+  try{
+    const body = await api('/api/admin/pipeline/runs/' + encodeURIComponent(id));
+    slot.replaceChildren(el('ol', {class: 'steps'}, body.steps.map(s => {
+      const failed = s.conclusion === 'failure';
+      const skipped = s.conclusion === 'skipped';
+      return el('li', {}, el('span', {class: failed ? 'failed' : s.status === 'completed' ? 'ok' : 'running'},
+        failed ? '✗' : skipped ? '·' : (STEP_MARK[s.status] || '·')), el('span', {}, s.name + (skipped ? ' (skipped)' : '')));
+    })));
+  }catch(err){ if(err.message !== 'signed out') say(err.message); }
+}
+
+async function runPipeline(confirmed){
+  say('');
+  try{
+    const r = await api('/api/admin/pipeline/run', {method: 'POST', body: JSON.stringify({confirm: confirmed})});
+    say('Started. ' + r.next, 'info');
+    setTimeout(() => loadPipeline().catch(() => {}), 4000);
+  }catch(err){
+    if(err.message === 'signed out') return;
+    let detail = null;
+    try{ detail = JSON.parse(err.message); }catch(e){}
+    if(detail && detail.needs_confirmation){
+      if(confirm('This run will use quota:\n\n' + detail.estimate.plain + '\n\nStart it?')) return runPipeline(true);
+      return;
+    }
+    say(err.message);
+  }
+}
+
+function renderPipelineSettings(s){
+  const box = document.getElementById('pipelineSettings');
+  const toggles = TOGGLES.map(([key, label]) => el('label', {class: 'check'},
+    el('input', {type: 'checkbox', 'data-key': key, ...(s[key] ? {checked: ''} : {})}), label));
+  const sources = Object.entries(SOURCES).map(([key, label]) => el('label', {class: 'check'},
+    el('input', {type: 'checkbox', 'data-source': key, ...(s.sources && s.sources[key] ? {checked: ''} : {})}), label));
+  const model = el('input', {type: 'text', id: 'setModel', maxlength: '80', value: s.gemini_model || ''});
+  const cap = el('input', {type: 'number', id: 'setCap', min: '0', max: '50', step: '0.5', value: String(s.monthly_cap_usd ?? 4)});
+  const districts = el('input', {type: 'text', id: 'setDistricts', maxlength: '600', value: (s.districts || []).join(', '),
+    placeholder: 'Empty = every district'});
+  const save = el('button', {class: 'primary', onclick: async () => {
+    const next = JSON.parse(JSON.stringify(s));
+    box.querySelectorAll('input[data-key]').forEach(i => { next[i.dataset.key] = i.checked; });
+    next.sources = Object.assign({}, s.sources);
+    box.querySelectorAll('input[data-source]').forEach(i => { next.sources[i.dataset.source] = i.checked; });
+    next.gemini_model = model.value.trim();
+    next.monthly_cap_usd = Number(cap.value);
+    next.districts = districts.value.split(',').map(d => d.trim()).filter(Boolean);
+    save.disabled = true;
+    try{
+      const r = await api('/api/admin/pipeline/settings', {method: 'PUT', body: JSON.stringify({settings: next})});
+      say('Settings ' + r.saved + '.', 'info');
+      await loadPipeline();
+    }catch(err){ if(err.message !== 'signed out') say(err.message); }
+    finally{ save.disabled = false; }
+  }}, 'Save settings');
+  box.replaceChildren(el('div', {}, toggles),
+    el('p', {class: 'meta', style: 'margin-top:12px;'}, 'Sources to collect from (used by the collectors):'), el('div', {}, sources),
+    el('div', {class: 'grid'},
+      el('div', {}, el('label', {}, 'AI model name (change when the old one retires)'), model),
+      el('div', {}, el('label', {}, 'Monthly limit for paid collection (US$)'), cap),
+      el('div', {}, el('label', {}, 'Districts to collect (comma-separated)'), districts)),
+    el('div', {class: 'actions'}, save));
+}
+
+function renderKeys(keys, help){
+  const box = document.getElementById('pipelineKeys');
+  box.replaceChildren(el('p', {class: 'meta'}, 'Keys are encrypted and stored in GitHub, never on this server, and can never be read back: you can only replace them. Each new maintainer pastes their own.'),
+    ...Object.entries(help).map(([name, label]) => {
+      const input = el('input', {type: 'password', autocomplete: 'off', maxlength: '400', placeholder: 'Paste a new key'});
+      const go = el('button', {onclick: async () => {
+        if(!input.value.trim()) return say('Paste the key first.');
+        go.disabled = true;
+        try{
+          await api('/api/admin/pipeline/keys/' + encodeURIComponent(name), {method: 'PUT', body: JSON.stringify({value: input.value})});
+          input.value = '';
+          say(label.split(' (')[0] + ' key saved.', 'info');
+          await loadPipeline();
+        }catch(err){ if(err.message !== 'signed out') say(err.message); }
+        finally{ go.disabled = false; }
+      }}, 'Save');
+      const state = keys ? (keys[name] ? 'set' : 'not set') : 'unknown (GitHub not connected)';
+      return el('div', {class: 'decide'}, el('div', {class: 'row'}, el('strong', {}, label), el('span', {class: 'badge status'}, state)),
+        el('div', {class: 'row'}, input, go));
+    }));
 }
 
 /* ---------------- data batches ---------------- */

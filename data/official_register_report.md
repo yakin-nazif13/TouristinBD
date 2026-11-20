@@ -37,7 +37,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Kuakata | Bagerhat, Chattogram, Cox's Bazar, Patuakhali | কুয়াকাটা (Patuakhali, exact) |
 | Lalakhal | Moulvibazar, Sylhet | লালাখাল (Sylhet, exact) |
 | Madhabpur Lake | Chattogram, Moulvibazar | মাধবপুর লেইক (Moulvibazar, exact) |
-| Mahasthangarh | Bogura, Naogaon, Rajshahi | মহাস্থানগড় (Bogura, strong) |
+| Mahasthangarh | Bogura, Naogaon, Rajshahi | মহাস্থানগড় (Bogura, exact) |
 | Mongla | Bagerhat, Khulna | no |
 | Muktagachha | Mymensingh | no |
 | Muradpur | Chattogram | no |

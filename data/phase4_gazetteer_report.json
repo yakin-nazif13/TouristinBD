@@ -27,5 +27,5 @@
     "data/place_names.csv (Google Maps)",
     "data/official_links.csv (district portals; V0 -> V1 only)"
   ],
-  "offline": true
+  "offline": false
 }
