@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T08:26:06Z",
+  "title": "Design System: TouristinBD",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Board White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181F",
+        "tonalRamp": [
+          "#080B12",
+          "#21252D",
+          "#3E424A",
+          "#5C616A",
+          "#7D838C",
+          "#A0A5AF",
+          "#C4C9D3",
+          "#E9EFF9"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#465061",
+        "tonalRamp": [
+          "#080B10",
+          "#20252E",
+          "#3B424E",
+          "#586272",
+          "#798394",
+          "#9DA6B4",
+          "#C3CAD5",
+          "#EAEFF7"
+        ]
+      },
+      "on-peacock": {
+        "role": "primary",
+        "displayName": "Peacock Mist Text",
+        "canonical": "#E3F1EA",
+        "tonalRamp": [
+          "#040D10",
+          "#1C272B",
+          "#394448",
+          "#586468",
+          "#788589",
+          "#9AA8AC",
+          "#BECCD1",
+          "#E3F1EA"
+        ]
+      },
+      "parrot": {
+        "role": "secondary",
+        "displayName": "Parrot Green",
+        "canonical": "#2FA84F",
+        "tonalRamp": [
+          "#001101",
+          "#002F0C",
+          "#0A501F",
+          "#09752E",
+          "#309A4A",
+          "#6CBA79",
+          "#A0DAA8",
+          "#D3FBD7"
+        ]
+      },
+      "marigold-ink": {
+        "role": "secondary",
+        "displayName": "Marigold Ink",
+        "canonical": "#7A4D00",
+        "tonalRamp": [
+          "#160700",
+          "#371F00",
+          "#5D3904",
+          "#855613",
+          "#A8773A",
+          "#C69C6E",
+          "#E3C39F",
+          "#FEEBD6"
+        ]
+      },
+      "rani": {
+        "role": "secondary",
+        "displayName": "Rani Pink",
+        "canonical": "#D6267C",
+        "tonalRamp": [
+          "#20000B",
+          "#4A0025",
+          "#780A42",
+          "#AF0762",
+          "#D83E83",
+          "#F176A5",
+          "#FCB0C9",
+          "#FEE8EE"
+        ]
+      },
+      "rani-ink": {
+        "role": "secondary",
+        "displayName": "Rani Ink",
+        "canonical": "#A81B60",
+        "tonalRamp": [
+          "#1F000B",
+          "#470425",
+          "#741642",
+          "#A52A62",
+          "#CC4F83",
+          "#E67FA5",
+          "#FBB0C9",
+          "#FFE7EE"
+        ]
+      },
+      "vis-somewhat": {
+        "role": "secondary",
+        "displayName": "Somewhat Known Green",
+        "canonical": "#9BD3A8",
+        "tonalRamp": [
+          "#001105",
+          "#0F2C18",
+          "#2A4B33",
+          "#486C51",
+          "#698E71",
+          "#8BB293",
+          "#B0D7B7",
+          "#D8FCDD"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Board Mist",
+        "canonical": "#EEF2F1",
+        "tonalRamp": [
+          "#090C0B",
+          "#232625",
+          "#404342",
+          "#5F6261",
+          "#808382",
+          "#A2A6A5",
+          "#C6CAC9",
+          "#EBEFEE"
+        ]
+      },
+      "quote-paper": {
+        "role": "neutral",
+        "displayName": "Quote Paper",
+        "canonical": "#F7F9F8",
+        "tonalRamp": [
+          "#0A0B0B",
+          "#242525",
+          "#414242",
+          "#606261",
+          "#818382",
+          "#A4A5A4",
+          "#C8CAC9",
+          "#EDEFEE"
+        ]
+      },
+      "keyline-soft": {
+        "role": "neutral",
+        "displayName": "Soft Keyline",
+        "canonical": "rgba(20,24,31,0.16)",
+        "tonalRamp": [
+          "rgba(20,24,31,0.04)",
+          "rgba(20,24,31,0.08)",
+          "rgba(20,24,31,0.12)",
+          "rgba(20,24,31,0.16)",
+          "rgba(20,24,31,0.24)",
+          "rgba(20,24,31,0.36)",
+          "rgba(20,24,31,0.52)",
+          "rgba(20,24,31,0.7)"
+        ]
+      },
+      "flag-green": {
+        "role": "primary",
+        "displayName": "Flag Green",
+        "canonical": "#006A4E",
+        "tonalRamp": [
+          "#001510",
+          "#003527",
+          "#00553E",
+          "#1A7960",
+          "#66A695",
+          "#99C3B8",
+          "#CCE1DC",
+          "#EBF3F1"
+        ]
+      },
+      "flag-green-deep": {
+        "role": "primary",
+        "displayName": "Flag Green Deep",
+        "canonical": "#00513B",
+        "tonalRamp": [
+          "#00100C",
+          "#00281E",
+          "#00412F",
+          "#1A624F",
+          "#669789",
+          "#99B9B1",
+          "#CCDCD8",
+          "#EBF1EF"
+        ]
+      },
+      "on-green": {
+        "role": "neutral",
+        "displayName": "Light on Green",
+        "canonical": "#E3F1F6",
+        "tonalRamp": [
+          "#2D3031",
+          "#72787B",
+          "#B6C1C5",
+          "#E6F2F7",
+          "#EEF7FA",
+          "#F4F9FB",
+          "#F9FCFD",
+          "#FDFEFE"
+        ]
+      },
+      "flag-red": {
+        "role": "secondary",
+        "displayName": "Flag Red (sun)",
+        "canonical": "#F42A41",
+        "tonalRamp": [
+          "#31080D",
+          "#7A1520",
+          "#C32234",
+          "#F53F54",
+          "#F87F8D",
+          "#FBAAB3",
+          "#FDD4D9",
+          "#FEEEF0"
+        ]
+      },
+      "flag-red-ink": {
+        "role": "secondary",
+        "displayName": "Flag Red Ink",
+        "canonical": "#C21830",
+        "tonalRamp": [
+          "#27050A",
+          "#610C18",
+          "#9B1326",
+          "#C82F45",
+          "#DA7483",
+          "#E7A3AC",
+          "#F3D1D6",
+          "#FAEDEE"
+        ]
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Sun Gold",
+        "canonical": "#FFC83D",
+        "tonalRamp": [
+          "#33280C",
+          "#80641E",
+          "#CCA031",
+          "#FFCE50",
+          "#FFDE8B",
+          "#FFE9B1",
+          "#FFF4D8",
+          "#FFFBEF"
+        ]
+      },
+      "sun-deep": {
+        "role": "secondary",
+        "displayName": "Sun Gold Deep",
+        "canonical": "#F5B014",
+        "tonalRamp": [
+          "#312304",
+          "#7A580A",
+          "#C48D10",
+          "#F6B82C",
+          "#F9D072",
+          "#FBDFA1",
+          "#FDEFD0",
+          "#FEF9EC"
+        ]
+      },
+      "sun-wash": {
+        "role": "neutral",
+        "displayName": "Sun Wash",
+        "canonical": "#FFF6DC",
+        "tonalRamp": [
+          "#33312C",
+          "#807B6E",
+          "#CCC5B0",
+          "#FFF7E0",
+          "#FFFAEA",
+          "#FFFBF1",
+          "#FFFDF8",
+          "#FFFEFC"
+        ]
+      },
+      "sun-text": {
+        "role": "secondary",
+        "displayName": "Gold Lettering on Green",
+        "canonical": "#FFE08A",
+        "tonalRamp": [
+          "#332D1C",
+          "#807045",
+          "#CCB36E",
+          "#FFE396",
+          "#FFECB9",
+          "#FFF3D0",
+          "#FFF9E8",
+          "#FFFDF6"
+        ]
+      },
+      "green-wash": {
+        "role": "neutral",
+        "displayName": "Green Wash",
+        "canonical": "#EAF4EF",
+        "tonalRamp": [
+          "#2F3130",
+          "#757A78",
+          "#BBC3BF",
+          "#ECF5F1",
+          "#F2F8F5",
+          "#F7FBF9",
+          "#FBFDFC",
+          "#FDFEFE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single question at the top of the home page (\"Where are you?\"), over a 1.08rem slate lede held to 56ch."
+      },
+      "page-hero": {
+        "displayName": "Page Hero",
+        "purpose": "The title that opens every other tab (\"Ask a question\", \"Compare places\", \"Explore by region\"), over a 1.08rem slate lede held to 58ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel headings and the \"near <place>\" line above the board."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Place names on tiles, itinerary stops, quote cards and carousel headings; 1.1rem on search results; 1.08rem in row items."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The TouristinBD name in the shell bar (1.25rem on phones is a recorded exception)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, chat messages and review quotes at 1rem; receipts 0.9rem at 1.6."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The slate line under the display question and page heroes; the search input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, tabs and selects (0.92-0.98rem, 600)."
+      },
+      "day-band": {
+        "displayName": "Day Band",
+        "purpose": "The day heading painted into an itinerary day band."
+      },
+      "band": {
+        "displayName": "Band",
+        "purpose": "The kind name painted into each tile band. Sentence case."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Photo credits under tile photos and in the photo strip: author, licence, Commons link."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tile-hairline",
+        "value": "0 1px 2px rgba(20,24,31,0.08)",
+        "purpose": "Resting board tiles; always under a keyline."
+      },
+      {
+        "name": "hover-lift",
+        "value": "0 10px 22px -12px rgba(20,24,31,0.35)",
+        "purpose": "Interactive tile or search result under the pointer or holding focus, with translateY(-3px); always under the keyline."
+      },
+      {
+        "name": "floating-layer",
+        "value": "0 18px 40px -18px rgba(20,24,31,0.3)",
+        "purpose": "The More menu and the detail sheet."
+      },
+      {
+        "name": "sheet-backdrop",
+        "value": "rgba(20,24,31,0.45)",
+        "purpose": "Backdrop behind the open detail sheet."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #006A4E; outline-offset: 2px",
+        "purpose": "Global :focus-visible."
+      },
+      {
+        "name": "name-board-focus",
+        "value": "outline: 3px solid #FFFFFF; outline-offset: 3px",
+        "purpose": "Every control inside a name-board, including the search plate's focus-within."
+      },
+      {
+        "name": "phone-tab-active",
+        "value": "inset 0 3px 0 #006A4E",
+        "purpose": "Active item marker in the phone bottom tab bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "0.15s ease",
+        "purpose": "Hover and focus transitions on tabs, buttons, chips, tree rows and the mic button."
+      },
+      {
+        "name": "tile-lift",
+        "value": "transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease",
+        "purpose": "Interactive tiles rise 3px with the hover-lift shadow."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "transform .35s cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Photo inside an interactive tile eases to scale(1.04) on hover."
+      },
+      {
+        "name": "chip-nudge",
+        "value": "translateY(-1px), 0.15s ease",
+        "purpose": "Enabled kind chips and action chips nudge up on hover."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.96)",
+        "purpose": "Carousel buttons on :active."
+      },
+      {
+        "name": "chevron",
+        "value": "rotate(90deg), .2s ease",
+        "purpose": "Region-tree division chevron when expanded."
+      },
+      {
+        "name": "carousel-scroll",
+        "value": "scroll-snap-type: x mandatory; scroll-behavior: smooth",
+        "purpose": "Carousel tracks snap card by card; buttons scroll one card."
+      },
+      {
+        "name": "skeleton-shimmer",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Loading skeleton in the detail sheet."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition 0.01ms and scroll-behavior auto under prefers-reduced-motion: reduce",
+        "purpose": "All motion collapses for users who ask for less."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stop-stack",
+        "value": "560px"
+      },
+      {
+        "name": "map-short",
+        "value": "640px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "region-tree-fold",
+        "value": "900px"
+      },
+      {
+        "name": "compact-tabs",
+        "value": "900px"
+      },
+      {
+        "name": "hide-status",
+        "value": "1100px"
+      },
+      {
+        "name": "max-width",
+        "value": "1180px"
+      }
+    ],
+    "typeDebt": [
+      {
+        "value": "1.9rem",
+        "usedIn": ".stat .value (How it works stat numbers), .browse-title (current region name on Explore by region)"
+      },
+      {
+        "value": "0.8rem",
+        "usedIn": ".tag-pill, .status-badge, .badge (map), .kind-badge (search), .best (compare), .credit"
+      },
+      {
+        "value": "1.15rem",
+        "usedIn": ".sheet-head h3 (detail-sheet title)"
+      },
+      {
+        "value": "0.88rem",
+        "usedIn": "footer .owner"
+      },
+      {
+        "value": "1.25rem",
+        "usedIn": ".wordmark at max-width 760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Committing actions such as Find; flag-green fill, white label, 44px minimum.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Find</button>",
+      "css": ".ds-btn-primary{background:var(--peacock,#006A4E);color:#fff;border:2px solid var(--peacock,#006A4E);border-radius:4px;min-height:44px;padding:10px 20px;font:600 0.98rem 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s ease,border-color .15s ease;}.ds-btn-primary:hover{background:var(--peacock-deep,#00513B);border-color:var(--peacock-deep,#00513B);}.ds-btn-primary:focus-visible{outline:2px solid var(--peacock,#006A4E);outline-offset:2px;}.ds-btn-primary[disabled]{opacity:.5;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside the search plate (Near me); white, ink keyline, flag-green icon.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/></svg>Near me</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:58px;padding:0 18px;background:#fff;color:var(--ink,#14181F);border:2px solid var(--ink,#14181F);border-radius:6px;font:600 0.98rem 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:background .15s ease;}.ds-btn-ghost svg{width:20px;height:20px;color:var(--peacock,#006A4E);}.ds-btn-ghost:hover{background:#EAF4EF;}.ds-btn-ghost:focus-visible{outline:2px solid var(--peacock,#006A4E);outline-offset:2px;}"
+    },
+    {
+      "name": "Name-board Control Panel",
+      "kind": "input",
+      "refersTo": "name-board",
+      "description": "Peacock control panel with a petal border top and bottom; holds the search plate or a form row, inverts primary buttons and uses 3px white focus rings.",
+      "html": "<div class=\"ds-nb\"><div class=\"ds-plate\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"16.5\" y1=\"16.5\" x2=\"21\" y2=\"21\"/></svg><input type=\"search\" placeholder=\"Sylhet, Cox's Bazar, Lalbagh Fort\" aria-label=\"Search a place\"><button class=\"ds-find\" type=\"button\">Find</button></div><div class=\"ds-nb-row\"><label>Days <select><option>3</option></select></label><button class=\"ds-nb-primary\" type=\"button\">Plan</button></div></div>",
+      "css": ".ds-nb{position:relative;padding:22px;border:2px solid #14181F;border-radius:8px;background:#006A4E;color:#fff;display:flex;flex-direction:column;gap:14px;font-family:'Hind Siliguri',system-ui,sans-serif;}.ds-nb::before,.ds-nb::after{content:\"\";position:absolute;left:10px;right:10px;height:16px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cellipse cx='10' cy='8' rx='6.5' ry='2.8' fill='%23F2A20C' transform='rotate(-35 10 8)'/%3E%3Ccircle cx='27' cy='8' r='2.6' fill='%23fff'/%3E%3Ccircle cx='35' cy='8' r='1.4' fill='%23D6267C'/%3E%3C/svg%3E\");background-repeat:repeat-x;pointer-events:none;}.ds-nb::before{top:2px;}.ds-nb::after{bottom:2px;}.ds-plate{display:flex;align-items:center;min-height:58px;background:#fff;border:2px solid #14181F;border-radius:6px;}.ds-plate:focus-within{outline:3px solid #fff;outline-offset:3px;}.ds-plate svg{width:22px;height:22px;margin:0 4px 0 16px;color:#465061;flex:none;}.ds-plate input{flex:1;min-width:0;border:0;background:none;padding:14px 10px;font:500 1.08rem 'Hind Siliguri',system-ui,sans-serif;color:#14181F;caret-color:#006A4E;}.ds-plate input::placeholder{color:#5B6575;}.ds-plate input:focus-visible{outline:2px solid #006A4E;outline-offset:2px;border-radius:4px;}.ds-find{margin:5px;min-height:44px;padding:10px 20px;background:#006A4E;color:#fff;border:2px solid #006A4E;border-radius:4px;font:600 0.98rem 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;}.ds-find:hover{background:#00513B;border-color:#00513B;}.ds-find:focus-visible{outline:3px solid #14181F;outline-offset:2px;}.ds-nb-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;}.ds-nb-row label{display:flex;flex-direction:column;gap:6px;color:#E3F1EA;font-weight:600;font-size:0.92rem;}.ds-nb-row select{min-height:44px;padding:0 12px;border:2px solid #14181F;border-radius:6px;background:#fff;color:#14181F;font:500 0.98rem 'Hind Siliguri',system-ui,sans-serif;}.ds-nb-primary{min-height:44px;padding:10px 20px;background:#fff;color:#00513B;border:2px solid #14181F;border-radius:4px;font:600 0.98rem 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:background .15s ease;}.ds-nb-primary:hover{background:#EAF4EF;}.ds-nb select:focus-visible,.ds-nb-primary:focus-visible{outline:3px solid #fff;outline-offset:3px;}"
+    },
+    {
+      "name": "Kind Chip",
+      "kind": "chip",
+      "refersTo": "chip-kind",
+      "description": "Board filter by kind; white pill with the kind's dot, inverts to ink when pressed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\"><span class=\"ds-dot\" style=\"background:#2FA84F\"></span>Hidden spots <span class=\"ds-n\">12</span></button><button class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-dot\" style=\"background:#F5B014\"></span>Getting around <span class=\"ds-n\">4</span></button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap;}.ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:#fff;color:#14181F;border:2px solid #14181F;border-radius:999px;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease,transform .15s ease;}.ds-chip:not([disabled]):hover{transform:translateY(-1px);}.ds-chip[aria-pressed=\"true\"]{background:#14181F;color:#fff;}.ds-chip:focus-visible{outline:2px solid #006A4E;outline-offset:2px;}.ds-dot{width:10px;height:10px;border-radius:50%;flex:none;}.ds-n{font-variant-numeric:tabular-nums;opacity:.8;}"
+    },
+    {
+      "name": "Check Chip",
+      "kind": "chip",
+      "refersTo": "chip-check",
+      "description": "A real checkbox drawn as a pill: the input is visually hidden, the label shows the state and carries the focus ring.",
+      "html": "<div class=\"ds-checks\"><label class=\"ds-check\"><input type=\"checkbox\" checked>Waterfalls and parks <span class=\"ds-k\">nature</span></label><label class=\"ds-check\"><input type=\"checkbox\">Local food <span class=\"ds-k\">food</span></label></div>",
+      "css": ".ds-checks{display:flex;flex-wrap:wrap;gap:10px;}.ds-check{position:relative;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:#fff;color:#14181F;border:2px solid #14181F;border-radius:999px;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s ease;}.ds-check input{position:absolute;opacity:0;width:1px;height:1px;}.ds-check:hover{background:#EAF4EF;}.ds-check:has(input:checked),.ds-check:has(input:checked):hover{background:#14181F;color:#fff;}.ds-check:has(input:focus-visible){outline:2px solid #006A4E;outline-offset:2px;}.ds-k{font:500 0.82rem 'Hind Siliguri',system-ui,sans-serif;color:#465061;}.ds-check:has(input:checked) .ds-k{color:#E3F1EA;}"
+    },
+    {
+      "name": "Shell Bar",
+      "kind": "nav",
+      "refersTo": "nav-shellbar",
+      "description": "Peacock name-board bar: wordmark, labelled tabs, active tab as a white chip, enamel strip beneath.",
+      "html": "<header class=\"ds-shell\"><div class=\"ds-shell-in\"><span class=\"ds-word\">TouristinBD</span><nav class=\"ds-tabs\"><button class=\"ds-on\">Near me</button><button>Regions</button><button>Map</button><button>Ask</button><button>Plan a trip</button><button>More</button></nav></div></header>",
+      "css": ".ds-shell{position:relative;background:#006A4E;color:#fff;border-bottom:4px solid #14181F;margin-bottom:10px;}.ds-shell::after{content:\"\";position:absolute;left:0;right:0;bottom:-10px;height:6px;background:linear-gradient(90deg,#2FA84F 0 25%,#F42A41 25% 50%,#F5B014 50% 75%,#D6267C 75% 100%);}.ds-shell-in{display:flex;align-items:center;gap:20px;min-height:60px;padding:0 24px;}.ds-word{font:800 1.45rem/1 'Baloo Da 2','Hind Siliguri',system-ui,sans-serif;letter-spacing:-0.01em;}.ds-tabs{display:flex;gap:2px;margin-left:auto;}.ds-tabs button{min-height:44px;padding:0 12px;border:0;border-radius:4px;background:none;color:#E3F1EA;font:600 0.95rem/1 'Hind Siliguri',system-ui,sans-serif;cursor:pointer;transition:background .15s ease,color .15s ease;}.ds-tabs button:hover{background:rgba(255,255,255,0.12);color:#fff;}.ds-tabs button:focus-visible{outline:2px solid #fff;outline-offset:-2px;}.ds-tabs button.ds-on{background:#fff;color:#00513B;}"
+    },
+    {
+      "name": "Board Tile",
+      "kind": "card",
+      "refersTo": "tile",
+      "description": "Signature evidence tile: painted kind band with petal row, optional credited photo, speech-card quote and the proof line (year + See the review).",
+      "html": "<article class=\"ds-tile\"><div class=\"ds-band\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\"/></svg><span>Hidden spot</span></div><div class=\"ds-tile-body\"><h3>Ratargul Swamp Forest</h3><div class=\"ds-meta\">18 km away</div><blockquote class=\"ds-quote\">“Quiet boat ride through the flooded trees, worth the early start.”</blockquote><div class=\"ds-proof\"><span>review from 2024</span><button type=\"button\">See the review</button></div></div></article>",
+      "css": ".ds-tile{max-width:320px;background:#fff;border:2px solid #14181F;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,24,31,0.08);color:#14181F;font-family:'Hind Siliguri',system-ui,sans-serif;}.ds-band{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 0 0 12px;border-bottom:2px solid #14181F;background:#006A4E;color:#fff;font:700 0.84rem/1 'Hind Siliguri',system-ui,sans-serif;letter-spacing:0.02em;}.ds-band svg{width:16px;height:16px;flex:none;}.ds-band::after{content:\"\";flex:1;align-self:stretch;margin-left:6px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cellipse cx='9' cy='15' rx='5.5' ry='2.4' fill='%23fff' fill-opacity='.92' transform='rotate(-35 9 15)'/%3E%3Ccircle cx='22' cy='15' r='2.2' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E\");background-repeat:repeat-x;background-position:0 center;}.ds-tile-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;}.ds-tile h3{margin:0;font:700 1.3rem/1.15 'Baloo Da 2','Hind Siliguri',system-ui,sans-serif;letter-spacing:-0.01em;}.ds-meta{color:#465061;font-size:0.9rem;}.ds-quote{margin:2px 0 0;padding:10px 14px;border:1px solid rgba(20,24,31,0.16);border-radius:14px 14px 14px 4px;background:#F7F9F8;font-size:1rem;line-height:1.55;}.ds-proof{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:0.85rem;color:#465061;}.ds-proof button{background:none;border:0;padding:0;cursor:pointer;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;color:#006A4E;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}.ds-proof button:hover{color:#00513B;text-decoration-thickness:2px;}.ds-proof button:focus-visible{outline:2px solid #006A4E;outline-offset:3px;border-radius:4px;}"
+    },
+    {
+      "name": "Search Result Bands",
+      "kind": "custom",
+      "refersTo": "result-band-place",
+      "description": "Search results banded by kind: place flag-green, lesser-known spot parrot-ink, food enamel-ink, getting around marigold-fill with ink lettering and inverted petals, review / preference / topic slate.",
+      "html": "<div class=\"ds-bands\"><div class=\"ds-rb\" style=\"--b:#006A4E\">Place</div><div class=\"ds-rb\" style=\"--b:#006A4E\">Lesser-known spot</div><div class=\"ds-rb\" style=\"--b:#C21830\">Food</div><div class=\"ds-rb ds-around\" style=\"--b:#F5B014;--t:#14181F\">Getting around</div><div class=\"ds-rb\" style=\"--b:#465061\">Review</div></div>",
+      "css": ".ds-bands{display:grid;gap:8px;max-width:320px;}.ds-rb{display:flex;align-items:center;gap:8px;min-height:30px;padding:0 0 0 12px;border:2px solid #14181F;border-radius:6px 6px 0 0;background:var(--b);color:var(--t,#fff);font:700 0.84rem/1 'Hind Siliguri',system-ui,sans-serif;letter-spacing:0.02em;}.ds-rb::after{content:\"\";flex:1;align-self:stretch;margin-left:6px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cellipse cx='9' cy='15' rx='5.5' ry='2.4' fill='%23fff' fill-opacity='.92' transform='rotate(-35 9 15)'/%3E%3Ccircle cx='22' cy='15' r='2.2' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E\");background-repeat:repeat-x;background-position:0 center;}.ds-around::after{filter:invert(1);opacity:.55;}"
+    },
+    {
+      "name": "Itinerary Day",
+      "kind": "card",
+      "refersTo": "day-band",
+      "description": "Boxy day panel under a flag-green day band with the petal row; stops pair a 96px thumbnail with name, meta, speech-card quote and proof; thumbnails stack at 560px or narrower.",
+      "html": "<section class=\"ds-day\"><h3>Day 1 · Sylhet</h3><div class=\"ds-stop\"><div class=\"ds-thumb\"></div><div class=\"ds-place\">Ratargul Swamp Forest</div><div class=\"ds-meta\">Sylhet · rated 4.5 of 5 from 120 reviews</div><blockquote class=\"ds-q\">“Quiet boat ride through the flooded trees.”</blockquote><div class=\"ds-proof\"><span>review from 2024</span><button type=\"button\">See the review</button></div></div></section>",
+      "css": ".ds-day{max-width:560px;background:#fff;color:#14181F;border:2px solid #14181F;border-radius:6px;overflow:hidden;font-family:'Hind Siliguri',system-ui,sans-serif;}.ds-day>h3{display:flex;align-items:center;gap:8px;margin:0;padding:8px 14px;min-height:38px;background:#006A4E;color:#fff;border-bottom:2px solid #14181F;font:700 1rem/1.2 'Hind Siliguri',system-ui,sans-serif;}.ds-day>h3::after{content:\"\";flex:1;align-self:stretch;margin-left:6px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cellipse cx='9' cy='15' rx='5.5' ry='2.4' fill='%23fff' fill-opacity='.92' transform='rotate(-35 9 15)'/%3E%3Ccircle cx='22' cy='15' r='2.2' fill='%23fff' fill-opacity='.92'/%3E%3C/svg%3E\");background-repeat:repeat-x;background-position:0 center;}.ds-stop{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 16px;}.ds-stop>*:not(.ds-thumb){grid-column:-2/-1;}.ds-thumb{grid-row:1/span 4;width:96px;height:96px;border:2px solid #14181F;border-radius:4px;background:#EEF2F1;}.ds-place{font:700 1.3rem/1.15 'Baloo Da 2','Hind Siliguri',system-ui,sans-serif;}.ds-meta{font-size:0.9rem;color:#465061;}.ds-q{margin:8px 0 0;padding:10px 14px;background:#F7F9F8;border:1px solid rgba(20,24,31,0.16);border-radius:14px 14px 14px 4px;font-size:1rem;}.ds-proof{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:0.85rem;color:#465061;}.ds-proof button{background:none;border:0;padding:0;cursor:pointer;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;color:#006A4E;text-decoration:underline;text-underline-offset:3px;}.ds-proof button:hover{color:#00513B;text-decoration-thickness:2px;}.ds-proof button:focus-visible{outline:2px solid #006A4E;outline-offset:3px;border-radius:4px;}@media (max-width:560px){.ds-stop{grid-template-columns:1fr;}.ds-thumb{grid-row:auto;width:100%;height:auto;aspect-ratio:16/9;}}"
+    },
+    {
+      "name": "Compare Table Head",
+      "kind": "custom",
+      "refersTo": "compare-best",
+      "description": "Photo headers per place, a flag-green no-photo placeholder, and a flag-green outline Best pill on the leading value; values in plain words.",
+      "html": "<div class=\"ds-cmp\"><table><tr><th>Compared on</th><th><div class=\"ds-head\"><span class=\"ds-nophoto\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"M21 16l-5-5-8 8\"/></svg>No photo yet</span>Adventure World</div></th><th><div class=\"ds-head\"><span class=\"ds-nophoto\" style=\"background:#EEF2F1;color:#465061\">photo</span>Ahsan Manzil</div></th></tr><tr><td>Average rating</td><td>3.7 of 5</td><td class=\"ds-lead\">4.5 of 5<span class=\"ds-best\">Best</span></td></tr></table></div>",
+      "css": ".ds-cmp{max-width:560px;overflow-x:auto;border:2px solid #14181F;border-radius:6px;font-family:'Hind Siliguri',system-ui,sans-serif;color:#14181F;}.ds-cmp table{width:100%;border-collapse:collapse;}.ds-cmp th,.ds-cmp td{padding:12px 15px;text-align:left;vertical-align:top;font-size:0.95rem;border-bottom:1px solid rgba(20,24,31,0.08);}.ds-cmp th{font:700 0.95rem 'Baloo Da 2','Hind Siliguri',system-ui,sans-serif;border-bottom:2px solid #14181F;}.ds-cmp td:first-child{color:#465061;font-weight:600;}.ds-head{display:flex;flex-direction:column;gap:8px;min-width:150px;}.ds-nophoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:220px;aspect-ratio:4/3;border:2px solid #14181F;border-radius:4px;background:#006A4E;color:#fff;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;}.ds-nophoto svg{width:28px;height:28px;}.ds-lead{font-weight:700;}.ds-best{display:inline-flex;margin-left:6px;font:700 0.84rem/1.3 'Hind Siliguri',system-ui,sans-serif;color:#006A4E;border:1.5px solid #006A4E;border-radius:999px;padding:0 8px;}"
+    },
+    {
+      "name": "Ask Chat",
+      "kind": "custom",
+      "refersTo": "chat-bot",
+      "description": "Bot reply as a plain 6px boxy bubble, user message as a flag-green speech bubble, receipts as speech cards with See the review.",
+      "html": "<div class=\"ds-chat\"><div class=\"ds-msg ds-user\">what to eat in Bogura</div><div class=\"ds-msg ds-bot\">Reviewers of places in Bogura say they ate Kotkoti (Mahasthan sweet).<div class=\"ds-rc\"><div class=\"ds-small\">The reviews this answer rests on</div><div class=\"ds-quote\">“Kotkoti from Mahasthan is famous across the country.”</div><div class=\"ds-small\">review of Mahasthangarh, 2026-02 · Bangla · <button type=\"button\">See the review</button></div></div></div></div>",
+      "css": ".ds-chat{max-width:560px;display:flex;flex-direction:column;gap:12px;padding:18px;background:#fff;border:2px solid #14181F;border-radius:6px;font-family:'Hind Siliguri',system-ui,sans-serif;color:#14181F;}.ds-msg{max-width:82%;padding:11px 15px;font-size:1rem;line-height:1.55;}.ds-bot{align-self:flex-start;background:#fff;border:2px solid #14181F;border-radius:6px;}.ds-user{align-self:flex-end;background:#006A4E;color:#fff;border-radius:14px 14px 4px 14px;}.ds-rc{margin-top:10px;padding-top:9px;border-top:1px solid rgba(20,24,31,0.16);font-size:0.92rem;}.ds-quote{margin:6px 0;padding:10px 14px;background:#F7F9F8;border:1px solid rgba(20,24,31,0.16);border-radius:14px 14px 14px 4px;}.ds-small{font-size:0.82rem;color:#465061;}.ds-rc button{background:none;border:0;padding:0;cursor:pointer;font:600 0.92rem 'Hind Siliguri',system-ui,sans-serif;color:#006A4E;text-decoration:underline;text-underline-offset:3px;}.ds-rc button:hover{color:#00513B;text-decoration-thickness:2px;}.ds-rc button:focus-visible{outline:2px solid #006A4E;outline-offset:3px;border-radius:4px;}"
+    },
+    {
+      "name": "Landing Hero",
+      "kind": "section",
+      "refersTo": "land-hero",
+      "description": "A full-bleed flag-green field with a 4px ink foot and the gold-white-red petal row 10px above it. Behind the copy, faint gold conic rays (12° repeat at 10% gold) and a gold glow rise from below, and a red sun disc (up to 560px, radial red with a gold halo) sits low behind the wheel. The white land-display line and a mist lede (live review count in sun-text) lead. As the page scrolls (`--hero-p` from 0 to 1) the sun sinks 38% and swells to 1.35×, the copy fades and lifts 40px, and the stage lifts 30px.",
+      "html": "<section class=\"ds-land\"><div class=\"ds-sun\"></div><h2>Bangladesh, the way travellers wrote it</h2><p><b>14,842</b> traveller reviews in Bangla, Banglish and English.</p></section>",
+      "css": ".ds-land{position:relative;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 70%,rgba(255,200,61,.10) 0 4deg,transparent 4deg 12deg),#006A4E;color:#fff;padding:40px 28px;border-bottom:4px solid #14181F;font-family:'Hind Siliguri',system-ui,sans-serif}.ds-land h2{position:relative;font:800 2.6rem/1.02 'Baloo Da 2',system-ui,sans-serif;margin:0;letter-spacing:-.02em}.ds-land p{position:relative;color:#E3F1EA}.ds-land b{color:#FFE08A}.ds-sun{position:absolute;right:-40px;top:20px;width:220px;height:220px;border-radius:50%;background:#F42A41;box-shadow:0 0 80px 20px rgba(255,200,61,.3)}"
+    },
+    {
+      "name": "District Wheel Card",
+      "kind": "card",
+      "refersTo": "d-card",
+      "description": "Twelve credited district photo cards on a CSS-3D ring. Each card is 280 × 370px, a 3px ink keyline and 10px corners over deep green, the photo cover-cropped under a dark-green gradient, with an 800 Baloo district name and a pale-gold meta line. A stretched button covers the card and opens that district's places; a small credit chip (author and licence, linked to Commons) sits top right above it. The front card takes a 4px sun ring; side and far cards dim. The ring turns 0.9s `cubic-bezier(.16,1,.3,1)`, advances itself every 3.8s (pausing on hover, focus, a hidden tab or the pause button) and can be dragged. Controls below: three 48px round white buttons with green icons (previous, pause / play, next; hover sun fill with ink icon and a 2px rise, focus 3px sun ring) and a deep-green caption pill naming the front district (polite live region). At 760px and below it becomes a swipeable scroll-snap row whose cards tilt up to 24° and shrink up to 12% by distance from centre; autoplay and controls are off.",
+      "html": "<div class=\"ds-dcard\"><span class=\"ds-dcredit\">Photo: author · CC BY-SA 4.0</span><span class=\"ds-dname\">Sylhet</span><span class=\"ds-dmeta\">Ali Amjad's Clock and 7 more places</span></div>",
+      "css": ".ds-dcard{position:relative;width:220px;height:290px;border:3px solid #14181F;border-radius:10px;background:linear-gradient(180deg,#2c7a5f 40%,rgba(0,32,23,.9));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;box-shadow:0 0 0 4px #FFC83D,0 30px 50px -18px rgba(0,0,0,.6);font-family:'Hind Siliguri',system-ui,sans-serif}.ds-dname{font:800 1.9rem/1.05 'Baloo Da 2',system-ui,sans-serif}.ds-dmeta{color:#FFE7A3;font-size:.92rem}.ds-dcredit{position:absolute;top:8px;right:8px;font-size:.7rem;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}"
+    },
+    {
+      "name": "Hidden Place Row",
+      "kind": "list-item",
+      "refersTo": "gem-row",
+      "description": "On the sun-wash ground: a sticky gem feature (flag green, 3px ink, 10px corners) with a 16:10 credited photo, a large sun numeral beside the name, a sun-text visibility tag, mist meta, a white speech card and the proof line; beside it, numbered gem rows (white, 2px ink, 8px corners, 14px 16px) with a 2rem green Baloo counter in the left column, a 1.3rem title, a green tag and slate meta, the quote, and an \"All n mentions\" link that opens the place.",
+      "html": "<div class=\"ds-gem\"><b class=\"ds-gn\">2</b><div><h3>Sardar Bari</h3><p><span class=\"ds-gt\">Barely reviewed</span> named in 20 reviews · Dhaka</p><blockquote>“The place is worth visiting for its cultural significance.”</blockquote><p class=\"ds-gp\">review from 2026 · <a href=\"#\">See the review</a></p></div></div>",
+      "css": ".ds-gem{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;background:#fff;border:2px solid #14181F;border-radius:8px;padding:14px 16px;font-family:'Hind Siliguri',system-ui,sans-serif;color:#14181F}.ds-gn{font:800 2rem/1 'Baloo Da 2',system-ui,sans-serif;color:#006A4E}.ds-gem h3{font:700 1.3rem 'Baloo Da 2',system-ui,sans-serif;margin:0}.ds-gem p{margin:4px 0;color:#465061;font-size:.92rem}.ds-gt{display:inline-block;border:2px solid #006A4E;color:#006A4E;border-radius:999px;padding:0 10px;font-weight:600;font-size:.84rem;margin-right:8px}.ds-gem blockquote{margin:8px 0 0;background:#F7F9F8;border:1px solid rgba(20,24,31,.16);border-radius:14px 14px 14px 4px;padding:10px 14px}.ds-gp a{color:#006A4E;font-weight:600}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rickshaw-Panel Board",
+    "overview": "The site reads like a painted rickshaw backboard pinned to a white board, coloured by the Bangladesh flag. A flag-green name-board bar carries the wordmark (a red sun with gold rays and a green arc on a white tile) and the navigation; under it a single gold-red-gold strip runs the width of the page, the sun on the horizon. The home tab opens on a full-bleed flag-green field: a big Baloo line, a red sun disc behind it with faint gold rays, and a turning wheel of credited district photos. Every other tab opens with the same left-aligned page hero (a big Baloo question or title and a slate lede), and on the home search, Plan a trip, Compare, Search and Too crowded the tab's controls sit inside a green name-board with a petal row along its edges. Below comes a packed board of boxy tiles, each framed in a 2px ink keyline and topped by a painted band in its kind's colour with a row of white petals and dots. Colour has jobs: green is the house, red is the sun and food, gold is light and getting around, rani is venues. The ground inside the tabs is plain white and the text is ink-black, so the flag colours carry the character without competing with the evidence. Density is moderate: tiles are compact, but every recommendation carries its proof (a traveller quote, its year, and a \"See the review\" link). The quote itself is the board's soft shape: a rounded speech card on quote paper, as if the traveller were speaking from inside the panel; in the Ask chat the traveller's own question takes the same soft shape in green. Photos show the place: credited Wikimedia Commons images sit on the district wheel, in tiles, carousels, itinerary stops, compare headers and the detail sheet, and a tile with no photo is still a complete tile. The landing is the one place the site moves on its own: the wheel turns, the sun sinks and swells as the page scrolls, and later sections rise in once. All of it stops for reduced motion. The site speaks plainly: ratings read \"4.5 of 5\", languages and sources are named in words, and no star glyph appears in text. It is light-only (`color-scheme: light`), uses two web font families and inline SVG, and loads its photos lazily with their space reserved. It rejects the dark dashboard with an icon rail and four equal cards that it replaced.",
+    "keyCharacteristics": [
+      "White board ground, ink text, 2px ink keylines around every framed object; the landing opens on a full-bleed flag-green field.",
+      "Flag colours bound to jobs: flag green for the house and hidden spots, flag red for the sun and food, sun gold for light and getting around, rani for venues.",
+      "A painted band with a dot-and-petal border on every tile and itinerary day: the signature move.",
+      "Baloo Da 2 for headings and names, Hind Siliguri for everything else; both carry Bengali.",
+      "Near-square corners (4-8px) on every board object; review quotes and the user's chat message are the rounded speech cards, and chips and badges go fully round.",
+      "Every photo credited in place: author, licence and a Wikimedia Commons link.",
+      "Plain words over notation: \"x.x of 5\", \"Bangla\", \"Google Maps\"."
+    ],
+    "rules": [
+      {
+        "name": "The Flag Roles Rule",
+        "body": "Each colour means one thing, named by meaning: flag green is the house (shell, actions, controls, data marks, and the here / things-to-do / place / day bands) and also hidden spots, because the flag's field is the country the site helps people find; flag red is the sun and food; gold is sunlight and getting around; rani is venues (places to eat, where to stay). Because green does both jobs, a hidden-spot band and a \"you are here\" or \"place\" band share one hex; the label and icon tell them apart, so every green band names its kind in words. Ink and slate bands (division, tips, review, preference, topic) are neutral. Never use red, gold or rani as a general accent."
+      },
+      {
+        "name": "The Red Is The Sun Rule",
+        "body": "Bright `flag-red` is a fill or a large shape: the sun disc, the strip's centre, the active rail marker, chip dots, petals. Any red that is text or a lettered band uses `flag-red-ink`."
+      },
+      {
+        "name": "The Gold Is Light Rule",
+        "body": "Gold fills (`sun`, `sun-deep`) always carry ink lettering, never white. Small gold lettering on green uses `sun-text`; bright `sun` on green is only for rings, rays, hover fills and display-size numerals."
+      },
+      {
+        "name": "The Dark Lettering Rule",
+        "body": "Bands that carry white lettering use the darker tones (`flag-green`, `flag-red-ink`, `rani-ink`, `ink-2`, `ink`). Getting around is the exception: its band is `sun-deep` with ink lettering, and its petal row is inverted to ink."
+      },
+      {
+        "name": "The Green Data Rule",
+        "body": "Measures stay out of red, gold and rani: bars are flag green or slate, goal numerals are flag green, coverage chips are ink and slate outlines (dashed for no data), and the map's visibility scale runs from flag green (hidden) through pale greens to slate (famous)."
+      },
+      {
+        "name": "The Two Families Rule",
+        "body": "Baloo Da 2 and Hind Siliguri are the only faces. Names, headings and big numerals in Baloo; every other word in Hind. The one sanctioned exception is the owners' admin page, which loads no web fonts (a test requires it) and so falls back to system-ui; it adds no third family."
+      },
+      {
+        "name": "The Plain Words Rule",
+        "body": "Text says things the way a traveller would: ratings as \"4.5 of 5\" (one decimal), never \"4.49/5\" or a ★ glyph; language codes as names (\"Bangla\", \"Banglish\", \"Bangla and English\"); sources as names (\"Google Maps\", \"Booking.com\", \"Visitors to this site\"); \"reviews\", never \"review(s)\"."
+      },
+      {
+        "name": "The Keyline Rule",
+        "body": "Separation is an ink line. A shadow never replaces a keyline; it only sits under one."
+      },
+      {
+        "name": "The Lift Means Open Rule",
+        "body": "Only things that open something lift on hover (a 2-3px rise and a shadow, the photo easing to 1.04 scale). Tiles and results that only hold content stay still."
+      },
+      {
+        "name": "The Stage Rule",
+        "body": "The landing's two big photo objects, the district cards and the gem feature panel, are heavier than board objects: a 3px ink keyline and 10px corners (`stage`). Nothing else takes this weight; the goal facts' 3px top rule is the only other 3px line."
+      },
+      {
+        "name": "The Speech Card Exception",
+        "body": "Speech is the one deliberately soft shape. A traveller's words (review quotes, receipts, chat receipts) are a speech card with 14px corners and a 4px bottom-left tail (`border-radius: 14px 14px 14px 4px`) on quote paper inside a 1px soft keyline; a critical review uses a dashed keyline; inside the green gem feature the card turns white. The user's own question in the Ask chat is the mirror image: green, `14px 14px 4px 14px`. The bot's reply stays a boxy 6px panel. Tiles, buttons, the region tree and the board carousels' controls stay boxy."
+      }
+    ],
+    "dos": [
+      "**Do** give each colour one job by meaning: flag green for the house and hidden spots, flag red for the sun and food, gold for sunlight and getting around, rani for venues; name every green band's kind in words, since house and hidden spots share the hex.",
+      "**Do** keep bright flag red to fills and large shapes, and use red ink (#C21830) for any red text or lettered band.",
+      "**Do** letter gold fills in ink, and use sun-text (#FFE08A) for small gold lettering on green.",
+      "**Do** letter bands in white on the darker tones (flag green, red ink, rani ink, slate, ink) and in ink on sun deep.",
+      "**Do** frame every board object with a 2px ink keyline and near-square corners (4-8px); speech cards are the rounded exception, and only the landing's district cards and gem feature take the 3px / 10px stage weight.",
+      "**Do** set every traveller quote as a speech card: quote paper, 1px soft keyline, `14px 14px 14px 4px` corners; the user's chat message mirrors it in green.",
+      "**Do** end every recommendation with a proof line: the quote, its year in words and a \"See the review\" link.",
+      "**Do** open every tab with the page hero (the home tab with the landing hero); where a tab's job starts from a form, put its controls in a green name-board, with primary buttons inverted to white and 3px white focus rings inside it.",
+      "**Do** credit every photo where it appears: author, licence and a link to its Wikimedia Commons page, including on the district wheel and gem feature. Photos are lazy-loaded with their space reserved; a tile or stop with no photo is complete without one.",
+      "**Do** use carousels for runs of places or photos: scroll-snapped, swipeable, with 44px boxy previous/next buttons that disable at the ends.",
+      "**Do** keep buttons and rows at least 44px tall and chips at least 40px, keep the focus ring visible (2px green; 3px white on a name-board; 3-4px sun on the green landing), and keep text contrast at WCAG 2.2 AA or better.",
+      "**Do** keep checkbox chips real checkboxes: hide the input visually, never remove it, and draw the focus ring on the label.",
+      "**Do** write ratings as \"x.x of 5\" and name languages and sources in words.",
+      "**Do** draw icons as inline SVG with `currentColor` strokes.",
+      "**Do** keep board motion small (state changes 0.15s, chip nudge 1px, tile lift 3px at 0.18s, photo zoom 1.04 at 0.35s) and let the landing alone move at scale (ring turn and reveals 0.9s `cubic-bezier(.16,1,.3,1)`, scroll-linked sun); make content visible without script, and switch off autoplay, scroll transforms and reveals under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** put white text on the bright fills (flag red as small text, sun, sun deep, parrot, rani); they are for discs, dots, strips, markers, rays and petals.",
+      "**Don't** colour bars, coverage chips or numerals with red, gold or rani; measures are flag green or slate, coverage is neutral.",
+      "**Don't** add a third font family or swap in Inter; Baloo Da 2 and Hind Siliguri cover both scripts.",
+      "**Don't** add a dark theme; the site is light-only (the green landing field is a surface, not a theme).",
+      "**Don't** use shadows in place of keylines, or stack heavier shadows on resting tiles.",
+      "**Don't** round tiles, buttons, the bot's chat reply, the region tree or board carousel controls to match the speech card; the soft shape belongs to speech alone.",
+      "**Don't** lift things that do not open anything.",
+      "**Don't** use emoji or text glyphs as icons, and don't put ★ in text.",
+      "**Don't** spread the dot-and-petal border beyond the tile and day bands, the name-board edges and the one row at the foot of the landing hero.",
+      "**Don't** set labels in tiny uppercase tracking; band and chip labels are sentence case.",
+      "**Don't** reuse the off-scale sizes listed under Known exceptions in new work."
+    ]
+  }
+}

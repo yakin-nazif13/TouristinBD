@@ -257,15 +257,15 @@ def _evidence(conn: sqlite3.Connection, origin: str, alt: dict) -> dict:
                         "   OR (LOWER(place_a) = LOWER(?) AND LOWER(place_b) = LOWER(?)) "
                         "ORDER BY n_reviews DESC LIMIT 1", [origin, alt["name"], alt["name"], origin])
     if alt["kind"] == "gem":
-        quote = db.one(conn, "SELECT sentence, found_in_place, review_date FROM v_mention_evidence "
+        quote = db.one(conn, "SELECT sentence, found_in_place, review_date, review_id FROM v_mention_evidence "
                              "WHERE entity_id = ? ORDER BY review_date DESC LIMIT 1", [alt["entity_id"]])
         attrs = []
     else:
-        quote = db.one(conn, "SELECT example_sentence AS sentence, example_year AS year FROM place_attributes "
+        quote = db.one(conn, "SELECT example_sentence AS sentence, example_year AS year, example_review_id AS review_id FROM place_attributes "
                              "WHERE place_name = ? AND entity_type IN ('ACTIVITY', 'FOOD') "
                              "ORDER BY n_reviews DESC LIMIT 1", [alt["name"]])
         attrs = db.rows(conn, "SELECT entity_type, name, n_reviews, n_recent_reviews, example_sentence, "
-                              "example_year FROM place_attributes WHERE place_name = ? "
+                              "example_year, example_review_id FROM place_attributes WHERE place_name = ? "
                               "AND entity_type IN ('ACCESS', 'TIP') ORDER BY n_reviews DESC", [alt["name"]])
     access = [dict(a, stale=not a["n_recent_reviews"]) for a in attrs if a["entity_type"] == "ACCESS"][:3]
     season = [dict(a, stale=not a["n_recent_reviews"]) for a in attrs if a["entity_type"] == "TIP"

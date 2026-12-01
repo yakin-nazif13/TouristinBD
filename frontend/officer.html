@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>District Toolkit · TouristinBD</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F6FB; --panel:#FFFFFF; --card:#FFFFFF; --line:rgba(15,23,42,0.12);
-    --text:#14203A; --dim:#5B6882; --accent:#2F6FE0; --ok:#0C9A73; --bad:#C8364F; --warn:#B96A0E;
-    --input:#F4F6FB; --soft:#EEF2FA;
+    /* The site's rickshaw-panel board palette (DESIGN.md), named the way this page already uses it */
+    --bg:#FFFFFF; --panel:#FFFFFF; --card:#FFFFFF; --line:rgba(20,24,31,0.16);
+    --text:#14181F; --dim:#465061; --accent:#006A4E; --ok:#006A4E; --bad:#C21830; --warn:#8A5600;
+    --input:#FFFFFF; --soft:#F7F9F8; --ink:#14181F; --peacock-deep:#00513B;
+    color-scheme:light;
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -66,6 +71,42 @@
     #brief{padding:0;}
     .quote{break-inside:avoid;}
   }
+
+  /* ---- Board system alignment (styles only; markup and scripts unchanged) ---- */
+  body{font-family:'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;font-size:16px;}
+  h1, h2, h3, .place{font-family:'Baloo Da 2', 'Hind Siliguri', system-ui, sans-serif;letter-spacing:-0.01em;}
+  header{background:var(--accent);color:#fff;border-bottom:4px solid var(--ink);}
+  header h1{color:#fff;font-size:1.3rem;font-weight:800;}
+  header .who{color:#E3F1F6;}
+  header button{border-color:#fff;color:#fff;}
+  header button:hover:not(:disabled){background:rgba(255,255,255,0.14);border-color:#fff;}
+  .card{border:2px solid var(--ink);border-radius:6px;}
+  label{color:var(--dim);font-weight:600;font-size:0.92rem;}
+  input, select, textarea{border:2px solid var(--ink);border-radius:6px;min-height:44px;}
+  textarea{min-height:120px;}
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .check input{min-height:0;width:18px;height:18px;accent-color:var(--accent);}
+  button{border:2px solid var(--ink);border-radius:6px;min-height:44px;font-weight:600;transition:background .15s ease;}
+  button:hover:not(:disabled){background:#EAF4EF;border-color:var(--ink);}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button.primary:hover:not(:disabled){background:var(--peacock-deep);border-color:var(--peacock-deep);}
+  button.good{background:var(--ok);border-color:var(--ok);color:#fff;}
+  button.bad{background:var(--bad);border-color:var(--bad);color:#fff;}
+  .chip{border-radius:999px;min-height:40px;}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .chip b, .meta{font-family:inherit;font-variant-numeric:tabular-nums;}
+  .meta{font-size:0.88rem;}
+  .badge{font-size:0.8rem;border-width:1.5px;font-weight:600;}
+  .msg{border-radius:6px;}
+  .msg.error{background:#FDF5F4;border:2px solid var(--bad);color:var(--bad);}
+  .msg.info, .msg.ok{background:var(--soft);border:2px solid var(--ok);color:var(--ink);}
+  .stat{background:var(--card);border:2px solid var(--ink);border-radius:6px;}
+  .stat b{font-family:'Baloo Da 2', system-ui, sans-serif;}
+  th{text-transform:none;letter-spacing:0;font-size:0.9rem;color:var(--ink);border-bottom:2px solid var(--ink);}
+  .bar{background:var(--accent);border-radius:4px;}
+  /* review text: the site's rounded speech card */
+  .text, .quote{background:var(--soft);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px;}
+  .quote{border-left:1px solid var(--line);}
 </style>
 </head>
 <body>

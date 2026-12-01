@@ -327,11 +327,21 @@ def _recommend_impl(
             wanted,
         ):
             evidence.setdefault(r["place_id"], {})[r["preference_id"]] = r["review_count"]
+        # Distinct matching reviews per place (a review in a two-preference topic counts once).
+        distinct = {
+            r["place_id"]: r["n"]
+            for r in db.rows(
+                conn,
+                f"SELECT place_id, COUNT(DISTINCT review_id) AS n FROM v_review_preference_all "
+                f"WHERE UPPER(preference_id) IN ({placeholders}) GROUP BY place_id",
+                wanted,
+            )
+        }
 
     results: list[Recommendation] = []
     for p in places:
         matched = evidence.get(p["place_id"], {})
-        matched_count = sum(matched.values())
+        matched_count = distinct.get(p["place_id"], sum(matched.values())) if wanted else 0
         total_reviews = p["review_count"] or 0
         rating_norm = (p["avg_review_rating"] or 0) / 5.0
 
@@ -450,8 +460,10 @@ def _comparison_metrics(resolved: list[dict]) -> list[dict]:
         if metric == "preference_breadth":
             return float(len(row.get("preferences") or []))
         if metric == "evidence_share":
-            mapped = sum(p["review_count"] for p in row.get("preferences") or [])
-            return round(mapped / total, 4) if total else None
+            mapped = row.get("mapped_reviews")
+            if mapped is None:
+                mapped = sum(p["review_count"] for p in row.get("preferences") or [])
+            return round(min(mapped, total) / total, 4) if total else None
         return None
 
     metrics: list[dict] = []
@@ -533,6 +545,14 @@ def _compare_impl(conn: sqlite3.Connection, places: str, sample_reviews: int = 2
             row["sample_reviews"] = _sample_reviews_for_place(
                 conn, row["place_id"], sample_reviews
             )
+        # Distinct reviews whose topic maps to any preference. Summing the per-preference
+        # counts would count a review twice when its topic maps to two preferences.
+        row["mapped_reviews"] = db.scalar(
+            conn,
+            "SELECT COUNT(*) FROM reviews WHERE place_id = ? "
+            "AND topic_id IN (SELECT topic_id FROM topic_preference_map)",
+            (row["place_id"],),
+        ) or 0
         resolved.append(row)
 
     pref_sets = [{p["preference_id"] for p in r["preferences"]} for r in resolved]

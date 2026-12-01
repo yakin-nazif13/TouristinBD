@@ -214,6 +214,8 @@ class ItineraryActivity(BaseModel):
     evidence_review_count: int = 0
     why: str = Field(description="Human-readable reason, derived from review evidence")
     review_snippet: str | None = None
+    review_snippet_id: str | None = None
+    review_snippet_year: str | None = None
 
 
 class ItineraryStay(BaseModel):

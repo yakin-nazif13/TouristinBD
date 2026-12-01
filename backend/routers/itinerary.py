@@ -117,8 +117,11 @@ def _preference_evidence(
 
 def _snippet(
     conn: sqlite3.Connection, place_id: int, preference_id: str | None, max_len: int = 220
-) -> str | None:
-    """A real review backing this stop, preferring one tied to the preference."""
+) -> tuple[str | None, str | None, str | None]:
+    """A real review backing this stop, preferring one tied to the preference.
+
+    Returns (snippet, review_id, year) so the page can link the quote to its review.
+    """
     where = (
         "WHERE v.place_id = ? AND r.review_text_clean IS NOT NULL "
         "AND LENGTH(r.review_text_clean) > 40"
@@ -135,9 +138,10 @@ def _snippet(
     if row is None and preference_id:
         return _snippet(conn, place_id, None, max_len)
     if row is None:
-        return None
+        return None, None, None
     text = (row["review_text_clean"] or "").strip()
-    return text[:max_len] + ("…" if len(text) > max_len else "")
+    year = str(row["review_date"])[:4] if row["review_date"] else None
+    return text[:max_len] + ("…" if len(text) > max_len else ""), row["review_id"], year
 
 
 def _why(place: Any, evidence: list[PreferenceEvidence]) -> str:
@@ -371,6 +375,9 @@ def _build_itinerary_impl(conn: sqlite3.Connection, req: ItineraryRequest) -> It
             activities: list[ItineraryActivity] = []
             for rec in bucket:
                 evidence = _preference_evidence(conn, rec.place_id, wanted)
+                snippet, snippet_review, snippet_year = _snippet(
+                    conn, rec.place_id, evidence[0].preference_id if evidence else None
+                )
                 activities.append(
                     ItineraryActivity(
                         place_id=rec.place_id,
@@ -385,9 +392,9 @@ def _build_itinerary_impl(conn: sqlite3.Connection, req: ItineraryRequest) -> It
                         matched_preferences=evidence,
                         evidence_review_count=sum(e.review_count for e in evidence),
                         why=_why(rec, evidence),
-                        review_snippet=_snippet(
-                            conn, rec.place_id, evidence[0].preference_id if evidence else None
-                        ),
+                        review_snippet=snippet,
+                        review_snippet_id=snippet_review,
+                        review_snippet_year=snippet_year,
                     )
                 )
 
