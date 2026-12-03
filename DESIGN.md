@@ -14,6 +14,7 @@ colors:
   sun-deep: "#F5B014"
   sun-wash: "#FFF6DC"
   sun-text: "#FFE08A"
+  night: "#062A20"
   marigold-ink: "#7A4D00"
   parrot: "#2FA84F"
   rani: "#D6267C"
@@ -656,6 +657,15 @@ A white panel in a 2px ink keyline with 44px row buttons; hover green wash, the 
 
 ### Name-board (signature)
 The green control panel: 2px ink border, 8px corners, 22px padding (22px 14px on phones), with the petal row along its top and bottom edges. It holds the home search row and the form row on Plan a trip, Compare, Search and Too crowded. Labels and status text inside it are on-green; primary buttons invert to white and every focus ring is 3px white.
+
+### Opening film (home, first screen)
+The page opens on full-screen drone footage of Bangladesh (Wikimedia Commons, Nishaan Ahmed, CC BY 3.0), muted and looping only its clean middle (14s to 128s, skipping the source's caption and closing card), zoomed 1.36× to crop the letterbox bars baked into the file. A still of Nilgiri, Bandarban (Moheen Reeyad, CC BY-SA 4.0) sits underneath as poster and is the whole opening when motion is reduced, data saver is on, or the browser cannot play WebM VP9 or the QuickTime fallback. Over it: "Explore Bangladesh" in Baloo Da 2 800 at clamp(3.2rem, 9vw, 7.4rem), a centred one-line sub with the live review count in `sun-text`, two short columns at the foot on desktop, a pause/play ring button (WCAG 2.2.2), the credit pill and a "Scroll to explore" cue. A green-night shade (`rgba(3,30,22,…)`) darkens top and foot so white type holds. The footage stays full-bleed (no frame, no green showing around it): through a short 140vh pinned runway (125vh on phones) it zooms in slightly while the words fade and lift, then it scrolls away and the district wheel follows directly. The video only loads when it will play and pauses when off screen. Layout inspired by the community "Saudi Tourism Website" template's photo-first opening; none of its images or logos are used.
+
+### Places travellers love (rounded photo wall)
+On the `night` ground (#062A20, flag green at night), six of the most reviewed attractions with a free photo sit in a three-column masonry of 26px-radius boxes (spans 8/5/6/8/5/7 rows of 58px). Each box: cover photo under a green-night gradient, the name in Baloo Da 2 800 (clamp 1.6–2.15rem) and its district at the top, and at the foot a 46px gold rating disc with ink numerals, "Rated x.x of 5" and the review count. The whole box is a button that opens the place sheet (its reviews); the credit link sits top-right. Lift and 1.04 photo zoom on hover. Photos come from `boxPhoto()`, which prefers the place's main image and skips close-ups and archive scans (flowers, birds, 18xx/19xx scans). Two columns under 900px, one under 760px. Inspired by the template's "Best Destinations" grid.
+
+### Closing banner
+A 28px-radius, 3px-keylined photo banner (Ratargul Swamp Forest, Asad Uj Jaman Shuvo, CC BY-SA 4.0) with a left-to-right green-night shade, "Plan your trip through Bangladesh" at clamp(2.1rem, 4.6vw, 3.8rem) and an 88px circular arrow button that turns gold with ink on hover; it opens Plan a trip. Inspired by the template's closing "Explore" banner.
 
 ### Landing hero (home)
 A full-bleed flag-green field with a 4px ink foot and the gold-white-red petal row 10px above it. Behind the copy, faint gold conic rays (12° repeat at 10% gold) and a gold glow rise from below, and a red sun disc (up to 560px, radial red with a gold halo) sits low behind the wheel. The white land-display line and a mist lede (live review count in sun-text) lead. As the page scrolls (`--hero-p` from 0 to 1) the sun sinks 38% and swells to 1.35×, the copy fades and lifts 40px, and the stage lifts 30px.

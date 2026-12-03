@@ -27,7 +27,8 @@
     --flag-green:#006A4E; --flag-green-deep:#00513B;
     --flag-red:#F42A41;   --flag-red-ink:#C21830;   /* bright red only as fill or large type; small red text uses the ink */
     --sun:#FFC83D; --sun-deep:#F5B014; --sun-wash:#FFF6DC;
-    --sun-text:#FFE08A;   /* gold lettering on flag green: 5.1:1 (the brighter --sun is for fills and rings only) */
+    --sun-text:#FFE08A;
+    --night:#062A20;      /* the flag green at night: ground for the photo wall */   /* gold lettering on flag green: 5.1:1 (the brighter --sun is for fills and rings only) */
     --peacock:var(--flag-green);         /* shell bar, primary actions, links (name kept so older rules follow) */
     --peacock-deep:var(--flag-green-deep);
     --parrot:#2FA84F;  --parrot-ink:var(--flag-green);   /* hidden spots and where to go */
@@ -696,7 +697,7 @@
   .app-shell{overflow-x:clip;}
   .land-hero{
     position:relative;isolation:isolate;overflow:hidden;
-    margin:-48px calc(50% - 50vw) 0;padding:64px max(24px, calc(50vw - 566px)) 40px;
+    margin:0 calc(50% - 50vw);padding:64px max(24px, calc(50vw - 566px)) 40px;
     background:
       radial-gradient(120% 70% at 50% 108%, rgba(255,200,61,0.38), rgba(255,200,61,0) 60%),
       repeating-conic-gradient(from 0deg at 50% 62%, rgba(255,200,61,0.10) 0 4deg, rgba(255,200,61,0) 4deg 12deg),
@@ -749,7 +750,7 @@
   .ring-btn:hover{background:var(--sun);color:var(--ink);transform:translateY(-2px);}
   .ring-btn:active{transform:translateY(0) scale(.96);}
   .ring-btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px;}
-  #ringPause .i-play{display:none;} #ringPause[aria-pressed="true"] .i-play{display:block;} #ringPause[aria-pressed="true"] .i-pause{display:none;}
+  .ring-btn .i-play{display:none;} .ring-btn[aria-pressed="true"] .i-play{display:block;} .ring-btn[aria-pressed="true"] .i-pause{display:none;}
   .ring-now{margin:10px auto 0;width:max-content;max-width:100%;text-align:center;color:#fff;font-size:0.95rem;min-height:1.5em;background:var(--flag-green-deep);border:2px solid var(--ink);border-radius:999px;padding:2px 14px;}
   .ring-now:empty{visibility:hidden;}
   .land-cue{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 22px;width:max-content;
@@ -759,7 +760,10 @@
   @keyframes cue-bob{0%,100%{transform:translateY(-2px);}50%{transform:translateY(4px);}}
 
   .land-section{scroll-margin-top:90px;}
-  #landNear{padding-top:56px;}
+  #landNear{padding-top:56px;margin-inline:auto;align-items:center;text-align:center;}
+  #landNear .lede{margin-inline:auto;}
+  #landNear .name-board{width:100%;text-align:left;}
+  #landNear #nearStatus{text-align:center;}
   .land-head{max-width:760px;margin-bottom:24px;}
   .land-head h2, .goal-statement h2, section.panel#tab-near .land-section h2{font-size:clamp(2rem, 4.4vw, 3.2rem);line-height:1.05;margin:0 0 12px;letter-spacing:-0.015em;}
   .land-head .lede{color:var(--ink-2);font-size:1.06rem;margin:0;max-width:62ch;}
@@ -826,7 +830,7 @@
   .reveal-armed .reveal-in{opacity:1;transform:none;filter:none;transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1), filter .9s ease;}
 
   @media (max-width:760px){
-    .land-hero{margin-top:-28px;padding:40px 16px 34px;}
+    .land-hero{padding:40px 16px 34px;}
     .land-sun{top:58%;width:90vw;}
     .ring-stage{height:auto;perspective:none;cursor:auto;margin-inline:-16px;}
     .ring{position:static;width:auto;height:auto;margin:0;transform:none !important;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 14px;scrollbar-width:none;}
@@ -843,6 +847,108 @@
     .ring{transition:none;}
     .land-cue svg{animation:none;}
     .reveal-armed .reveal-wait{opacity:1;transform:none;filter:none;}
+  }
+
+  /* ================= Opening: footage of Bangladesh that folds into a rounded frame ================= */
+  .land-intro{position:relative;margin:-48px calc(50% - 50vw) 0;height:100svh;background:var(--night);}
+  .land-intro.intro-scroll{height:140vh;}
+  .intro-stick{position:sticky;top:var(--shell-h, 74px);height:calc(100svh - var(--shell-h, 74px) - var(--tabbar-h, 0px));min-height:420px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;}
+  .intro-media{position:absolute;inset:0;overflow:hidden;background:var(--night);}
+  .intro-poster, .intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transform:scale(calc(1.06 + var(--ip, 0) * 0.08));transform-origin:50% 60%;}
+  /* the footage carries letterbox bars of its own; the extra zoom crops them away */
+  .intro-video{transform:scale(calc(1.36 + var(--ip, 0) * 0.08));opacity:0;transition:opacity 1.2s ease;}
+  .intro-video.playing{opacity:1;}
+  .intro-shade{position:absolute;inset:0;background:
+    linear-gradient(180deg, rgba(3,30,22,0.55) 0%, rgba(3,30,22,0.12) 32%, rgba(3,30,22,0.18) 58%, rgba(3,30,22,0.88) 100%);}
+  .intro-copy{position:relative;text-align:center;padding:0 24px;max-width:980px;margin-top:-6vh;
+    opacity:calc(1 - var(--ip, 0) * 1.8);transform:translateY(calc(var(--ip, 0) * -70px));}
+  .intro-copy h2, section.panel#tab-near .intro-copy h2{font-family:var(--font-display);font-weight:800;color:#fff;margin:0;
+    font-size:clamp(3.2rem, 9vw, 7.4rem);line-height:0.98;letter-spacing:-0.025em;text-shadow:0 4px 40px rgba(0,0,0,0.35);}
+  .intro-sub{margin:18px auto 0;max-width:46ch;font-size:clamp(1.02rem, 1.5vw, 1.25rem);color:#F2F7F4;text-shadow:0 1px 12px rgba(0,0,0,0.5);}
+  .intro-sub b{color:var(--sun-text);font-weight:600;}
+  .intro-cols{position:absolute;left:0;right:0;bottom:84px;display:flex;justify-content:space-between;gap:40px;padding:0 max(24px, calc(50vw - 566px));
+    opacity:calc(1 - var(--ip, 0) * 2.2);}
+  .intro-cols > div{max-width:330px;}
+  .intro-cols h3{font-family:var(--font-display);font-weight:700;font-size:1.6rem;margin:0 0 6px;color:#fff;}
+  .intro-cols p{margin:0;color:#E3F1EA;font-size:1rem;line-height:1.5;}
+  .intro-cols > div:last-child{text-align:right;}
+  .intro-tools{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:0 max(24px, calc(50vw - 566px));opacity:calc(1 - var(--ip, 0) * 2.2);}
+  .intro-tools .intro-play{order:2;width:44px;height:44px;}
+  .intro-credit{margin:0;font-size:0.74rem;color:#E3F1EA;background:rgba(3,30,22,0.6);padding:2px 8px;border-radius:4px;}
+  .intro-credit a{color:#fff;}
+  .intro-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);margin:0;opacity:calc(1 - var(--ip, 0) * 3);}
+  .intro-cue:hover{transform:translateX(-50%);}
+
+  /* ================= Places travellers love: rounded photo boxes on the night-green ground ================= */
+  .land-places{margin:72px calc(50% - 50vw) 0;padding:72px max(24px, calc(50vw - 566px)) 56px;background:var(--night);color:#fff;border-top:4px solid var(--ink);}
+  .places-head{text-align:center;margin:0 auto 36px;}
+  .places-head h2, section.panel#tab-near .places-head h2{color:#fff;}
+  .places-head .lede{color:#CFE5DA;margin:0 auto;}
+  .place-wall{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));grid-auto-rows:58px;gap:18px;}
+  .pbox{position:relative;overflow:hidden;border-radius:26px;background:var(--flag-green-deep);isolation:isolate;
+    transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;}
+  .pbox:nth-child(1){grid-column:1;grid-row:1 / span 8;}
+  .pbox:nth-child(2){grid-column:2;grid-row:1 / span 5;}
+  .pbox:nth-child(3){grid-column:3;grid-row:1 / span 6;}
+  .pbox:nth-child(4){grid-column:2;grid-row:6 / span 8;}
+  .pbox:nth-child(5){grid-column:1;grid-row:9 / span 5;}
+  .pbox:nth-child(6){grid-column:3;grid-row:7 / span 7;}
+  .pbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.16,1,.3,1);}
+  .pbox::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg, rgba(3,30,22,0.82) 0%, rgba(3,30,22,0.25) 42%, rgba(3,30,22,0.1) 62%, rgba(3,30,22,0.78) 100%);}
+  .pbox:hover, .pbox:focus-within{transform:translateY(-3px);box-shadow:0 26px 48px -22px rgba(0,0,0,0.75);}
+  .pbox:hover img, .pbox:focus-within img{transform:scale(1.04);}
+  .pbox-open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:26px 26px 22px;
+    background:none;border:0;color:#fff;text-align:left;font:inherit;cursor:pointer;border-radius:26px;}
+  .pbox-open:focus-visible{outline:3px solid var(--sun);outline-offset:-6px;}
+  .pbox h3{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem, 2.4vw, 2.15rem);line-height:1.05;margin:0 0 6px;color:#fff;}
+  .pbox .pbox-meta{display:block;font-size:0.98rem;color:#E3F1EA;max-width:30ch;}
+  .pbox .pbox-foot{display:flex;align-items:center;gap:12px;}
+  .pbox .pbox-badge{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);
+    font-family:var(--font-display);font-weight:800;font-size:1rem;border:2px solid var(--ink);}
+  .pbox .pbox-foot b{display:block;font-weight:600;}
+  .pbox .pbox-foot small{display:block;color:#E3F1EA;font-size:0.86rem;}
+  .pbox-credit{position:absolute;right:14px;top:12px;z-index:2;font-size:0.68rem;color:#fff;background:rgba(3,30,22,0.6);padding:1px 6px;border-radius:4px;text-decoration:none;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .places-more{display:block;margin:26px 0 0 auto;color:var(--sun-text) !important;font-size:1.05rem;}
+
+  /* ================= Closing banner ================= */
+  .land-banner{position:relative;overflow:hidden;isolation:isolate;margin-top:64px;border-radius:28px;min-height:360px;display:flex;align-items:center;border:3px solid var(--ink);}
+  .land-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.16,1,.3,1);}
+  .land-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, rgba(3,30,22,0.82), rgba(3,30,22,0.25) 70%);}
+  .land-banner:hover img{transform:scale(1.03);}
+  .banner-copy{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:40px clamp(24px, 5vw, 56px);}
+  .banner-copy h2, section.panel#tab-near .banner-copy h2{color:#fff;margin:0;font-size:clamp(2.1rem, 4.6vw, 3.8rem);line-height:1.04;letter-spacing:-0.015em;}
+  .banner-go{flex:none;width:88px;height:88px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,0.08);color:#fff;display:grid;place-items:center;cursor:pointer;
+    transition:background .25s ease, color .25s ease, transform .25s cubic-bezier(.16,1,.3,1);}
+  .banner-go svg{width:34px;height:34px;}
+  .banner-go:hover{background:var(--sun);color:var(--ink);border-color:var(--ink);transform:translateX(4px);}
+  .banner-go:focus-visible{outline:3px solid var(--sun);outline-offset:4px;}
+  .banner-credit{position:absolute;right:14px;bottom:10px;margin:0;font-size:0.72rem;color:#fff;background:rgba(3,30,22,0.6);padding:1px 8px;border-radius:4px;}
+  .banner-credit a{color:#fff;}
+
+  @media (max-width:900px){
+    .place-wall{grid-template-columns:1fr 1fr;grid-auto-rows:auto;}
+    .pbox{grid-column:auto !important;grid-row:auto !important;min-height:300px;}
+    .pbox:nth-child(3n+1){grid-column:1 / -1 !important;min-height:340px;}
+  }
+  @media (max-width:760px){
+    .land-intro{margin-top:-28px;}
+    .land-intro.intro-scroll{height:125vh;}
+    .intro-cols{display:none;}
+    .intro-copy{margin-top:-10vh;}
+    .intro-tools{bottom:16px;padding:0 16px;}
+    .intro-cue{bottom:76px;}
+    .land-places{padding:48px 16px 40px;}
+    .place-wall{grid-template-columns:1fr;gap:14px;}
+    .pbox, .pbox:nth-child(3n+1){min-height:300px;}
+    .banner-copy{flex-direction:column;align-items:flex-start;}
+    .banner-go{width:64px;height:64px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .land-intro.intro-scroll{height:100svh;}
+    .intro-video{transition:none;}
   }
 </style>
 </head>
@@ -900,15 +1006,41 @@
     <nav class="scroll-rail" aria-label="On this page">
       <a href="#landDistricts" data-rail="landDistricts"><span>Districts</span></a>
       <a href="#landNear" data-rail="landNear"><span>Near you</span></a>
+      <a href="#landPlaces" data-rail="landPlaces"><span>Places to see</span></a>
       <a href="#landGems" data-rail="landGems"><span>Hidden places</span></a>
       <a href="#landGoal" data-rail="landGoal"><span>Why we built it</span></a>
     </nav>
 
+    <!-- Opening: real drone footage of Bangladesh (or its still) that shrinks into a rounded frame as the page scrolls -->
+    <div class="land-intro" id="landIntro">
+      <div class="intro-stick">
+        <div class="intro-media">
+          <img class="intro-poster" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Nilgiri_Hill_Resort%2C_Nilgiri%2C_Bandarban_%282Q7A0767%29.jpg/1920px-Nilgiri_Hill_Resort%2C_Nilgiri%2C_Bandarban_%282Q7A0767%29.jpg" alt="Misty green hills at Nilgiri, Bandarban" fetchpriority="high" decoding="async">
+          <video class="intro-video" id="introVideo" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+                 data-src-large="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm.1080p.vp9.webm" data-src-small="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm.480p.vp9.webm" data-src-mov="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm/Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm.360p.mpeg4.mov"></video>
+          <div class="intro-shade" aria-hidden="true"></div>
+        </div>
+        <div class="intro-copy">
+          <h2>Explore Bangladesh</h2>
+          <p class="intro-sub" id="introSub">Hill tracts, tea gardens, rivers and the longest sea beach, the way travellers describe them in their own reviews.</p>
+        </div>
+        <div class="intro-cols">
+          <div><h3>Rivers, hills and tea</h3><p>From the Sundarbans mangroves to the misty hills of Bandarban and the tea gardens of Sylhet.</p></div>
+          <div><h3>In travellers' own words</h3><p>Every tip links back to a real review, in Bangla, Banglish or English.</p></div>
+        </div>
+        <div class="intro-tools">
+          <button type="button" class="ring-btn intro-play" id="introPlay" aria-pressed="false" aria-label="Pause the video" hidden><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+          <p class="intro-credit" id="introCredit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(2Q7A0767).jpg" target="_blank" rel="noopener">Moheen Reeyad, CC BY-SA 4.0</a></p>
+        </div>
+        <a class="land-cue intro-cue" href="#landDistricts"><span>Scroll to explore</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+
     <div class="land-hero" id="landDistricts">
       <div class="land-sun" aria-hidden="true"></div>
       <div class="land-hero-copy">
-        <h2>Bangladesh, the way travellers wrote it</h2>
-        <p class="lede" id="landLede">Thousands of reviews in Bangla, Banglish and English, read for the places, food and quiet corners people loved. Turn the wheel and pick a district.</p>
+        <h2>Pick a district</h2>
+        <p class="lede" id="landLede">Turn the wheel, then open a district to see the places travellers recommend there, with the reviews behind each one.</p>
       </div>
       <div class="ring-stage" id="ringStage">
         <div class="ring" id="ring" role="list" aria-label="Districts with travellers' photos"></div>
@@ -954,6 +1086,15 @@
     </div>
     <div id="nearResults"></div>
 
+    <section class="land-section land-places" id="landPlaces" aria-labelledby="landPlacesTitle">
+      <div class="land-head places-head">
+        <h2 id="landPlacesTitle">Places travellers love</h2>
+        <p class="lede">The most reviewed places in our data, from tea gardens to the sea. Open one to read what people wrote.</p>
+      </div>
+      <div class="place-wall" id="placeWall"><p class="near-empty">Loading places…</p></div>
+      <button type="button" class="link-btn places-more" onclick="showTab('discoveries')">See more by region</button>
+    </section>
+
     <section class="land-section land-gems" id="landGems" aria-labelledby="landGemsTitle">
       <div class="land-head">
         <h2 id="landGemsTitle">Places most maps miss</h2>
@@ -976,6 +1117,15 @@
         <button type="button" class="ghost-btn" onclick="showTab('itinerary')">Plan a trip</button>
         <button type="button" class="ghost-btn" onclick="showTab('overview')">How it works</button>
       </div>
+    </section>
+
+    <section class="land-banner" aria-labelledby="landBannerTitle">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Ratargul_04.jpg/1920px-Ratargul_04.jpg" alt="Boats among flooded trees in Ratargul Swamp Forest" loading="lazy" decoding="async">
+      <div class="banner-copy">
+        <h2 id="landBannerTitle">Plan your trip<br>through Bangladesh</h2>
+        <button type="button" class="banner-go" onclick="showTab('itinerary')" aria-label="Plan a trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="banner-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ratargul_04.jpg" target="_blank" rel="noopener">Asad Uj Jaman Shuvo, CC BY-SA 4.0</a></p>
     </section>
   </section>
 
@@ -1452,7 +1602,9 @@ async function boot(){
     return;
   }
   wireLanding();
-  await Promise.all([loadNearPlaces().then(() => Promise.all([loadLandGems(), loadLandFacts()])), loadOverview(), loadItineraryOptions(), loadPlaces()]);
+  const nearReady = loadNearPlaces();
+  await Promise.all([nearReady.then(() => Promise.all([loadLandGems(), loadLandFacts()])), loadOverview(), loadItineraryOptions(),
+    Promise.all([loadPlaces(), nearReady]).then(() => PLACE_IMAGES_READY).then(renderLandPlaces)]);
   startChat();
 }
 
@@ -1467,6 +1619,7 @@ let NEAR_PLACES = [];     // names the search accepts
 let NEAR_BODY = null;     // last /api/near answer, re-rendered when a kind chip changes
 let NEAR_KIND = 'all';
 let PLACE_IMAGES = {};
+let PLACE_IMAGES_READY = Promise.resolve();
 let FOOD_IMAGES = {};
 let NEAR_PLACE_INFO = [];   // {name, district, division} for every place the search knows
 const NEAR_TOP = 3;       // tiles per kind on the "All" board
@@ -1498,6 +1651,7 @@ async function loadNearPlaces(){
   const input = document.getElementById('nearSearch');
   const list = document.getElementById('nearPlaceList');
   const images = loadPlaceImages();
+  PLACE_IMAGES_READY = images;
   try{
     const data = await api('/api/near/places');
     NEAR_PLACES = data.items.map(p => p.name);
@@ -1663,6 +1817,98 @@ function wireRing(){
   window.matchMedia('(max-width: 760px)').addEventListener('change', () => { ringPaint(-RING.turn * RING.step); ringAuto(); });
 }
 
+// The opening: drone footage of Bangladesh (CC BY 3.0, Nishaan Ahmed, Wikimedia Commons)
+// plays muted over its still photo. It only loads when motion is welcome and the
+// connection is not on data saver; otherwise the still photo is the opening.
+// The footage's own intro caption and closing "subscribe" card are skipped by
+// looping only its middle section.
+const INTRO_CLIP = {start: 14, end: 128};
+const INTRO_VIDEO_CREDIT = 'Video: <a href="https://commons.wikimedia.org/wiki/File:Cinematic_BANGLADESH_in_4K_-_DJI_Mini_2_-_Part_1.webm" target="_blank" rel="noopener">Nishaan Ahmed, CC BY 3.0</a> · Photo: <a href="https://commons.wikimedia.org/wiki/File:Nilgiri_Hill_Resort,_Nilgiri,_Bandarban_(2Q7A0767).jpg" target="_blank" rel="noopener">Moheen Reeyad, CC BY-SA 4.0</a>';
+function wireIntro(){
+  const intro = document.getElementById('landIntro');
+  const video = document.getElementById('introVideo');
+  const btn = document.getElementById('introPlay');
+  if(!intro) return;
+  if(motionOK()) intro.classList.add('intro-scroll');
+  const saveData = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
+  if(!motionOK() || saveData || !video.canPlayType) return;
+  const small = window.matchMedia('(max-width: 900px)').matches;
+  const webm = video.canPlayType('video/webm; codecs="vp9, opus"');
+  const src = webm ? (small ? video.dataset.srcSmall : video.dataset.srcLarge)
+                   : (video.canPlayType('video/quicktime') || video.canPlayType('video/mp4') ? video.dataset.srcMov : '');
+  if(!src) return;
+  let userPaused = false;
+  video.src = src + '#t=' + INTRO_CLIP.start;
+  video.preload = 'auto';
+  video.addEventListener('loadedmetadata', () => { if(video.currentTime < INTRO_CLIP.start) video.currentTime = INTRO_CLIP.start; });
+  video.addEventListener('timeupdate', () => {
+    if(video.currentTime >= INTRO_CLIP.end || video.currentTime < INTRO_CLIP.start - 1) video.currentTime = INTRO_CLIP.start;
+  });
+  video.addEventListener('playing', () => {
+    video.classList.add('playing');
+    btn.hidden = false;
+    document.getElementById('introCredit').innerHTML = INTRO_VIDEO_CREDIT;
+  });
+  video.addEventListener('error', () => { video.remove(); btn.hidden = true; });
+  const setBtn = () => {
+    btn.setAttribute('aria-pressed', String(video.paused));
+    btn.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video');
+  };
+  video.addEventListener('play', setBtn);
+  video.addEventListener('pause', setBtn);
+  btn.addEventListener('click', () => {
+    if(video.paused){ userPaused = false; video.play().catch(() => {}); }
+    else{ userPaused = true; video.pause(); }
+  });
+  // only spend battery and data while the opening is on screen
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries => entries.forEach(en => {
+      const onHome = document.getElementById('tab-near').style.display !== 'none';
+      if(en.isIntersecting && onHome && !userPaused) video.play().catch(() => {});
+      else if(!en.isIntersecting) video.pause();
+    }), {threshold: 0.05}).observe(intro);
+  }else{
+    video.play().catch(() => {});
+  }
+}
+
+// A photo for a big portrait box: the place's own main image first, then its gallery,
+// skipping close-ups and archive scans that do not show the place itself.
+const NOT_THE_PLACE = /flower|insect|butterfly|bird|leaf|plant|monkey|lizard|snake|\b1[89]\d\d\b|racecourse|dacca|map\b|logo/i;
+function boxPhoto(name){
+  const rec = PLACE_IMAGES[name];
+  if(!rec) return null;
+  const all = [rec, ...(rec.gallery || [])];
+  return all.find(g => g.thumb && g.width && g.height && g.width / g.height >= 0.6 && g.width / g.height <= 1.9 && !NOT_THE_PLACE.test(g.file || '')) || null;
+}
+
+// Places travellers love: the most reviewed places with a free photo, as big rounded boxes.
+function renderLandPlaces(){
+  const wall = document.getElementById('placeWall');
+  if(!wall) return;
+  const picks = PLACES
+    .filter(p => p.place_kind === 'attraction' && boxPhoto(p.place_name))
+    .sort((a, b) => (b.review_count || 0) - (a.review_count || 0))
+    .slice(0, 6);
+  if(!picks.length){ wall.innerHTML = '<p class="near-empty">No places to show yet.</p>'; return; }
+  wall.innerHTML = picks.map(p => {
+    const img = boxPhoto(p.place_name);
+    const author = /^no machine-readable author/i.test(img.author || '') ? 'see Commons' : String(img.author || 'unknown').slice(0, 30);
+    const rating = p.avg_review_rating ? Number(p.avg_review_rating).toFixed(1) : null;
+    const where = [p.district, p.division && p.division !== p.district ? p.division : null].filter(Boolean).join(', ');
+    return `<article class="pbox">
+      <img src="${escapeHtml(bigThumb(img.thumb))}" data-fallback="${escapeHtml(img.thumb)}" alt="" loading="lazy" decoding="async"
+           onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){ this.src = this.dataset.fallback; }">
+      <button type="button" class="pbox-open" data-place="${escapeHtml(p.place_name)}" onclick="openNearPlace(this.dataset.place, this)">
+        <span><h3>${escapeHtml(p.place_name)}</h3><span class="pbox-meta">${escapeHtml(where)}</span></span>
+        <span class="pbox-foot">${rating ? `<span class="pbox-badge" aria-hidden="true">${rating}</span>` : ''}
+          <span><b>${rating ? `Rated ${rating} of 5` : 'Traveller reviews'}</b><small>from ${Number(p.review_count || 0).toLocaleString()} reviews · read them</small></span></span>
+      </button>
+      <a class="pbox-credit" href="${escapeHtml(img.page)}" target="_blank" rel="noopener">Photo: ${escapeHtml(author)} · ${escapeHtml(img.licence || '')}</a>
+    </article>`;
+  }).join('');
+}
+
 // Hidden places: the long-tail gems that are on no map or barely reviewed,
 // each with the sentence a traveller wrote and a way to read the whole review.
 const GEM_TAGS = {V0: 'On no map yet', V1: 'Barely reviewed', V2: 'Somewhat known'};
@@ -1718,7 +1964,7 @@ async function loadLandFacts(){
     const n = (v) => Number(v || 0).toLocaleString();
     const langs = o.reviews_by_language || {};
     const divisions = new Set(NEAR_PLACE_INFO.map(p => p.division).filter(Boolean)).size;
-    document.getElementById('landLede').innerHTML = `<b>${n(o.total_reviews)}</b> traveller reviews in Bangla, Banglish and English, read for the places, food and quiet corners people loved. Turn the wheel and pick a district.`;
+    document.getElementById('introSub').innerHTML = `Hill tracts, tea gardens, rivers and the longest sea beach, the way <b>${n(o.total_reviews)}</b> traveller reviews describe them.`;
     const facts = [
       [n(o.total_reviews), `traveller reviews read, ${n(langs.bn)} of them in Bangla and ${n(langs['bn-en-mixed'])} in Banglish, which our method reads in the original.`],
       [n(o.total_places), `places${divisions ? ` across all ${divisions} divisions` : ''}, each with the reviews behind it.`],
@@ -1743,7 +1989,16 @@ function wireLandingScroll(){
     const r = hero.getBoundingClientRect();
     const prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
     if(motionOK()) hero.style.setProperty('--hero-p', prog.toFixed(3));
+    const intro = document.getElementById('landIntro');
+    if(intro && motionOK()){
+      const ir = intro.getBoundingClientRect();
+      const span = Math.max(1, ir.height - window.innerHeight);
+      intro.style.setProperty('--ip', Math.min(1, Math.max(0, -ir.top / span)).toFixed(3));
+    }
     document.documentElement.style.setProperty('--shell-h', (shell ? shell.getBoundingClientRect().height + 8 : 66) + 'px');
+    const bar = document.querySelector('nav.tabs');
+    const barBox = bar ? bar.getBoundingClientRect() : null;
+    document.documentElement.style.setProperty('--tabbar-h', (barBox && barBox.top > window.innerHeight / 2 ? barBox.height : 0) + 'px');
     rail.classList.toggle('past', r.bottom < 80 && document.getElementById('tab-near').style.display !== 'none');
   };
   const tilt = () => {
@@ -1766,8 +2021,9 @@ function wireLandingScroll(){
 
 // The rail beside the page lights the section in view; sections rise in once as they arrive.
 function wireLanding(){
+  wireIntro();
   wireLandingScroll();
-  const ids = ['landDistricts', 'landNear', 'landGems', 'landGoal'];
+  const ids = ['landDistricts', 'landNear', 'landPlaces', 'landGems', 'landGoal'];
   const links = Object.fromEntries(ids.map(id => [id, document.querySelector(`.scroll-rail a[data-rail="${id}"]`)]));
   document.querySelectorAll('.scroll-rail a').forEach(a => a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -1785,7 +2041,7 @@ function wireLanding(){
   }, {rootMargin: '-45% 0px -50% 0px'});
   ids.forEach(id => spy.observe(document.getElementById(id)));
   if(!motionOK()) return;
-  const targets = ['landGems', 'landGoal'].map(id => document.getElementById(id))
+  const targets = ['landPlaces', 'landGems', 'landGoal'].map(id => document.getElementById(id))
     .filter(el => el.getBoundingClientRect().top > window.innerHeight);
   if(!targets.length) return;
   document.documentElement.classList.add('reveal-armed');
