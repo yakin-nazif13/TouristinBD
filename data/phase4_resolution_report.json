@@ -1,9 +1,9 @@
 {
-  "n_surfaces": 839,
+  "n_surfaces": 840,
   "n_entities": 539,
-  "n_merged_entities": 121,
+  "n_merged_entities": 122,
   "n_substantive_merges": 104,
-  "n_case_only_merges": 17,
+  "n_case_only_merges": 18,
   "weights": {
     "phonetic": 0.4,
     "string": 0.25,
@@ -11,7 +11,7 @@
     "geography": 0.15
   },
   "merge_threshold": 0.72,
-  "n_pairs_merged": 605,
+  "n_pairs_merged": 606,
   "evaluation": {
     "gold_surfaces": 35,
     "gold_surfaces_present_in_corpus": 29,

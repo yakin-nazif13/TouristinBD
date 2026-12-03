@@ -3,31 +3,31 @@
 Four-way label (BUILD_PLAN 4.1) on the reviewer's own text where Phase 2
 kept it, plus section 4.2 normalisation and a phonetic matching key.
 
-- Reviews: **14841**
-- Bangla / Banglish / mixed: **29.7%** (section 3 targets at least 20% of the collected corpus)
-- Labelled from the reviewer's original text: 96.4%
+- Reviews: **15518**
+- Bangla / Banglish / mixed: **31.9%** (section 3 targets at least 20% of the collected corpus)
+- Labelled from the reviewer's original text: 96.5%
 
 ## By label
 
 | label | reviews |
 | --- | --- |
 | (none) | 3 |
-| bn | 4042 |
-| bn-latn | 92 |
-| en | 10402 |
-| mixed | 274 |
-| other | 28 |
+| bn | 4521 |
+| bn-latn | 148 |
+| en | 10481 |
+| mixed | 281 |
+| other | 84 |
 
 ## How each label was reached
 
 | method | reviews |
 | --- | --- |
-| heuristic | 107 |
-| lid | 8801 |
+| heuristic | 163 |
+| lid | 8890 |
 | no-letters | 3 |
-| script | 4042 |
-| script-mix | 259 |
-| short-text | 1629 |
+| script | 4521 |
+| script-mix | 266 |
+| short-text | 1675 |
 
 ## Notes
 

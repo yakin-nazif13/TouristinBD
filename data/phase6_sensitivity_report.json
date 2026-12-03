@@ -9,10 +9,10 @@
       80000
     ],
     "mvp_ladder": [
-      4155,
+      4156,
       6827,
-      10982,
-      14841
+      10983,
+      14842
     ],
     "seed": 42,
     "tau_sim": 0.4,
@@ -20,18 +20,18 @@
     "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     "clustering_model": "intfloat/multilingual-e5-base"
   },
-  "corpus_size": 14841,
+  "corpus_size": 14842,
   "metrics": [
     {
-      "sample_size": 4155,
+      "sample_size": 4156,
       "sample_fraction": 0.28,
       "min_topic_size": 17,
       "n_topics": 39,
-      "n_preferences_covered": 19,
+      "n_preferences_covered": 17,
       "n_preferences_total": 20,
-      "coverage_rate": 0.95,
-      "avg_similarity": 0.4346,
-      "high_confidence_rate": 0.6667,
+      "coverage_rate": 0.85,
+      "avg_similarity": 0.4315,
+      "high_confidence_rate": 0.641,
       "mapped_preference_ids": [
         "P01",
         "P02",
@@ -39,7 +39,6 @@
         "P04",
         "P05",
         "P07",
-        "P08",
         "P09",
         "P10",
         "P11",
@@ -49,7 +48,6 @@
         "P15",
         "P16",
         "P17",
-        "P18",
         "P19",
         "P20"
       ],
@@ -64,8 +62,8 @@
       "n_preferences_covered": 18,
       "n_preferences_total": 20,
       "coverage_rate": 0.9,
-      "avg_similarity": 0.4442,
-      "high_confidence_rate": 0.641,
+      "avg_similarity": 0.445,
+      "high_confidence_rate": 0.6154,
       "mapped_preference_ids": [
         "P01",
         "P02",
@@ -86,51 +84,19 @@
         "P19",
         "P20"
       ],
-      "jaccard_vs_previous": 0.85,
+      "jaccard_vs_previous": 0.9444,
       "run_type": "bertopic_retrain_hybrid"
     },
     {
-      "sample_size": 10982,
+      "sample_size": 10983,
       "sample_fraction": 0.74,
       "min_topic_size": 44,
       "n_topics": 39,
       "n_preferences_covered": 17,
       "n_preferences_total": 20,
       "coverage_rate": 0.85,
-      "avg_similarity": 0.4374,
-      "high_confidence_rate": 0.641,
-      "mapped_preference_ids": [
-        "P01",
-        "P02",
-        "P03",
-        "P04",
-        "P05",
-        "P07",
-        "P08",
-        "P09",
-        "P10",
-        "P11",
-        "P12",
-        "P13",
-        "P14",
-        "P15",
-        "P17",
-        "P19",
-        "P20"
-      ],
-      "jaccard_vs_previous": 0.8421,
-      "run_type": "bertopic_retrain_hybrid"
-    },
-    {
-      "sample_size": 14841,
-      "sample_fraction": 1.0,
-      "min_topic_size": 59,
-      "n_topics": 37,
-      "n_preferences_covered": 17,
-      "n_preferences_total": 20,
-      "coverage_rate": 0.85,
-      "avg_similarity": 0.4301,
-      "high_confidence_rate": 0.5676,
+      "avg_similarity": 0.4315,
+      "high_confidence_rate": 0.5641,
       "mapped_preference_ids": [
         "P01",
         "P02",
@@ -150,11 +116,44 @@
         "P17",
         "P19"
       ],
-      "jaccard_vs_previous": 0.8889,
+      "jaccard_vs_previous": 0.8421,
       "run_type": "bertopic_retrain_hybrid"
     },
     {
-      "sample_size": 14841,
+      "sample_size": 14842,
+      "sample_fraction": 1.0,
+      "min_topic_size": 59,
+      "n_topics": 39,
+      "n_preferences_covered": 18,
+      "n_preferences_total": 20,
+      "coverage_rate": 0.9,
+      "avg_similarity": 0.4306,
+      "high_confidence_rate": 0.5897,
+      "mapped_preference_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19"
+      ],
+      "jaccard_vs_previous": 0.9444,
+      "run_type": "bertopic_retrain_hybrid"
+    },
+    {
+      "sample_size": 14842,
       "sample_fraction": 1.0,
       "min_topic_size": "phase4_reference",
       "n_topics": 58,
@@ -185,7 +184,7 @@
         "P19",
         "P20"
       ],
-      "jaccard_vs_previous": 0.85,
+      "jaccard_vs_previous": 0.9,
       "run_type": "phase4_locked_reference"
     }
   ],

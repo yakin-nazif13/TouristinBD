@@ -3,29 +3,29 @@
 Extractor: **gazetteer**. Section 5.2's grounding rule is applied to every
 candidate: a surface form that cannot be located in the review is dropped.
 
-- Reviews processed: **14841**
-- Grounded mentions: **7587**
-- Reviews with at least one: 3620
-- Distinct surface forms: 743
+- Reviews processed: **15518**
+- Grounded mentions: **7630**
+- Reviews with at least one: 3656
+- Distinct surface forms: 744
 
 ## Grounding
 
-- Candidates proposed: 7587
-- Kept: 7587
+- Candidates proposed: 7630
+- Kept: 7630
 - Dropped: 0 (**0.0%**)
 
 | match kind | mentions |
 | --- | --- |
-| exact | 7587 |
+| exact | 7630 |
 
 ## By entity type
 
 | type | mentions |
 | --- | --- |
-| ACCESS | 562 |
-| ACTIVITY | 2040 |
+| ACCESS | 567 |
+| ACTIVITY | 2045 |
 | FOOD | 997 |
-| PLACE | 3698 |
+| PLACE | 3731 |
 | TIP | 290 |
 
 ## Most-mentioned surfaces
@@ -34,16 +34,16 @@ candidate: a surface form that cannot be located in the review is dropped.
 | --- | --- |
 | Bandarban | 383 |
 | picnic | 348 |
-| কক্সবাজার | 311 |
+| কক্সবাজার | 314 |
 | Cox's Bazar | 238 |
+| বান্দরবান | 219 |
 | boat ride | 218 |
-| বান্দরবান | 217 |
 | Padma | 183 |
-| পিকনিক | 145 |
-| সিএনজি | 141 |
-| CNG | 131 |
-| পদ্মা | 128 |
-| সীতাকুণ্ড | 126 |
+| পিকনিক | 150 |
+| সিএনজি | 143 |
+| CNG | 133 |
+| পদ্মা | 129 |
+| সীতাকুণ্ড | 128 |
 | বাগেরহাট | 122 |
 | পেয়ারা | 120 |
 | trekking | 119 |
@@ -51,11 +51,11 @@ candidate: a surface form that cannot be located in the review is dropped.
 | hiking | 101 |
 | Bagerhat | 97 |
 | guava | 96 |
-| Sonargaon | 92 |
+| Sonargaon | 94 |
 
 ## Mentions written in Bangla script
 
-- **2780** mention(s) in 1144 review(s), from the reviewed spellings in `place_names_bn.csv` and `food_activity_lexicon.csv`
+- **2818** mention(s) in 1175 review(s), from the reviewed spellings in `place_names_bn.csv` and `food_activity_lexicon.csv`
 
 ## Foods, activities and transport
 
@@ -122,7 +122,7 @@ Every spelling below was found in real review text before it was added
 | FOOD | Loitta fish | 1 | 1 | লইট্টা |
 | FOOD | Mezbani | 1 | 1 | মেজবানি |
 | FOOD | Rasmalai | 1 | 2 | রসমালাই |
-| ACTIVITY | Picnic | 430 | 514 | picnic, পিকনিক |
+| ACTIVITY | Picnic | 435 | 519 | picnic, পিকনিক |
 | ACTIVITY | Boat ride | 353 | 404 | boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ |
 | ACTIVITY | Trekking and hiking | 309 | 459 | hike, hiking, trek, trekking, ট্রেকিং, হাইকিং |
 | ACTIVITY | Swimming | 151 | 166 | swimming, সাঁতার |
@@ -139,8 +139,8 @@ Every spelling below was found in real review text before it was added
 | ACTIVITY | Bamboo raft ride | 9 | 10 | bamboo raft, raft ride, বাঁশের ভেলা |
 | ACTIVITY | Cable car | 9 | 9 | cable car, ক্যাবল কার |
 | ACTIVITY | Jet ski | 8 | 8 | jet ski, জেট স্কি |
-| ACCESS | CNG auto-rickshaw | 223 | 294 | cng, সিএনজি |
-| ACCESS | Engine boat (trawler) | 56 | 86 | engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার |
+| ACCESS | CNG auto-rickshaw | 226 | 298 | cng, সিএনজি |
+| ACCESS | Engine boat (trawler) | 57 | 87 | engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার |
 | ACCESS | Chander gari (jeep) | 31 | 37 | chander gari, jeep ride, চাঁদের গাড়ি |
 | ACCESS | Launch | 20 | 41 | launch ghat, লঞ্চ |
 

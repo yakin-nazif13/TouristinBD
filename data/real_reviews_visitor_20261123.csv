@@ -1,0 +1,2 @@
+review_id,place_name,city,category,review_rating,review_date,submission_kind,review_text,review_text_original,source,source_type,discovery_round,collected_at,integrity_flags,text_sha256
+V20261027T081527-263851,West Park Inn,Dhaka,hotel,3,2026-10-27T08:15:27Z,review,this hotel met our expectationss,this hotel met our expectationss,visitor,visitor,0,2026-11-23T04:03:52Z,,263851955ae38eb00db0ce10eed6e8085b8a6857684b80b2fa0b6fb074afa83a

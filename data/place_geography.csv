@@ -1,28 +1,28 @@
 place_name,city,district,division,place_kind,notes,lat,lng,place_id
-Cox's Bazar Beach,Cox's Bazar,Cox's Bazar,Chattogram,attraction,city was blank in processed_reviews.csv,,,
+Cox's Bazar Beach,Cox's Bazar,Cox's Bazar,Chattogram,attraction,"city was blank in processed_reviews.csv; pin at Sugondha Point, the main beach access; coordinates from OpenStreetMap (Nominatim), checked against the district",21.450622,91.952399,
 Srimangal Tea Garden,Sreemangal,Moulvibazar,Sylhet,attraction,,,,
 Nilachal Tourist Center,Bandarban,Bandarban,Chattogram,attraction,,22.1670622,92.2119189,ChIJnwdHKs5rrTARGOIP14bL330
 Jaflong Zero Point,Jaflong,Sylhet,Sylhet,attraction,,25.1822945,92.0178976,ChIJLVnDrttDUDcRvSXdxkc0rrI
 Ratargul Swamp Forest,Gushainpur,Sylhet,Sylhet,attraction,city kept as scraped (Gushainpur union),25.0141875,91.9187031,ChIJmxkWcjdRUDcROW0qIMAkmh4
-Saint Martins Island,Teknaf,Cox's Bazar,Chattogram,attraction,city was blank; island is administered under Teknaf upazila,,,
+Saint Martins Island,Teknaf,Cox's Bazar,Chattogram,attraction,"city was blank; island is administered under Teknaf upazila; centre of the island; coordinates from OpenStreetMap (Nominatim), checked against the district",20.611306,92.327010,
 Panam City,Sonargaon,Narayanganj,Dhaka,attraction,,23.655827,90.6033894,ChIJldax7-9NVDcRoM_GbGylYB8
 Sixty Dome Mosque,Bagerhat,Bagerhat,Khulna,attraction,,22.6745023,89.7418308,ChIJfdEDX1b0_zkRp12dqHdzf2U
 Lalbagh Fort,Dhaka,Dhaka,Dhaka,attraction,,23.7188605,90.3881596,ChIJAQAAANm4VTcRYuhm_G8xFk4
 Ahsan Manzil Museum,Dhaka,Dhaka,Dhaka,attraction,,23.7085464,90.4060328,ChIJVVWFegS5VTcRV1uIB-Pha9s
 Kuakata Sea Beach,Kuakata,Patuakhali,Barishal,attraction,,21.8137048,90.1224003,ChIJ9-qaZCR9qjARykAzdMaYEjo
-Kaptai Lake,Rangamati,Rangamati,Chattogram,attraction,city was blank,,,
+Kaptai Lake,Rangamati,Rangamati,Chattogram,attraction,"city was blank; centre of the reservoir; coordinates from OpenStreetMap (Nominatim), checked against the district",22.759535,92.276073,
 Somapura Mahavihara (Paharpur),Naogaon,Naogaon,Rajshahi,attraction,city was blank; Paharpur is in Badalgachhi upazila,25.0310522,88.9769126,ChIJWUJo0xyP_DkRNJLY8_77oS8
 Guliakhali Sea Beach,Sitakunda,Chattogram,Chattogram,attraction,city was blank,22.5942579,91.6261365,ChIJq4Qlg8TMrDARHEZTTSrPa0c
 Sundarbans (Karamjal Wildlife Centre),Mongla,Bagerhat,Khulna,attraction,city was blank; Karamjal is reached from Mongla port,22.4284915,89.5916555,ChIJwYv5LSs7ADoR7n6ScF-zW34
 Sea Cox Hotel,Cox's Bazar,Cox's Bazar,Chattogram,accommodation,,,,
 Noorjahan Grand Hotel,Sylhet,Sylhet,Sylhet,accommodation,,,,
-Hoque Tower International,Chittagong,Chattogram,Chattogram,accommodation,,,,
-Foy's Lake Resort,Chittagong,Chattogram,Chattogram,accommodation,,,,
+Hoque Tower International,Chittagong,Chattogram,Chattogram,accommodation,"coordinates from OpenStreetMap (Nominatim), checked against the district",22.335095,91.812729,
+Foy's Lake Resort,Chittagong,Chattogram,Chattogram,accommodation,"pin at Foy's Lake Concord, where the resort is; coordinates from OpenStreetMap (Nominatim), checked against the district",22.368575,91.796288,
 Royal Pearl Suites,Cox's Bazar,Cox's Bazar,Chattogram,accommodation,,,,
 The Crystal Rose Hotel,Sylhet,Sylhet,Sylhet,accommodation,,,,
-Heritage Hotel Chittagong,Chittagong,Chattogram,Chattogram,accommodation,,,,
+Heritage Hotel Chittagong,Chittagong,Chattogram,Chattogram,accommodation,"matched to Hotel Heritage, Kotwali; coordinates from OpenStreetMap (Nominatim), checked against the district",22.332881,91.836874,
 Sylhet Paradise Inn,Sylhet,Sylhet,Sylhet,accommodation,,,,
-Kollol Hotel,Cox's Bazar,Cox's Bazar,Chattogram,accommodation,,,,
+Kollol Hotel,Cox's Bazar,Cox's Bazar,Chattogram,accommodation,"coordinates from OpenStreetMap (Nominatim), checked against the district",21.428557,91.973944,
 West Park Inn,Dhaka,Dhaka,Dhaka,accommodation,,,,
 Green Edge Hotel,Dhaka,Dhaka,Dhaka,accommodation,,,,
 Civic Inn,Dhaka,Dhaka,Dhaka,accommodation,,,,

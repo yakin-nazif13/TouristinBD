@@ -1,9 +1,9 @@
 {
-  "n_rows": 1110,
+  "n_rows": 1111,
   "n_places": 104,
   "by_type": {
-    "ACCESS": 434,
-    "ACTIVITY": 1687,
+    "ACCESS": 438,
+    "ACTIVITY": 1692,
     "FOOD": 769,
     "TIP": 288
   },
@@ -14,7 +14,7 @@
   "n_local_specialities": 15,
   "recency_window_years": 3,
   "rows_without_recent_evidence": {
-    "ACCESS": 71,
+    "ACCESS": 72,
     "ACTIVITY": 63,
     "FOOD": 110,
     "TIP": 99

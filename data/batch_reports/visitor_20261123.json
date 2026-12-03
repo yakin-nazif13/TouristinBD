@@ -1,0 +1,18 @@
+{
+  "batch": "visitor_20261123",
+  "checked_at": "2026-11-23T04:03:52+00:00",
+  "rows_in": 1,
+  "verdict": "pass",
+  "rows_kept": 1,
+  "rows_quarantined": 0,
+  "flag_counts": {},
+  "shares": {
+    "quarantined": 0.0
+  },
+  "reasons": [],
+  "language_mix": {
+    "bangla_script": 0,
+    "other": 1
+  },
+  "examples": {}
+}

@@ -1,13 +1,17 @@
 # Phase 2 — preprocessing report
 
-Generated: 2026-11-24T08:12:25Z
+Generated: 2026-12-03T21:04:00Z
 
-- Inputs: real_reviews_all_trimmed.csv, real_reviews_bangla_runs.csv, real_reviews_batch1.csv, real_reviews_booking_batch1.csv
-- Output: `data/processed_reviews.csv` — **14841 reviews** across 116 places (from 16107 raw rows)
-- Dropped: 1099 too short, 167 duplicate text, 0 duplicate id
-- By source: {'google_maps': 14603, 'booking.com': 238}
-- By detected language: {'en': 10333, 'bn': 3591, 'bn-en-mixed': 845, 'id': 19, 'sl': 11, 'sq': 7, 'no': 5, 'fr': 4, 'hr': 4, 'et': 3, 'sv': 3, 'nl': 2, 'de': 2, 'af': 2, 'fi': 2, 'ko': 1, 'unknown': 1, 'tr': 1, 'ar': 1, 'ro': 1, 'es': 1, 'so': 1, 'sk': 1}
-- Original-language text kept for 14303 reviews; 318 of them were machine-translated by the platform
+- Inputs: real_reviews_all_trimmed.csv, real_reviews_bangla_runs.csv, real_reviews_batch1.csv, real_reviews_booking_batch1.csv, real_reviews_visitor_20261123.csv, real_reviews_yt_20261203.csv
+- Output: `data/processed_reviews.csv` — **15518 reviews** across 116 places (from 16786 raw rows)
+- Dropped: 1099 too short, 169 duplicate text, 0 duplicate id
+- By source: {'google_maps': 14603, 'youtube': 676, 'booking.com': 238, 'visitor': 1}
+- By detected language: {'en': 10435, 'bn': 4057, 'bn-en-mixed': 866, 'id': 40, 'sl': 21, 'no': 14, 'sq': 14, 'et': 8, 'so': 8, 'af': 6, 'sv': 6, 'tr': 5, 'hr': 5, 'fi': 5, 'nl': 4, 'fr': 4, 'sk': 3, 'it': 3, 'sw': 3, 'de': 2, 'ko': 1, 'unknown': 1, 'ar': 1, 'ro': 1, 'es': 1, 'pt': 1, 'hu': 1, 'pl': 1, 'ca': 1}
+- Original-language text kept for 14980 reviews; 318 of them were machine-translated by the platform
+
+## Warnings
+
+- 676 review(s) have no topic assignment yet. They will load with topic_id NULL — counted in ratings and totals, but contributing no preference evidence to recommendations or itineraries. Re-run Phase 3 (and then Phase 4) to cluster them.
 
 ## Notes
 
@@ -15,6 +19,8 @@ Generated: 2026-11-24T08:12:25Z
 - loaded 4269 row(s) from real_reviews_bangla_runs.csv
 - loaded 300 row(s) from real_reviews_batch1.csv
 - loaded 240 row(s) from real_reviews_booking_batch1.csv
+- loaded 1 row(s) from real_reviews_visitor_20261123.csv
+- loaded 678 row(s) from real_reviews_yt_20261203.csv
 - place renamed to its final name: 'Kuakata Beach' -> 'Kuakata Sea Beach'
 - place renamed to its final name: 'Sompur Mahavihar (Paharpur)' -> 'Somapura Mahavihara (Paharpur)'
 - dropped as too short (< 10 chars): '❤️👍'

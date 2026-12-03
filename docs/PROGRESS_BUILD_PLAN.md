@@ -27,7 +27,8 @@ produce meaningful numbers until data collection and human verification happen.
 - [x] Apify account (free tier) — used for the existing 538 reviews
 - [x] Gemini API key — present in `.env`, pinned to `gemini-3.5-flash`
 - [x] GitHub Actions workflows for the phases that need torch (see "Environment note")
-- [ ] YouTube Data API key — needed for Plan Phase 2's Bangla/Banglish collection
+- [x] YouTube Data API key — in the gitignored `.env` locally (2026-12-04); add it as the
+      `YOUTUBE_API_KEY` repo secret (admin panel → API keys) for GitHub pipeline runs
 - [ ] Public deploy host — Render config written and tested, no service created yet
 - [ ] Managed Postgres — needed for Plan Phase 6
 
@@ -58,16 +59,16 @@ Everything else runs locally with `.venv\Scripts\python.exe`. Note the project d
       only one exists, so Cohen's kappa is not yet computable. ~17 minutes of work.
       Nobody may re-run Phase 4 or Phase 5 before this, or the sample regenerates and
       the existing labels are orphaned.
-- [ ] **Phase 6 re-run** — the committed `phase6_*` artifacts predate the CRC32 and
-      seeded-UMAP fixes. A first reproducible run does **not** support the earlier
-      "taxonomy stabilises at ~400 reviews" claim, and `PROGRESS.md` marks it
-      superseded. Trigger `.github/workflows/phase6.yml` and commit the real numbers.
-      **Do not cite the ~400-review figure until this is done.**
-- [ ] Proposal corrections (task 1.5) — the "281 Google Maps + 235 Yelp" error (the data
-      is Google Maps 300 + Booking.com 238), the duplicated citation in §1.6 and §2.4,
-      the two different studies both cited as "Chang et al. (2024)", the mis-numbered
-      lists in §5.4 and §11.1. **The proposal document is not in the repo**, so this
-      cannot be done from here.
+- [x] **Phase 6 re-run** (2026-12-04, local, seeded) on 14,842 reviews, ladder 4,156 / 6,827 /
+      10,983 / 14,842: 39 topics at every size, 17-18 of 20 preferences covered, Jaccard
+      0.84-0.94 between sizes, so the 0.95 stability rule is not reached and no minimum size is
+      claimed. The "~400 reviews" figure stays withdrawn.
+- [x] Proposal corrections (task 1.5), 2026-12-04, in a copy of the proposal outside the repo
+      (`TouristinBD_Project_Proposal_AA_Final_corrected.docx`). The 300 + 238 source counts were
+      already right. Fixed: the garbled citations in §1.6 and §2.4; the eWOM study cited as a
+      second "Chang et al. (2024)" (it is Rahman & Mia, 2025, now in the references); the four
+      numbered lists sharing one counter (§1.5 and §5.4 carry their own labels, §11.1 restarts at
+      1); and the withdrawn ~400-review stability claim.
 - [ ] Deploy to a non-sleeping instance (task 1.6)
 
 ## Plan Phase 2 — Data collection at national scale
@@ -86,9 +87,10 @@ Everything else runs locally with `.venv\Scripts\python.exe`. Note the project d
 - [x] Byte-for-byte reproduction of the committed corpus still holds (80 tests)
 - [x] `scrape_targets.csv`, `report_corpus_health.py`, `docs/DATA_COLLECTION.md`,
       and `test_scaling.py` with a synthetic 10,000-review import (Yakin, 2026-10-06)
-- [ ] **YouTube Data API collector** — section 3.3a. This is where Banglish actually
-      lives, it is free within quota, and the plan prefers official APIs over scraping
-      for the ethics review. Not built.
+- [x] **YouTube Data API collector** — section 3.3a (`scripts/collect_youtube.py`). First run
+      2026-12-04: 20 places, 678 comments kept (676 after cleaning), all with original text.
+      Note: many comments are greetings or questions rather than reviews; a relevance filter
+      is still to do.
 - [ ] Blog fetcher (trafilatura, robots.txt respected) — section 3.3b
 - [ ] Snowball round automation — section 3.2
 - [ ] **The collection itself**: target ~10,000 texts across all 8 divisions, 20%+
@@ -98,7 +100,9 @@ Everything else runs locally with `.venv\Scripts\python.exe`. Note the project d
       load-bearing outstanding item: the research claim is entity extraction *from the
       original language*, and the corpus has no `review_text_original` column at all.
       Weakness W2 was fixed in Phase 1 but only for new batches.
-- [ ] Coordinates for every place (16 recovered so far as a side effect of 5.4)
+- [ ] Coordinates for every place: 107 of 116 (2026-12-04, 7 added from OpenStreetMap and
+      checked against the district). The 9 left (8 small hotels, the general "Srimangal Tea
+      Garden") are not on OpenStreetMap; fill them by hand from the listing pages.
 
 ## Plan Phase 3 — The language pipeline — **COMPLETE in code**
 - [x] **Four-way language label** (section 4.1): `bn` / `bn-latn` / `en` / `mixed`.
@@ -225,9 +229,12 @@ a question.
       workflow UI, visitor-issue aspects, trends, one-click bilingual PDF brief, data
       quality panel. **This is the demo centrepiece and needs no new data.**
 - [ ] PostgreSQL + PostGIS + Alembic (section 7.1)
-- [ ] **Incremental pipeline** (section 7.2) — `transform()` on the saved BERTopic
-      model instead of a full refit, plus a taxonomy diff an analyst approves. Without
-      it every new batch forces a full refit *and* a paid Phase 4 re-run.
+- [x] **Incremental pipeline** (section 7.2), 2026-12-04: `scripts/assign_new_topics.py` gives
+      each new review the nearest existing topic (same e5 encoder, same language split, centres
+      from the clustered reviews, cached in `data/topic_centroids.npz`), marked `incremental`
+      with its similarity. Runs in the visitor ingest and the pipeline; a full refresh still
+      re-draws everything. The saved BERTopic `.pkl` was not used: it predates the current
+      58-topic, language-split model. Still open: the taxonomy diff an analyst approves.
 - [ ] Accounts, roles, audit log (section 7.3)
 - [ ] Bangla/English UI toggle and Bangla chatbot lexicons (section 7.6)
 - [ ] Paid hosting (section 7.7)

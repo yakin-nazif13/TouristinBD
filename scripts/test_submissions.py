@@ -65,7 +65,7 @@ def fingerprint_dir(path: Path) -> dict[str, str]:
 
 def copy_data(dest: Path) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
-    for pattern in ("*.csv", "*.json"):
+    for pattern in ("*.csv", "*.json", "*.npz"):
         for src in DATA_DIR.glob(pattern):
             shutil.copy2(src, dest / src.name)
     (dest / "touristinbd.db").unlink(missing_ok=True)
@@ -284,6 +284,7 @@ def test_journey(tmp: Path) -> None:
     print("\nthe whole journey: submit -> approve -> ingest -> database -> API")
     real_before = fingerprint_dir(DATA_DIR)
     data = copy_data(tmp / "journey")
+    batches_before = set(data.glob("real_reviews_visitor_*.csv"))  # earlier real visitor batches
     build = run_script("build_phase8_database.py", data_dir=data)
     check("the starting database builds", build.returncode == 0, build.stderr[-300:])
     if build.returncode != 0:
@@ -349,7 +350,7 @@ def test_journey(tmp: Path) -> None:
     check("the rejected one stays rejected and is not added",
           len(list((data / "visitor_uploads" / "rejected").glob("V*.json"))) == 1, "")
 
-    batches = sorted(data.glob("real_reviews_visitor_*.csv"))
+    batches = sorted(set(data.glob("real_reviews_visitor_*.csv")) - batches_before)
     check("one visitor batch file was written", len(batches) == 1, str(batches))
     batch = pd.read_csv(batches[0])
     check("the batch is labelled as visitor reviews", set(batch["source"]) == {"visitor"}

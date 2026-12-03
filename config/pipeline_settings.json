@@ -8,7 +8,7 @@
   "weekly_may_spend": false,
   "sources": {
     "google_maps": true,
-    "youtube": false,
+    "youtube": true,
     "openstreetmap": true,
     "booking": false,
     "tripadvisor": false,

@@ -2,8 +2,8 @@
 
 ## What changed (easy language)
 - The full paper tests the pipeline at 20k / 40k / 60k / 80k reviews.
-- This MVP run uses the same **4-step ladder**, scaled to your **14841** reviews:
-  `[4155, 6827, 10982, 14841]`.
+- This MVP run uses the same **4-step ladder**, scaled to your **14842** reviews:
+  `[4156, 6827, 10983, 14842]`.
 - For each size we **re-find topics**, then match them to the **same Phase 4 preference
   list** (no new LLM taxonomy). That keeps later phases stable.
 - Results are saved only as `phase6_*` files — Phase 3–5 outputs were **not** overwritten.
@@ -17,10 +17,10 @@
 ## Results
 | sample_size | topics | prefs covered | avg sim | high-conf | Jaccard vs prev |
 |------------:|-------:|--------------:|--------:|----------:|----------------:|
-| 4155 | 39 | 19/20 | 0.435 | 0.667 | 1.000 |
-| 6827 | 39 | 18/20 | 0.444 | 0.641 | 0.850 |
-| 10982 | 39 | 17/20 | 0.437 | 0.641 | 0.842 |
-| 14841 | 37 | 17/20 | 0.430 | 0.568 | 0.889 |
+| 4156 | 39 | 17/20 | 0.431 | 0.641 | 1.000 |
+| 6827 | 39 | 18/20 | 0.445 | 0.615 | 0.944 |
+| 10983 | 39 | 17/20 | 0.431 | 0.564 | 0.842 |
+| 14842 | 39 | 18/20 | 0.431 | 0.590 | 0.944 |
 
 ## Recommendation
 - Stability rule: consecutive Jaccard ≥ `0.95` (<5% change).

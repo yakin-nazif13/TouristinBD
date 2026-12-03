@@ -119,6 +119,9 @@ jobs:
       - name: "Name the topics with AI"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step name_topics $PAID_FLAG
+      - name: "Give new reviews the nearest existing topic"
+        if: steps.gate.outputs.go == 'true'
+        run: python scripts/run_pipeline.py --step assign_topics $PAID_FLAG
       - name: "Find places, foods and routes in the text"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step find_mentions $PAID_FLAG

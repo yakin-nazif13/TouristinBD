@@ -105,6 +105,8 @@ def steps() -> list[Step]:
              uses="paid", setting="refresh_topics", heavy=True),
         Step("name_topics", "Name the topics with AI", s("run_phase4_preference_classification.py"),
              uses="paid", setting="refresh_topics", heavy=True),
+        # Without a full refresh, new reviews join the nearest existing topic (no-op after one).
+        Step("assign_topics", "Give new reviews the nearest existing topic", s("assign_new_topics.py"), heavy=True),
         Step("find_mentions", "Find places, foods and routes in the text", s("extract_mentions.py", "--extractor", "gazetteer")),
         Step("merge_spellings", "Merge spellings of the same place", s("resolve_entities.py", "--evaluate")),
         Step("check_maps", "Check how well known each place is (maps)", s("build_gazetteer.py"), uses="internet",

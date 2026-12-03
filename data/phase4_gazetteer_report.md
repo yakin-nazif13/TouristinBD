@@ -40,8 +40,8 @@ and Wikidata say. Only ever raised, never lowered.
 | Nilgiri | V1 | V2 | Nilgiri | 600 |
 | Kolatoli Beach | V1 | V3 | Kolatoli Beach | 4676 |
 | Ratargul | V2 | V3 | Ratargul Swamp Forest | 7366 |
-| Guliakhali Sea Beach | V0 | V3 | Guliakhali Sea Beach | 4448 |
 | China Matir Pahar | V0 | V2 | China Matir Pahar | 201 |
+| Guliakhali Sea Beach | V0 | V3 | Guliakhali Sea Beach | 4448 |
 | Chandranath | V2 | V3 | Chandranath Hill | 2400 |
 | Panam City | V1 | V3 | Panam City | 3362 |
 | T-badh | V0 | V3 | T-Badh | 7902 |
