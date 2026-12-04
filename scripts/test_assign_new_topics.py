@@ -96,8 +96,8 @@ def main() -> int:
               and all(round(s, 4) == s for s in added["topic_similarity"]))
         check("topic names are filled", added["topic_name"].astype(str).str.len().gt(0).all())
         check("centres are saved", (folder / "topic_centroids.npz").exists())
-        cached = np.load(folder / "topic_centroids.npz")
-        check("centres use only clustered reviews (4 topics)", list(cached["topic_ids"]) == [0, 1, 2, 3])
+        with np.load(folder / "topic_centroids.npz") as cached:
+            check("centres use only clustered reviews (4 topics)", list(cached["topic_ids"]) == [0, 1, 2, 3])
 
         FakeEncoder.calls = 0
         check("a second run with nothing new does nothing", mod.main() == 0 and FakeEncoder.calls == 0)

@@ -69,9 +69,9 @@ def load_or_build_centroids(with_topics: pd.DataFrame, encoder_factory) -> tuple
     """(topic ids, unit centroid matrix), from the cache when it matches the current assignments."""
     fp = fingerprint(with_topics)
     if CENTROIDS.exists():
-        cached = np.load(CENTROIDS, allow_pickle=False)
-        if str(cached["fingerprint"]) == fp:
-            return cached["topic_ids"], cached["centroids"]
+        with np.load(CENTROIDS, allow_pickle=False) as cached:  # closed after reading, so it can be rewritten on Windows
+            if str(cached["fingerprint"]) == fp:
+                return cached["topic_ids"], cached["centroids"]
         print("Topic assignments changed since the centres were saved; recomputing them.")
     members = with_topics[with_topics["topic_assignment"].eq("cluster") & (with_topics["topic_id"] >= 0)]
     texts = members["review_text_clean"].fillna("").astype(str).str.strip().tolist()
