@@ -1,0 +1,97 @@
+{
+  "sheet": "data/gold/discovery_check_unaiza.csv",
+  "annotator": "unaiza",
+  "question": "Is this a real place a tourist can visit, in the district shown? Y / D (other district) / N / ?a (don't know if real) / ?b (real, unsure of district)",
+  "all": {
+    "places": 34,
+    "real": 27,
+    "not_real_or_not_tourist": 1,
+    "unknown": 6,
+    "precision_real": 0.964,
+    "precision_ci95": [
+      0.823,
+      0.994
+    ],
+    "district_checked": 11,
+    "district_right": 10,
+    "district_accuracy": 0.909,
+    "district_ci95": [
+      0.623,
+      0.984
+    ],
+    "no_district_stored": [
+      "Madhabpur Lake"
+    ],
+    "not_real": [
+      "Hatirjheel Lake"
+    ],
+    "wrong_district": [
+      "Padma Garden Footbridge"
+    ],
+    "unknown_places": [
+      "Hatir Banglow",
+      "Sreepur (Rangpani) Zero Point",
+      "Ali Amjad's Clock",
+      "Dibir Haor Shapla Bil",
+      "Baithakata Floating Market",
+      "Bhimruli Floating Guava Market"
+    ]
+  },
+  "gem": {
+    "places": 6,
+    "real": 6,
+    "not_real_or_not_tourist": 0,
+    "unknown": 0,
+    "precision_real": 1.0,
+    "precision_ci95": [
+      0.61,
+      1.0
+    ],
+    "district_checked": 0,
+    "district_right": 0,
+    "district_accuracy": null,
+    "district_ci95": [
+      null,
+      null
+    ],
+    "no_district_stored": [],
+    "not_real": [],
+    "wrong_district": [],
+    "unknown_places": []
+  },
+  "lesser_known": {
+    "places": 28,
+    "real": 21,
+    "not_real_or_not_tourist": 1,
+    "unknown": 6,
+    "precision_real": 0.955,
+    "precision_ci95": [
+      0.782,
+      0.992
+    ],
+    "district_checked": 11,
+    "district_right": 10,
+    "district_accuracy": 0.909,
+    "district_ci95": [
+      0.623,
+      0.984
+    ],
+    "no_district_stored": [
+      "Madhabpur Lake"
+    ],
+    "not_real": [
+      "Hatirjheel Lake"
+    ],
+    "wrong_district": [
+      "Padma Garden Footbridge"
+    ],
+    "unknown_places": [
+      "Hatir Banglow",
+      "Sreepur (Rangpani) Zero Point",
+      "Ali Amjad's Clock",
+      "Dibir Haor Shapla Bil",
+      "Baithakata Floating Market",
+      "Bhimruli Floating Guava Market"
+    ]
+  }
+}
