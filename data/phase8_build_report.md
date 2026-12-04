@@ -1,6 +1,6 @@
 # Phase 8 — Database Build Report
 
-- Built (UTC): 2026-12-04T05:43:04Z
+- Built (UTC): 2026-12-04T15:58:45Z
 - Database: `data/touristinbd.db` (schema version 3)
 
 ## Row counts
@@ -9,7 +9,7 @@
 | --- | --- |
 | places | 116 |
 | topics | 58 |
-| reviews | 14947 |
+| reviews | 14973 |
 | preferences | 20 |
 | topic_preference_map | 80 |
 | long_tail_flags | 58 |
@@ -19,7 +19,7 @@
 | validation_manual_sample | 50 |
 | sensitivity_metrics | 5 |
 | sensitivity_mappings | 156 |
-| review_language | 14947 |
+| review_language | 14973 |
 | entities | 539 |
 | entity_variants | 840 |
 | mentions | 7597 |
@@ -58,7 +58,7 @@
 ## Build notes
 
 - 22 near-tied topic(s) are also mapped to their runner-up preference
-- phase5 manual review sample: 0/50 pairs carry a human_label
+- phase5 manual review sample: 40/50 pairs carry a human_label
 - gems: 1 gem(s) have no coordinates, so the map cannot show them: Madhabpur Lake
 - missing optional input: place_closures.csv (skipped)
 - place_closures.csv absent or empty
