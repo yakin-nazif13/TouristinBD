@@ -1324,7 +1324,6 @@
       <label>Month
         <select id="valveMonth"></select>
       </label>
-      <label class="check"><input type="checkbox" id="valveUnverified"> Officer preview: include unverified gems</label>
       <button class="primary-btn" onclick="runValve()">Find alternatives</button>
     </div></div>
     <div class="chip-row" id="valveQuick"></div>
@@ -4101,7 +4100,6 @@ async function runValve(){
   try{
     const d = await api('/api/pressure-valve' + qs({
       place, month: document.getElementById('valveMonth').value,
-      include_unverified: document.getElementById('valveUnverified').checked ? 'true' : '',
     }));
     setTimeout(packBoard, 0);
     out.innerHTML = valveOriginHtml(d) + (d.alternatives.length

@@ -137,45 +137,7 @@ def test_officer_removed() -> None:
     for path in ("/api/officer/districts", "/api/officer/district/Sylhet"):
         check(f"{path} is gone", client.get(path).status_code == 404)
     check("/officer no longer leads anywhere", client.get("/officer", follow_redirects=False).status_code == 404)
-
-
-def _old_test_officer() -> None:  # kept for reference while the decision is fresh; not run
-    token, _ = admin_auth.sessions.create("officer@example.gov.bd")
-    h = {"Authorization": f"Bearer {token}"}
-    districts = client.get("/api/officer/districts", headers=h).json()["districts"]
-    check("all 64 districts are listed", len(districts) == 64, str(len(districts)))
-    body = client.get("/api/officer/district/Sylhet", headers=h).json()
-    for field in ("official", "reviewed_not_listed", "candidates", "unlisted", "trends", "states"):
-        check(f"the register has {field}", field in body)
-    check("the official list is the portal's", body["official_summary"]["spots"] == 15, str(body["official_summary"]))
-    check("candidates carry their evidence", all("evidence" in c for c in body["candidates"]))
-    check("an unknown district is a 404", client.get("/api/officer/district/Atlantis", headers=h).status_code == 404)
-
-    import verification_queue as vq
-    saved = vq.DECISION_LOG
-    with tempfile.TemporaryDirectory() as tmp:
-        vq.DECISION_LOG = Path(tmp) / "log.csv"
-        try:
-            entity = body["candidates"][0]["entity_id"]
-            r = client.post("/api/officer/decide", headers=h,
-                            json={"entity_id": entity, "state": "limited", "reason": "fragile haor; cap visitors"})
-            check("a decision is recorded", r.status_code == 200, r.text)
-            log = pd.read_csv(vq.DECISION_LOG)
-            check("under the signed-in email, not one from the request",
-                  log["decided_by"].iloc[-1] == "officer@example.gov.bd")
-            again = client.get("/api/officer/district/Sylhet", headers=h).json()["candidates"]
-            check("the register shows the new state at once",
-                  next(c for c in again if c["entity_id"] == entity)["state"] == "limited")
-            r = client.post("/api/officer/decide", headers=h, json={"entity_id": entity, "state": "verified", "reason": ""})
-            check("a decision without a reason is refused", r.status_code in (400, 422))
-            r = client.post("/api/officer/decide", headers=h, json={"entity_id": entity, "state": "candidate", "reason": "undo"})
-            check("'candidate' is not a decision", r.status_code == 400)
-            r = client.post("/api/officer/decide", headers=h, json={"entity_id": "E9999", "state": "verified", "reason": "x y z"})
-            check("an unknown place is refused", r.status_code == 404)
-            check("refusals leave the log alone", len(pd.read_csv(vq.DECISION_LOG)) == 1)
-        finally:
-            vq.DECISION_LOG = saved
-    admin_auth.sessions.revoke(token)
+    check("the old officer page is gone", client.get("/app/officer.html").status_code == 404)
 
 
 def test_receipts() -> None:
@@ -221,16 +183,6 @@ def test_receipts() -> None:
           body["reply"][:120])
     body = client.post("/api/chat", json={"message": "Cox's Bazar"}).json()
     check("a city named outright keeps its city answer", body["intent"] in ("city_info", "place_info"), body["intent"])
-
-
-def test_pages() -> None:
-    print("\nPages")
-    page = (REPO_ROOT / "frontend" / "officer.html").read_text(encoding="utf-8")
-    check("the officer page is served", client.get("/app/officer.html").status_code == 200)
-    check("/officer leads to it", client.get("/officer", follow_redirects=False).headers.get("location") == "/app/officer.html")
-    check("review text never goes through innerHTML on the officer page", "innerHTML" not in page)
-    check("the brief has Bangla and English headings", "জেলা সারসংক্ষেপ" in page and "District summary" in page)
-    check("the officer page uses the admin session", "touristinbd_admin_token" in page)
 
 
 def main() -> None:
