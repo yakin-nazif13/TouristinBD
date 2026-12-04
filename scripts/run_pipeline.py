@@ -109,6 +109,8 @@ def steps() -> list[Step]:
              uses="paid", setting="refresh_topics", heavy=True),
         Step("name_topics", "Name the topics with AI", s("run_phase4_preference_classification.py"),
              uses="paid", setting="refresh_topics", heavy=True),
+        # Without a full refresh, new reviews join the nearest existing topic (no-op after one).
+        Step("assign_topics", "Give new reviews the nearest existing topic", s("assign_new_topics.py"), heavy=True),
         # Pipeline v2: the AI reads new reviews (newest first) into visitor reports. Capped per run
         # by config/logic/<version>.json; a stopped run loses nothing and the next one carries on.
         Step("read_reviews", "Read new reviews with AI (what travellers report)",

@@ -116,6 +116,9 @@ jobs:
       - name: No collected review has been altered since import
         run: python scripts/batch_checks.py --verify
 
+      - name: New reviews join the nearest existing topic
+        run: python scripts/test_assign_new_topics.py
+
       - name: Phase 5 — human-validation tooling tests
         run: python scripts/test_phase5_human_validation.py
 

@@ -2,6 +2,32 @@
   "sources": {
     "openstreetmap": {
       "last_run": "2026-11-20T01:40:41+00:00"
+    },
+    "youtube": {
+      "last_run": "2026-12-03T20:54:29+00:00",
+      "next_index": 20,
+      "searched": {
+        "Ahsan Manzil Museum": "2026-12-03T20:53:44+00:00",
+        "Baliati Jamidar Bari": "2026-12-03T20:54:08+00:00",
+        "Bangladesh Folk Art & Crafts Foundation (Sonargaon)": "2026-12-03T20:54:03+00:00",
+        "Bhawal National Park": "2026-12-03T20:54:10+00:00",
+        "Bijoypur Lake": "2026-12-03T20:54:16+00:00",
+        "Bijoypur Pahar (border hill)": "2026-12-03T20:54:21+00:00",
+        "China Matir Pahar": "2026-12-03T20:54:19+00:00",
+        "Foy's Lake": "2026-12-03T20:54:27+00:00",
+        "Gulshan Society Lake Park": "2026-12-03T20:53:54+00:00",
+        "Hatirjheel Lake": "2026-12-03T20:53:57+00:00",
+        "Lalbagh Fort": "2026-12-03T20:53:48+00:00",
+        "National Botanical Garden": "2026-12-03T20:54:01+00:00",
+        "Naval Sea Beach": "2026-12-03T20:54:25+00:00",
+        "Panam City": "2026-12-03T20:54:06+00:00",
+        "Patenga Sea Beach": "2026-12-03T20:54:23+00:00",
+        "Ramna Park": "2026-12-03T20:53:52+00:00",
+        "Sada Matir Pahar (White Clay Hills)": "2026-12-03T20:54:18+00:00",
+        "Shashi Lodge": "2026-12-03T20:54:12+00:00",
+        "Tara Masjid (Star Mosque)": "2026-12-03T20:53:50+00:00",
+        "Zainul Abedin Park": "2026-12-03T20:54:14+00:00"
+      }
     }
   },
   "spend": {}

@@ -101,17 +101,17 @@ reviewed_place,Jhau Bon Kuakata,Jhau Bon Kuakata,Patuakhali,Barishal,50.0,False
 reviewed_place,Mangrove Forest Kuakata,Mangrove Forest Kuakata,Patuakhali,Barishal,41.0,False
 gem_candidate,E0003,Bandarban,Bandarban|Chattogram|Cox's Bazar|Khagrachari|Moulvibazar|Rangamati,Chattogram|Sylhet,,False
 gem_candidate,E0012,Cox's Bazar,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Moulvibazar|Naogaon|Netrokona|Noakhali|Patuakhali|Rajshahi|Rangamati,Barishal|Chattogram|Khulna|Mymensingh|Rajshahi|Sylhet,,False
-gem_candidate,E0137,Padma,Bagerhat|Cox's Bazar|Jhalokati|Khulna|Kushtia|Patuakhali|Rajshahi|Sunamganj,Barishal|Chattogram|Khulna|Rajshahi|Sylhet,,False
+gem_candidate,E0137,Padma,Bagerhat|Cox's Bazar|Jhalokati|Khulna|Kushtia|Narayanganj|Patuakhali|Rajshahi|Sunamganj,Barishal|Chattogram|Dhaka|Khulna|Rajshahi|Sylhet,,False
 gem_candidate,E0044,Sitakunda,Chattogram|Moulvibazar|Sylhet,Chattogram|Sylhet,,False
 gem_candidate,E0002,Bagerhat,Bagerhat|Bandarban|Chapainawabganj|Khulna,Chattogram|Khulna|Rajshahi,,False
 gem_candidate,E0048,Sreemangal,Moulvibazar|Patuakhali|Sunamganj,Barishal|Sylhet,,False
-gem_candidate,E0037,Rangamati,Bandarban|Chattogram|Moulvibazar|Rangamati,Chattogram|Sylhet,,False
+gem_candidate,E0037,Rangamati,Bandarban|Chattogram|Moulvibazar|Netrokona|Rangamati,Chattogram|Mymensingh|Sylhet,,False
 gem_candidate,E0111,Khagrachari,Bandarban|Chattogram|Khagrachari|Rangamati,Chattogram,,False
 gem_candidate,E0050,Sundarbans,Bagerhat|Chattogram|Jhalokati|Khulna|Kushtia|Moulvibazar|Netrokona|Noakhali|Patuakhali|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Khulna|Mymensingh|Rangpur|Sylhet,,True
 gem_candidate,E0219,Mahasthangarh,Bogura|Naogaon|Rajshahi,Rajshahi,,True
 gem_candidate,E0218,Lalakhal,Moulvibazar|Sylhet,Sylhet,,True
-gem_candidate,E0047,Sonargaon,Narayanganj,Dhaka,,False
 gem_candidate,E0211,Durgapur,Chattogram|Netrokona,Chattogram|Mymensingh,,False
+gem_candidate,E0047,Sonargaon,Narayanganj,Dhaka,,False
 gem_candidate,E0031,Mongla,Bagerhat|Khulna,Khulna,,False
 gem_candidate,E0024,Jaflong,Moulvibazar|Netrokona|Sylhet,Mymensingh|Sylhet,,True
 gem_candidate,E0197,Birisiri,Netrokona,Mymensingh,,False
@@ -123,7 +123,7 @@ gem_candidate,E0016,Gangamati,Bagerhat|Patuakhali,Barishal|Khulna,,False
 gem_candidate,E0025,Kaptai,Bandarban|Chattogram|Rangamati|Sunamganj,Chattogram|Sylhet,,True
 gem_candidate,E0081,Alutila,Khagrachari|Rangamati,Chattogram,,True
 gem_candidate,E0115,Kuakata,Bagerhat|Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram|Khulna,,True
-gem_candidate,E0001,Ahsan Manzil,Chattogram|Dhaka|Rangpur,Chattogram|Dhaka|Rangpur,,True
+gem_candidate,E0001,Ahsan Manzil,Chattogram|Dhaka|Narayanganj|Rangpur,Chattogram|Dhaka|Rangpur,,True
 gem_candidate,E0036,Pashur,Bagerhat|Noakhali,Chattogram|Khulna,,False
 gem_candidate,E0038,Ratargul,Dhaka|Jhalokati|Moulvibazar|Sunamganj|Sylhet,Barishal|Dhaka|Sylhet,,True
 gem_candidate,E0009,Chandranath,Chattogram,Chattogram,,False

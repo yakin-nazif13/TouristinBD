@@ -26,11 +26,13 @@ group places by division. The ingest step adds the place to place_geography.csv.
 duplicates are skipped) and then runs the same chain every new batch goes through:
 
     clean -> language label -> find mentions -> merge name variants
-          -> check against maps -> gem score -> verification queue -> rebuild database
+          -> check against maps -> gem score -> verification queue
+          -> district counts -> topic for each new review -> rebuild database
 
-Topic modelling (BERTopic) and the paid preference step are NOT run here: they need
-torch and API quota. The new reviews show up in listings, ratings, search and the
-Discoveries tab straight away, and join recommendations at the next full refresh.
+Topics are not re-found here (that needs API quota to re-name them): each new review
+joins the existing topic it is closest to (assign_new_topics.py), so it shows up in
+listings, ratings, search, the Discoveries tab and recommendations straight away. The
+next full refresh re-draws every topic.
 
 If a step fails, the approved files stay where they are and --ingest can simply be
 run again; already-added reviews are skipped.
@@ -304,6 +306,8 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
             ("check against the maps (gazetteer)", gazetteer),
             ("score hidden-gem candidates", [py, str(SCRIPTS / "score_gems.py")]),
             ("update the verification queue", [py, str(SCRIPTS / "verification_queue.py"), "--export-register"]),
+            ("count reviews per district", [py, str(SCRIPTS / "coverage_gaps.py")]),
+            ("give the new reviews a topic", [py, str(SCRIPTS / "assign_new_topics.py")]),
             ("rebuild the database", [py, str(SCRIPTS / "build_phase8_database.py")]),
         ]
 

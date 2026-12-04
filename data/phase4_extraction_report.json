@@ -1,23 +1,23 @@
 {
   "extractor": "gazetteer",
-  "n_reviews": 14841,
-  "n_mentions": 7587,
-  "reviews_with_a_mention": 3620,
+  "n_reviews": 15518,
+  "n_mentions": 7630,
+  "reviews_with_a_mention": 3656,
   "by_entity_type": {
-    "ACCESS": 562,
-    "ACTIVITY": 2040,
+    "ACCESS": 567,
+    "ACTIVITY": 2045,
     "FOOD": 997,
-    "PLACE": 3698,
+    "PLACE": 3731,
     "TIP": 290
   },
-  "distinct_surfaces": 743,
+  "distinct_surfaces": 744,
   "grounding": {
-    "candidates": 7587,
-    "kept": 7587,
+    "candidates": 7630,
+    "kept": 7630,
     "dropped": 0,
     "drop_rate": 0.0,
     "by_match_kind": {
-      "exact": 7587
+      "exact": 7630
     },
     "dropped_reasons": {},
     "dropped_examples": []
@@ -28,7 +28,7 @@
     "153 reviewed Bangla spelling(s) of those names (place_names_bn.csv)",
     "173 reviewed food / activity / transport spelling(s) (food_activity_lexicon.csv)"
   ],
-  "bangla_script_mentions": 2780,
+  "bangla_script_mentions": 2818,
   "concepts": [
     {
       "entity_type": "FOOD",
@@ -439,8 +439,8 @@
     {
       "entity_type": "ACTIVITY",
       "concept": "Picnic",
-      "reviews": 430,
-      "mentions": 514,
+      "reviews": 435,
+      "mentions": 519,
       "spellings": "picnic, পিকনিক"
     },
     {
@@ -558,15 +558,15 @@
     {
       "entity_type": "ACCESS",
       "concept": "CNG auto-rickshaw",
-      "reviews": 223,
-      "mentions": 294,
+      "reviews": 226,
+      "mentions": 298,
       "spellings": "cng, সিএনজি"
     },
     {
       "entity_type": "ACCESS",
       "concept": "Engine boat (trawler)",
-      "reviews": 56,
-      "mentions": 86,
+      "reviews": 57,
+      "mentions": 87,
       "spellings": "engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার"
     },
     {

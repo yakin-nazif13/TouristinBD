@@ -187,7 +187,8 @@ E0152,Shuvolong Waterfalls,0,sblng btrfls,True
 E0045,Sixty Dome Mosque,0,skst dm msk,True
 E0225,Somapura Mahavihara,1,smpr mhbhr,True
 E0153,Somapura Mahavihara (Paharpur),0,smpr mhbhr phrpr,True
-E0047,Sonargaon,92,snrgn,True
+E0047,Sonargaon,94,snrgn,True
+E0047,sonargaon,1,snrgn,False
 E0154,Sreepur (Rangpani) Zero Point,0,srpr rngpn jr pnt,True
 E0483,Street food,4,strt fd,False
 E0483,street food,63,strt fd,True
@@ -452,8 +453,8 @@ E0494,chotpoti,15,ctpt,True
 E0494,Chotpoti,4,ctpt,False
 E0494,চটপটি,11,ctpt,False
 E0495,cng,22,cng,False
-E0495,CNG,131,cng,False
-E0495,সিএনজি,141,snj,True
+E0495,CNG,133,cng,False
+E0495,সিএনজি,143,snj,True
 E0496,corn,5,crn,True
 E0496,ভুট্টা,2,bt,False
 E0403,cox's bazar Beach,1,cks bjr bc,True
@@ -558,7 +559,7 @@ E0549,বাদাম,11,bdm,True
 E0516,pickle,11,pckl,True
 E0517,picnic,348,pcnc,True
 E0517,Picnic,20,pcnc,False
-E0517,পিকনিক,145,pknk,False
+E0517,পিকনিক,150,pknk,False
 E0517,PICNIC,1,pcnc,False
 E0518,pineapple,5,pnpl,True
 E0518,আনারস,4,anrs,False
@@ -644,7 +645,7 @@ E0527,টং,3,tn,False
 E0528,trawler,7,trblr,False
 E0528,engine boat,13,engn bt,False
 E0528,Engine boat,2,engn bt,False
-E0528,ট্রলার,61,trlr,True
+E0528,ট্রলার,62,trlr,True
 E0528,ইঞ্জিন নৌকা,3,injn nk,False
 E0453,varendra museum,1,brndr msm,True
 E0163,varendra research museum,1,brndr rsrc msm,False
@@ -668,9 +669,9 @@ E0529,watch the sunset,10,btc t snst,False
 E0529,Watching the sunset,2,btcng t snst,False
 E0552,আমড়া,8,amr,True
 E0001,Ahsan Manzil,5,ahsn mnjl,False
-E0001,আহসান মঞ্জিল,7,ahsn mnjl,True
+E0001,আহসান মঞ্জিল,9,ahsn mnjl,True
 E0001,Ahsan Manzil Museum,0,ahsn mnjl msm,False
-E0012,কক্সবাজার,311,ksbjr,True
+E0012,কক্সবাজার,314,ksbjr,True
 E0012,Cox's Bazar,238,cks bjr,False
 E0012,cox's bazar,8,cks bjr,False
 E0012,Cox's Bazar beach,9,cks bjr bc,False
@@ -715,7 +716,7 @@ E0009,Chandranath,3,cndrnt,False
 E0009,চন্দ্রনাথ,5,cndrnt,True
 E0009,Chandranath Hill,0,cndrnt hl,False
 E0091,China Matir Pahar,5,cn mtr phr,True
-E0091,চিনা মাটির পাহাড়,2,cn mtr phr,False
+E0091,চিনা মাটির পাহাড়,3,cn mtr phr,False
 E0091,চীনা মাটির পাহাড়,1,cn mtr phr,False
 E0091,China Matir pahar,1,cn mtr phr,False
 E0024,Jaflong,18,jflng,False
@@ -726,8 +727,8 @@ E0159,টাংগুয়ার হাওর,1,tngr hr,False
 E0159,টাংগুয়ার হাওড়,2,tngr hr,True
 E0159,Tanguar Haor,0,tngr hr,False
 E0211,Durgapur,30,drgpr,False
-E0211,দুর্গাপুর,42,drgpr,True
-E0211,দূর্গাপুর,14,drgpr,False
+E0211,দুর্গাপুর,46,drgpr,True
+E0211,দূর্গাপুর,18,drgpr,False
 E0211,durgapur,2,drgpr,False
 E0033,Nilgiri,7,nlgr,True
 E0033,nilgiri,2,nlgr,False
@@ -736,7 +737,7 @@ E0032,Nilachal,1,nlcl,False
 E0032,নীলাচল,2,nlcl,True
 E0032,Nilachal Tourist Center,0,nlcl trst cntr,False
 E0137,Padma,183,pdm,True
-E0137,পদ্মা,128,pdm,False
+E0137,পদ্মা,129,pdm,False
 E0137,padma,11,pdm,False
 E0137,Padma Garden Footbridge,0,pdm grdn ftbrdg,False
 E0221,Paharpur,19,phrpr,True
@@ -751,16 +752,16 @@ E0002,Bagerhat,97,bgrht,False
 E0002,বাগেরহাট,122,bgrht,True
 E0003,Bandarban,383,bndrbn,True
 E0003,bandarban,28,bndrbn,False
-E0003,বান্দরবান,217,bndrbn,False
+E0003,বান্দরবান,219,bndrbn,False
 E0003,বান্দরবন,33,bndrbn,False
 E0003,বান্দারবান,3,bndrbn,False
 E0554,বালিশ মিষ্টি,2,bls mst,True
 E0088,বিজয়পুর লেক,2,bjpr lk,True
 E0088,Bijoypur Lake,0,bjpr lk,False
-E0197,বিরিশিরি,39,brsr,True
+E0197,বিরিশিরি,47,brsr,True
 E0197,Birisiri,5,brsr,False
 E0197,বিড়িসিড়ি,2,brsr,False
-E0197,বিরিসিরি,1,brsr,False
+E0197,বিরিসিরি,2,brsr,False
 E0197,বিরিশরির,1,brsr,False
 E0087,Bisnakandi,60,bsnknd,True
 E0087,bisnakandi,4,bsnknd,False
@@ -794,7 +795,7 @@ E0536,মেজবানি,1,mjbn,True
 E0537,রসমালাই,2,rsml,True
 E0037,Rangamati,63,rngmt,True
 E0037,rangamati,3,rngmt,False
-E0037,রাঙ্গামাটি,37,rngmt,False
+E0037,রাঙ্গামাটি,38,rngmt,False
 E0037,রাঙামাটি,54,rnmt,False
 E0037,রাঙ্গামটি,1,rngmt,False
 E0037,রাঙ্ামাটি,1,rnmt,False
@@ -827,8 +828,8 @@ E0144,সাদা মাটির পাহাড়,3,sd mtr phr,True
 E0144,Sada Matir Pahar (White Clay Hills),0,sd mtr phr bht cl hls,False
 E0044,Sitakunda,83,stknd,False
 E0044,sitakunda,8,stknd,False
-E0044,সীতাকুণ্ড,126,stknd,True
-E0044,সীতাকুন্ড,17,stknd,False
+E0044,সীতাকুণ্ড,128,stknd,True
+E0044,সীতাকুন্ড,18,stknd,False
 E0044,সিতাকুন্ড,2,stknd,False
 E0044,শীতাকুন্ড,1,stknd,False
 E0044,শীতাকুণ্ড,1,stknd,False

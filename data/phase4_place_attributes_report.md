@@ -4,8 +4,8 @@ Foods, activities, transport and tips found in reviews, attached to the place
 each review is about. Places alone are ranked as gems; these describe them.
 Every row in `phase4_place_attributes.csv` carries a sentence from a real review.
 
-- Place / attribute pairs: **1110** across **104** places
-- With no review in the last 3 years (shown as old on a card): ACCESS 71, ACTIVITY 63, FOOD 110, TIP 99
+- Place / attribute pairs: **1111** across **104** places
+- With no review in the last 3 years (shown as old on a card): ACCESS 72, ACTIVITY 63, FOOD 110, TIP 99
 
 ## Food — most reviewed
 
@@ -31,7 +31,7 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| Picnic | 430 | 57 |
+| Picnic | 435 | 57 |
 | Boat ride | 353 | 50 |
 | Trekking and hiking | 309 | 37 |
 | Swimming | 151 | 45 |
@@ -51,8 +51,8 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| CNG auto-rickshaw | 223 | 58 |
-| Engine boat (trawler) | 56 | 21 |
+| CNG auto-rickshaw | 226 | 58 |
+| Engine boat (trawler) | 57 | 22 |
 | Chander gari (jeep) | 31 | 11 |
 | Launch | 20 | 9 |
 | bus from Barisal | 3 | 1 |
@@ -75,7 +75,7 @@ which foods pass. A food reviewed everywhere is not anywhere's speciality.
 | food | district | reviews there / total | where | from a review |
 | --- | --- | --- | --- | --- |
 | Guava | Jhalokati | 80 / 94 | Bhimruli Floating Guava Market | Vimruli Vashoman Peyara Bazar, located in Barishal, is a unique floating guava market that thrives on the water. |
-| Seafood | Cox's Bazar | 68 / 101 | Sugondha Sea Beach, Kolatoli Beach, Cox's Bazar Beach, Saint Martin's Island West Beach, Laboni Point Sea Beach, Saint Martins Island, Himchari Fountain and Hill | It offers golden sands, clear water, and fun activities like horse rides, jet-skiing, and great seafood from beach stalls. |
+| Seafood | Cox's Bazar | 68 / 101 | Sugondha Sea Beach, Kolatoli Beach, Cox's Bazar Beach, Laboni Point Sea Beach, Saint Martin's Island West Beach, Saint Martins Island, Himchari Fountain and Hill | It offers golden sands, clear water, and fun activities like horse rides, jet-skiing, and great seafood from beach stalls. |
 | Green coconut (dab) | Cox's Bazar | 18 / 30 | Laboni Point Sea Beach, Saint Martin's Island West Beach, Sugondha Sea Beach, Kolatoli Beach | You'll find everything here: · Food: Fresh coconuts, fuchka, grilled corn, and seafood shacks are everywhere. |
 | Bamboo chicken | Rangamati | 12 / 13 | Sajek Valley | Local dishes like bamboo chicken and traditional hill food are popular, though prices are slightly higher than usual. |
 | Dried fish (shutki) | Cox's Bazar | 12 / 17 | Sugondha Sea Beach, Kolatoli Beach, Laboni Point Sea Beach, Saint Martin's Island West Beach, Saint Martins Island | ​The Burmese Market: Just a short walk away, you can find local pearls, hand-woven fabrics, and unique dried fish (shutki). |
