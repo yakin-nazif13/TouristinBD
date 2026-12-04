@@ -1,6 +1,6 @@
 {
   "extractor": "gazetteer",
-  "n_reviews": 14947,
+  "n_reviews": 14973,
   "n_mentions": 7597,
   "reviews_with_a_mention": 3627,
   "by_entity_type": {

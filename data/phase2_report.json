@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T05:28:39Z",
+  "generated_at_utc": "2026-12-04T15:38:21Z",
   "inputs": [
     "real_reviews_all_trimmed.csv",
     "real_reviews_bangla_runs.csv",
@@ -12,32 +12,32 @@
   "min_clean_length": 10,
   "short_text_max": 50,
   "rows_in": 16786,
-  "rows_out": 14947,
+  "rows_out": 14973,
   "dropped_duplicate_id": 0,
   "dropped_too_short": 1099,
   "dropped_duplicate_text": 169,
-  "dropped_youtube_not_about_place": 571,
+  "dropped_youtube_not_about_place": 545,
   "by_source": {
     "google_maps": 14603,
     "booking.com": 238,
-    "youtube": 105,
+    "youtube": 131,
     "visitor": 1
   },
   "by_language": {
-    "en": 10345,
-    "bn": 3673,
-    "bn-en-mixed": 848,
-    "id": 21,
+    "en": 10351,
+    "bn": 3683,
+    "bn-en-mixed": 850,
+    "id": 24,
     "sl": 11,
     "sq": 10,
-    "no": 5,
+    "no": 7,
     "fr": 4,
     "hr": 4,
+    "nl": 3,
     "et": 3,
     "so": 3,
     "fi": 3,
     "sv": 3,
-    "nl": 2,
     "de": 2,
     "af": 2,
     "tr": 2,
@@ -46,10 +46,12 @@
     "ar": 1,
     "ro": 1,
     "es": 1,
-    "sk": 1
+    "sk": 1,
+    "hu": 1,
+    "ca": 1
   },
   "places": 116,
-  "with_original_text": 14409,
+  "with_original_text": 14435,
   "translated_by_platform": 318,
   "youtube_labels": {
     "question": 262,
@@ -76,7 +78,10 @@
     "dropped as an exact duplicate of an earlier review: 'Nice place'",
     "dropped as an exact duplicate of an earlier review: 'nice place'",
     "dropped as an exact duplicate of an earlier review: 'historical'",
-    "YouTube: kept 105 of 676 comments as about the place; 262 question, 199 off_topic, 110 about_video, 105 about_place (details in data/youtube_relevance.csv)"
+    "YouTube: 26 comment(s) the filter would drop are kept because people annotated them in the gold set",
+    "YouTube: kept 131 of 676 comments as about the place; 262 question, 199 off_topic, 110 about_video, 105 about_place (details in data/youtube_relevance.csv)"
   ],
-  "warnings": []
+  "warnings": [
+    "26 review(s) have no topic assignment yet. They will load with topic_id NULL — counted in ratings and totals, but contributing no preference evidence to recommendations or itineraries. Re-run Phase 3 (and then Phase 4) to cluster them."
+  ]
 }

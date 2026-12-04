@@ -3,7 +3,7 @@
 Extractor: **gazetteer**. Section 5.2's grounding rule is applied to every
 candidate: a surface form that cannot be located in the review is dropped.
 
-- Reviews processed: **14947**
+- Reviews processed: **14973**
 - Grounded mentions: **7597**
 - Reviews with at least one: 3627
 - Distinct surface forms: 744

@@ -218,8 +218,10 @@ def test_script_run(tmp: Path) -> None:
     # corpus was built with it.
     raw_batches = sorted(p.name for p in DATA_DIR.glob("real_reviews_*.csv"))
     for name in (*raw_batches, "reviews_with_topics.csv", "place_geography.csv", "place_names.csv",
-                 "place_names_bn.csv"):  # the YouTube filter reads the reviewed Bangla names
+                 "place_names_bn.csv",  # the YouTube filter reads the reviewed Bangla names
+                 "gold/gold_pool.csv"):  # and never drops a gold-set review
         if (DATA_DIR / name).exists():
+            (data / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(DATA_DIR / name, data / name)
 
     result = run_script("run_phase2_preprocessing.py", data_dir=data)

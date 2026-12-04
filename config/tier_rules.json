@@ -79,7 +79,8 @@
     "accommodation"
   ],
   "leave_out_states": [
-    "rejected"
+    "rejected",
+    "sensitive"
   ],
   "not_a_place": ["Sitakunda", "Mongla", "Muktagachha", "Padma",
     "Pashur",

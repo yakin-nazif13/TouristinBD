@@ -42,16 +42,16 @@ Naogaon,Rajshahi,1,169,111,0.302,23,2,thin,Somapura Mahavihara (Paharpur)
 Natore,Rajshahi,1,169,82,0.296,34,1,thin,Natore Rajbari
 Cumilla,Chattogram,1,170,98,0.329,36,1,thin,Shalban Bihar
 Kushtia,Khulna,1,170,103,0.288,93,2,thin,Shilaidaha Rabindra Kuthibari
-Manikganj,Dhaka,1,171,82,0.31,17,1,thin,Baliati Jamidar Bari
-Gazipur,Dhaka,1,182,89,0.33,75,0,thin,Bhawal National Park
-Mymensingh,Mymensingh,2,207,108,0.329,62,2,covered,Shashi Lodge|Zainul Abedin Park
+Manikganj,Dhaka,1,173,82,0.312,17,1,thin,Baliati Jamidar Bari
+Gazipur,Dhaka,1,183,89,0.333,75,0,thin,Bhawal National Park
+Mymensingh,Mymensingh,2,209,108,0.33,62,2,covered,Shashi Lodge|Zainul Abedin Park
 Barishal,Barishal,2,214,101,0.276,54,0,covered,Durga Sagar|Guthia Baitul Aman Jame Mosque
 Bogura,Rajshahi,2,223,149,0.278,126,3,covered,Mahasthan Archaeological Museum|Mahasthangarh Tourism Park
 Khulna,Khulna,2,315,64,0.248,103,7,covered,Hiron Point (Nilkamal)|The Sundarbans
 Rangpur,Rangpur,2,339,194,0.295,114,2,covered,Tajhat Palace|Vinno Jogot Amusement Park
-Netrokona,Mymensingh,4,353,158,0.436,174,8,covered,Bijoypur Lake|Bijoypur Pahar (border hill)|China Matir Pahar|Sada Matir Pahar (White Clay Hills)
-Narayanganj,Dhaka,2,359,181,0.326,201,3,covered,Bangladesh Folk Art & Crafts Foundation (Sonargaon)|Panam City
+Netrokona,Mymensingh,4,355,158,0.439,174,8,covered,Bijoypur Lake|Bijoypur Pahar (border hill)|China Matir Pahar|Sada Matir Pahar (White Clay Hills)
 Rangamati,Chattogram,3,364,155,0.305,326,7,covered,Kaptai Lake|Sajek Valley|Shuvolong Waterfalls
+Narayanganj,Dhaka,2,364,181,0.327,201,3,covered,Bangladesh Folk Art & Crafts Foundation (Sonargaon)|Panam City
 Patuakhali,Barishal,4,367,184,0.341,149,8,covered,Jhau Bon Kuakata|Kuakata Sea Beach|Mangrove Forest Kuakata|Sunset Point Kuakata
 Bagerhat,Khulna,3,438,325,0.381,391,8,covered,Kotka Sea Beach|Sixty Dome Mosque|Sundarbans (Karamjal Wildlife Centre)
 Dinajpur,Rangpur,3,507,228,0.292,181,2,covered,Kantajew Temple|Ramsagar National Park|Shopnopuri Artificial Amusement Park
@@ -60,6 +60,6 @@ Moulvibazar,Sylhet,6,746,397,0.268,409,12,covered,Finlay Tea Estate|Hum Hum Wate
 Rajshahi,Rajshahi,6,857,512,0.284,477,8,covered,I-Badh|Padma Garden Footbridge|Puthia Rajbari|Rajshahi Central Park & Zoo|T-Badh|Varendra Research Museum
 Bandarban,Chattogram,6,981,455,0.29,940,10,covered,Boga Lake|Buddha Dhatu Jadi (Golden Temple)|Debotakhum|Nafakhum Waterfall|Nilachal Tourist Center|Nilgiri
 Cox's Bazar,Chattogram,11,1252,702,0.339,1083,6,covered,Cox's Bazar Beach|Darianagar Nature & Tourism Center|Himchari Fountain and Hill|Kolatoli Beach|Kollol Hotel|Laboni Point Sea Beach|Royal Pearl Suites|Saint Martin's Island West Beach|Saint Martins Island|Sea Cox Hotel|Sugondha Sea Beach
-Dhaka,Dhaka,10,1277,866,0.334,132,3,covered,Ahsan Manzil Museum|Civic Inn|Green Edge Hotel|Gulshan Society Lake Park|Hatirjheel Lake|Lalbagh Fort|National Botanical Garden|Ramna Park|Tara Masjid (Star Mosque)|West Park Inn
-Chattogram,Chattogram,14,1684,711,0.279,1084,20,covered,Chandranath Hill|Ethnological Museum|Foy's Lake|Foy's Lake Resort|Guliakhali Sea Beach|Hatir Banglow|Heritage Hotel Chittagong|Hillview Park & Cafe|Hoque Tower International|Khoiyachara Waterfalls|Mini Bangladesh (Shadhinata Complex)|Mohamaya Lake|Naval Sea Beach|Patenga Sea Beach
+Dhaka,Dhaka,10,1287,866,0.336,132,3,covered,Ahsan Manzil Museum|Civic Inn|Green Edge Hotel|Gulshan Society Lake Park|Hatirjheel Lake|Lalbagh Fort|National Botanical Garden|Ramna Park|Tara Masjid (Star Mosque)|West Park Inn
+Chattogram,Chattogram,14,1688,711,0.278,1084,20,covered,Chandranath Hill|Ethnological Museum|Foy's Lake|Foy's Lake Resort|Guliakhali Sea Beach|Hatir Banglow|Heritage Hotel Chittagong|Hillview Park & Cafe|Hoque Tower International|Khoiyachara Waterfalls|Mini Bangladesh (Shadhinata Complex)|Mohamaya Lake|Naval Sea Beach|Patenga Sea Beach
 Sylhet,Sylhet,16,1843,853,0.271,614,6,covered,Adventure World Family Tourism Park|Ali Amjad's Clock|Bichnakandi Tourist Spot|Dibir Haor Shapla Bil|Hazrat Shahjalal Mazar Sharif|Jaflong Zero Point|Lala Khal Zero Point|Museum of Rajas' (Hason Raja Museum)|Noorjahan Grand Hotel|Osmani Museum|Ratargul Swamp Forest|Shreepur Tea Garden|Sreepur (Rangpani) Zero Point|Sylhet Paradise Inn|The Crystal Rose Hotel|Tilagor Eco Park

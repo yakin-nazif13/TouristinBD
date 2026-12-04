@@ -67,7 +67,9 @@
   ::selection{background:var(--marigold-fill);color:var(--ink);}
   :focus-visible{outline:2px solid var(--peacock);outline-offset:2px;}
   input,textarea{caret-color:var(--peacock);}
-  html,body{height:100%;}
+  /* min-height, not height: a body fixed at one screen ends the sticky shellbar's run after the first screen. */
+  html{height:100%;}
+  body{min-height:100%;}
   body{
     margin:0;background:var(--ground);color:var(--ink);
     font-family:var(--font-body);-webkit-font-smoothing:antialiased;line-height:1.55;

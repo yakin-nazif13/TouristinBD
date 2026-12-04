@@ -19,7 +19,8 @@ What it does, in order:
    cleaning) and exact duplicates of an earlier review's cleaned text, and
    YouTube comments that are not about the place (about the video, a question
    to the vlogger, a greeting; `scripts/youtube_relevance.py`). Each YouTube
-   decision is written to `data/youtube_relevance.csv`.
+   decision is written to `data/youtube_relevance.csv`. Reviews in the gold
+   set's frozen sample are never dropped (people annotated them).
 4. **Detect the language** for real, rather than trusting the platform tag —
    which is unreliable: many Booking rows tagged `en` are Bengali script, and
    81 rows carry Booking's placeholder tag `xu`. When a batch carries the
@@ -70,6 +71,15 @@ OUT_REPORT_JSON = DATA_DIR / "phase2_report.json"
 OVERRIDES_CSV = DATA_DIR / "language_overrides.csv"
 # Every YouTube comment with the relevance label it got (scripts/youtube_relevance.py).
 YOUTUBE_RELEVANCE_CSV = DATA_DIR / "youtube_relevance.csv"
+# The gold set's frozen sample. Its reviews were annotated by people, so the YouTube
+# filter never removes one of them: the gold set must stay inside the corpus it scores.
+GOLD_POOL_CSV = DATA_DIR / "gold" / "gold_pool.csv"
+
+
+def gold_review_ids() -> set[str]:
+    if not GOLD_POOL_CSV.exists():
+        return set()
+    return set(pd.read_csv(GOLD_POOL_CSV, dtype=str, usecols=["review_id"])["review_id"])
 GEOGRAPHY_CSV = DATA_DIR / "place_geography.csv"
 
 # A review shorter than this after cleaning ("Bad. No") carries no signal for
@@ -292,8 +302,15 @@ def preprocess(
             "reason": [d[1] for d in decided],
             "text": basis.to_numpy(),
         })
+        protected = gold_review_ids()
+        in_gold = decisions["review_id"].isin(protected) & ~decisions["kept"]
+        decisions.loc[in_gold, "kept"] = True
+        decisions.loc[in_gold, "reason"] = decisions.loc[in_gold, "reason"] + "; kept: in the gold set"
         drop_ids = set(decisions.loc[~decisions["kept"], "review_id"])
         dropped_youtube = len(drop_ids)
+        if in_gold.any():
+            notes.append(f"YouTube: {int(in_gold.sum())} comment(s) the filter would drop are kept "
+                         "because people annotated them in the gold set")
         df = df[~df["review_id"].isin(drop_ids)]
         notes.append(
             f"YouTube: kept {int(decisions['kept'].sum())} of {len(decisions)} comments as about the place; "

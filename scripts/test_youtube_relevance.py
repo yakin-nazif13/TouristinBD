@@ -107,6 +107,15 @@ def main() -> int:
         check("every YouTube comment has a recorded decision",
               decisions is not None and list(decisions["review_id"]) == ["y1", "y2", "y3"])
         check("the report counts what was dropped", stats.get("dropped_youtube_not_about_place") == 2, str(stats))
+        (folder / "gold").mkdir()
+        pd.DataFrame({"review_id": ["y3"]}).to_csv(folder / "gold" / "gold_pool.csv", index=False)
+        kept_gold, gold_stats = phase2.preprocess(raw, [])
+        check("a gold-set comment is never dropped, even when it is off topic",
+              "y3" in set(kept_gold["review_id"]) and "y2" not in set(kept_gold["review_id"]),
+              str(list(kept_gold["review_id"])))
+        check("the decision says why it was kept",
+              gold_stats["_youtube_decisions"].set_index("review_id").at["y3", "reason"].endswith("in the gold set"))
+        (folder / "gold" / "gold_pool.csv").unlink()
         no_youtube, plain = phase2.preprocess(raw[raw["source"] != "youtube"], [])
         check("a corpus with no YouTube rows has no YouTube fields (old corpora reproduce)",
               "youtube_labels" not in plain and "dropped_youtube_not_about_place" not in plain)

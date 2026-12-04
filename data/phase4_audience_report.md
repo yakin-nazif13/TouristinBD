@@ -2,9 +2,9 @@
 
 What domestic reviewers mention that foreign ones do not (BUILD_PLAN 5.6).
 
-- Reviews: **14947**
-- Domestic: **4676** · Foreign: **62** · Unknown: 10209
-- Labelled: **31.7%** of the corpus
+- Reviews: **14973**
+- Domestic: **4702** · Foreign: **62** · Unknown: 10209
+- Labelled: **31.8%** of the corpus
 
 ## How the label is derived
 
@@ -84,7 +84,7 @@ p-value that means nothing.
 ## Notes
 
 - reviewer_is_local_guide is deliberately not used: it is Google's contribution-volume badge, not a residency signal, and 274 of the 300 reviews that carry it are True — a proxy that says yes to nine in ten reviewers cannot separate two audiences
-- 4738/14947 reviews could be labelled (31.7%); user_location is supplied by Booking.com but not by Google Maps
+- 4764/14973 reviews could be labelled (31.8%); user_location is supplied by Booking.com but not by Google Maps
 - no entity_type group has at least 5 mentions from both audiences, so no comparison is reported for it
 - no entity group has at least 5 mentions from both audiences, so no comparison is reported for it
 - 4599 of 7597 mentions sit in reviews that cannot be labelled. user_location comes from Booking.com, whose reviews are about hotels and rarely name another place, while almost every mention comes from a Google Maps review, which supplies no location. The source that identifies the reviewer is not the source that carries the evidence.

@@ -13,13 +13,13 @@ empty district.
 
 | division | districts | no data | thin | covered | places | reviews |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dhaka | 13 | 9 | 2 | 2 | 14 | 1989 |
+| Dhaka | 13 | 9 | 2 | 2 | 14 | 2007 |
 | Rangpur | 8 | 6 | 0 | 2 | 5 | 846 |
 | Khulna | 10 | 5 | 3 | 2 | 8 | 1256 |
-| Chattogram | 11 | 4 | 2 | 5 | 41 | 5171 |
+| Chattogram | 11 | 4 | 2 | 5 | 41 | 5175 |
 | Rajshahi | 8 | 3 | 3 | 2 | 11 | 1587 |
 | Barishal | 6 | 2 | 2 | 2 | 8 | 781 |
-| Mymensingh | 4 | 2 | 0 | 2 | 6 | 560 |
+| Mymensingh | 4 | 2 | 0 | 2 | 6 | 564 |
 | Sylhet | 4 | 1 | 1 | 2 | 23 | 2757 |
 
 ## Every district
@@ -69,16 +69,16 @@ empty district.
 | Natore | Rajshahi | thin | 1 | 169 | 82 | 30% | 34 | 1 |
 | Cumilla | Chattogram | thin | 1 | 170 | 98 | 33% | 36 | 1 |
 | Kushtia | Khulna | thin | 1 | 170 | 103 | 29% | 93 | 2 |
-| Manikganj | Dhaka | thin | 1 | 171 | 82 | 31% | 17 | 1 |
-| Gazipur | Dhaka | thin | 1 | 182 | 89 | 33% | 75 | 0 |
-| Mymensingh | Mymensingh | covered | 2 | 207 | 108 | 33% | 62 | 2 |
+| Manikganj | Dhaka | thin | 1 | 173 | 82 | 31% | 17 | 1 |
+| Gazipur | Dhaka | thin | 1 | 183 | 89 | 33% | 75 | 0 |
+| Mymensingh | Mymensingh | covered | 2 | 209 | 108 | 33% | 62 | 2 |
 | Barishal | Barishal | covered | 2 | 214 | 101 | 28% | 54 | 0 |
 | Bogura | Rajshahi | covered | 2 | 223 | 149 | 28% | 126 | 3 |
 | Khulna | Khulna | covered | 2 | 315 | 64 | 25% | 103 | 7 |
 | Rangpur | Rangpur | covered | 2 | 339 | 194 | 30% | 114 | 2 |
-| Netrokona | Mymensingh | covered | 4 | 353 | 158 | 44% | 174 | 8 |
-| Narayanganj | Dhaka | covered | 2 | 359 | 181 | 33% | 201 | 3 |
+| Netrokona | Mymensingh | covered | 4 | 355 | 158 | 44% | 174 | 8 |
 | Rangamati | Chattogram | covered | 3 | 364 | 155 | 30% | 326 | 7 |
+| Narayanganj | Dhaka | covered | 2 | 364 | 181 | 33% | 201 | 3 |
 | Patuakhali | Barishal | covered | 4 | 367 | 184 | 34% | 149 | 8 |
 | Bagerhat | Khulna | covered | 3 | 438 | 325 | 38% | 391 | 8 |
 | Dinajpur | Rangpur | covered | 3 | 507 | 228 | 29% | 181 | 2 |
@@ -87,6 +87,6 @@ empty district.
 | Rajshahi | Rajshahi | covered | 6 | 857 | 512 | 28% | 477 | 8 |
 | Bandarban | Chattogram | covered | 6 | 981 | 455 | 29% | 940 | 10 |
 | Cox's Bazar | Chattogram | covered | 11 | 1252 | 702 | 34% | 1083 | 6 |
-| Dhaka | Dhaka | covered | 10 | 1277 | 866 | 33% | 132 | 3 |
-| Chattogram | Chattogram | covered | 14 | 1684 | 711 | 28% | 1084 | 20 |
+| Dhaka | Dhaka | covered | 10 | 1287 | 866 | 34% | 132 | 3 |
+| Chattogram | Chattogram | covered | 14 | 1688 | 711 | 28% | 1084 | 20 |
 | Sylhet | Sylhet | covered | 16 | 1843 | 853 | 27% | 614 | 6 |
