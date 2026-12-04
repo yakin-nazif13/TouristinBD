@@ -1,0 +1,1436 @@
+{
+  "annotators": [
+    "farhan",
+    "rifat"
+  ],
+  "partial": false,
+  "pairs": {
+    "farhan vs rifat": {
+      "reviews": 100,
+      "by_type": {
+        "PLACE": {
+          "strict": {
+            "f1": 0.4295774647887324,
+            "matched": 61,
+            "spans_a": 79,
+            "spans_b": 205
+          },
+          "relaxed": {
+            "f1": 0.4859154929577465,
+            "matched": 69,
+            "spans_a": 79,
+            "spans_b": 205
+          }
+        },
+        "FOOD": {
+          "strict": {
+            "f1": 0.2727272727272727,
+            "matched": 3,
+            "spans_a": 14,
+            "spans_b": 8
+          },
+          "relaxed": {
+            "f1": 0.5454545454545454,
+            "matched": 6,
+            "spans_a": 14,
+            "spans_b": 8
+          }
+        },
+        "ACTIVITY": {
+          "strict": {
+            "f1": 0.0784313725490196,
+            "matched": 6,
+            "spans_a": 67,
+            "spans_b": 86
+          },
+          "relaxed": {
+            "f1": 0.33986928104575165,
+            "matched": 26,
+            "spans_a": 67,
+            "spans_b": 86
+          }
+        }
+      },
+      "by_language": {
+        "bn": {
+          "strict": {
+            "f1": 0.27692307692307694,
+            "matched": 18,
+            "spans_a": 42,
+            "spans_b": 88
+          },
+          "relaxed": {
+            "f1": 0.4,
+            "matched": 26,
+            "spans_a": 42,
+            "spans_b": 88
+          }
+        },
+        "en": {
+          "strict": {
+            "f1": 0.375,
+            "matched": 21,
+            "spans_a": 48,
+            "spans_b": 64
+          },
+          "relaxed": {
+            "f1": 0.5357142857142857,
+            "matched": 30,
+            "spans_a": 48,
+            "spans_b": 64
+          }
+        },
+        "mixed": {
+          "strict": {
+            "f1": 0.2736842105263158,
+            "matched": 26,
+            "spans_a": 58,
+            "spans_b": 132
+          },
+          "relaxed": {
+            "f1": 0.4,
+            "matched": 38,
+            "spans_a": 58,
+            "spans_b": 132
+          }
+        },
+        "bn-latn": {
+          "strict": {
+            "f1": 0.37037037037037035,
+            "matched": 5,
+            "spans_a": 12,
+            "spans_b": 15
+          },
+          "relaxed": {
+            "f1": 0.5185185185185185,
+            "matched": 7,
+            "spans_a": 12,
+            "spans_b": 15
+          }
+        }
+      },
+      "disagreements": [
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNnMUlDcnlBRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "অবসর সময় কাটানোর [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tvemRuVmxSMVpWTjA5MFUwdGtTMlV4V0VaMGFHYxAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "পুরান ঢাকার [PLACE]",
+            "ইসলামপুরের [PLACE]",
+            "কোলাহলপূর্ণ [PLACE]",
+            "বিকেলে ঘুরে আসার জন্য [ACTIVITY]"
+          ],
+          "only_b": [
+            "ঢাকার [PLACE]",
+            "বুড়িগঙ্গার তীরে [PLACE]",
+            "ছবি তোলার জন্য চমৎকার [ACTIVITY]",
+            "ঢাকার [PLACE]",
+            "ঘুরে আসার [ACTIVITY]",
+            "ঢাকার [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT201RU1EQk5ZMDFaVms5bGVVdDRRbGszVjFGV2ExRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "আলী আমজাদের ঘড়ি [PLACE]",
+            "বাংলাদেশের [PLACE]",
+            "সিলেটের [PLACE]",
+            "সুরমা নদীর [PLACE]",
+            "মৌলভীবাজারের [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUR6dlllYkl3EAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ভ্রমণপিপাসুদের [ACTIVITY]",
+            "শীতকালই ভ্রমণের [ACTIVITY]"
+          ],
+          "only_b": [
+            "বাংলাদেশের [PLACE]",
+            "খাগড়াছড়ি [PLACE]",
+            "গুহা [PLACE]",
+            "খাগড়াছড়ি [PLACE]",
+            "আলুটিলা গুহাটি [PLACE]",
+            "পাহাড়ের [PLACE]",
+            "গুহাটির [PLACE]",
+            "গুহামুখ [PLACE]",
+            "আলুটিলা গুহা [PLACE]",
+            "সুন্দর দৃশ্য উপভোগ করা যায় [ACTIVITY]",
+            "আলুটিলা গুহায় [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNBekppSFVBEAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "দক্ষিণাচলের [PLACE]",
+            "ভাজা মুড়ির [FOOD]",
+            "মুড়ি [FOOD]"
+          ],
+          "only_b": [
+            "বৈঠাকাটা [PLACE]",
+            "হাট বসে [ACTIVITY]",
+            "মুড়ি বিক্রি হয় [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNpdi1YNnpRRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "মানিকগঞ্জ জেলার [PLACE]",
+            "ঢাকা জেলা [PLACE]",
+            "সাটুরিয়া উপজেলার [PLACE]",
+            "বালিয়াটি গ্রামে [PLACE]",
+            "বালিয়াটি জমিদার বাড়ি [PLACE]",
+            "যাদুঘর [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURVNjVEa3NnRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "কম খরচে ঢাকার অদূরে একদিনে ঘুরে [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pCYVpHcHhSbU5WY1cweGQwUmhaa2hGYzFadVMzYxAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "রিফ্রেশমেন্টের [ACTIVITY]",
+            "ঘুরে [ACTIVITY]"
+          ],
+          "only_b": [
+            "ঢাকার [PLACE]",
+            "বুক ভরে অক্সিজেন নেওয়ার [ACTIVITY]",
+            "পার্কের [PLACE]",
+            "মেঠোপথ [PLACE]",
+            "ঘুরে আসতে পারেন [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNJdXUtNWpnRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ঘুরতে [ACTIVITY]",
+            "বিছনাকান্দি [PLACE]"
+          ],
+          "only_b": [
+            "সিলেট শহর [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pCNlUwaDZhelZGWnpoclFqSjRTSGszT1V0cVgxRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "বিজয়পুর [PLACE]",
+            "পর্যটকদের [ACTIVITY]"
+          ],
+          "only_b": [
+            "বিজয়পুর সাদা মাটির পাহাড় [PLACE]",
+            "চীনা মাটির এই লেকের [PLACE]",
+            "সাদা মাটির পাহাড়ের [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUN3aXE2bjNBRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "পাহাড় [PLACE]",
+            "পাহাড়ের [PLACE]",
+            "ট্যুর [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VPX2Y0T3JSeDVTMmh3RRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ভ্রমণ [ACTIVITY]"
+          ],
+          "only_b": [
+            "পাহাড়ে [PLACE]",
+            "ভ্রমণ করা [ACTIVITY]",
+            "প্রাকৃতিক সৌন্দর্য পর্যবেক্ষণ করা [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNEeG9lMHNBRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ক্যাম্প ফায়ার [ACTIVITY]"
+          ],
+          "only_b": [
+            "মিনি ক্যাম্প ফায়ার [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURZNmJPME9nEAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUQyd1BmSFRREAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "বান্দরবান [PLACE]",
+            "ট্রেকিং [ACTIVITY]"
+          ],
+          "only_b": [
+            "বান্দরবান জেলার [PLACE]",
+            "রোয়াংছড়ি উপজেলায় [PLACE]",
+            "কচ্ছপতলী বাজার [PLACE]",
+            "লিরাগাঁও সেনানিবাসে [PLACE]",
+            "শীলবাঁধা পাড়া [PLACE]",
+            "খুমের ট্রেকিং পথ [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURNM2VIOUJ3EAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "শাপলা ফুলের রাজ্য [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pKclJYZzVXR05GU1VGQmVFVmZla2x3YkdKaVQwRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "দক্ষিণ বঙ্গের [PLACE]",
+            "বরিশালের [PLACE]",
+            "মাধবপাশায় [PLACE]",
+            "চন্দ্রদ্বীপের [PLACE]",
+            "দূর্গা সাগর [PLACE]",
+            "ছোট দ্বীপ [PLACE]",
+            "অতিথি পাখিদের অভয়ারণ্যে [PLACE]",
+            "দর্শনীয় [ACTIVITY]",
+            "বরিশাল [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURrd3VfRzR3RRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "বাংলাদেশের [PLACE]"
+          ],
+          "only_b": [
+            "যাদুঘর [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUM1d2FPWUpnEAE",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "প্রবেশ [ACTIVITY]"
+          ],
+          "only_b": [
+            "চায়ের বাগানের [PLACE]",
+            "মন্দির [PLACE]",
+            "দেখতে পাবেন চায়ের বাগান [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNtdHVMYnRBRRAB",
+          "language": "bn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Boat [ACTIVITY]",
+            "ঘুরে [ACTIVITY]"
+          ],
+          "only_b": [
+            "Boat এ করে লেকটা ঘুরে দেখা [ACTIVITY]",
+            "বাম্পারকার টা এখনও চালাতে এখনও ভালো লাগে [ACTIVITY]",
+            "বাম্পার ক্যার [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2tOeFF6UnlXbk5rYzFaRmRrRnJiM05IVEZWd1FVRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "help children learn about our heritage [ACTIVITY]",
+            "explore [ACTIVITY]"
+          ],
+          "only_b": [
+            "Pink Palace [PLACE]",
+            "rich museum [PLACE]",
+            "Bangladesh’s [PLACE]",
+            "visit with family [ACTIVITY]",
+            "learn about our heritage [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2w5SE1tMVFSMnRmUjJ4d05uaDBkV1ptUjI4eGNYYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "Sylhet [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT21kVmR6RjBiWGx5YjBsMU1sYzBWMHB0TFZkNk9XYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Trailing [ACTIVITY]"
+          ],
+          "only_b": [
+            "adventurous experience [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2pkME1FRllUR2h5UTAxc2FrVXpTamN4VFdjMmQwRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "beautiful atmosphere around greenery [ACTIVITY]",
+            "friendly behavior [ACTIVITY]"
+          ],
+          "only_b": [
+            "historical landmark [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNSOVBEYUlBEAE",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "pass your time [ACTIVITY]",
+            "wise to go there on weekdays [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2t0VWFqbGhlak53VEZSWWNIZHRSakZQV0VSSmFXYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "romantic [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xOaVdXSm9kbXR3ZUdaSExXRjNUR3BsU2pJdFVsRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "place [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xWUmNtdGlhRU5QVTNsWWExTnNVelJKUWtWYVluYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "enjoy stunning views, and reconnect with nature [ACTIVITY]",
+            "Bangladesh [PLACE]"
+          ],
+          "only_b": [
+            "misty hills [PLACE]",
+            "relax [ACTIVITY]",
+            "enjoy stunning views [ACTIVITY]",
+            "reconnect with nature [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2paeVpWRXhaR2xJWmtWM01tNVpZMWxtVmtWeVZsRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "camping, taking photos, or just enjoying nature [ACTIVITY]",
+            "food [FOOD]",
+            "night stay [ACTIVITY]"
+          ],
+          "only_b": [
+            "Bandarban [PLACE]",
+            "green hills [PLACE]",
+            "camping [ACTIVITY]",
+            "taking photos [ACTIVITY]",
+            "enjoying nature quietly [ACTIVITY]",
+            "Boga lake [PLACE]",
+            "army camp [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUN3ajZ1bndnRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "travelers [ACTIVITY]",
+            "tour [ACTIVITY]"
+          ],
+          "only_b": [
+            "Golden Temple [PLACE]",
+            "Bangladesh [PLACE]",
+            "quality time in silence [ACTIVITY]",
+            "Bangladesh [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnTUNvNE42SW5nRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "comfortable trekking [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnTUNRN3BYTnhBRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "nature and scenic views [ACTIVITY]"
+          ],
+          "only_b": [
+            "white clay hills [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2poSGNtSnZjSFV6UzNaRWNUSXdVREZrZVZjMFRtYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Choto Shona Mosque [PLACE]"
+          ],
+          "only_b": [
+            "The Choto Shona Mosque [PLACE]",
+            "ছোট সোনা মসজিদ [PLACE]",
+            "Small Golden Mosque [PLACE]",
+            "Bangladesh [PLACE]",
+            "unique archeological site [PLACE]",
+            "heritage mosque [PLACE]",
+            "kotwali darwaza [PLACE]",
+            "India [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2twNldqQTJkMVYwYmpOM2FFTlNTVGR5TW5CRmIyYxAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "fresh seafood [FOOD]",
+            "relax and unwind [ACTIVITY]"
+          ],
+          "only_b": [
+            "seafood [FOOD]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNxNjVLVFN3EAE",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "best to visit this beach during sunrise or sunset [ACTIVITY]"
+          ],
+          "only_b": [
+            "visit this beach during sunrise or sunset [ACTIVITY]",
+            "hear the sea sound with calmness [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VKSFd1dHJzdWVTSWRnEAE",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "1.Bamboo stick 2. Tracking Shoe [ACTIVITY]",
+            "tracking [ACTIVITY]"
+          ],
+          "only_b": [
+            "tracking tour [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xWMVNWZHhOWFJrUW5odGRIaHNRbFZsVjBsRVgxRRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "noisy picnic party [ACTIVITY]"
+          ],
+          "only_b": [
+            "Barishal [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNvODlxS1RREAE",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "learn [ACTIVITY]",
+            "enjoy [ACTIVITY]"
+          ],
+          "only_b": [
+            "learn about Bangladeshi culture [ACTIVITY]",
+            "different tribal population [ACTIVITY]",
+            "enjoy the time with friends & family [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNHcHM2Tm13RRAB",
+          "language": "en",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Tea Leaf [FOOD]"
+          ],
+          "only_b": [
+            "Tea Garden [PLACE]",
+            "Bangladesh [PLACE]",
+            "East India [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2todlRsUjViMkZOVlhNM2JEZE9NMmhSYzNwMlRIYxAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Ali Amjad's Clock [PLACE]"
+          ],
+          "only_b": [
+            "Ali Amjad's Clock is a historic landmark [PLACE]",
+            "Surma River [PLACE]",
+            "Chandnighat area [PLACE]",
+            "Sylhet [PLACE]",
+            "historic Keane Bridge [PLACE]",
+            "Surma River [PLACE]",
+            "Sylhet's [PLACE]",
+            "সিলেটের [PLACE]",
+            "চাঁদনীঘাট এলাকায় [PLACE]",
+            "সুরমা নদীর তীরে [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNBb2FDQ3ZBRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Barapur division [PLACE]",
+            "goods, vegetables, fishes [FOOD]",
+            "Mudhi Mnariya Sarani, Shagir Shobji, Moolumul, Rice, All types of nursery seed, Sak Shabjir Bij [FOOD]"
+          ],
+          "only_b": [
+            "বরিশাল [PLACE]",
+            "বাংলাদেশের [PLACE]",
+            "বরিশাল [PLACE]",
+            "বরিশাল [PLACE]",
+            "নদীর মধ্য বাসমান [PLACE]",
+            "নদীর মধ্য বাজারবসে [PLACE]",
+            "নৌকায় মানুষ এখানে পন্য নিয়ে আসে [ACTIVITY]",
+            "Rice [FOOD]",
+            "Barisal [PLACE]",
+            "Barisal [PLACE]",
+            "Bangladesh [PLACE]",
+            "Barisal [PLACE]",
+            "vegetables [FOOD]",
+            "fishes [FOOD]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURCNDhTUEV3EAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "Museum [PLACE]",
+            "arrange training programmes on arts and crafts [ACTIVITY]",
+            "setting up of folk art museum [ACTIVITY]",
+            "Sonargaon [PLACE]",
+            "Narayanganj [PLACE]",
+            "Bangladesh [PLACE]",
+            "Bangladesh Folk Art and Crafts Foundation Act in parliament [PLACE]",
+            "fair [ACTIVITY]",
+            "ঘুরে এলাম যাদুঘর টি [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNjdmFxclN3EAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ঘুরতে [ACTIVITY]",
+            "walk [ACTIVITY]",
+            "jungle [PLACE]"
+          ],
+          "only_b": [
+            "খোলা জংগলে [PLACE]",
+            "ঢাকা [PLACE]",
+            "open jungle [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURDeUpXTlVREAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "hire a boat for minimum two or three hour [ACTIVITY]"
+          ],
+          "only_b": [
+            "পেয়ারা বাগান [PLACE]",
+            "নৌকা নিয়া যাওয়া [ACTIVITY]",
+            "পেয়ারা নিজ হাতে পেরে খাওয়া যায় [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUR1NXNHd2FREAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "গোসল [ACTIVITY]",
+            "Bathing [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURudFpqZ013EAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "camping [ACTIVITY]",
+            "walking [ACTIVITY]",
+            "ক্যাম্পিং [ACTIVITY]",
+            "সময় কাটিয়ে [ACTIVITY]"
+          ],
+          "only_b": [
+            "night camping [ACTIVITY]",
+            "walking around in the greenery [ACTIVITY]",
+            "রাত ক্যাম্পিং [ACTIVITY]",
+            "সবুজের মাঝে ঘুরেফিরে [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNvaUtLY29RRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ছবি তুলতে [ACTIVITY]"
+          ],
+          "only_b": [
+            "সাদামাটির পাড়ার [PLACE]",
+            "চিনামাটি উত্তোলন করা হয় [ACTIVITY]",
+            "নীল্পানির লেক [PLACE]",
+            "শোমেশ্বরী নদি [PLACE]",
+            "শীবগঞ্জ বাজার [PLACE]",
+            "অটোরিক্সায় [PLACE]",
+            "Shadamati khori Teritorry [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURCOWRheDdRRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "tracking [ACTIVITY]",
+            "ট্র্যাকিং [ACTIVITY]"
+          ],
+          "only_b": [
+            "camp of the Bangladesh Army [PLACE]",
+            "Kamola bazar [PLACE]",
+            "Bogalake [PLACE]",
+            "Keokradong tracking road [PLACE]",
+            "সেনাবাহিনীর একটি ক্যাম্প [PLACE]",
+            "কমলাবাজার [PLACE]",
+            "বগালেক [PLACE]",
+            "কেওক্রাডং [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUQzeFBYS1FREAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "adventure [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnTURJcU9hR0JREAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "Rajshahi [PLACE]",
+            "রাজশাহীর [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnTUNnOHRERzFRRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "traditional bamboo raft [ACTIVITY]"
+          ],
+          "only_b": [
+            "দেবতাখুমের [PLACE]",
+            "বাঁশের তৈরি ভেলায় ভ্রমণ [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VKU0NrZTI5dnRQTnpBRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "আকর্ষণ [ACTIVITY]"
+          ],
+          "only_b": [
+            "লাল শাপলার হ্রদ [PLACE]",
+            "ফটোগ্রাফারদের আকর্ষণ করে [ACTIVITY]",
+            "watch full video [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURCamF1TTVnRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "visiting [ACTIVITY]"
+          ],
+          "only_b": [
+            "গাছপালায় ঘেরা একটি জায়গা [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUMyc2N5U2RBEAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ত্বাত্তিক জাদুঘর [PLACE]",
+            "information on different tribes is found [ACTIVITY]"
+          ],
+          "only_b": [
+            "জাদুঘর [PLACE]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25NdFlrOVZTa1ZIYVhwWVQxbGhWRTlPVm1oWlptYxAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "বড় ও ছোট নৌকায় লেক ভ্রমণ * 🛶 স্পিড বোট * 🚣 প্যাডেল বোট * 🎡 Ferris Wheel * 🎢 Family Roller Coaster * 🚗 Bumper Car * 🏴‍☠️ Pirate Ship * ☕ Coffee Cup * 🚂 Circus Train * 🐴 Pony Adventure * 🎠 Baby Carousel * 🛝 বিভিন্ন Dry Ride * 🌊 Sea World Water Park * 🗼 Observation Tower * 🌳 পাহাড়ি পরিবেশে হাঁটা/ঘোরাঘুরি [ACTIVITY]"
+          ],
+          "only_b": [
+            "আকর্ষণগুলো [ACTIVITY]",
+            "বড় ও ছোট নৌকায় লেক ভ্রমণ [ACTIVITY]",
+            "স্পিড বোট [ACTIVITY]",
+            "প্যাডেল বোট [ACTIVITY]",
+            "Ferris Wheel [ACTIVITY]",
+            "Family Roller Coaster [ACTIVITY]",
+            "Bumper Ca [ACTIVITY]",
+            "Pirate Ship [ACTIVITY]",
+            "Coffee Cup [ACTIVITY]",
+            "Circus Train [ACTIVITY]",
+            "Pony Adventure [ACTIVITY]",
+            "Baby Carouse [ACTIVITY]",
+            "বিভিন্ন Dry Ride [ACTIVITY]",
+            "Sea World Water Park [ACTIVITY]",
+            "Observation Tower [ACTIVITY]",
+            "পাহাড়ি পরিবেশে হাঁটা/ঘোরাঘুরি [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUNtaktlVlpBEAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "চট্টগ্রাম [PLACE]"
+          ],
+          "only_b": [
+            "চট্টগ্রাম শহরের [PLACE]",
+            "নৌকায় করে পার হলেও [ACTIVITY]",
+            "হেঁটে যেতে হয় [ACTIVITY]",
+            "Chittagong city [PLACE]",
+            "cross the muddy place by boat at high tide [ACTIVITY]",
+            "walk at low tide [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNIdS1iMGxnRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "walking, jogging, or relaxing [ACTIVITY]",
+            "হাঁটা, জগিং বা প্রকৃতিতে বিশ্রাম [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VKak45TVNsczZ2WHdnRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "mosque [PLACE]",
+            "Barishal [PLACE]",
+            "বরিশালে [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUR4ME5PalhBEAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Jhalmuri [FOOD]",
+            "Fuchka [FOOD]",
+            "pickle [FOOD]",
+            "আচারের [FOOD]",
+            "ঘুরতে [ACTIVITY]"
+          ],
+          "only_b": [
+            "island [PLACE]",
+            "Jhalmuri Fuchka [FOOD]",
+            "pickle shops [PLACE]",
+            "ঘোরার জন্য স্পিডবোট এবং নৌকার ব্যবস্থা [ACTIVITY]",
+            "আচারের দোকান [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURHamI3U1JBEAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "হরযত শাহ জালাল মাজার প্রাঙ্গণ [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURVM09taW1RRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "Foods [FOOD]",
+            "Best Place to enjoy Natural environment with your Friends & Family [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25nNWNsTlpORkpqTTNWMlVtWlBjMjVHTVhOcVRFRRAB",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ভ্রমণ [ACTIVITY]"
+          ],
+          "only_b": [
+            "ঐতিহাসিক স্থানের [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUM5cEtDdVpBEAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "explored [ACTIVITY]"
+          ],
+          "only_b": [
+            "explored the inside of the cave [ACTIVITY]",
+            "পরিদর্শন করেছি [ACTIVITY]",
+            "গুহার ভেতরটা ঘুরে দেখেছি [ACTIVITY]",
+            "গুহার ভেতরের আবহাওয়া খুবই শীতল ছিল [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnTUNnLXNQT2Z3EAE",
+          "language": "mixed",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "বালিয়াটি জমিদার বাড়ি [PLACE]",
+            "সিংহদাড় [PLACE]",
+            "Singhadwar (lion gate [PLACE]"
+          ]
+        },
+        {
+          "review_id": "yt:Ugzh_Iao1hIEpaNGtSp4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSURveUtmckxnEAE",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "mondir [PLACE]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURTdWZmeDF3RRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "Park [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUMxamJuSlpBEAE",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25KeVZXSktlVGxIZW5sRmJIbEdkelJNY0ZoR1RVRRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUMteWZtZWh3RRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "gosol [ACTIVITY]"
+          ],
+          "only_b": [
+            "jayga gure o gosol kore [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUM4NjUzRnpRRRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "tour [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT25WYWNXVjZPVGxqYTIxVGRuSTJjbms1UkhGTGFFRRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "Porjoton Hotel [PLACE]"
+          ]
+        },
+        {
+          "review_id": "yt:UgzTMkhmHGakcOrC21Z4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "ECB [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "yt:UgxUwtnrXmJQRVhKZLV4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "mirpur [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "yt:UgxPROTsuA0eXZkNj3p4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "Gazipur [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURldnVfcmxRRRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "gure [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChZDSUhNMG9nS0VJQ0FnSUR5MS15SE9BEAE",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "shomoy katanor jayga [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "Ci9DQUlRQUNvZENodHljRjlvT2xobGRVVk9hbGhFVFhGck0yMUVOemxtUWpoNVluYxAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "trip [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSURPNUpiRGx3RRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "dekhte [ACTIVITY]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "yt:Ugz-uSIRo-dbDMn7CCp4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "skip",
+            "done"
+          ],
+          "only_a": [],
+          "only_b": [
+            "Sea world [PLACE]"
+          ]
+        },
+        {
+          "review_id": "yt:UgyfJIji84zyfpgLkn94AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "Brac University [PLACE]",
+            "Sahabuddin Park [PLACE]"
+          ],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUNSb09MOXJ3RRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [],
+          "only_b": []
+        },
+        {
+          "review_id": "ChdDSUhNMG9nS0VJQ0FnSUM5bFBPQ3dRRRAB",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "done"
+          ],
+          "only_a": [
+            "beach view [ACTIVITY]"
+          ],
+          "only_b": [
+            "best beach [ACTIVITY]",
+            "omudrer asol soundorjo [ACTIVITY]",
+            "lal kakra paben [ACTIVITY]",
+            "happy moment spend korte parben [ACTIVITY]",
+            "Somudrer [PLACE]",
+            "happy moment spend korte parben [ACTIVITY]"
+          ]
+        },
+        {
+          "review_id": "yt:UgwohwRM3Q_Lhlm2YON4AaABAg",
+          "language": "bn-latn",
+          "status": [
+            "done",
+            "skip"
+          ],
+          "only_a": [
+            "Dhaka [PLACE]"
+          ],
+          "only_b": []
+        }
+      ],
+      "skip_disagreements": 15,
+      "overall": {
+        "strict": {
+          "f1": 0.30501089324618735,
+          "matched": 70,
+          "spans_a": 160,
+          "spans_b": 299
+        },
+        "relaxed": {
+          "f1": 0.4400871459694989,
+          "matched": 101,
+          "spans_a": 160,
+          "spans_b": 299
+        }
+      },
+      "token_kappa": 0.4050215786162768,
+      "token_kappa_ci95": [
+        0.3319116256256135,
+        0.47762261767287106
+      ],
+      "tokens": 4695,
+      "reviewed_place_flag": {
+        "pairs": 61,
+        "agreement": 0.819672131147541
+      }
+    }
+  }
+}

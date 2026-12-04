@@ -196,6 +196,11 @@ def main() -> int:
 
     pool = gs.load_pool()
     names = sorted(set(pool.get("assigned_to", [])) - {"all"})
+    if not names:  # the pool was never split between people: everyone who saved annotations
+        names = sorted(p.stem for p in gs.annotations_path("_").parent.glob("*.jsonl"))
+    if len(names) < 2:
+        print(f"need at least two annotators' files, found {names or 'none'}")
+        return 1
     records = {n: gs.read_annotations(gs.annotations_path(n)) for n in names}
     overlap_ids = set(pool.loc[pool["overlap"], "review_id"])
     missing = {n: len(overlap_ids - set(r)) for n, r in records.items()}
