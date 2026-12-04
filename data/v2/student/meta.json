@@ -1,0 +1,49 @@
+{
+  "logic_version": "v2026.3",
+  "gold_logic": "v2026.2",
+  "teacher_model": [
+    "gemini-3.5-flash"
+  ],
+  "hand_reader": "claude-session",
+  "kinds": [
+    "attraction",
+    "natural_spot",
+    "food_spot",
+    "dish",
+    "activity",
+    "village_or_area",
+    "town_or_upazila",
+    "district_or_region",
+    "water_body",
+    "accommodation",
+    "transport",
+    "price",
+    "problem",
+    "season_tip",
+    "other_tip"
+  ],
+  "stances": [
+    "recommends",
+    "warns",
+    "mixed",
+    "neutral"
+  ],
+  "relations": [
+    "here",
+    "nearby",
+    "elsewhere",
+    "comparison",
+    "outside_bangladesh",
+    "unclear"
+  ],
+  "counts": {
+    "train": 1123,
+    "test": 130,
+    "gold": 40
+  },
+  "hand_read_reviews": 40,
+  "spans_not_aligned": {
+    "teacher": 0,
+    "gold": 0
+  }
+}
