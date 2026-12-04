@@ -1,0 +1,320 @@
+{
+  "sheet": "tier_examples_unaiza.csv",
+  "labelled": 41,
+  "of_rows": 44,
+  "all_labels": {
+    "n": 41,
+    "accuracy": 0.3902,
+    "macro_f1": 0.3778,
+    "kappa": 0.2217
+  },
+  "three_tiers_only": {
+    "n": 41,
+    "accuracy": 0.3902,
+    "macro_f1": 0.3778,
+    "kappa": 0.2217
+  },
+  "confusion": {
+    "gem -> gem": 6,
+    "gem -> lesser_known": 1,
+    "lesser_known -> not_listed": 10,
+    "lesser_known -> popular": 4,
+    "popular -> lesser_known": 2,
+    "popular -> not_listed": 8,
+    "popular -> popular": 10
+  },
+  "gem_precision_recall": {
+    "system_gems": 6,
+    "person_gems": 7,
+    "both": 6
+  },
+  "rows": [
+    {
+      "place": "Ratargul",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Ratargul Swamp Forest",
+      "why": "7,366 Google reviews"
+    },
+    {
+      "place": "China Matir Pahar",
+      "person": "gem",
+      "system": "lesser_known",
+      "matched_as": "China Matir Pahar",
+      "why": "201 Google reviews, moderately documented"
+    },
+    {
+      "place": "Madhabpur Lake",
+      "person": "popular",
+      "system": "lesser_known",
+      "matched_as": "Madhabpur Lake",
+      "why": "on the government tourist list, moderately documented"
+    },
+    {
+      "place": "Kaptai",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Kaptai Lake",
+      "why": "on the government tourist list and written about in 39 traveller reviews"
+    },
+    {
+      "place": "Moheshkhali",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Muradpur",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Muktagachha",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Guliakhali Sea Beach",
+      "person": "lesser_known",
+      "system": "popular",
+      "matched_as": "Guliakhali Sea Beach",
+      "why": "4,448 Google reviews"
+    },
+    {
+      "place": "Tejpur",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "হিমছড়ি পাহাড়",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Mahasthangarh",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Mahasthangarh Tourism Park",
+      "why": "on the government tourist list and written about in 105 traveller reviews"
+    },
+    {
+      "place": "Gangamati",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Gangamati",
+      "why": "12 travellers wrote about it, it is not on the government list and is not on any map"
+    },
+    {
+      "place": "Sonadia Island",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Cox's Bazar",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Cox's Bazar Beach",
+      "why": "well documented on maps and in encyclopaedias"
+    },
+    {
+      "place": "Sada Matir Pahar",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Sada Matir Pahar (White Clay Hills)",
+      "why": "46 travellers wrote about it, it is not on the government list and is barely on maps"
+    },
+    {
+      "place": "Chera Dwip",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Boga Lake",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Boga Lake",
+      "why": "1,058 Google reviews"
+    },
+    {
+      "place": "Nilachal",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Nilachal Tourist Center",
+      "why": "6,651 Google reviews"
+    },
+    {
+      "place": "Baluar Char",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Puthia",
+      "person": "lesser_known",
+      "system": "popular",
+      "matched_as": "Puthia Rajbari",
+      "why": "4,666 Google reviews"
+    },
+    {
+      "place": "Sardar Bari",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Sardar Bari",
+      "why": "20 travellers wrote about it, it is not on the government list and is barely on maps"
+    },
+    {
+      "place": "শাপলা বিল",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Hiron Point",
+      "person": "popular",
+      "system": "lesser_known",
+      "matched_as": "Hiron Point (Nilkamal)",
+      "why": "539 Google reviews, moderately documented"
+    },
+    {
+      "place": "Jaflong",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Jaflong Zero Point",
+      "why": "5,402 Google reviews"
+    },
+    {
+      "place": "Lalakhal",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Lalakhal",
+      "why": "on the government tourist list and written about in 38 traveller reviews"
+    },
+    {
+      "place": "লালমাই পাহাড়",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "কংলাক পাহাড়",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "হাম ঝর্ণা",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Nilgiri",
+      "person": "lesser_known",
+      "system": "popular",
+      "matched_as": "Nilgiri",
+      "why": "on the government tourist list and written about in 164 traveller reviews"
+    },
+    {
+      "place": "Birisiri",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Birisiri",
+      "why": "24 travellers wrote about it, it is not on the government list and is barely on maps"
+    },
+    {
+      "place": "Shashi Lodge",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Shashi Lodge",
+      "why": "46 travellers wrote about it, it is not on the government list and is barely on maps"
+    },
+    {
+      "place": "নীলাদ্রি লেক",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Mirpur",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Bichnakandi Tourist Spot",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Bichnakandi Tourist Spot",
+      "why": "5,263 Google reviews"
+    },
+    {
+      "place": "Mongla",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "রাজকান্দি",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Fatrar Chor",
+      "person": "gem",
+      "system": "gem",
+      "matched_as": "Fatrar Chor",
+      "why": "3 travellers wrote about it, it is not on the government list and is not on any map"
+    },
+    {
+      "place": "Pashur",
+      "person": "lesser_known",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Alutila",
+      "person": "lesser_known",
+      "system": "popular",
+      "matched_as": "Alutila Cave",
+      "why": "5,418 Google reviews"
+    },
+    {
+      "place": "Sitakunda",
+      "person": "popular",
+      "system": "not_listed",
+      "matched_as": null,
+      "why": null
+    },
+    {
+      "place": "Sajek Valley",
+      "person": "popular",
+      "system": "popular",
+      "matched_as": "Sajek Valley",
+      "why": "15,776 Google reviews"
+    }
+  ]
+}
