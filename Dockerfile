@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 # Only what the service needs: the app, the interface, the pipeline artifacts
 # and the build/verify scripts. .dockerignore keeps the heavy extras out.
 COPY backend/ ./backend/
+COPY config/ ./config/
 COPY frontend/ ./frontend/
 COPY scripts/ ./scripts/
 COPY data/ ./data/
