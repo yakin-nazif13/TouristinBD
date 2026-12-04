@@ -1,0 +1,41 @@
+review_id,logic_version,model,status,first_hand_visit,looks_copied,visit_time_as_written,n_reports,n_dropped,processed_at
+177cbaa52039aa35,v2026.2,claude-session,ok,yes,False,,6,0,2026-12-03T23:15:59+00:00
+ChZDSUhNMG9nS0VJQ0FnSUR4bF9uQkVREAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:15:59+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNadTVHWExnEAE,v2026.2,claude-session,ok,unclear,True,,5,0,2026-12-03T23:15:59+00:00
+Ci9DQUlRQUNvZENodHljRjlvT21WWVNtMUtPVFJIVkhGYWRtMVZSRU50ZEhsUldVRRAB,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:15:59+00:00
+100c471d0b3c1caf,v2026.2,claude-session,ok,yes,False,,3,0,2026-12-03T23:15:59+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pNMU5DMXdabGxuYkRkbGFrTk9jbXBsV1VOeVJtYxAB,v2026.2,claude-session,ok,unclear,False,,0,0,2026-12-03T23:15:59+00:00
+ChdDSUhNMG9nS0VJQ0FnSURCaGRLWHRBRRAB,v2026.2,claude-session,ok,yes,False,,6,0,2026-12-03T23:15:59+00:00
+ChdDSUhNMG9nS0VJQ0FnSURJNVpyWm9RRRAB,v2026.2,claude-session,ok,no,True,,2,0,2026-12-03T23:15:59+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xKek1FbFNSMVZHVlhCalNXeFlWR1F6VTFGQ1QyYxAB,v2026.2,claude-session,ok,no,True,,2,0,2026-12-03T23:15:59+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNDMDlhd1d3EAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:15:59+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2twRE9WbzRSMVkyWWxwTmJHdDVlbTFpV1daRldWRRAB,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:15:59+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25kcFVFUmFhRXBKZUZCbFFrcDJMVmxvVDIxaFNuYxAB,v2026.2,claude-session,ok,unclear,False,,4,0,2026-12-03T23:15:59+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNQaWJmc1ZnEAE,v2026.2,claude-session,ok,no,True,,4,0,2026-12-03T23:15:59+00:00
+ChdDSUhNMG9nS0VJQ0FnSURVenRPYXlBRRAB,v2026.2,claude-session,ok,unclear,False,,3,0,2026-12-03T23:16:00+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNvN1oydGJREAE,v2026.2,claude-session,ok,yes,False,last eid,5,0,2026-12-03T23:16:00+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNyNk9hMXRnRRAB,v2026.2,claude-session,ok,unclear,True,,7,0,2026-12-03T23:16:00+00:00
+ChdDSUhNMG9nS0VJQ0FnSUR5eG8zSzJ3RRAB,v2026.2,claude-session,ok,unclear,False,,3,0,2026-12-03T23:16:00+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2tsaVVHSnFSV1YxYlZWc1kzRjZiRVpDTlU5SFdsRRAB,v2026.2,claude-session,ok,unclear,False,,0,0,2026-12-03T23:16:00+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xSWllUaG1ha3cxYm5GWlJFbHhkV0pqUmxGclNWRRAB,v2026.2,claude-session,ok,unclear,False,,3,0,2026-12-03T23:16:00+00:00
+ChZDSUhNMG9nS0VJQ0FnTUNvOE5XZFNREAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:16:00+00:00
+ChdDSUhNMG9nS0VJQ0FnSUM5cFlhbHFBRRAB,v2026.2,claude-session,ok,unclear,False,,3,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnTUNZc1BPVWpBRRAB,v2026.2,claude-session,ok,unclear,False,,2,0,2026-12-03T23:19:03+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25oUlkyRXRVR0ZMWTJ0SmJuUTVVbTUwWVhkdlpXYxAB,v2026.2,claude-session,ok,unclear,False,,0,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSURUbjdLemFREAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:19:03+00:00
+e0cb349ee6263c57,v2026.2,claude-session,ok,yes,False,4-night stay,4,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnSUQzOU5ha2d3RRAB,v2026.2,claude-session,ok,yes,False,,3,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnSUM4NjUzRnpRRRAB,v2026.2,claude-session,ok,unclear,False,,2,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSURtMkpIS0t3EAE,v2026.2,claude-session,ok,unclear,False,,2,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSURMbU8takdBEAE,v2026.2,claude-session,ok,no,True,,2,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNZa2JibmtRRRAB,v2026.2,claude-session,ok,yes,False,,5,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VOaWl1WkRGdlpfdEhREAE,v2026.2,claude-session,ok,unclear,False,,4,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNJbk9fLU9REAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNUNmM2MGJBEAE,v2026.2,claude-session,ok,unclear,False,,2,0,2026-12-03T23:19:03+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25aNU0xTklhV0pMTW5WeU1WTlhUMjEzVnpWS04wRRAB,v2026.2,claude-session,ok,unclear,False,,4,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSUM5bE5PbURREAE,v2026.2,claude-session,ok,unclear,False,,2,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnSUQwbllHTzZRRRAB,v2026.2,claude-session,ok,yes,False,,4,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNhN05TTEJREAE,v2026.2,claude-session,ok,unclear,False,,1,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSURudThPa1JREAE,v2026.2,claude-session,ok,unclear,False,,6,0,2026-12-03T23:19:03+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNHMk5mei1RRRAB,v2026.2,claude-session,ok,yes,False,,2,0,2026-12-03T23:19:03+00:00
+ChZDSUhNMG9nS0VJQ0FnSUQzbjhUb0NBEAE,v2026.2,claude-session,ok,yes,True,ছূটির দিন ব্যতিত,1,0,2026-12-03T23:19:03+00:00

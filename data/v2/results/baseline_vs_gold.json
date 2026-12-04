@@ -1,0 +1,138 @@
+{
+  "reader": "phase4 word list (gazetteer)",
+  "reviews": 40,
+  "iou_0.5": {
+    "reviews": 40,
+    "facts_pred": 32,
+    "facts_gold": 109,
+    "span_overlap": {
+      "precision": 0.1562,
+      "recall": 0.0459,
+      "f1": 0.0709
+    },
+    "span_exact": {
+      "precision": 0.125,
+      "recall": 0.0367,
+      "f1": 0.0567
+    },
+    "span_and_kind": {
+      "precision": 0.1562,
+      "recall": 0.0459,
+      "f1": 0.0709
+    },
+    "kind_on_matched": {
+      "n": 5,
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "stance_on_matched": {
+      "n": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "relation_on_matched": {
+      "n": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "per_kind": {
+      "ACCESS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "ACTIVITY": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 11
+      },
+      "FOOD": {
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "PLACE": {
+        "precision": 0.1818,
+        "recall": 0.1333,
+        "f1": 0.1538,
+        "support": 30
+      },
+      "TIP": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 56
+      }
+    }
+  },
+  "any_overlap": {
+    "reviews": 40,
+    "facts_pred": 32,
+    "facts_gold": 109,
+    "span_overlap": {
+      "precision": 0.5938,
+      "recall": 0.1743,
+      "f1": 0.2695
+    },
+    "span_exact": {
+      "precision": 0.125,
+      "recall": 0.0367,
+      "f1": 0.0567
+    },
+    "span_and_kind": {
+      "precision": 0.4375,
+      "recall": 0.1284,
+      "f1": 0.1986
+    },
+    "kind_on_matched": {
+      "n": 19,
+      "agreement": 0.7368,
+      "kappa": 0.6122
+    },
+    "stance_on_matched": {
+      "n": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "relation_on_matched": {
+      "n": 0,
+      "agreement": null,
+      "kappa": null
+    },
+    "per_kind": {
+      "ACCESS": {
+        "precision": 1.0,
+        "recall": 0.1111,
+        "f1": 0.2,
+        "support": 9
+      },
+      "ACTIVITY": {
+        "precision": 0.5,
+        "recall": 0.3636,
+        "f1": 0.4211,
+        "support": 11
+      },
+      "FOOD": {
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "PLACE": {
+        "precision": 0.3636,
+        "recall": 0.2667,
+        "f1": 0.3077,
+        "support": 30
+      },
+      "TIP": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 56
+      }
+    }
+  }
+}

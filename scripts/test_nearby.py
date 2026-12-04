@@ -90,8 +90,12 @@ def test_answers() -> None:
         check(f"{label}: nothing fragile is suggested", not {s["name"] for s in b["hidden_spots"]} & fragile,
               str({s["name"] for s in b["hidden_spots"]} & fragile))
         check(f"{label}: every spot is inside the radius", all(s["distance_km"] <= b["radius_km"] for s in b["hidden_spots"]))
-        check(f"{label}: unverified gems say so",
-              all(s["verified"] or s["status"] == "from reviews, not yet checked by our team" for s in gems))
+        # No person verifies gems any more (decided 2026-12-04): every spot says its tier instead.
+        check(f"{label}: every spot is a hidden gem or lesser-known, and says which",
+              all(s["tier"] in ("gem", "lesser_known") and s["status"] == s["tier_label"] for s in b["hidden_spots"]),
+              str([(s["name"], s.get("tier")) for s in b["hidden_spots"]]))
+        ranks = [("gem", "lesser_known").index(s["tier"]) for s in b["hidden_spots"]]
+        check(f"{label}: hidden gems come before lesser-known places", ranks == sorted(ranks), str(ranks))
         quotes = [a["quote"]["text"] for a in b["getting_around"] if a["quote"]]
         check(f"{label}: every directions quote carries a fare, distance, time, route or advice",
               all(nearby.USEFUL_CUES.search(q) for q in quotes), str([q for q in quotes if not nearby.USEFUL_CUES.search(q)]))
@@ -146,8 +150,8 @@ def test_officer_limits() -> None:
         names = [s["name"] for s in b["hidden_spots"]]
         check("a gem an officer limited is not suggested", "Gangamati" not in names, str(names))
         check("...and the omission is visible", "Gangamati" in b["held_back"]["officer_limited"])
-        check("a verified gem comes first and says so",
-              b["hidden_spots"][0]["name"] == "Fatrar Chor" and b["hidden_spots"][0]["status"] == "verified by our team",
+        check("a hidden gem comes first and says so",
+              b["hidden_spots"][0]["name"] == "Fatrar Chor" and b["hidden_spots"][0]["status"] == "Hidden gem",
               str(b["hidden_spots"][:1]))
     finally:
         db.DB_PATH = saved

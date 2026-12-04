@@ -30,8 +30,46 @@ from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
+from concurrent.futures import ThreadPoolExecutor
+
 from backend import db
+from backend.routers.tiers import copied_review_ids, tier_fields, tier_index
 from backend.routers.valve import km, restriction_now
+
+# Near me suggests places a traveller would not find on their own: hidden gems, then
+# lesser-known places. Popular places are what they already know about.
+SUGGEST_TIERS = ("gem", "lesser_known")
+
+
+def _news_warnings(names: list[str], area_names: list[str]) -> tuple[dict[str, dict], list[dict]]:
+    """Last-7-day news warnings per suggested place, and for the area (the nearest place and its district).
+
+    Free Google News, cached for an hour; if the news cannot be reached the page still loads.
+    """
+    from backend.routers.alerts import news_for  # alerts imports tiers; imported late to keep startup light
+    area_only = [a for a in dict.fromkeys(area_names) if a and a not in names]
+    targets = list(dict.fromkeys(names)) + area_only
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        # A suggested spot is judged by news naming it; the area by news naming the town or district.
+        results = list(pool.map(lambda n: news_for(n, None, 7, own_name_only=n not in area_only), targets))
+    per_place: dict[str, dict] = {}
+    area: list[dict] = []
+    seen: set[str] = set()
+    for name, news in zip(targets, results):
+        warnings = [i for i in news["items"] if i["warning"]]
+        if name in area_only:
+            for w in warnings:
+                if w["title"] not in seen:
+                    seen.add(w["title"])
+                    area.append({**w, "about": name})
+        elif warnings:
+            w = warnings[0]
+            per_place[name] = {"status": "warning", "closed_this_month": False, "source": "news, last 7 days",
+                               "note": f"In the news this week: {w['title']}", "link": w["link"],
+                               "published": w["published"], "as_of": w["published"][:10], "outlet": w["outlet"],
+                               "more": len(warnings) - 1}
+    area.sort(key=lambda w: w["published"], reverse=True)
+    return per_place, area[:6]
 
 router = APIRouter(prefix="/api", tags=["nearby"])
 
@@ -81,9 +119,10 @@ def _best_quote(conn: sqlite3.Connection, entity_id: str, place_name: str | None
         sql += " AND p.place_name = ?"
         params.append(place_name)
     best, best_score = None, -1.0
+    copied = copied_review_ids(conn)
     for row in _rows(conn, sql, params):
         text = (row["sentence"] or "").strip()
-        if not _sentence_ok(text):
+        if not _sentence_ok(text) or row["review_id"] in copied:
             continue
         rating = row["review_rating"] or 0
         if rating and rating < min_rating:
@@ -168,8 +207,10 @@ def near(
     place: str | None = Query(None, description="or a place name instead of coordinates"),
     radius_km: float = Query(DEFAULT_RADIUS_KM, gt=0, le=MAX_RADIUS_KM),
     month: int | None = Query(None, ge=1, le=12, description="default: this month"),
+    news: bool = Query(True, description="Add last-7-day news warnings (needs internet; skipped quietly if offline)"),
 ) -> dict:
     lat, lng, picked = _locate(conn, lat, lng, place)
+    tiers = tier_index(conn)
     here = (lat, lng)
     month = month or date.today().month
 
@@ -195,13 +236,14 @@ def near(
     held_back = {"fragile": [], "closed_this_month": [], "officer_limited": [], "closed_permanently": []}
     spots: list[dict] = []
 
-    # 1. gems: verified first, then awaiting a check
-    # Only gems the engine itself rates as little-known (V0-V2) and not on an
-    # official list: a V3 "gem" such as Sajek Valley is famous, not hidden.
-    for g in _rows(conn, "SELECT entity_id, canonical_name, gem_score, state, near_place, visibility, lat, lng "
-                         "FROM gems WHERE lat IS NOT NULL AND lng IS NOT NULL "
-                         f"AND visibility IN ({','.join('?' * len(HIDDEN_LEVELS))}) "
-                         "AND COALESCE(already_official, 0) = 0", list(HIDDEN_LEVELS)):
+    # 1. places found in reviews: hidden gems first, then lesser-known. The tier rules decide
+    # (config/tier_rules.json): a famous place (Sajek, Lalakhal), a district or a river is never
+    # suggested here, however often reviews mention it.
+    for g in _rows(conn, "SELECT entity_id, canonical_name, gem_score, state, near_place, visibility, lat, lng, "
+                         "coord_source FROM gems WHERE lat IS NOT NULL AND lng IS NOT NULL"):
+        tier = tiers["by_entity"].get(g["entity_id"])
+        if tier is None or tier["tier"] not in SUGGEST_TIERS or tier["kind"] != "mentioned_place":
+            continue  # a reviewed place is suggested in step 2, under its own name
         d = km(here, (g["lat"], g["lng"]))
         if d > radius_km:
             continue
@@ -218,13 +260,16 @@ def near(
             continue
         verified = (g["state"] or "").lower() == "verified"
         spots.append({
-            "name": name, "kind": "gem", "entity_id": g["entity_id"],
-            "status": "verified by our team" if verified else "from reviews, not yet checked by our team",
+            "name": name, "kind": "gem", "entity_id": g["entity_id"], **tier_fields(tier),
+            "status": tier["tier_label"],
             "verified": verified, "distance_km": round(d, 1), "lat": g["lat"], "lng": g["lng"],
             "near": g["near_place"], "why": _best_quote(conn, g["entity_id"]),
+            # Pinned at the place whose reviews mention it: the distance is to that place, not the spot.
+            "location_approximate": g["coord_source"] == "near_host_place",
             "getting_there": _attributes(conn, g["near_place"], "ACCESS", 3) if g["near_place"] else [],
             "tips": _attributes(conn, g["near_place"], "TIP", 2) if g["near_place"] else [],
-            "restriction": restriction, "_rank": (0 if verified else 1, -(g["gem_score"] or 0), d),
+            "restriction": restriction,
+            "_rank": (SUGGEST_TIERS.index(tier["tier"]), -(g["gem_score"] or 0), d),
         })
 
     # 2. quieter reviewed places nearby (skipping any a gem above already covers)
@@ -244,24 +289,49 @@ def near(
         if any(k and (_key(name).startswith(k) or k.startswith(_key(name))) for k in gem_keys):
             continue
         google = popularity.get(name)
-        if google is not None and google > QUIET_REVIEW_COUNT:
-            continue
+        tier = tiers["by_name"].get(name.casefold())
+        if tier is None:
+            continue  # not a place to visit (a hotel)
+        # Protection comes before tier: a protected place is never sent visitors, popular or not,
+        # and the page says it was left out.
         if fragility.get(("reviewed_place", name)) in FRAGILE or fragility.get(("name", name.lower())) in FRAGILE:
             held_back["fragile"].append(name)
             continue
+        if tier["tier"] not in SUGGEST_TIERS:
+            continue  # popular: listed under popular_nearby
         restriction = restriction_now(status.get(name.lower()), month)
         if restriction and restriction["closed_this_month"]:
             held_back["closed_this_month"].append(name)
             continue
         spots.append({
-            "name": name, "kind": "place", "status": "reviewed place, fewer visitors",
+            "name": name, "kind": "place", "status": tier["tier_label"], **tier_fields(tier),
             "verified": None, "distance_km": p["distance_km"], "lat": p["lat"], "lng": p["lng"],
             "district": p["district"], "google_reviews": google, "why": _place_quote(conn, name),
             "getting_there": _attributes(conn, name, "ACCESS", 3), "tips": _attributes(conn, name, "TIP", 2),
-            "restriction": restriction, "_rank": (2, google or 0, p["distance_km"]),
+            "restriction": restriction,
+            # Hidden gems first, then lesser-known; within a tier, nearer first.
+            "_rank": (SUGGEST_TIERS.index(tier["tier"]), 0, p["distance_km"]),
         })
     spots.sort(key=lambda s: s.pop("_rank"))
     spots = spots[:MAX_ITEMS]
+
+    # 1b. what is happening there now: a news warning from the last 7 days goes on the place's
+    # card (the same line that says "closed this month"), and the area's warnings go in `alerts`.
+    area_alerts: list[dict] = []
+    nearest_district = nearest["district"] if nearest else None
+    if news:
+        per_place, area_alerts = _news_warnings(
+            [s["name"] for s in spots], [picked or (nearest["place_name"] if nearest else None), nearest_district])
+        for s in spots:
+            if s["name"] in per_place and not s.get("restriction"):
+                s["restriction"] = per_place[s["name"]]
+    left_out = {n for names in held_back.values() for n in names}
+    popular_nearby = [
+        {"name": p["place_name"], "distance_km": p["distance_km"], "district": p["district"],
+         **tier_fields(tiers["by_name"].get(p["place_name"].casefold()))}
+        for p in places if p["distance_km"] <= radius_km and p["place_name"] not in left_out
+        and not (picked and p["place_name"].lower() == picked.lower())  # where you already are
+        and (tiers["by_name"].get(p["place_name"].casefold()) or {}).get("tier") == "popular"][:MAX_ITEMS]
 
     # 3. food: the area's specialities, then foods reviewers mention at nearby places
     near_places = [p for p in places if p["distance_km"] <= radius_km]
@@ -319,11 +389,15 @@ def near(
                   "nearest_km": nearest["distance_km"] if nearest else None},
         "radius_km": radius_km, "month": month,
         "hidden_spots": spots,
+        "popular_nearby": popular_nearby,
+        "alerts": {"window_days": 7, "district": nearest_district, "news_warnings": area_alerts,
+                   "checked": news},
         "local_food": food[:MAX_ITEMS],
         "eat_nearby": eat,
         "getting_around": around[:MAX_ITEMS],
         "held_back": {k: sorted(set(v)) for k, v in held_back.items()},
-        "rules": ("Verified gems first, then gems not yet checked, then quieter reviewed places. Nothing in a "
-                  "protected area or ECA, nothing an officer limited, nothing closed this month or for good. Quotes come "
-                  "from real reviews; places to eat name their source and licence."),
+        "rules": ("Hidden gems first, then lesser-known places, sorted by the tier rules; popular places are listed "
+                  "separately. Nothing in a protected area or ECA, nothing closed this month or for good. A news "
+                  "warning from the last 7 days is shown on the place. Quotes come from real reviews; places to eat "
+                  "name their source and licence."),
     }

@@ -185,6 +185,9 @@ class SearchHit(BaseModel):
     detail: str | None = None
     score: float | None = None
     place: str | None = Field(None, description="The place a review or gem hit leads to, when there is one")
+    tier: str | None = Field(None, description="gem | lesser_known | popular, for place and gem hits")
+    tier_label: str | None = None
+    tier_why: str | None = None
 
 
 # --- Phase 10: itinerary builder -------------------------------------------
@@ -201,7 +204,8 @@ class PreferenceEvidence(BaseModel):
 
 
 class ItineraryActivity(BaseModel):
-    place_id: int
+    place_id: int | None = Field(None, description="None for a place known only from reviews (see entity_id)")
+    entity_id: str | None = None
     place_name: str
     city: str | None = None
     district: str | None = None
@@ -216,6 +220,17 @@ class ItineraryActivity(BaseModel):
     review_snippet: str | None = None
     review_snippet_id: str | None = None
     review_snippet_year: str | None = None
+    tier: str | None = Field(None, description="gem | lesser_known | popular (config/tier_rules.json)")
+    tier_label: str | None = None
+    tier_why: str | None = None
+    added_as: str = Field("ranked", description="ranked (matched your choices) | nearby_hidden (mixed in near the day's stops)")
+    lat: float | None = None
+    lng: float | None = None
+    km_from_previous: float | None = Field(None, description="Straight-line km from the stop before it that day")
+    location_approximate: bool = False
+    season: str | None = Field(None, description="busy | usual | quiet in the trip month, from review dates")
+    season_note: str | None = None
+    restriction_note: str | None = None
 
 
 class ItineraryStay(BaseModel):
@@ -239,6 +254,8 @@ class ItineraryDay(BaseModel):
     activities: list[ItineraryActivity] = []
     stay: ItineraryStay | None = None
     notes: list[str] = []
+    day_km: float | None = Field(None, description="Straight-line km between the day's stops, in order")
+    km_from_previous_day: float | None = None
 
 
 class ItinerarySummary(BaseModel):
@@ -255,6 +272,10 @@ class ItinerarySummary(BaseModel):
     uncovered_preferences: list[str] = []
     preference_coverage: float | None = None
     transfers: int = 0
+    month: int | None = None
+    month_name: str | None = None
+    by_tier: dict[str, int] = {}
+    left_out: dict[str, list[str]] = {}
 
 
 class ItineraryPlan(BaseModel):

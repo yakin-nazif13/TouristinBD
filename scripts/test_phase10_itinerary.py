@@ -146,10 +146,17 @@ def test_evidence() -> None:
     body = plan(days=4, preferences="P02")
     acts = activities(body)
     check("preference filter returns places", len(acts) > 0, str(len(acts)))
+    ranked = [a for a in acts if a["added_as"] == "ranked"]
     check(
-        "every activity has evidence for the requested preference",
-        all(any(e["preference_id"] == "P02" for e in a["matched_preferences"]) for a in acts),
-        str([(a["place_name"], a["matched_preferences"]) for a in acts]),
+        "every ranked activity has evidence for the requested preference",
+        all(any(e["preference_id"] == "P02" for e in a["matched_preferences"]) for a in ranked),
+        str([(a["place_name"], a["matched_preferences"]) for a in ranked]),
+    )
+    extra = [a for a in acts if a["added_as"] == "nearby_hidden"]
+    check(
+        "a mixed-in place is a hidden gem or lesser-known place, and says so",
+        all(a["tier"] in ("gem", "lesser_known") and a["tier_label"] in a["why"] for a in extra),
+        str([(a["place_name"], a["tier"]) for a in extra]),
     )
     check(
         "evidence_review_count equals the sum of its preference rows",

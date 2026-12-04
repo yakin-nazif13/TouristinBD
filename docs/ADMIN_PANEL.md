@@ -132,6 +132,38 @@ classic token with the `repo` and `workflow` scopes instead.
 the server with the repository's public key and stored as GitHub secrets: the server never keeps them,
 and nobody can read them back, only replace them. Each new maintainer pastes their own.
 
+**Running the site on your own computer:** put the same lines in the `.env` file at the top of the project
+(it is never committed), then restart the server:
+
+    GITHUB_REPO=yakin-nazif13/TouristinBD
+    GITHUB_TOKEN=<the token>
+    GITHUB_BRANCH=main
+
+The panel's Pipeline box then says *Connected to … (branch main)* and both run buttons work. A run uses the
+code on that branch on GitHub, not the code on your computer: push changes first, or set `GITHUB_BRANCH`
+to the branch you pushed.
+
+## Saved places (Google sign-in), once
+
+Travellers can always save places on their own device. To let them sign in with Google and keep the list
+on every device, connect a free Supabase project:
+
+1. supabase.com → New project. Then *SQL Editor* → New query → paste `config/supabase_saved_places.sql` → Run.
+   (Each traveller can only see and change their own rows.)
+2. *Authentication → Sign In / Providers → Google*: turn it on and paste a Google OAuth client ID and secret
+   (Google Cloud Console → APIs & Services → Credentials → OAuth client ID → Web application; its
+   *Authorised redirect URI* is the callback URL Supabase shows on that page).
+3. *Authentication → URL Configuration*: Site URL = the site's address (e.g. `https://<your-site>/app/`),
+   and add the same address to *Redirect URLs* (and `http://127.0.0.1:8001/app/` for local testing).
+4. *Project Settings → API*: copy the Project URL and the `anon` public key into the server's settings
+   (`.env` locally, Environment on Render), then restart:
+
+        SUPABASE_URL=https://<project>.supabase.co
+        SUPABASE_ANON_KEY=<anon public key>
+
+The anon key is meant to be public; the row rules in step 1 are what protect the data. Without these two
+settings the *Saved places* page says "Saved on this device" and everything else works the same.
+
 ## Before a public launch
 - **Use HTTPS.** Over plain `http://` a password and token can be read in transit. Local use is fine;
   Render and similar hosts give HTTPS automatically.

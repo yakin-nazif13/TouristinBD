@@ -292,7 +292,8 @@ const TOGGLES = [
   ['refresh_research', 'When topics are refreshed, also refresh the numbers on "How it works"'],
   ['sensitivity_analysis', 'Re-test topics at smaller sizes (adds about 10 minutes)'],
   ['weekly_schedule', 'Run by itself every Sunday at 2 am'],
-  ['weekly_may_spend', 'Let the weekly run spend Apify credit (never more than the monthly limit)'],
+  ['read_reviews', 'Read new reviews with AI: what travellers report, and which reviews are copied (free daily quota; at most 20 requests a run, newest reviews first)'],
+  ['weekly_may_spend', 'Let the weekly run use AI quota and spend Apify credit (never more than the monthly limit)'],
   ['youtube_transcripts', 'Also read YouTube transcripts (often refused from cloud servers; Bangla captions are rough)'],
 ];
 const SOURCES = {google_maps: 'Google Maps (Apify)', youtube: 'YouTube comments (free quota)', openstreetmap: 'OpenStreetMap places to eat (free, monthly)',
@@ -310,11 +311,12 @@ async function loadPipeline(){
   }
   const p = PIPELINE;
   const conn = document.getElementById('pipelineConn');
-  conn.replaceChildren(
+  // replaceChildren would print a null as the word "null", so only real nodes go in.
+  conn.replaceChildren(...[
     p.connected
-      ? el('p', {class: 'meta'}, 'Connected to GitHub: ' + p.repo + '. Settings are ' + (p.settings_source === 'github' ? 'stored in the repository.' : 'read locally.'))
-      : el('div', {class: 'msg error'}, 'GitHub is not connected yet, so the button cannot start a run. The server needs GITHUB_TOKEN and GITHUB_REPO (see the handover guide). Settings below are saved on this computer until then.'),
-    p.error ? el('div', {class: 'msg error'}, p.error) : null);
+      ? el('p', {class: 'meta'}, 'Connected to GitHub: ' + p.repo + (p.branch ? ' (' + p.branch + ')' : '') + '. Settings are ' + (p.settings_source === 'github' ? 'stored in the repository.' : 'read locally.'))
+      : el('div', {class: 'msg error'}, 'GitHub is not connected yet, so the button cannot start a run. Put GITHUB_TOKEN and GITHUB_REPO in the server\'s .env file (see the handover guide) and restart it. Settings below are saved on this computer until then.'),
+    p.error ? el('div', {class: 'msg error'}, p.error) : null].filter(Boolean));
   document.getElementById('pipelineEstimate').textContent = 'A run now: ' + p.estimate.plain;
   document.getElementById('pipelineRun').disabled = !p.connected;
   document.getElementById('pipelineFree').disabled = !p.connected;

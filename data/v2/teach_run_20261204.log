@@ -1,0 +1,24 @@
+{
+  "reviews": 2000,
+  "skipped_as_empty": 0,
+  "calls": 20,
+  "reviews_per_call": 100,
+  "input_tokens_estimate": 523708,
+  "output_tokens_estimate": 900000,
+  "minutes_at_free_tier_pace": 4.3,
+  "by_language": {
+    "en": 950,
+    "bn": 706,
+    "mixed": 237,
+    "bn-latn": 79,
+    "other": 28
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "logic_version": "v2026.3"
+}
+  request 1: 91/100 answered (answer cut off; the rest go into the next request); 91/2000 read in total, 150 reports
+    retry 1/3 in 7s: the model's answer is not valid JSON: ```json
+{"reviews": [{"id": "ChdDSUhNMG9nS0VJQ0FnSURJNVpyWm9RRRAB", "first_hand_vi
+    retry 2/3 in 12s: the model's answer is not valid JSON: {"reviews": [{"id": "ChdDSUhNMG9nS0VJQ0FnSURJNVpyWm9RRRAB", "first_hand_visit": "n
+exit 127

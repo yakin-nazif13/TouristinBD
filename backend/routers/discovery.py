@@ -21,6 +21,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from backend import db
 from backend.models import Recommendation, SearchHit
 from backend.queries import review_summary_sql
+from backend.routers.tiers import tier_fields, tier_index
 
 router = APIRouter(prefix="/api", tags=["discovery"])
 
@@ -108,6 +109,7 @@ def _search_impl(
                     f"{r['review_count']} reviews · avg {r['avg_review_rating']}",
                     score=float(r["review_count"] or 0),
                     place=r["place_name"],
+                    **tier_fields(tier_index(conn)["by_name"].get(r["place_name"].casefold())),
                 )
             )
 
@@ -171,13 +173,25 @@ def _search_impl(
             "ORDER BY g.gem_rank LIMIT ?",
             [*gem_params, *surface_params, limit_per_kind],
         ):
+            # Every place found in reviews is shown by its tier (config/tier_rules.json); a
+            # district, river or rejected name has no tier and is not a place to suggest.
+            tier = tier_index(conn)["by_entity"].get(r["entity_id"])
+            if tier is None:
+                continue
+            same_place = tier["kind"] == "reviewed_place"
+            if same_place and any(h.kind == "place" and h.label == tier["name"] for h in hits):
+                continue  # "Sajek Valley" the mention is Sajek Valley the place, already listed
+            detail = f"{tier['tier_label']} · {tier['why']}"
+            if "review" not in tier["why"]:
+                detail += f" · written about in {r['n_reviews']} traveller review(s)"
             hits.append(SearchHit(
                 kind="gem",
                 id=r["entity_id"],
                 label=r["canonical_name"],
-                detail=f"gem #{r['gem_rank']} · score {r['gem_score']:.2f} · {r['visibility']} · "
-                f"{r['n_reviews']} independent review(s)",
+                detail=detail,
                 score=float(r["gem_score"] or 0),
+                place=tier["name"] if same_place else None,
+                **tier_fields(tier),
             ))
 
     if "preference" in wanted:

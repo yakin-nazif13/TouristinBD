@@ -1,0 +1,41 @@
+{
+  "logic_version": "v2026.2",
+  "model": "gemini-3.5-flash-lite",
+  "reviews_in_sample": 100,
+  "already_done": 0,
+  "calls": 5,
+  "cached_calls": 0,
+  "reviews_ok": 95,
+  "reviews_failed": 3,
+  "reports": 140,
+  "drops": {
+    "text_not_in_review": 5,
+    "where_not_in_text": 2,
+    "detail_not_in_text": 1
+  },
+  "reports_by_kind": {
+    "problem": 25,
+    "price": 12,
+    "water_body": 4,
+    "attraction": 30,
+    "natural_spot": 10,
+    "village_or_area": 3,
+    "town_or_upazila": 7,
+    "transport": 8,
+    "accommodation": 5,
+    "activity": 7,
+    "other_tip": 15,
+    "dish": 3,
+    "season_tip": 6,
+    "food_spot": 3,
+    "district_or_region": 2
+  },
+  "reports_by_language": {
+    "en": 55,
+    "bn": 49,
+    "mixed": 20,
+    "bn-latn": 16
+  },
+  "skipped_as_empty": 2,
+  "finished_at": "2026-12-03T23:03:36+00:00"
+}

@@ -24,6 +24,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend import db
+from backend.routers.tiers import tier_fields, tier_index
 
 router = APIRouter(prefix="/api/browse", tags=["browse"])
 
@@ -123,6 +124,9 @@ def browse(
         "ORDER BY s.review_count DESC, p.place_name",
         params,
     )
+    by_name = tier_index(conn)["by_name"]
+    for p in places:
+        p.update(tier_fields(by_name.get(p["place_name"].casefold())))
     go = [p for p in places if p["place_kind"] != "accommodation"]
     stay = [p for p in places if p["place_kind"] == "accommodation"]
 
@@ -142,8 +146,38 @@ def browse(
         "GROUP BY g.entity_id ORDER BY n_reviews DESC, g.gem_score DESC",
         params,
     )
+    # Only hidden gems and lesser-known places (the tier rules), and only where they are: a place
+    # known to be in another district is not "a spot here" just because reviews here mention it
+    # (the Sundarbans used to appear under 12 districts).
+    by_entity = tier_index(conn)["by_entity"]
+    kept = []
     for row in lesser:
+        item = by_entity.get(row["entity_id"])
+        if item is None or item["tier"] not in ("gem", "lesser_known"):
+            continue
+        # A place whose district is unknown is not shown under a district at all: being mentioned
+        # in this district's reviews does not put it here.
+        if level == "district" and (not item.get("district") or item["district"].casefold() != value.casefold()):
+            continue
+        if level == "division" and item.get("division") and item["division"].casefold() != value.casefold():
+            continue
+        row.update(tier_fields(item))
         row["found_in"] = sorted(set(str(row["found_in"] or "").split(",")) - {""})
+        row["kind"] = "mentioned_place"
+        kept.append(row)
+    # Reviewed places of this region that are hidden gems or lesser-known belong here too
+    # (Nafakhum in Bandarban, Lala Khal in Sylhet): the page shows the three tiers apart.
+    listed = {r["canonical_name"].casefold() for r in kept}
+    for p in go:
+        if p.get("tier") in ("gem", "lesser_known") and p["place_name"].casefold() not in listed:
+            item = by_name.get(p["place_name"].casefold()) or {}
+            kept.append({"entity_id": item.get("entity_id"), "canonical_name": p["place_name"],
+                         "visibility": p.get("visibility"), "n_reviews": p["review_count"] or 0,
+                         "found_in": [p["place_name"]], "kind": "reviewed_place", "state": None,
+                         "district": p["district"], **tier_fields(item)})
+    lesser = sorted(kept, key=lambda r: (r["tier"] != "gem", -r["n_reviews"]))
+    tier_order = {"gem": 0, "lesser_known": 1, "popular": 2}
+    go.sort(key=lambda p: (tier_order.get(p.get("tier"), 3), -(p["review_count"] or 0)))
 
     attributes = db.rows(
         conn,
@@ -196,7 +230,9 @@ def browse(
     return {
         "scope": scope,
         "min_reviews": min_reviews,
-        "summary": {"places": len(places), "reviews": sum(p["review_count"] or 0 for p in places)},
+        "summary": {"places": len(places), "reviews": sum(p["review_count"] or 0 for p in places),
+                    "by_tier": {t: sum(1 for r in lesser if r.get("tier") == t) for t in ("gem", "lesser_known")}
+                    | {"popular": sum(1 for p in go if p.get("tier") == "popular")}},
         "sections": sections,
         "local_specialities": specialities,
         "attribution": "Foods, activities, routes, tips and lesser-known places are listed under "

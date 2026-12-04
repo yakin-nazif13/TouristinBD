@@ -40,6 +40,10 @@ SAMPLE_PARAMS = {
     "/api/place-attributes": "?place=Kuakata Sea Beach",
     "/api/pressure-valve": "?place=Sajek Valley",
     "/api/near": "?place=Sajek Valley",
+    "/api/profile": "?name=Gangamati",
+    "/api/alerts": "?place=Sajek Valley",
+    "/api/changes": "?name=Ratargul",
+    "/api/news/latest": "?max_places=2&days=3",
 }
 
 

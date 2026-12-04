@@ -15,6 +15,27 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+# The owner pastes keys into .env (GITHUB_TOKEN, GITHUB_REPO, SUPABASE_URL, ...); a host such as
+# Render sets them as environment variables instead, which always win over the file.
+def _load_env_file(path: Path) -> None:
+    """KEY=value lines; # comments and blank lines skipped; quotes around a value removed.
+    Read here rather than with python-dotenv, which the slim deployment does not install."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.removeprefix("export ").split("=", 1)
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_env_file(Path(__file__).resolve().parents[1] / ".env")
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
@@ -31,7 +52,6 @@ from backend.routers import (
     gems,
     itinerary,
     meta,
-    officer,
     places,
     research,
     reviews,
@@ -39,6 +59,10 @@ from backend.routers import (
     taxonomy,
     valve,
     nearby,
+    tiers,
+    alerts,
+    changes,
+    account,
 )
 
 DESCRIPTION = """
@@ -71,7 +95,6 @@ app = FastAPI(
         {"name": "itinerary", "description": "Day-by-day trip planning on review evidence."},
         {"name": "chat", "description": "Retrieval-based chatbot built on the discovery endpoints."},
         {"name": "admin", "description": "Owner-only: sign in, approve or reject visitor reviews, add them to the dataset."},
-        {"name": "officer", "description": "Sign-in only: a district's official list, nominations, verification decisions and the brief."},
         {"name": "submissions", "description": "Visitor reviews: saved as pending in their own folder until a person approves them."},
     ],
 )
@@ -110,12 +133,6 @@ def admin_page() -> RedirectResponse:
     return RedirectResponse(url="/app/admin.html")
 
 
-@app.get("/officer", include_in_schema=False)
-def officer_page() -> RedirectResponse:
-    """The district officer's toolkit. Static HTML; every read and decision needs a sign-in."""
-    return RedirectResponse(url="/app/officer.html")
-
-
 @app.get("/", include_in_schema=False)
 def root() -> RedirectResponse:
     """The interface when it is present, the API docs otherwise."""
@@ -134,11 +151,14 @@ app.include_router(gems.router)
 app.include_router(browse.router)
 app.include_router(valve.router)
 app.include_router(nearby.router)
+app.include_router(tiers.router)
+app.include_router(alerts.router)
+app.include_router(changes.router)
+app.include_router(account.router)
 app.include_router(itinerary.router)
 app.include_router(chat.router)
 app.include_router(submissions.router)
 app.include_router(admin.router)
-app.include_router(officer.router)
 
 
 def run() -> None:

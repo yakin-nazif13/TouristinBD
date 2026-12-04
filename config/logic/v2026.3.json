@@ -1,0 +1,325 @@
+{
+  "logic_version": "v2026.3",
+  "about": "The rules the 'understand reviews' step follows. Every visitor report records this version. Change these rules only by copying this file to a new version (e.g. v2027.1) and pointing config/logic/current.txt at it; old results stay labelled with the version that produced them. v2026.2 (4 Dec 2026): same rules as v2026.1, cheaper to run: 20 reviews per call, compact answers (empty fields left out), paced for the free tier's 5 calls a minute, and reviews under 4 words skipped as empty praise. v2026.3: same rules as v2026.2, 100 reviews per request so the free daily allowance labels 2,000 reviews for training the small model.",
+  "kinds": {
+    "attraction": "a man-made or historic place to visit: temple, fort, museum, park, palace, rajbari",
+    "natural_spot": "a natural place to visit: beach, hill, waterfall, lake, char, island, forest, haor, canal trip spot",
+    "food_spot": "a restaurant, hotel restaurant, tea stall, market stall or any place to eat or drink (named or only described)",
+    "dish": "a food or drink to try: shutki, fuchka, seven-layer tea, kotkoti, bamboo chicken",
+    "activity": "something to do: boat ride, trekking, swimming, camping, bird watching, sunset watching",
+    "village_or_area": "a village, para, neighbourhood or small area (Ruilui para, Kolatoli)",
+    "town_or_upazila": "a town, upazila or union used as a location (Teknaf, Gowainghat)",
+    "district_or_region": "a district, division or large region (Bandarban, Sylhet, the Hill Tracts)",
+    "water_body": "a river or sea used as a location, not as a place to visit (the Padma, the Bay of Bengal)",
+    "accommodation": "a hotel, resort, cottage or homestay to stay in",
+    "transport": "a way of getting there: a vehicle, route, ghat, bus line, boat, with fares or times if given",
+    "price": "a cost the visitor reports: entry fee, boat fare, room rate, food price",
+    "problem": "a difficulty or warning: crowding, bad road, dirty, unsafe, closed, overpriced, steep climb",
+    "season_tip": "when to go or avoid: season, month, festival, time of day, tide",
+    "other_tip": "any other practical advice: carry water, bargain, book ahead, go with a guide"
+  },
+  "relations": {
+    "here": "at or part of the place this review is about",
+    "nearby": "close to the reviewed place (a short trip from it), as the text says or clearly implies",
+    "elsewhere": "a different destination the writer mentions or recommends, not close to the reviewed place",
+    "comparison": "mentioned only to compare ('better than Cox's Bazar')",
+    "outside_bangladesh": "a place outside Bangladesh (for example the Meghalaya hills in India, seen from Sylhet)",
+    "unclear": "the text does not say"
+  },
+  "stances": {
+    "recommends": "the writer says it is good, worth it, or suggests it",
+    "warns": "the writer says it is bad, a problem, or to avoid it",
+    "mixed": "both good and bad",
+    "neutral": "only mentioned, no opinion"
+  },
+  "first_hand_values": [
+    "yes",
+    "no",
+    "unclear"
+  ],
+  "instructions": [
+    "You read traveller reviews of places in Bangladesh. They are written in Bangla, Banglish (Bangla in English letters), English, or a mix.",
+    "Read every review in its own language. Never translate it first.",
+    "For each review, list every useful piece of travel knowledge in it as a 'report'.",
+    "",
+    "Rules you must follow:",
+    "1. text_as_written MUST be copied character for character from the review: same script, same spelling, same case. Do not translate, correct or shorten it. Anything not found exactly in the review is thrown away.",
+    "2. Choose text_as_written as the shortest span that names or describes the thing (a place name, a dish, 'a small seafood restaurant near Kolatoli', 'CNG থেকে ১০০ টাকা').",
+    "3. english_gloss is your short English meaning. If you are not sure what a Bangla or Banglish word means, leave english_gloss empty and set confidence below 0.5. Never guess a meaning.",
+    "4. Do not report the reviewed place itself as an attraction or natural_spot. Do report things AT it (dishes, activities, prices, problems, tips).",
+    "5. relation is about where the thing is compared with the reviewed place: here, nearby, elsewhere, comparison, outside_bangladesh or unclear. A place mentioned in a hotel review is NOT 'here' unless it is at the hotel.",
+    "6. where_as_written: words from the review that say where the thing is ('near Kolatoli', 'বান্দরবানে'), copied exactly; otherwise null.",
+    "7. district_guess: the Bangladesh district you believe the thing is in, from the list given, or 'unknown', or 'outside Bangladesh'. Use 'unknown' unless you are confident.",
+    "8. first_hand: 'yes' only if the writer says or clearly shows they went or did it themselves.",
+    "9. details: copy exact words for season, time of day, price, duration or vehicle when the review gives them, otherwise null.",
+    "10. Skip empty praise with no information ('nice place', 'সুন্দর জায়গা') unless it says something specific.",
+    "11. For the whole review also say: first_hand_visit (did the writer visit the reviewed place themselves?), looks_copied (true if the text reads like an encyclopedia or guidebook paste rather than a personal review), and visit_time_as_written (exact words saying when they went, or null).",
+    "12. If a review has nothing useful, return it with an empty reports list.",
+    "",
+    "13. Keep answers short: leave out any field that would be null or empty, leave out english_gloss when text_as_written is already English, and leave out 'details' when there are none. Missing fields are read as null.",
+    "",
+    "Return one JSON object only, no other text, shaped exactly like this:",
+    "{\"reviews\": [{\"id\": \"<review id>\", \"first_hand_visit\": \"yes|no|unclear\", \"looks_copied\": false, \"visit_time_as_written\": null, \"reports\": [{\"text_as_written\": \"...\", \"english_gloss\": \"...\", \"kind\": \"<one kind>\", \"named\": true, \"where_as_written\": null, \"district_guess\": \"unknown\", \"relation\": \"<one relation>\", \"first_hand\": \"yes|no|unclear\", \"stance\": \"<one stance>\", \"details\": {\"season\": null, \"time_of_day\": null, \"price\": null, \"duration\": null, \"vehicle\": null}, \"confidence\": 0.0}]}]}"
+  ],
+  "worked_examples": [
+    {
+      "note": "Banglish; real review text from the corpus (translation-loss study)",
+      "place": "a hill viewpoint",
+      "text": "Onek hatte hoy, but view onek sundor",
+      "answer": {
+        "first_hand_visit": "yes",
+        "looks_copied": false,
+        "visit_time_as_written": null,
+        "reports": [
+          {
+            "text_as_written": "Onek hatte hoy",
+            "english_gloss": "you have to walk a lot",
+            "kind": "problem",
+            "named": false,
+            "where_as_written": null,
+            "district_guess": "unknown",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "warns",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.85
+          },
+          {
+            "text_as_written": "view onek sundor",
+            "english_gloss": "the view is very beautiful",
+            "kind": "other_tip",
+            "named": false,
+            "where_as_written": null,
+            "district_guess": "unknown",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "recommends",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "note": "Bangla; real sentence from a Sajek review in the corpus",
+      "place": "Sajek Valley (Rangamati)",
+      "text": "তবে চেষ্টা করবেন রুইলুই পাড়াতে রিসোর্ট নেওয়ার, কংলাকের পাহাড়ে নিলে রিসোর্ট পর্যন্ত উঠতে বহুত প্যারা হবে।",
+      "answer": {
+        "first_hand_visit": "yes",
+        "looks_copied": false,
+        "visit_time_as_written": null,
+        "reports": [
+          {
+            "text_as_written": "রুইলুই পাড়াতে রিসোর্ট",
+            "english_gloss": "a resort in Ruilui Para",
+            "kind": "accommodation",
+            "named": false,
+            "where_as_written": "রুইলুই পাড়াতে",
+            "district_guess": "Rangamati",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "recommends",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.85
+          },
+          {
+            "text_as_written": "কংলাকের পাহাড়ে নিলে রিসোর্ট পর্যন্ত উঠতে বহুত প্যারা হবে",
+            "english_gloss": "if you stay on Konglak hill, climbing up to the resort is very hard",
+            "kind": "problem",
+            "named": false,
+            "where_as_written": "কংলাকের পাহাড়ে",
+            "district_guess": "Rangamati",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "warns",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "note": "Bangla; real sentence from a Cox's Bazar review in the corpus",
+      "place": "Kolatoli Beach (Cox's Bazar)",
+      "text": "হিমছড়ি পাহাড়ে যাওয়ার এন্ট্রি ফি ৩০ টাকা জনপ্রতি এবং গাড়ি পার্ক করার জন্য ২০ টাকা চার্য।",
+      "answer": {
+        "first_hand_visit": "unclear",
+        "looks_copied": false,
+        "visit_time_as_written": null,
+        "reports": [
+          {
+            "text_as_written": "হিমছড়ি পাহাড়ে",
+            "english_gloss": "Himchari hill",
+            "kind": "natural_spot",
+            "named": true,
+            "where_as_written": null,
+            "district_guess": "Cox's Bazar",
+            "relation": "nearby",
+            "first_hand": "unclear",
+            "stance": "neutral",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.9
+          },
+          {
+            "text_as_written": "এন্ট্রি ফি ৩০ টাকা জনপ্রতি",
+            "english_gloss": "entry fee 30 taka per person (Himchari)",
+            "kind": "price",
+            "named": false,
+            "where_as_written": "হিমছড়ি পাহাড়ে",
+            "district_guess": "Cox's Bazar",
+            "relation": "nearby",
+            "first_hand": "unclear",
+            "stance": "neutral",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": "৩০ টাকা জনপ্রতি",
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.9
+          },
+          {
+            "text_as_written": "গাড়ি পার্ক করার জন্য ২০ টাকা",
+            "english_gloss": "car parking 20 taka (Himchari)",
+            "kind": "price",
+            "named": false,
+            "where_as_written": null,
+            "district_guess": "Cox's Bazar",
+            "relation": "nearby",
+            "first_hand": "unclear",
+            "stance": "neutral",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": "২০ টাকা",
+              "duration": null,
+              "vehicle": "গাড়ি"
+            },
+            "confidence": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "note": "English; illustrative (the supervisor's example), not from the corpus",
+      "place": "a hotel in Cox's Bazar",
+      "text": "We stayed here for three days. The beach was beautiful, but the area was crowded. We also visited a small seafood restaurant near Kolatoli. The prices were reasonable. I would recommend going in the evening.",
+      "answer": {
+        "first_hand_visit": "yes",
+        "looks_copied": false,
+        "visit_time_as_written": null,
+        "reports": [
+          {
+            "text_as_written": "the area was crowded",
+            "english_gloss": "crowded",
+            "kind": "problem",
+            "named": false,
+            "where_as_written": null,
+            "district_guess": "Cox's Bazar",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "warns",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.8
+          },
+          {
+            "text_as_written": "a small seafood restaurant near Kolatoli",
+            "english_gloss": "a small seafood restaurant near Kolatoli",
+            "kind": "food_spot",
+            "named": false,
+            "where_as_written": "near Kolatoli",
+            "district_guess": "Cox's Bazar",
+            "relation": "nearby",
+            "first_hand": "yes",
+            "stance": "recommends",
+            "details": {
+              "season": null,
+              "time_of_day": null,
+              "price": "The prices were reasonable",
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.85
+          },
+          {
+            "text_as_written": "I would recommend going in the evening",
+            "english_gloss": "go in the evening",
+            "kind": "season_tip",
+            "named": false,
+            "where_as_written": null,
+            "district_guess": "Cox's Bazar",
+            "relation": "here",
+            "first_hand": "yes",
+            "stance": "recommends",
+            "details": {
+              "season": null,
+              "time_of_day": "in the evening",
+              "price": null,
+              "duration": null,
+              "vehicle": null
+            },
+            "confidence": 0.75
+          }
+        ]
+      }
+    }
+  ],
+  "batch": {"reviews_per_call": 100, "max_review_chars": 2500, "max_output_tokens": 60000, "seconds_between_calls": 13, "skip_reviews_under_words": 4, "reasoning_effort": "low", "retries_per_call": 4, "max_calls_per_run": 20, "max_misses_per_review": 2, "stop_after_failed_calls_in_a_row": 3},
+  "pilot": {
+    "size": 100,
+    "seed": 2026,
+    "share_mentioning_other_places": 0.4,
+    "language_quota": {
+      "bn": 0.35,
+      "en": 0.35,
+      "mixed": 0.15,
+      "bn-latn": 0.15
+    },
+    "short_review_chars": 80,
+    "share_short": 0.1,
+    "share_accommodation": 0.2
+  },
+  "quality_gate": {
+    "about": "Before a run is accepted, the configured AI model is checked on the fixed test set (data/v2/test_set.csv, labelled by people). It must score at least these values, per language. Filled in after the pilot sets the 2026 level.",
+    "min_grounded_share": null,
+    "min_kind_accuracy": null,
+    "min_relation_accuracy": null
+  }
+}

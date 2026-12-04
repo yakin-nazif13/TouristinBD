@@ -1,0 +1,100 @@
+{
+  "about": "How a place is sorted into popular, lesser-known or hidden gem. Plain numbers, so a future owner can change them without touching code. Read by backend/routers/tiers.py at every request.",
+  "version": "2026.2",
+  "popular": {
+    "google_reviews_at_least": 1000,
+    "well_known_visibility": [
+      "V3"
+    ],
+    "official_list_and_traveller_reviews_at_least": 20,
+    "meaning": "Everyone knows it: 1,000 or more Google reviews, or famous in encyclopaedias and maps, or on the government list and talked about by many travellers, or part of such a destination."
+  },
+  "gem": {
+    "visibility": [
+      "V0",
+      "V1"
+    ],
+    "google_reviews_at_most": 100,
+    "must_not_be_on_official_list": true,
+    "traveller_reviews_at_least": 2,
+    "meaning": "Travellers went there and wrote about it, but it is not on the government list and is missing from, or barely on, maps and encyclopaedias."
+  },
+  "lesser_known": {
+    "meaning": "On maps or on an official list, but far from famous: everything that is neither popular nor a gem."
+  },
+  "part_of_popular_destination": {
+    "within_km": 25,
+    "generic_words": [
+      "beach",
+      "beaches",
+      "island",
+      "point",
+      "lake",
+      "waterfall",
+      "waterfalls",
+      "falls",
+      "garden",
+      "estate",
+      "museum",
+      "forest",
+      "mangrove",
+      "sunset",
+      "sunrise",
+      "national",
+      "tourism",
+      "tourist",
+      "center",
+      "centre",
+      "complex",
+      "memorial",
+      "temple",
+      "mosque",
+      "masjid",
+      "rajbari",
+      "market",
+      "floating",
+      "nature",
+      "wildlife",
+      "archaeological",
+      "valley",
+      "swamp",
+      "river",
+      "street",
+      "south",
+      "north",
+      "west",
+      "east",
+      "night",
+      "bridge",
+      "footbridge",
+      "family",
+      "amusement",
+      "resort",
+      "picnic",
+      "spot"
+    ],
+    "meaning": "A spot whose name shares a distinctive word with a popular place within this distance is part of that destination (Sunset Point Kuakata, Mahasthan Archaeological Museum), so it is popular too. Words in generic_words do not count. Hidden gems are never moved."
+  },
+  "leave_out_place_kinds": [
+    "accommodation"
+  ],
+  "leave_out_states": [
+    "rejected"
+  ],
+  "not_a_place": ["Sitakunda", "Mongla", "Muktagachha", "Padma",
+    "Pashur",
+    "Muradpur",
+    "Meghna",
+    "Jamuna",
+    "Karnaphuli",
+    "Sangu"
+  ],
+  "not_a_place_meaning": "Districts, divisions and upazilas are left out automatically. Add rivers or city neighbourhoods here: places people travel through, not spots to visit.",
+  "seven_day_news_for": "popular",
+  "always_watch_news_districts": [
+    "Rangamati",
+    "Khagrachhari",
+    "Bandarban"
+  ],
+  "changes": "2026.2 (4 Dec 2026): popular from 1,000 Google reviews (was 5,000; places with 1,000-4,700 such as Saint Martin's West Beach and Puthia Rajbari were called lesser-known); spots that are part of a popular destination are popular."
+}

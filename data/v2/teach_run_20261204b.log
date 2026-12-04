@@ -1,0 +1,80 @@
+{
+  "reviews": 1909,
+  "skipped_as_empty": 0,
+  "calls": 20,
+  "reviews_per_call": 100,
+  "input_tokens_estimate": 498825,
+  "output_tokens_estimate": 859050,
+  "minutes_at_free_tier_pace": 4.3,
+  "by_language": {
+    "en": 917,
+    "bn": 674,
+    "mixed": 223,
+    "bn-latn": 67,
+    "other": 28
+  },
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "logic_version": "v2026.3"
+}
+  request 1: 90/100 answered (some left out of the answer; they go into the next request); 90/1909 read in total, 133 reports
+  request 2: 93/100 answered (some left out of the answer; they go into the next request); 182/1909 read in total, 236 reports
+  request 3: 94/100 answered (some left out of the answer; they go into the next request); 275/1909 read in total, 382 reports
+  request 4: 95/100 answered (some left out of the answer; they go into the next request); 369/1909 read in total, 507 reports
+  request 5: 96/100 answered (some left out of the answer; they go into the next request); 463/1909 read in total, 665 reports
+  request 6: 85/100 answered (some left out of the answer; they go into the next request); 546/1909 read in total, 792 reports
+  request 7: 95/100 answered (some left out of the answer; they go into the next request); 639/1909 read in total, 917 reports
+  request 8: 90/100 answered (some left out of the answer; they go into the next request); 726/1909 read in total, 1020 reports
+  request 9: 89/100 answered (some left out of the answer; they go into the next request); 811/1909 read in total, 1130 reports
+  request 10: 95/100 answered (some left out of the answer; they go into the next request); 904/1909 read in total, 1243 reports
+  request 11: 84/100 answered (some left out of the answer; they go into the next request); 986/1909 read in total, 1398 reports
+  request 12: 95/100 answered (some left out of the answer; they go into the next request); 1074/1909 read in total, 1497 reports
+  request 13: 31/100 answered (answer cut off or broken; the rest go into the next request); 1103/1909 read in total, 1556 reports
+  request 14: 69/100 answered (answer cut off or broken; the rest go into the next request); 1108/1909 read in total, 1571 reports
+  request 15: 96/100 answered (some left out of the answer; they go into the next request); 1202/1909 read in total, 1688 reports
+  stopped: reached 15 requests, this run's limit; 612 reviews wait for the next run
+{
+  "logic_version": "v2026.3",
+  "model": "gemini-3.5-flash",
+  "reviews_in_sample": 2000,
+  "already_done": 91,
+  "calls": 15,
+  "cached_calls": 0,
+  "reviews_ok": 1202,
+  "reviews_failed": 95,
+  "reports": 1688,
+  "drops": {
+    "text_not_in_review": 74,
+    "where_not_in_text": 13,
+    "detail_not_in_text": 37,
+    "visit_time_not_in_text": 3
+  },
+  "reports_by_kind": {
+    "natural_spot": 63,
+    "transport": 138,
+    "water_body": 30,
+    "attraction": 192,
+    "season_tip": 140,
+    "village_or_area": 35,
+    "other_tip": 168,
+    "price": 111,
+    "food_spot": 34,
+    "accommodation": 29,
+    "problem": 499,
+    "dish": 67,
+    "activity": 150,
+    "town_or_upazila": 32
+  },
+  "reports_by_language": {
+    "bn": 578,
+    "en": 769,
+    "bn-latn": 81,
+    "mixed": 239,
+    "other": 21
+  },
+  "skipped_as_empty": 0,
+  "answers_cut_off": 2,
+  "stopped_early": "reached 15 requests, this run's limit; 612 reviews wait for the next run",
+  "finished_at": "2026-12-04T09:40:19+00:00"
+}
+exit 0

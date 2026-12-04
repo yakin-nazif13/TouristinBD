@@ -24,8 +24,27 @@ import sqlite3
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend import db
+from backend.routers.tiers import tier_fields, tier_index
 
 router = APIRouter(prefix="/api", tags=["gems"])
+
+# What the website may call "a place most maps miss". The tier rules (config/tier_rules.json)
+# decide; the old gem score only orders places inside a tier. Popular places (Sajek, Cox's
+# Bazar), districts and rivers (Bandarban, Padma) never appear here.
+SHOWN_TIERS = ("gem", "lesser_known")
+
+
+def _tiered(conn: sqlite3.Connection, rows: list[dict]) -> list[dict]:
+    """Keep gems and lesser-known places, add their tier and the reason, hidden gems first."""
+    by_entity = tier_index(conn)["by_entity"]
+    out = []
+    for row in rows:
+        item = by_entity.get(row["entity_id"])
+        if item is None or item["tier"] not in SHOWN_TIERS:
+            continue
+        out.append({**row, **tier_fields(item)})
+    out.sort(key=lambda r: (SHOWN_TIERS.index(r["tier"]), r["gem_rank"] or 10**6))
+    return out
 
 VISIBILITY_HELP = {
     "V0": "not on any map or list",
@@ -89,18 +108,19 @@ def list_gems(
     hidden_only: bool = Query(False, description="Leave out places already well known (V3)"),
     mapped_only: bool = Query(False, description="Only gems with a point on the map"),
     min_score: float = Query(0.0, ge=0.0, le=1.0),
+    tier: str | None = Query(None, pattern="^(gem|lesser_known)$", description="Only hidden gems, or only lesser-known"),
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
 ) -> dict:
-    """Scored gem candidates, best first, with visibility, coordinates and freshness."""
+    """Hidden gems, then lesser-known places, each with its tier and why. Popular places,
+    districts and rivers are left out by the tier rules."""
     clause, params = _gem_filters(visibility, division, freshness, state, hidden_only, min_score, mapped_only)
-    total = db.scalar(conn, f"SELECT COUNT(*) FROM v_gems{clause}", params) or 0
-    items = db.rows(
-        conn, f"SELECT {GEM_FIELDS} FROM v_gems{clause} ORDER BY gem_rank ASC LIMIT ? OFFSET ?",
-        [*params, limit, offset],
-    )
+    kept = _tiered(conn, db.rows(conn, f"SELECT {GEM_FIELDS} FROM v_gems{clause} ORDER BY gem_rank ASC", params))
+    if tier:
+        kept = [g for g in kept if g["tier"] == tier]
+    items = kept[offset:offset + limit]
     return {
-        "total": int(total),
+        "total": len(kept),
         "limit": limit,
         "offset": offset,
         "recency": _recency(conn),
@@ -122,7 +142,7 @@ def gem_map(
     """
     clause, params = _gem_filters(visibility, None, None, None, hidden_only, 0.0, True)
     features = []
-    for gem in db.rows(conn, f"SELECT {GEM_FIELDS} FROM v_gems{clause} ORDER BY gem_rank ASC", params):
+    for gem in _tiered(conn, db.rows(conn, f"SELECT {GEM_FIELDS} FROM v_gems{clause} ORDER BY gem_rank ASC", params)):
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [gem["lng"], gem["lat"]]},
@@ -141,7 +161,8 @@ def gem_map(
                 "geometry": {"type": "Point", "coordinates": [place["lng"], place["lat"]]},
                 "properties": {"layer": "place", **{k: v for k, v in place.items() if k not in ("lat", "lng")}},
             })
-    unmapped = db.rows(conn, "SELECT entity_id, canonical_name FROM v_gems WHERE lat IS NULL OR lng IS NULL")
+    unmapped = [{"entity_id": g["entity_id"], "canonical_name": g["canonical_name"], "tier": g["tier"]}
+                for g in _tiered(conn, db.rows(conn, f"SELECT {GEM_FIELDS} FROM v_gems WHERE lat IS NULL OR lng IS NULL"))]
     return {
         "type": "FeatureCollection",
         "features": features,
@@ -183,8 +204,10 @@ def gem_connections(
         f"FROM place_connections WHERE {' AND '.join(where)} ORDER BY n_reviews DESC, place_a, place_b",
         params,
     )
+    by_entity = tier_index(conn)["by_entity"]
     lesser = {r["canonical_name"].casefold(): r["visibility"] for r in db.rows(
-        conn, "SELECT canonical_name, visibility FROM gems WHERE visibility IN ('V0', 'V1', 'V2')")}
+        conn, "SELECT entity_id, canonical_name, visibility FROM gems")
+        if (by_entity.get(r["entity_id"]) or {}).get("tier") in SHOWN_TIERS}
     points = _coordinates(conn)
     out = []
     for link in links:
@@ -271,6 +294,7 @@ def gem_detail(
         "GROUP BY found_in_place ORDER BY n_reviews DESC, place_name ASC",
         [entity_id],
     )
+    gem.update(tier_fields(tier_index(conn)["by_entity"].get(gem["entity_id"])))
     return {
         "gem": gem,
         "recency": _recency(conn),

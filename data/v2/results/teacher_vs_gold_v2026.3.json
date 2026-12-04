@@ -1,0 +1,163 @@
+{
+  "reviews": 40,
+  "facts_pred": 72,
+  "facts_gold": 109,
+  "span_overlap": {
+    "precision": 0.5417,
+    "recall": 0.3578,
+    "f1": 0.4309
+  },
+  "span_exact": {
+    "precision": 0.4306,
+    "recall": 0.2844,
+    "f1": 0.3425
+  },
+  "span_and_kind": {
+    "precision": 0.4444,
+    "recall": 0.2936,
+    "f1": 0.3536
+  },
+  "kind_on_matched": {
+    "n": 39,
+    "agreement": 0.8205,
+    "kappa": 0.7957
+  },
+  "stance_on_matched": {
+    "n": 39,
+    "agreement": 0.8718,
+    "kappa": 0.8092
+  },
+  "relation_on_matched": {
+    "n": 39,
+    "agreement": 0.8462,
+    "kappa": 0.3408
+  },
+  "per_kind": {
+    "accommodation": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "activity": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 11
+    },
+    "attraction": {
+      "precision": 0.4444,
+      "recall": 0.3636,
+      "f1": 0.4,
+      "support": 11
+    },
+    "dish": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "support": 2
+    },
+    "district_or_region": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 1
+    },
+    "food_spot": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    },
+    "natural_spot": {
+      "precision": 0.3333,
+      "recall": 0.3333,
+      "f1": 0.3333,
+      "support": 6
+    },
+    "other_tip": {
+      "precision": 0.4,
+      "recall": 0.1176,
+      "f1": 0.1818,
+      "support": 17
+    },
+    "price": {
+      "precision": 0.8571,
+      "recall": 0.5455,
+      "f1": 0.6667,
+      "support": 11
+    },
+    "problem": {
+      "precision": 0.4,
+      "recall": 0.2727,
+      "f1": 0.3243,
+      "support": 22
+    },
+    "season_tip": {
+      "precision": 0.5,
+      "recall": 0.3333,
+      "f1": 0.4,
+      "support": 6
+    },
+    "town_or_upazila": {
+      "precision": 0.25,
+      "recall": 0.25,
+      "f1": 0.25,
+      "support": 4
+    },
+    "transport": {
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5,
+      "support": 9
+    },
+    "village_or_area": {
+      "precision": 0.4286,
+      "recall": 0.5,
+      "f1": 0.4615,
+      "support": 6
+    },
+    "water_body": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 1
+    }
+  },
+  "span_any_overlap": {
+    "precision": 0.7778,
+    "recall": 0.5138,
+    "f1": 0.6188
+  },
+  "any_overlap_coarse_kind": {
+    "precision": 0.6528,
+    "recall": 0.4312,
+    "f1": 0.5193
+  },
+  "first_hand_visit": {
+    "n": 40,
+    "accuracy": 0.425,
+    "macro_f1": 0.3016,
+    "kappa": 0.1068
+  },
+  "looks_copied": {
+    "n": 40,
+    "accuracy": 0.975,
+    "macro_f1": 0.9541,
+    "kappa": 0.9083
+  },
+  "teacher": {
+    "logic": "v2026.3",
+    "model": [
+      "gemini-3.5-flash"
+    ]
+  },
+  "gold": {
+    "logic": "v2026.2",
+    "reader": "claude-session"
+  },
+  "spans_not_aligned": {
+    "teacher": 0,
+    "gold": 0
+  }
+}

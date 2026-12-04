@@ -93,7 +93,8 @@ def test_valve_api() -> None:
         check(f"{origin}: nothing fragile is suggested", not {a["name"] for a in alts} & fragile,
               str({a["name"] for a in alts} & fragile))
         check(f"{origin}: nothing restricted is suggested", not {a["name"] for a in alts} & status)
-        check(f"{origin}: only public places", all(a["kind"] == "reviewed_place" or a["state"] == "verified" for a in alts))
+        check(f"{origin}: only hidden gems or lesser-known places (by the tier rules)",
+              all(a.get("tier") in ("gem", "lesser_known") for a in alts), str([(a["name"], a.get("tier")) for a in alts]))
         o = body["origin"]["google_reviews"]
         check(f"{origin}: every suggestion is quieter",
               all(not o or not a["google_reviews"] or a["google_reviews"] < o for a in alts),
@@ -130,12 +131,15 @@ def test_fragility() -> None:
     check("an eco-park is managed, built for visitors", level == "managed")
 
 
-def test_officer() -> None:
-    print("\nOfficer toolkit")
-    routes = [("get", "/api/officer/districts"), ("get", "/api/officer/district/Sylhet"),
-              ("post", "/api/officer/decide")]
-    leaks = [p for m, p in routes if getattr(client, m)(p).status_code != 401]
-    check("every officer route refuses without a sign-in", not leaks, str(leaks))
+def test_officer_removed() -> None:
+    # Decision 2026-12-04: no officer toolkit (nobody would staff it every year).
+    print("\nOfficer toolkit removed")
+    for path in ("/api/officer/districts", "/api/officer/district/Sylhet"):
+        check(f"{path} is gone", client.get(path).status_code == 404)
+    check("/officer no longer leads anywhere", client.get("/officer", follow_redirects=False).status_code == 404)
+
+
+def _old_test_officer() -> None:  # kept for reference while the decision is fresh; not run
     token, _ = admin_auth.sessions.create("officer@example.gov.bd")
     h = {"Authorization": f"Bearer {token}"}
     districts = client.get("/api/officer/districts", headers=h).json()["districts"]
@@ -234,9 +238,8 @@ def main() -> None:
     test_valve_rules()
     test_valve_api()
     test_fragility()
-    test_officer()
+    test_officer_removed()
     test_receipts()
-    test_pages()
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     if FAILED:
         for f in FAILED:

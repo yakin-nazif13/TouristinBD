@@ -34,6 +34,9 @@ from backend.routers.browse import browse as _browse_impl
 from backend.routers.discovery import _compare_impl, _recommend_impl, _search_impl
 from backend.routers.itinerary import ItineraryRequest, _build_itinerary_impl
 from backend.routers.places import _get_place_impl, _list_places_impl
+from backend.routers.alerts import BANGLA_NAMES, _reports as _problem_reports, news_for
+from backend.routers.nearby import near as _near_impl
+from backend.routers.tiers import find_place, tier_index
 
 router = APIRouter(prefix="/api", tags=["chat"])
 
@@ -99,6 +102,18 @@ ABOUT_RE = re.compile(r"\b(what is|what's|tell me about|about|where is|who knows
 RECEIPTS_PER_ITEM = 1
 RECEIPTS_PER_ENTITY = 3
 
+# The three tiers and the 7-day alerts (the traveller's main questions), in English, Banglish and Bangla.
+HIDDEN_RE = re.compile(
+    r"\b(hidden|gems?|lesser[- ]known|less[- ]known|little[- ]known|offbeat|off[- ]the[- ]beaten|"
+    r"unexplored|secret|undiscovered|quiet(er)? places?|ochena|ojana|lukano)\b|"
+    r"অজানা|অচেনা|লুকানো|লুকিয়ে|কম পরিচিত|গোপন|নিরিবিলি")
+ALERT_RE = re.compile(
+    r"\b(blocked|blockade|closed|open now|is it open|safe|unsafe|danger|news|situation|condition|"
+    r"strike|hartal|curfew|landslide|flood|road (block|closed|condition)|warning|alerts?|"
+    r"obstha|poristhiti|khobor|bondho)\b|"
+    r"অবরোধ|বন্ধ|খোলা|নিরাপদ|বিপদ|পরিস্থিতি|অবস্থা|খবর|হরতাল|ধস|বন্যা|সতর্ক")
+NEAR_RADIUS_KM = 50
+
 
 def _receipts(conn: sqlite3.Connection, entity_id: str, limit: int,
               district: str | None = None, division: str | None = None) -> list[dict]:
@@ -151,6 +166,149 @@ def _match_entity(conn: sqlite3.Connection, message: str) -> dict | None:
         if re.search(rf"(?<![\w]){re.escape(surface)}(?![\w])", lower):
             return row
     return None
+
+
+def _tier_phrase(item: dict) -> str:
+    return {"gem": "a hidden gem", "lesser_known": "a lesser-known place", "popular": "a popular place"}[item["tier"]]
+
+
+def _anchor(conn: sqlite3.Connection, message: str, lower: str, tokens: set[str]) -> dict | None:
+    """Where the question is about: a place (any tier, any spelling we know) or a district/division."""
+    strong = [p for p in _match_places(conn, lower, tokens) if p["_match_score"] >= STRONG_MATCH_SCORE]
+    if strong:
+        return {"kind": "place", "name": strong[0]["place_name"]}
+    index = tier_index(conn)
+    names = sorted(((n, i) for n, i in index["by_name"].items() if len(n) >= 5), key=lambda x: -len(x[0]))
+    for n, item in names:
+        if re.search(rf"(?<![\w]){re.escape(n)}(?![\w])", lower):
+            return {"kind": "place", "name": item["name"]}
+    # "Sajek" for "Sajek Valley": a name's distinctive first word, the best-known place having it.
+    words = set(re.findall(r"[a-z']+", lower))
+    by_first: dict[str, dict] = {}
+    for item in index["items"]:
+        first = re.sub(r"[^a-z]", "", item["name"].casefold().split()[0]) if item["name"].split() else ""
+        if len(first) >= 5 and first not in {"saint", "mini", "museum", "hotel", "naval", "adventure"} and (
+                first not in by_first or item["traveller_reviews"] > by_first[first]["traveller_reviews"]):
+            by_first[first] = item
+    for w in words:
+        if w in by_first:
+            return {"kind": "place", "name": by_first[w]["name"]}
+    for english, bangla in BANGLA_NAMES.items():
+        if bangla in message:
+            hit = index["by_name"].get(english.casefold())
+            if hit:
+                return {"kind": "place", "name": hit["name"]}
+            return {"kind": "region", "name": english, "level": "district"}
+    region = _match_region(conn, lower)
+    if region:
+        return {"kind": "region", **region}
+    entity = _match_entity(conn, message)
+    if entity and index["by_entity"].get(entity["entity_id"]):
+        return {"kind": "place", "name": index["by_entity"][entity["entity_id"]]["name"]}
+    return None
+
+
+def _spot_phrase(s: dict) -> str:
+    where = (f"near {s['near']}, exact spot not mapped" if s.get("location_approximate")
+             else f"{s['distance_km']:.0f} km away" if s.get("distance_km") is not None else "")
+    return f"{s['name']} ({where})" if where else s["name"]
+
+
+def _hidden_answer(conn: sqlite3.Connection, anchor: dict | None, limit: int) -> ChatResponse:
+    index = tier_index(conn)
+    receipts: list[dict] = []
+    if anchor is None:
+        gems = [i for i in index["items"] if i["tier"] == "gem"]
+        reply = ("The hidden gems found in travellers' reviews so far: "
+                 + "; ".join(f"{g['name']} ({g.get('district') or 'district unknown'})" for g in gems)
+                 + ". Name a place or district to see what is near it.")
+        for g in gems[:limit]:
+            if g.get("entity_id"):
+                receipts += _receipts(conn, g["entity_id"], RECEIPTS_PER_ITEM)
+        return ChatResponse(intent="hidden_gems", reply=reply, results=[dict(g) for g in gems], receipts=receipts)
+
+    if anchor["kind"] == "place":
+        try:
+            body = _near_impl(conn=conn, lat=None, lng=None, place=anchor["name"], radius_km=NEAR_RADIUS_KM,
+                              month=None, news=False)
+        except HTTPException:
+            item = index["by_name"].get(anchor["name"].casefold()) or {}
+            anchor = {"kind": "region", "name": item.get("district"), "level": "district"} if item.get("district") else None
+            return _hidden_answer(conn, anchor, limit)
+        spots = body["hidden_spots"]
+        gems = [s for s in spots if s.get("tier") == "gem"]
+        lesser = [s for s in spots if s.get("tier") == "lesser_known"]
+        parts = []
+        if gems:
+            parts.append("Hidden gems: " + "; ".join(_spot_phrase(s) for s in gems[:limit]))
+        if lesser:
+            parts.append("Lesser-known: " + "; ".join(_spot_phrase(s) for s in lesser[:limit]))
+        popular = [p["name"] for p in body.get("popular_nearby", [])][:limit]
+        reply = (f"Within {NEAR_RADIUS_KM} km of {anchor['name']}: " + ". ".join(parts) + "."
+                 if parts else f"No hidden gem or lesser-known place within {NEAR_RADIUS_KM} km of "
+                               f"{anchor['name']} is backed by travellers' reviews yet.")
+        if popular:
+            reply += f" Popular places nearby: {', '.join(popular)}."
+        for s in gems[:limit]:
+            if s.get("entity_id"):
+                receipts += _receipts(conn, s["entity_id"], RECEIPTS_PER_ITEM)
+        return ChatResponse(intent="hidden_near", reply=reply, entities={"place": anchor["name"]},
+                            results=spots[:limit * 2], receipts=receipts)
+
+    data = _browse_impl(conn=conn, division=anchor["name"] if anchor["level"] == "division" else None,
+                        district=anchor["name"] if anchor["level"] == "district" else None, min_reviews=1)
+    items = data["sections"]["lesser_known"]["items"]
+    gems = [i["canonical_name"] for i in items if i.get("tier") == "gem"]
+    lesser = [i["canonical_name"] for i in items if i.get("tier") == "lesser_known"]
+    popular = [p["place_name"] for p in data["sections"]["go"]["items"] if p.get("tier") == "popular"]
+    where = f"{anchor['name']} {anchor['level']}"
+    parts = ([f"Hidden gems: {', '.join(gems[:limit])}"] if gems else []) + \
+            ([f"Lesser-known: {', '.join(lesser[:limit])}"] if lesser else [])
+    reply = (f"In {where}: " + ". ".join(parts) + "." if parts
+             else f"No hidden gem or lesser-known place in {where} is backed by travellers' reviews yet.")
+    if popular:
+        reply += f" Popular: {', '.join(popular[:limit])}."
+    for i in items[:limit]:
+        if i.get("tier") == "gem" and i.get("entity_id"):
+            receipts += _receipts(conn, i["entity_id"], RECEIPTS_PER_ITEM)
+    return ChatResponse(intent="hidden_region", reply=reply, entities={"region": anchor}, results=items[:limit * 2],
+                        receipts=receipts)
+
+
+def _alert_answer(conn: sqlite3.Connection, anchor: dict) -> ChatResponse:
+    days = 7
+    if anchor["kind"] == "place":
+        try:
+            p = find_place(conn, anchor["name"])
+        except HTTPException:
+            p = {"name": anchor["name"], "district": None}
+        name, district = p["name"], p.get("district")
+    else:
+        name, district = anchor["name"], anchor["name"]
+    news = news_for(name, district, days)
+    area = news_for(district, district, days) if district and district != name else None
+    warnings = [i for i in news["items"] if i["warning"]]
+    seen = {w["title"] for w in warnings}
+    warnings += [i for i in (area or {}).get("items", []) if i["warning"] and i["title"] not in seen]
+    reports = _problem_reports(name, days)
+    errors = news["errors"] + ((area or {}).get("errors") or [])
+    if warnings:
+        reply = (f"In the news in the last {days} days about {name}"
+                 + (f" and {district}" if area else "") + ": "
+                 + "; ".join(f"“{w['title']}” ({w['published'][:10]})" for w in warnings[:4])
+                 + ". These are headlines with warning words, not confirmed road reports: check before you go.")
+    elif errors and not news["items"]:
+        reply = f"I couldn't check the news for {name} right now (no connection to the news feed). Try again later."
+    else:
+        reply = f"No warnings in the news about {name}" + (f" or {district}" if area else "") + f" in the last {days} days."
+        if news.get("latest_older"):
+            o = news["latest_older"]
+            reply += f" The latest older item: “{o['title']}” ({o['published'][:10]})."
+    if reports:
+        reply += f" Travellers reported {len(reports)} problem(s): " + "; ".join(
+            f"{r['kind'].replace('_', ' ')}: {r['text'][:100]} ({r['reported_at'][:10]})" for r in reports[:3]) + "."
+    return ChatResponse(intent="alerts", reply=reply, entities={"place": name, "district": district},
+                        results=warnings[:8] + reports[:5])
 
 
 def _tokenize(text: str) -> set[str]:
@@ -271,6 +429,18 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
         )
     if THANKS_RE.search(lower) and len(tokens) <= 4:
         return ChatResponse(intent="thanks", reply="You're welcome! Anything else you'd like to explore?")
+
+    # "Is the Sajek road blocked?", "বান্দরবানের পরিস্থিতি কেমন": the last 7 days of news and
+    # traveller reports. "Hidden gems near Kuakata", "কুয়াকাটার কাছে অজানা জায়গা": the tiers.
+    wants_alert, wants_hidden = bool(ALERT_RE.search(lower)), bool(HIDDEN_RE.search(lower))
+    if wants_alert or wants_hidden:
+        anchor = _anchor(conn, message, lower, tokens)
+        if anchor and wants_alert and not (wants_hidden and not re.search(r"\b(safe|blocked|news)\b", lower)):
+            return _alert_answer(conn, anchor)
+        if anchor and wants_hidden:
+            return _hidden_answer(conn, anchor, payload.limit)
+        if wants_hidden and not anchor:
+            return _hidden_answer(conn, None, payload.limit)
 
     # "What to eat in Bogura", "things to do in Sylhet": the region browser's
     # answer, each item with the review span that names it there.
@@ -447,9 +617,9 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
         kind = {"PLACE": "place", "FOOD": "food", "ACTIVITY": "activity"}[entity["entity_type"]]
         reply = (f"{entity['canonical_name']} ({kind}) is named in {evidence['n_reviews']} review(s), "
                  f"found in reviews of {', '.join(places_found)}.")
-        if gem and not gem["already_official"]:
-            reply += (" It is a lesser-known place" + (" a person has verified." if gem["state"] == "verified"
-                                                       else " not yet verified by a person."))
+        tier = tier_index(conn)["by_entity"].get(entity["entity_id"]) if gem else None
+        if tier:
+            reply += f" It is {_tier_phrase(tier)}: {tier['why']}."
         reply += " Here is what reviewers wrote:"
         return ChatResponse(intent="entity_info", reply=reply,
                             entities={"entity_id": entity["entity_id"], "name": entity["canonical_name"]},
@@ -466,6 +636,9 @@ def chat(payload: ChatRequest, conn: sqlite3.Connection = Depends(db.get_conn)) 
         )
         if pref_labels:
             reply += f" Known for: {', '.join(pref_labels)}."
+        tier = tier_index(conn)["by_name"].get(detail.place.place_name.casefold())
+        if tier:
+            reply += f" It is {_tier_phrase(tier)} ({tier['why']})."
         return ChatResponse(
             intent="place_info",
             reply=reply,

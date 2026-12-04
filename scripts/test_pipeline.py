@@ -59,6 +59,7 @@ def test_topic_rule() -> None:
     off = rp.load_settings()
     off["refresh_topics"] = False
     off["sources"] = {k: False for k in off["sources"]}  # no paid collection either
+    off["read_reviews"] = False  # and no AI reading
     skipped = {s.id for s, reason in rp.plan(off, allow_paid=True) if reason}
     check("with topics off, finding and naming topics are both skipped", {"find_topics", "name_topics"} <= skipped)
     check("...and so are the research steps that need them", {"validation", "statistics", "sensitivity"} <= skipped)
@@ -71,6 +72,13 @@ def test_topic_rule() -> None:
     confirmed = {s.id for s, reason in rp.plan(on, allow_paid=True) if not reason}
     check("confirmed, all topic steps run", {"find_topics", "name_topics", "validation", "statistics"} <= confirmed)
     check("a normal run asks for no confirmation", not rp.estimate(off)["needs_confirmation"])
+    reading = dict(off, read_reviews=True)
+    check("reading reviews with AI asks first, and says how many requests at most",
+          rp.estimate(reading)["needs_confirmation"] and rp.estimate(reading)["ai_calls"] == rp.reading_estimate() > 0)
+    check("reading reviews is skipped when the run was not confirmed",
+          dict((s.id, r) for s, r in rp.plan(reading, allow_paid=False))["read_reviews"])
+    check("reading reviews runs before the database is rebuilt",
+          [s.id for s in rp.steps()].index("read_reviews") < [s.id for s in rp.steps()].index("build_database"))
     est = rp.estimate(on)
     check("a topics run says how many AI calls and asks first", est["needs_confirmation"] and est["ai_calls"] > 0, str(est))
 
@@ -160,6 +168,7 @@ def test_admin_routes() -> None:
 
         fake.settings["refresh_topics"] = False
         fake.settings["sources"] = {k: False for k in fake.settings["sources"]}
+        fake.settings["read_reviews"] = False
         r = client.post("/api/admin/pipeline/run", headers=h, json={})
         check("a normal run starts without a question", r.status_code == 202 and fake.calls[-1] == ("start_run", "owner@example.com", False))
         fake.settings["refresh_topics"] = True

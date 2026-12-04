@@ -592,6 +592,31 @@
   .tile.k-around .tile-band::after{filter:invert(1);opacity:.55;}
   .kind-chip.k-spot .dot{background:var(--flag-green);} .kind-chip.k-food .dot{background:var(--enamel);}
   .kind-chip.k-around .dot{background:var(--marigold-fill);} .kind-chip.k-eat .dot{background:var(--rani);}
+  .tile.k-popular{--band:var(--peacock);--band-text:#fff;}
+  .kind-chip.k-popular .dot{background:var(--peacock);}
+  .near-alerts h3{margin:0 0 6px;font-size:1rem;}
+  .near-alerts ul{margin:0;padding-left:18px;} .near-alerts li{margin:6px 0;}
+  .profile-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;}
+  .profile-sec h4{margin:16px 0 4px;font-size:1rem;}
+  .profile-sec ul{margin:0;padding-left:18px;} .profile-sec li{margin:8px 0;line-height:1.5;}
+  .profile-sec .from{display:block;font-size:0.85rem;color:var(--ink-2);}
+  .stop .stop-tags{margin-top:2px;}
+  /* What a local would tell you: how many said it, whether they recommend it, whether it may be old */
+  .profile-sec .says{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+  .status-badge.no{border-color:var(--enamel-ink);color:var(--enamel-ink);}
+  .profile-sec .changed li{color:var(--ink);}
+  .price-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 2px;}
+  .price-line .arrow{color:var(--ink-2);}
+  /* Latest news and Saved: the same board and tiles as Near me */
+  .tile.k-news{--band:var(--ink);--band-text:#fff;}
+  .tile.k-warning{--band:var(--enamel-ink);--band-text:#fff;}
+  .tile.k-report{--band:var(--marigold-fill);--band-text:var(--ink);}
+  .tile.k-report .tile-band::after{filter:invert(1);opacity:.55;}
+  .tile.k-saved{--band:var(--peacock);--band-text:#fff;}
+  .kind-chip.k-warning .dot{background:var(--enamel);} .kind-chip.k-news .dot{background:var(--ink);}
+  .kind-chip.k-report .dot{background:var(--marigold-fill);}
+  .save-btn[aria-pressed="true"]{color:var(--parrot-ink);}
+  .account-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px;}
   .tile-photo{position:relative;margin:0;border-bottom:2px solid var(--ink);background:var(--bg-panel-2);}
   .tile-photo img{display:block;width:100%;height:auto;aspect-ratio:var(--ar, 4/3);object-fit:cover;}
   .tile-photo figcaption{font-size:0.74rem;line-height:1.35;color:var(--ink-2);padding:6px 12px;background:var(--board);}
@@ -966,6 +991,8 @@
       <details class="more">
         <summary><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg></span><span class="tab-label">More</span><span class="tab-short">More</span></summary>
         <div class="more-menu">
+        <button data-tab="news" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2h-1"/><line x1="7" y1="9" x2="14" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/><line x1="7" y1="17" x2="11" y2="17"/></svg></span><span class="tab-label">Latest news</span><span class="tab-short">News</span></button>
+        <button data-tab="saved" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span><span class="tab-label">Saved places</span><span class="tab-short">Saved</span></button>
         <button data-tab="valve" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h10"/><path d="M10 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><span class="tab-label">Too crowded or closed?</span><span class="tab-short">Too crowded?</span></button>
         <button data-tab="explore" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span><span class="tab-label">Search everything</span><span class="tab-short">Search</span></button>
         <button data-tab="compare" type="button"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/></svg></span><span class="tab-label">Compare places</span><span class="tab-short">Compare</span></button>
@@ -1180,6 +1207,7 @@
           <option value="packed">Packed — 3 stops/day</option>
         </select>
       </label>
+      <label>Month<select id="tripMonth"></select></label>
       <label>Start city<select id="tripCity"></select></label>
       <label>Division<select id="tripDivision"></select></label>
       <label class="check"><input type="checkbox" id="tripStays" checked> Suggest hotels</label>
@@ -1303,6 +1331,26 @@
 
     <div id="valveOutput"></div>
     <div id="valvePlaceCard"></div>
+  </section>
+
+  <!-- LATEST NEWS: every story from the last 7 days about a popular place or the Hill Tracts, and travellers' reports -->
+  <section class="panel" id="tab-news" style="display:none;">
+    <div class="page-hero">
+      <h2>Latest news</h2>
+      <p class="lede">What is happening around the country this week: news that names a popular place or the Hill Tracts districts, and problems other travellers reported here. Warnings (blockades, landslides, closures, gunfights) come first. Each story is listed once, with the places it names.</p>
+    </div>
+    <div class="chip-row" id="newsDays" role="group" aria-label="How far back"></div>
+    <div id="newsOutput" style="margin-top:18px;"><p class="loading">Loading the news…</p></div>
+  </section>
+
+  <!-- SAVED PLACES: on this device, or in a Google-signed-in account when the owner has set one up -->
+  <section class="panel" id="tab-saved" style="display:none;">
+    <div class="page-hero">
+      <h2>Saved places</h2>
+      <p class="lede">Places you saved, to come back to or to plan a trip around. Press <b>Save</b> on any place. Sign in with Google to keep them on every phone and computer you use.</p>
+    </div>
+    <div class="account-row" id="accountRow"></div>
+    <div id="savedOutput"></div>
   </section>
 
   <!-- GEM MAP (Phase 4 gem register on a map) -->
@@ -1499,7 +1547,7 @@ function voiceInput(targetId, onDone){
 }
 
 /* ---------------------------- tabs ---------------------------- */
-const TABS = ['near','discoveries','map','chat','itinerary','valve','explore','compare','share','overview'];
+const TABS = ['near','discoveries','map','chat','itinerary','valve','explore','compare','share','overview','news','saved'];
 document.querySelectorAll('nav.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('nav.tabs button').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
@@ -1520,6 +1568,11 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
       VALVE_LOADED = true;
       loadValve();
     }
+    if(btn.dataset.tab === 'news' && !NEWS_LOADED){
+      NEWS_LOADED = true;
+      loadNews();
+    }
+    if(btn.dataset.tab === 'saved') renderSaved();
     if(btn.dataset.tab === 'share' && !SHARE_LOADED){
       SHARE_LOADED = true;
       loadShareOptions();
@@ -1541,6 +1594,7 @@ let EXPLORE_LOADED = false;
 let DISCOVERIES_LOADED = false;
 let SHARE_LOADED = false;
 let VALVE_LOADED = false;
+let NEWS_LOADED = false;
 
 function showTab(name){
   const btn = document.querySelector(`nav.tabs button[data-tab="${name}"]`);
@@ -1561,6 +1615,7 @@ function showTabFromHash(){
     if(ref.toLowerCase() !== 'bangladesh') browseTo(decodeURIComponent(ref));
     if(detailKind === 'place' && detailRef) openNearPlace(decodeURIComponent(detailRef));
     if(detailKind === 'spot' && detailRef) openNearSpot(decodeURIComponent(detailRef));
+    if(detailKind === 'profile' && detailRef) openProfile(decodeURIComponent(detailRef));
   }
   if(name === 'valve' && ref) valveFor(decodeURIComponent(ref));
   if(name === 'near' && ref){
@@ -1572,6 +1627,7 @@ function showTabFromHash(){
     loadNear().then(() => {
       if(detailKind === 'place' && detailRef) openNearPlace(decodeURIComponent(detailRef));
       if(detailKind === 'review' && detailRef) openNearReview(decodeURIComponent(detailRef));
+      if(detailKind === 'profile' && detailRef) openProfile(decodeURIComponent(detailRef));
     });
   }
 }
@@ -1626,6 +1682,7 @@ const NEAR_TOP = 3;       // tiles per kind on the "All" board
 
 const NEAR_KINDS = [
   ['spot', 'Hidden spots', 'Hidden spot', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>'],
+  ['popular', 'Popular nearby', 'Popular place', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'],
   ['around', 'Getting around', 'Getting around', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M4 11h16"/><circle cx="8" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/></svg>'],
   ['food', 'Local food', 'Local food', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>'],
   ['eat', 'Places to eat', 'Place to eat', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/></svg>'],
@@ -2160,24 +2217,59 @@ function tileOpen(kind, inner, photo = ''){
     <div class="tile-body">${inner}</div></article>`;
 }
 
+// The tier badge every place carries: hidden gem, lesser-known or popular (config/tier_rules.json).
+function tierBadge(t){
+  if(!t || !t.tier_label) return '';
+  return `<span class="status-badge${t.tier === 'gem' ? ' ok' : ''}" title="${escapeHtml(t.tier_why || '')}">${escapeHtml(t.tier_label)}</span>`;
+}
+function tierWhy(t){
+  return t && t.tier_why ? `<div class="sub">Why ${escapeHtml(t.tier_label.toLowerCase())}: ${escapeHtml(t.tier_why)}</div>` : '';
+}
+function reportBtn(name){
+  return `<button class="link-btn" type="button" data-place="${escapeHtml(name)}" onclick="openReport(this.dataset.place, this)">Report a problem</button>`;
+}
+
 function nearSpotTile(s){
-  const status = s.kind === 'gem'
-    ? `<span class="status-badge ${s.verified ? 'ok' : 'wait'}">${s.verified ? 'Checked by our team' : 'Not yet checked'}</span>`
-    : `<span class="status-badge">${s.status === 'reviewed place, fewer visitors' ? 'Quieter reviewed place' : escapeHtml(s.status)}</span>`;
+  const status = tierBadge(s) || `<span class="status-badge">${escapeHtml(s.status || '')}</span>`;
   const how = (s.getting_there || []).find(g => g.quote) || (s.getting_there || [])[0];
   const tip = (s.tips || []).find(t => t.quote);
   const closed = s.restriction ? `<div class="sub warn">${escapeHtml(s.restriction.note || s.restriction.status)}</div>` : '';
   const open = s.kind === 'place'
     ? `<button class="link-btn" type="button" data-place="${escapeHtml(s.name)}" onclick="openNearPlace(this.dataset.place, this)">What it offers</button>`
-    : `<a class="link-btn" href="#map/${encodeURIComponent(s.entity_id)}">See it on the map</a>`;
+    : `<button class="link-btn" type="button" data-place="${escapeHtml(s.name)}" onclick="openProfile(this.dataset.place, this)">What a local would tell you</button>
+       <a class="link-btn" href="#map/${encodeURIComponent(s.entity_id)}">See it on the map</a>`;
+  const where = s.location_approximate
+    ? `Near ${escapeHtml(s.near || 'a reviewed place')} · exact spot not mapped yet`
+    : `${num(s.distance_km, 1)} km away in a straight line${s.district ? ' · ' + escapeHtml(s.district) : ''}`;
   return tileOpen('spot', `<h3>${escapeHtml(s.name)}</h3>
-    <div class="meta">${num(s.distance_km, 1)} km away in a straight line${s.district ? ' · ' + escapeHtml(s.district) : ''}</div>
+    <div class="meta">${where}</div>
     ${status}
+    ${tierWhy(s)}
     ${nearQuote(s.why)}
     ${how ? `<div class="sub"><b>Getting there:</b> ${escapeHtml(how.what)}</div>` : ''}
     ${tip ? `<div class="sub"><b>Tip:</b> ${escapeHtml(tip.quote.text.slice(0, 160))}</div>` : ''}
     ${closed}
-    <div class="actions">${open}</div>`, nearPhoto(s.name));
+    <div class="actions">${open}${saveBtn(s.name, s)}${reportBtn(s.name)}</div>`, nearPhoto(s.name));
+}
+
+function nearPopularTile(p){
+  return tileOpen('popular', `<h3>${escapeHtml(p.name)}</h3>
+    <div class="meta">${num(p.distance_km, 1)} km away in a straight line${p.district ? ' · ' + escapeHtml(p.district) : ''}</div>
+    ${tierBadge(p)}
+    ${tierWhy(p)}
+    <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(p.name)}" onclick="openNearPlace(this.dataset.place, this)">What it offers</button>${saveBtn(p.name, p)}${reportBtn(p.name)}</div>`,
+    nearPhoto(p.name));
+}
+
+// News from the last 7 days that names this area, and what travellers reported.
+function nearAlertsHtml(b){
+  const items = (b.alerts && b.alerts.news_warnings) || [];
+  if(!items.length) return '';
+  return `<section class="warn near-alerts" aria-label="Travel alerts"><h3>Travel alerts · last 7 days</h3><ul>${items.map(a => `
+    <li><a href="${escapeHtml(a.link || '#')}" target="_blank" rel="noopener">${escapeHtml(String(a.title || '').replace(/\s+-\s+[^-]+$/, ''))}</a>
+      <span class="from muted small">${[a.outlet, String(a.published || '').slice(0, 10), a.also_reported_by ? `also in ${a.also_reported_by} more outlet${a.also_reported_by === 1 ? '' : 's'}` : '', a.about ? 'about ' + a.about : ''].filter(Boolean).map(escapeHtml).join(' · ')}</span></li>`).join('')}</ul>
+    <p class="muted small" style="margin:6px 0 0;">From the news, matched by place name. Check locally before you travel.
+      <button class="link-btn" type="button" onclick="showTab('news')">All latest news</button></p></section>`;
 }
 
 function nearAroundTile(a){
@@ -2219,7 +2311,8 @@ function renderNearBoard(){
     ? `<strong>${escapeHtml(w.picked_place)}</strong>${w.district ? ', ' + escapeHtml(w.district) + ' district' : ''}`
     : `Near <strong>${escapeHtml(w.nearest_place || 'you')}</strong>${w.district ? ', ' + escapeHtml(w.district) + ' district' : ''}`;
   const groups = {
-    spot: [b.hidden_spots, nearSpotTile, `No quiet spots within ${num(b.radius_km)} km that we can stand behind yet. Try a wider area.`],
+    spot: [b.hidden_spots, nearSpotTile, `No hidden gems or lesser-known places within ${num(b.radius_km)} km yet. Try a wider area.`],
+    popular: [b.popular_nearby || [], nearPopularTile, `No popular places within ${num(b.radius_km)} km.`],
     // Only items that carry a traveller quote: a mention with no quote has no review to show.
     around: [b.getting_around.filter(a => a.quote && a.quote.text), nearAroundTile, 'No directions from travellers near here yet.'],
     food: [b.local_food, nearFoodTile, 'Reviewers have not written about food around here yet.'],
@@ -2235,7 +2328,7 @@ function renderNearBoard(){
   if(herePlace && NEAR_KIND === 'all'){
     tiles.push(tileOpen('here', `<h3>${escapeHtml(herePlace)}</h3>
       <div class="meta">${[w.district && w.district + ' district', w.division && w.division + ' division'].filter(Boolean).map(escapeHtml).join(' · ')}</div>
-      <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(herePlace)}" onclick="openNearPlace(this.dataset.place, this)">What it offers</button></div>`,
+      <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(herePlace)}" onclick="openNearPlace(this.dataset.place, this)">What it offers</button>${saveBtn(herePlace)}${reportBtn(herePlace)}</div>`,
       nearPhoto(herePlace)));
   }
   NEAR_KINDS.forEach(([id]) => {
@@ -2251,8 +2344,9 @@ function renderNearBoard(){
   });
   const held = Object.values(b.held_back).flat();
   const heldNote = held.length ? `<p class="near-held">We left out ${held.length} nearby place${held.length === 1 ? '' : 's'}
-    that ${held.length === 1 ? 'is' : 'are'} protected, closed (this month or for good), or limited by local officers: ${escapeHtml(held.join(', '))}.</p>` : '';
+    that ${held.length === 1 ? 'is' : 'are'} protected, or closed this month or for good: ${escapeHtml(held.join(', '))}.</p>` : '';
   out.innerHTML = `<p class="near-where">${where} · within ${num(b.radius_km)} km</p>
+    ${nearAlertsHtml(b)}
     <div class="kind-chips" role="group" aria-label="Show">${chips}</div>
     <div class="board" id="nearBoard">${tiles.join('')}</div>
     ${trimmed.length ? `<div class="show-all" role="group" aria-label="See more">${trimmed.map(([id, n]) => {
@@ -2373,6 +2467,356 @@ function openNearPlace(name, opener){
   initCarousels(document.getElementById('nearGallery'));
   nearDetailHash('place', name);
   openPlace(name, 'nearDetail');
+}
+
+const PROFILE_SECTIONS = [['what_to_do', 'What to do'], ['what_to_eat', 'What to eat'], ['when_to_go', 'When to go'],
+  ['how_to_get_there', 'How to get there'], ['know_before_you_go', 'Know before you go']];
+
+// What a local would tell you: five sections, each line from a traveller review (or an official
+// notice), and lines borrowed from a nearby place say so.
+function profileHtml(d){
+  const p = d.place;
+  const months = (d.busiest_months || []).map(m => m.month);
+  const head = `<div class="profile-head">${tierBadge({tier: p.tier, tier_label: p.tier_label, tier_why: p.why})}
+      ${p.on_official_list ? '<span class="status-badge ok" title="On the government\'s official list of tourist places">Officially listed</span>' : ''}
+      <span class="muted small">${escapeHtml(p.why || '')}</span></div>
+    ${p.location_note ? `<p class="muted small" style="margin:4px 0;">${escapeHtml(p.location_note)}</p>` : ''}
+    ${months.length ? `<p class="muted small" style="margin:4px 0;">Most reviews were written in ${escapeHtml(months.join(', '))}${d.busiest_months_from_nearby ? ' (reviews of ' + escapeHtml(d.busiest_months_from_nearby) + ', nearby)' : ''}.</p>` : ''}`;
+  const sections = PROFILE_SECTIONS.map(([key, label]) => {
+    const items = (d.sections || {})[key] || [];
+    const body = items.length ? items.map(it => {
+      const text = String(it.text || '');
+      const lang = /[ঀ-৿]/.test(text) ? 'bn' : 'en';
+      const from = it.from_nearby
+        ? `From a review of ${it.from_nearby}, nearby${it.distance_km != null ? ' (' + num(it.distance_km, 1) + ' km)' : ''}`
+        : it.kind === 'official notice' ? `Official notice${it.as_of ? ', as of ' + it.as_of : ''}`
+        : it.kind === 'protected area' ? 'Protected-area register'
+        : 'Traveller review';
+      const year = it.date ? ' · ' + String(it.date).slice(0, 4) : (it.last_year ? ' · ' + it.last_year : '');
+      return `<li><span lang="${lang}">${escapeHtml(text.length > 260 ? text.slice(0, 257).trimEnd() + '…' : text)}</span>
+        ${saysHtml(it)}
+        <span class="from">${escapeHtml(from + year)} ${seeReview(it.review_id)}</span></li>`;
+    }).join('') : '<li class="muted small">No traveller has written about this yet.</li>';
+    return `<div class="profile-sec"><h4>${label}</h4><ul>${body}</ul></div>`;
+  }).join('');
+  return head + sections;
+}
+
+// Under each line: how many travellers said it, whether they recommend it or warn against it,
+// and whether it may be out of date (a price, a bus or a hotel from years ago).
+function saysHtml(it){
+  if(it.kind === 'official notice' || it.kind === 'protected area') return '';
+  const n = Number(it.travellers || it.reviews || 1);
+  const tags = [];
+  tags.push(`<span class="status-badge">${it.about && !it.stances
+    ? `${n} traveller${n === 1 ? '' : 's'} mention ${escapeHtml(String(it.about).toLowerCase())}`
+    : `${n} traveller${n === 1 ? '' : 's'} said this`}</span>`);
+  const st = it.stances || {};
+  if(st.recommends) tags.push(`<span class="status-badge ok">${st.recommends === n ? 'Recommended' : 'Recommended by ' + st.recommends}</span>`);
+  if(st.warns) tags.push(`<span class="status-badge no">${st.warns === n ? 'Warns against it' : st.warns + ' warn against it'}</span>`);
+  if(it.stale) tags.push(`<span class="status-badge wait" title="Written in ${escapeHtml(String(it.date || it.last_year || '').slice(0, 4))}. Prices, transport and places to stay change. Check before you rely on it.">May be out of date</span>`);
+  return `<span class="says">${tags.join('')}</span>`;
+}
+
+// Changes over time: what closed or stopped recently, prices by year, the rating by year.
+function changesHtml(c){
+  const parts = [];
+  if((c.recent_changes || []).length){
+    parts.push(`<p class="muted small" style="margin:4px 0;">May have changed recently (since ${escapeHtml(c.recent_since)}):</p>
+      <ul class="changed">${c.recent_changes.map(r => `<li><span lang="${/[ঀ-৿]/.test(r.text) ? 'bn' : 'en'}">${escapeHtml(r.text)}</span>
+        <span class="from">${escapeHtml(r.source === 'traveller report' ? 'Traveller report' : 'Traveller review')} · ${escapeHtml(String(r.date || '').slice(0, 10))} ${seeReview(r.review_id)}</span></li>`).join('')}</ul>`);
+  }
+  const taka = v => '৳' + Number(v).toLocaleString('en-IN');
+  (c.prices || []).forEach(pr => {
+    const years = pr.by_year.map(y => `<span class="pill" title="${y.reports} report${y.reports === 1 ? '' : 's'} in ${y.year}">${y.year} <strong>${taka(y.median_taka)}</strong>${y.reports > 1 ? ' · ' + y.reports : ''}</span>`)
+      .join('<span class="arrow" aria-hidden="true">→</span>');
+    const t = pr.trend;
+    const trend = t ? `Reported ${escapeHtml(pr.for)} prices ${t.direction === 'stayed about the same' ? 'stayed about the same' : t.direction + ' about ' + Math.abs(Math.round(t.change * 100)) + '%'} between ${t.from_year} and ${t.to_year}.`
+      : pr.by_year.length > 1 ? 'Too few reports in each year to call it a trend.' : '';
+    const ex = pr.by_year[pr.by_year.length - 1].example;
+    parts.push(`<div style="margin:10px 0;"><b>${escapeHtml(pr.for[0].toUpperCase() + pr.for.slice(1))}</b>
+      <div class="price-line">${years}</div>
+      ${trend ? `<div class="muted small">${trend}</div>` : ''}
+      <div class="from muted small">Latest: “<span lang="${/[ঀ-৿]/.test(ex.text) ? 'bn' : 'en'}">${escapeHtml(ex.text.slice(0, 160))}</span>” · ${escapeHtml(String(ex.date || '').slice(0, 10))} ${seeReview(ex.review_id)}</div></div>`);
+  });
+  const rt = c.rating_trend;
+  if(rt){
+    parts.push(`<p style="margin:10px 0 0;"><b>Rating</b> ${rt.from} of 5 in ${rt.from_year} → ${rt.to} in ${rt.to_year}
+      <span class="muted small">(${escapeHtml(rt.direction)}; years with at least 5 reviews)</span></p>`);
+  }
+  if(!parts.length) return '';
+  return `<div class="profile-sec"><h4>Changes over time</h4>${parts.join('')}
+    <p class="muted small" style="margin:8px 0 0;">${escapeHtml(c.note)}</p></div>`;
+}
+
+async function changesInto(box, name){
+  if(!box) return;
+  try{
+    box.innerHTML = changesHtml(await api('/api/changes' + qs({name})));
+  }catch(err){
+    box.innerHTML = '';
+  }
+}
+
+async function profileInto(box, name){
+  try{
+    box.innerHTML = profileHtml(await api('/api/profile' + qs({name})));
+  }catch(err){
+    box.innerHTML = '';   // not a place to visit (a hotel, say): nothing to add
+  }
+}
+
+// This week, for one place: news naming it and what travellers reported.
+async function placeAlertsInto(box, name){
+  try{
+    const a = await api('/api/alerts' + qs({place: name}));
+    const news = (a.news.items || []).filter(i => i.warning).slice(0, 3);
+    const reports = a.traveller_reports || [];
+    if(!news.length && !reports.length){ box.innerHTML = ''; return; }
+    box.innerHTML = `<section class="warn near-alerts"><h3>This week at ${escapeHtml(a.place)}</h3><ul>
+      ${reports.map(r => `<li>${escapeHtml(r.text)} <span class="from muted small">Traveller report · ${escapeHtml(String(r.reported_at || '').slice(0, 10))}</span></li>`).join('')}
+      ${news.map(i => `<li><a href="${escapeHtml(i.link || '#')}" target="_blank" rel="noopener">${escapeHtml(String(i.title).replace(/\s+-\s+[^-]+$/, ''))}</a>
+        <span class="from muted small">${escapeHtml([i.outlet, String(i.published || '').slice(0, 10)].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></section>`;
+  }catch(err){
+    box.innerHTML = '';
+  }
+}
+
+async function openProfile(name, opener){
+  openNearSheet(name, opener);
+  document.getElementById('nearGallery').innerHTML = photoStripHtml(name);
+  initCarousels(document.getElementById('nearGallery'));
+  nearDetailHash('profile', name);
+  const out = document.getElementById('nearDetail');
+  out.innerHTML = `<div id="nearProfileAlerts"></div><div id="nearProfileBody"><p class="loading">Loading what travellers wrote…</p></div>
+    <div id="nearProfileChanges"></div>
+    <div class="actions" style="margin-top:14px;">${saveBtn(name)}${reportBtn(name)}</div>`;
+  placeAlertsInto(document.getElementById('nearProfileAlerts'), name);
+  profileInto(document.getElementById('nearProfileBody'), name);
+  changesInto(document.getElementById('nearProfileChanges'), name);
+}
+
+/* ---------------------------- latest news ---------------------------- */
+const NEWS_KINDS = [
+  ['warning', 'Warnings', 'Warning', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="17.5" r="0.6" fill="currentColor"/></svg>'],
+  ['report', 'Traveller reports', 'Traveller report', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.3 8.3 0 0 1-3.8-.9L3 21l1.9-5.8a8.3 8.3 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.6 3a8.4 8.4 0 0 1 8.4 8.4z"/></svg>'],
+  ['news', 'Other news', 'News', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2h-1"/><line x1="7" y1="9" x2="14" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>'],
+];
+let NEWS = {data: null, kind: 'all', days: 7};
+
+function newsTile(kind, inner){
+  const k = NEWS_KINDS.find(x => x[0] === kind);
+  return `<article class="tile k-${kind}"><div class="tile-band">${k[3].replace('<svg', '<svg aria-hidden="true"')}<span>${k[2]}</span></div>
+    <div class="tile-body">${inner}</div></article>`;
+}
+function placeLinks(names){
+  return names.map(n => `<button class="link-btn" type="button" data-place="${escapeHtml(n)}" onclick="openProfile(this.dataset.place, this)">${escapeHtml(n)}</button>`).join(', ');
+}
+function storyTile(s){
+  const outlets = (s.outlets || []).filter(Boolean);
+  return newsTile(s.warning ? 'warning' : 'news', `<h3><a href="${escapeHtml(s.link || '#')}" target="_blank" rel="noopener">${escapeHtml(String(s.title || '').replace(/\s+-\s+[^-]+$/, ''))}</a></h3>
+    <div class="meta">${escapeHtml(String(s.published || '').slice(0, 10))}${outlets.length ? ' · ' + escapeHtml(outlets.slice(0, 3).join(', ')) : ''}${s.also_reported_by ? ` · ${s.also_reported_by} more outlet${s.also_reported_by === 1 ? '' : 's'}` : ''}</div>
+    <div class="sub">About ${placeLinks(s.places || [])}</div>`);
+}
+function reportTile(r){
+  const kind = (PROBLEM_KINDS.find(k => k[0] === r.kind) || [null, 'Something else'])[1];
+  return newsTile('report', `<h3>${escapeHtml(kind)}</h3>
+    <div class="meta">${placeLinks([r.place])} · ${escapeHtml(String(r.reported_at || '').slice(0, 10))}</div>
+    <div class="sub">${escapeHtml(r.text)}</div>`);
+}
+
+async function loadNews(){
+  const out = document.getElementById('newsOutput');
+  document.getElementById('newsDays').innerHTML = [[3, 'Last 3 days'], [7, 'Last 7 days'], [14, 'Last 14 days']]
+    .map(([d, l]) => `<button type="button" class="kind-chip" aria-pressed="${NEWS.days === d}" data-days="${d}" onclick="NEWS.days = Number(this.dataset.days); loadNews();">${l}</button>`).join('');
+  out.innerHTML = '<div class="skeleton" aria-label="Loading"><span></span><span></span><span></span><span></span></div>';
+  try{
+    NEWS.data = await api('/api/news/latest' + qs({days: NEWS.days}));
+    renderNews();
+  }catch(err){
+    out.innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function renderNews(){
+  const d = NEWS.data, out = document.getElementById('newsOutput');
+  const groups = {
+    warning: [d.stories.filter(s => s.warning), storyTile],
+    report: [d.traveller_reports, reportTile],
+    news: [d.stories.filter(s => !s.warning), storyTile],
+  };
+  const chips = [['all', 'All', null]].concat(NEWS_KINDS.map(k => [k[0], k[1], groups[k[0]][0].length]))
+    .map(([id, label, n]) => `<button type="button" class="kind-chip k-${id}" aria-pressed="${NEWS.kind === id}" data-kind="${id}" onclick="NEWS.kind = this.dataset.kind; renderNews();">
+      ${id === 'all' ? '' : '<span class="dot" aria-hidden="true"></span>'}${label}${n === null ? '' : ` <span class="n">${n}</span>`}</button>`).join('');
+  let tiles = [];
+  NEWS_KINDS.forEach(([id]) => {
+    if(NEWS.kind !== 'all' && NEWS.kind !== id) return;
+    tiles = tiles.concat(groups[id][0].map(groups[id][1]));
+  });
+  out.innerHTML = `<p class="near-where">Last ${d.window_days} days · ${d.places_searched} places watched</p>
+    <div class="kind-chips" role="group" aria-label="Show">${chips}</div>
+    ${tiles.length ? `<div class="board" id="newsBoard">${tiles.join('')}</div>` : `<p class="near-empty">Nothing in the news or from travellers in the last ${d.window_days} days.</p>`}
+    ${(d.errors || []).length ? `<p class="muted small">Some news searches did not answer just now; refresh in a few minutes for the rest.</p>` : ''}
+    <p class="board-note">From Google News, matched by place name, and from travellers on this site. A headline is a warning when it is about travel being disrupted. Check locally before you travel.</p>`;
+  packBoard();
+}
+
+/* ---------------------------- saved places ---------------------------- */
+// Saved places live in this browser; with an account (Google sign-in through the owner's
+// Supabase project) they are also kept in the account, so they follow the traveller.
+const SAVED_KEY = 'touristinbd.saved';
+let SAVED = new Map();
+let ACCOUNT = {config: null, client: null, user: null};
+try{ JSON.parse(localStorage.getItem(SAVED_KEY) || '[]').forEach(x => SAVED.set(x.name, x)); }catch(e){ /* private mode */ }
+
+function storeSaved(){
+  try{ localStorage.setItem(SAVED_KEY, JSON.stringify([...SAVED.values()])); }catch(e){ /* private mode: kept for this visit */ }
+}
+function saveBtn(name, t){
+  const on = SAVED.has(name);
+  return `<button class="link-btn save-btn" type="button" aria-pressed="${on}" data-place="${escapeHtml(name)}" data-tier="${escapeHtml((t && t.tier_label) || '')}" onclick="toggleSave(this)">${on ? 'Saved' : 'Save'}</button>`;
+}
+async function toggleSave(btn){
+  const name = btn.dataset.place;
+  const on = !SAVED.has(name);
+  if(on) SAVED.set(name, {name, tier_label: btn.dataset.tier || '', saved_at: new Date().toISOString()});
+  else SAVED.delete(name);
+  storeSaved();
+  document.querySelectorAll('.save-btn').forEach(b => {
+    if(b.dataset.place === name){ b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Saved' : 'Save'; }
+  });
+  if((document.querySelector('nav.tabs button.active') || {}).dataset?.tab === 'saved') renderSaved();
+  if(ACCOUNT.client && ACCOUNT.user){
+    const t = ACCOUNT.client.from('saved_places');
+    const r = on ? await t.upsert({place_name: name, tier: btn.dataset.tier || null}, {onConflict: 'user_id,place_name'})
+                 : await t.delete().eq('place_name', name);
+    if(r.error) console.warn('saved places: not synced', r.error.message);
+  }
+}
+
+async function accountInit(){
+  try{ ACCOUNT.config = await api('/api/account/config'); }catch(e){ ACCOUNT.config = {enabled: false}; }
+  if(!ACCOUNT.config.enabled) return renderAccount();
+  await new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    s.onload = resolve; s.onerror = resolve;
+    document.head.appendChild(s);
+  });
+  if(!window.supabase){ ACCOUNT.config = {enabled: false, note: 'Sign-in could not load just now; saved places stay on this device.'}; return renderAccount(); }
+  ACCOUNT.client = window.supabase.createClient(ACCOUNT.config.supabase_url, ACCOUNT.config.supabase_anon_key, {auth: {flowType: 'pkce'}});
+  ACCOUNT.client.auth.onAuthStateChange((_event, session) => {
+    const before = ACCOUNT.user;
+    ACCOUNT.user = session ? session.user : null;
+    if(ACCOUNT.user && (!before || before.id !== ACCOUNT.user.id)) setTimeout(syncSaved, 0);
+    renderAccount();
+  });
+  const {data} = await ACCOUNT.client.auth.getSession();
+  ACCOUNT.user = data.session ? data.session.user : null;
+  renderAccount();
+}
+
+// On sign-in: this device's saves go into the account, then the account's saves come back here.
+async function syncSaved(){
+  if(!ACCOUNT.client || !ACCOUNT.user) return;
+  const t = ACCOUNT.client.from('saved_places');
+  const mine = [...SAVED.values()].map(x => ({place_name: x.name, tier: x.tier_label || null}));
+  if(mine.length){
+    const r = await t.upsert(mine, {onConflict: 'user_id,place_name'});
+    if(r.error) console.warn('saved places: not synced', r.error.message);
+  }
+  const {data, error} = await t.select('place_name, tier, saved_at').order('saved_at', {ascending: false});
+  if(error){ console.warn('saved places: not loaded', error.message); return; }
+  data.forEach(row => SAVED.set(row.place_name, {name: row.place_name, tier_label: row.tier || '', saved_at: row.saved_at}));
+  storeSaved();
+  document.querySelectorAll('.save-btn').forEach(b => { const on = SAVED.has(b.dataset.place); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Saved' : 'Save'; });
+  renderSaved();
+}
+
+function accountSignIn(){
+  ACCOUNT.client.auth.signInWithOAuth({provider: 'google', options: {redirectTo: location.origin + location.pathname + '#saved'}});
+}
+async function accountSignOut(){
+  await ACCOUNT.client.auth.signOut();
+  ACCOUNT.user = null;
+  renderAccount();
+}
+
+function renderAccount(){
+  const row = document.getElementById('accountRow');
+  if(!row) return;
+  const c = ACCOUNT.config;
+  if(!c) { row.innerHTML = ''; return; }
+  if(!c.enabled){
+    row.innerHTML = `<span class="status-badge">Saved on this device</span><span class="muted small">${escapeHtml(c.note || '')}</span>`;
+  }else if(ACCOUNT.user){
+    const who = ACCOUNT.user.email || (ACCOUNT.user.user_metadata || {}).full_name || 'your account';
+    row.innerHTML = `<span class="status-badge ok">Signed in as ${escapeHtml(who)}</span><span class="muted small">Your saved places are kept in your account.</span>
+      <button class="ghost-btn" type="button" onclick="accountSignOut()">Sign out</button>`;
+  }else{
+    row.innerHTML = `<button class="primary-btn" type="button" onclick="accountSignIn()">Sign in with Google</button>
+      <span class="muted small">Not signed in: saved places stay on this device.</span>`;
+  }
+}
+
+function renderSaved(){
+  renderAccount();
+  const out = document.getElementById('savedOutput');
+  if(!out) return;
+  const items = [...SAVED.values()].sort((a, b) => String(b.saved_at).localeCompare(String(a.saved_at)));
+  if(!items.length){
+    out.innerHTML = `<p class="near-empty">Nothing saved yet. Press <b>Save</b> on a place in Near me, Regions or a place's page.</p>`;
+    return;
+  }
+  const icon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+  out.innerHTML = `<p class="near-where"><strong>${items.length}</strong> saved place${items.length === 1 ? '' : 's'}</p>
+    <div class="board" id="savedBoard">${items.map(x => `<article class="tile k-saved"><div class="tile-band">${icon}<span>Saved ${escapeHtml(String(x.saved_at || '').slice(0, 10))}</span></div>
+      ${nearPhoto(x.name)}
+      <div class="tile-body"><h3>${escapeHtml(x.name)}</h3>
+        ${x.tier_label ? `<span class="status-badge${/hidden/i.test(x.tier_label) ? ' ok' : ''}">${escapeHtml(x.tier_label)}</span>` : ''}
+        <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(x.name)}" onclick="openProfile(this.dataset.place, this)">What a local would tell you</button>
+          ${saveBtn(x.name, x)}</div></div></article>`).join('')}</div>
+    <p class="board-note">Planning a trip around them? <button class="link-btn" type="button" onclick="showTab('itinerary')">Plan a trip</button></p>`;
+  packBoard();
+}
+
+const PROBLEM_KINDS = [['road_blocked', 'The road is blocked'], ['closed', 'It is closed'], ['unsafe', 'It feels unsafe'],
+  ['weather', 'Weather or flooding'], ['scam_or_overcharge', 'Scam or overcharging'], ['crowded', 'Too crowded'], ['other', 'Something else']];
+
+function openReport(name, opener){
+  openNearSheet('Report a problem', opener);
+  document.getElementById('nearDetail').innerHTML = `
+    <p class="muted small" style="margin:14px 0 0;">At <strong>${escapeHtml(name)}</strong>. Other travellers see it as a dated warning for 7 days. It never hides the place.</p>
+    <form class="share-form" id="reportForm" onsubmit="sendReport(event)" novalidate data-place="${escapeHtml(name)}">
+      <label>What is wrong?
+        <select id="reportKind">${PROBLEM_KINDS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+      </label>
+      <label>Tell others what you saw
+        <textarea id="reportText" maxlength="500" placeholder="e.g. The road after Dighinala is blocked since this morning" style="min-height:100px;"></textarea>
+      </label>
+      <button class="primary-btn" type="submit" id="reportSend">Send the warning</button>
+      <p id="reportStatus" class="muted small" role="status"></p>
+    </form>`;
+}
+
+async function sendReport(event){
+  event.preventDefault();
+  const form = document.getElementById('reportForm');
+  const status = document.getElementById('reportStatus');
+  const btn = document.getElementById('reportSend');
+  const text = document.getElementById('reportText').value.trim();
+  if(text.length < 5){ status.textContent = 'Write a few words so others know what you saw.'; return; }
+  btn.disabled = true;
+  try{
+    const res = await fetch('/api/problem-reports', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({place: form.dataset.place, kind: document.getElementById('reportKind').value, text})});
+    const body = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'it could not be saved');
+    form.innerHTML = `<p><strong>Thank you.</strong> Travellers looking at ${escapeHtml(body.report.place)} now see your warning, dated today, for the next 7 days.</p>`;
+  }catch(err){
+    status.textContent = `Not sent: ${err.message}.`;
+    btn.disabled = false;
+  }
 }
 
 async function openNearReview(reviewId, opener){
@@ -2701,6 +3145,9 @@ async function loadItineraryOptions(){
     document.getElementById('tripDivision').innerHTML =
       '<option value="">All divisions</option>' + options.divisions.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
     document.getElementById('tripDays').max = options.max_days;
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const now = new Date().getMonth();
+    document.getElementById('tripMonth').innerHTML = months.map((m, i) => `<option value="${i + 1}"${i === now ? ' selected' : ''}>${m}</option>`).join('');
   }catch(err){
     grid.innerHTML = `<p class="error">Could not load preferences: ${escapeHtml(err.message)}</p>`;
   }
@@ -2716,6 +3163,7 @@ async function buildItinerary(){
     city: document.getElementById('tripCity').value,
     division: document.getElementById('tripDivision').value,
     include_stays: document.getElementById('tripStays').checked,
+    month: document.getElementById('tripMonth').value,
     preferences: preferences.join(','),
   };
   out.innerHTML = '<p class="loading">Planning from the review corpus…</p>';
@@ -2737,6 +3185,8 @@ function renderPlan(plan){
     `<span class="pill"><strong>${s.total_activities}</strong> stops</span>`,
     `<span class="pill"><strong>${s.cities.length}</strong> ${s.cities.length === 1 ? 'town' : 'towns'} · ${s.divisions.length} ${s.divisions.length === 1 ? 'division' : 'divisions'}</span>`,
     `<span class="pill"><strong>${s.transfers}</strong> transfers</span>`,
+    s.month_name ? `<span class="pill">planned for <strong>${escapeHtml(s.month_name)}</strong></span>` : '',
+    s.by_tier ? `<span class="pill"><strong>${s.by_tier.gem || 0}</strong> hidden gems · <strong>${s.by_tier.lesser_known || 0}</strong> lesser-known · <strong>${s.by_tier.popular || 0}</strong> popular</span>` : '',
     `<span class="pill">rated <strong>${num(s.avg_activity_rating, 1)}</strong> of 5 on average</span>`,
     `<span class="pill"><strong>${s.evidence_reviews}</strong> reviews backing this plan</span>`,
   ];
@@ -2758,8 +3208,12 @@ function renderPlan(plan){
     const stops = d.activities.map(a => { const img = leadPhoto(a.place_name); return `
       <div class="stop${img ? '' : ' no-thumb'}">
         ${img ? `<div class="stop-thumb"><img src="${escapeHtml(img.thumb)}" alt="${escapeHtml(a.place_name)}" loading="lazy" decoding="async"></div>` : ''}
-        <div class="place"><button type="button" class="link-btn" style="font:inherit;color:inherit" data-place="${escapeHtml(a.place_name)}" onclick="openNearPlace(this.dataset.place, this)">${escapeHtml(a.place_name)}</button></div>
-        <div class="meta">${[a.city, a.district && a.district + ' district', a.category, `rated ${num(a.avg_rating, 1)} of 5 from ${a.review_count} reviews`].filter(Boolean).map(escapeHtml).join(' · ')}</div>
+        <div class="place"><button type="button" class="link-btn" style="font:inherit;color:inherit" data-place="${escapeHtml(a.place_name)}" onclick="${a.place_id ? 'openNearPlace' : 'openProfile'}(this.dataset.place, this)">${escapeHtml(a.place_name)}</button></div>
+        <div class="meta">${[a.km_from_previous != null ? `${num(a.km_from_previous, 1)} km from the last stop` : '', a.city, a.district && a.district + ' district', a.category,
+          a.avg_rating != null ? `rated ${num(a.avg_rating, 1)} of 5 from ${a.review_count} reviews` : (a.review_count ? `${a.review_count} traveller reviews mention it` : '')].filter(Boolean).map(escapeHtml).join(' · ')}</div>
+        <div class="stop-tags">${tierBadge(a)}${a.added_as === 'nearby_hidden' ? ' <span class="tag-pill ok">Mixed in: close to today\'s stops</span>' : ''}${a.location_approximate ? ' <span class="tag-pill">Exact spot not mapped yet</span>' : ''}</div>
+        ${a.season && a.season !== 'usual' ? `<div class="sub${a.season === 'quiet' ? ' warn' : ''}">${escapeHtml(a.season_note)}</div>` : ''}
+        ${a.restriction_note ? `<div class="sub warn">${escapeHtml(a.restriction_note)}</div>` : ''}
         <div class="why">${escapeHtml(plainRatings(a.why))}</div>
         <div>${a.matched_preferences.map(p => `<span class="tag-pill">${escapeHtml(p.preference_label || p.preference_id)} · ${p.review_count} reviews</span>`).join('')}</div>
         ${a.review_snippet ? `<blockquote lang="${/[\u0980-\u09FF]/.test(a.review_snippet) ? 'bn' : 'en'}">“${escapeHtml(a.review_snippet)}”</blockquote>
@@ -2769,7 +3223,7 @@ function renderPlan(plan){
     const stay = d.stay ? `<div class="stay-line"><strong>Stay:</strong> ${escapeHtml(d.stay.place_name)} · rated ${num(d.stay.avg_rating, 1)} of 5 from ${d.stay.review_count} reviews${d.stay.note ? ' · ' + escapeHtml(d.stay.note) : ''}</div>` : '';
     const notes = (d.notes || []).length ? `<div class="stay-line">${escapeHtml(d.notes.join(' '))}</div>` : '';
     return `<div class="itinerary-day">
-      <h3>Day ${d.day} · ${escapeHtml(d.base_city || '')}</h3>
+      <h3>Day ${d.day} · ${escapeHtml(d.base_city || '')}${d.day_km ? ` · about ${num(d.day_km, 0)} km between stops` : ''}</h3>
       <div class="travel">${escapeHtml(d.travel_note || '')}</div>
       ${stops}${stay}${notes}
     </div>`;
@@ -2882,7 +3336,7 @@ async function runSearch(){
       <div class="result${action ? '' : ' static'}" ${action ? `role="button" tabindex="0"
           data-kind="${escapeHtml(h.kind)}" data-id="${escapeHtml(h.id)}" data-place="${escapeHtml(h.place || '')}"
           onclick="openSearchHit(this.dataset)" onkeydown="if(event.key === 'Enter') openSearchHit(this.dataset)"` : ''}>
-        <div class="tile-band">${(SEARCH_BANDS[h.kind] || ['', ''])[1].replace('<svg', '<svg aria-hidden="true"')}<span>${escapeHtml((SEARCH_BANDS[h.kind] || [h.kind])[0])}</span></div>
+        <div class="tile-band">${(SEARCH_BANDS[h.kind] || ['', ''])[1].replace('<svg', '<svg aria-hidden="true"')}<span>${escapeHtml(h.tier_label || (SEARCH_BANDS[h.kind] || [h.kind])[0])}</span></div>
         ${h.kind === 'place' && leadPhoto(h.label) ? `<div class="r-thumb"><img src="${escapeHtml(leadPhoto(h.label).thumb)}" alt="" loading="lazy" decoding="async"></div>` : ''}
         <div class="title">${highlight(plainRatings(h.label), words)}</div>
         <div class="sub">${highlight(plainDetail(h.detail || ''), words)}</div>
@@ -3073,6 +3527,11 @@ async function openPlace(placeRef, targetId = 'placeDetail'){
           ${p.division ? ' · ' + escapeHtml(p.division) + ' division' : ''}${p.category ? ' · ' + escapeHtml(p.category) : ''}
           · rated ${num(p.avg_review_rating, 1)} of 5 from ${p.review_count} reviews
         </p>
+        <div id="${escapeHtml(targetId)}Alerts"></div>
+        <div id="${escapeHtml(targetId)}Profile"><p class="loading">Loading what a local would tell you…</p></div>
+        <div id="${escapeHtml(targetId)}Changes"></div>
+        <div class="actions" style="margin-top:10px;">${saveBtn(p.place_name)}${reportBtn(p.place_name)}</div>
+        <p class="muted small" style="margin:16px 0 6px;">Everything reviewers mention here:</p>
         <div id="${escapeHtml(targetId)}Offers"><p class="loading">Loading what it offers…</p></div>
         <p class="muted small" style="margin:16px 0 6px;">What travellers wrote, in their own words:</p>
         ${detail.sample_reviews.map(r => {
@@ -3084,6 +3543,9 @@ async function openPlace(placeRef, targetId = 'placeDetail'){
         }).join('')}
       </div>`;
     if(targetId === 'nearDetail'){ const body = out.closest('.sheet-body'); if(body) body.scrollTop = 0; } else out.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    placeAlertsInto(document.getElementById(targetId + 'Alerts'), p.place_name);
+    profileInto(document.getElementById(targetId + 'Profile'), p.place_name);
+    changesInto(document.getElementById(targetId + 'Changes'), p.place_name);
     const offers = document.getElementById(targetId + 'Offers');
     try{
       offers.innerHTML = await placeOffersHtml(p.place_name);
@@ -3281,8 +3743,8 @@ function placeCard(p, kind = 'go'){
     <div class="tile-body">
       <h3>${escapeHtml(p.place_name)}</h3>
       <div class="meta">${p.review_count} traveller reviews</div>
-      ${vis}
-      <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(p.place_name)}" onclick="openNearPlace(this.dataset.place, this)">What it offers${n > 1 ? ` · ${n} photos` : ''}</button></div>
+      ${tierBadge(p)}
+      <div class="actions"><button class="link-btn" type="button" data-place="${escapeHtml(p.place_name)}" onclick="openNearPlace(this.dataset.place, this)">What it offers${n > 1 ? ` · ${n} photos` : ''}</button>${saveBtn(p.place_name, p)}</div>
     </div></article>`;
 }
 
@@ -3332,10 +3794,10 @@ function renderBrowse(){
   // Carousels lead: divisions at country level, then the places worth going to.
   if(all && scope.level === 'country') parts.push(carouselHtml('Divisions', divisionCards(), {title: 'Pick a division'}));
   if(all || BROWSE.section === 'go'){
-    const ordered = sec.go.items.slice().sort((a, b) => (leadPhoto(b.place_name) ? 1 : 0) - (leadPhoto(a.place_name) ? 1 : 0));
+    // Popular places lead in the carousel; hidden gems and lesser-known places have their own tile.
+    const ordered = sec.go.items.filter(p => !p.tier || p.tier === 'popular').sort((a, b) => (leadPhoto(b.place_name) ? 1 : 0) - (leadPhoto(a.place_name) ? 1 : 0));
     const goCards = ordered.map(p => placeCard(p));
-    const extra = sec.lesser_known.total ? ` + ${sec.lesser_known.total} lesser-known spot${sec.lesser_known.total === 1 ? '' : 's'}` : '';
-    if(goCards.length) parts.push(carouselHtml('Where to go', goCards, {title: `Where to go · ${sec.go.total} place${sec.go.total === 1 ? '' : 's'}${extra}`}));
+    if(goCards.length) parts.push(carouselHtml('Popular places', goCards, {title: `Popular places · ${goCards.length}`}));
   }
   // The rest as banded tiles on the board.
   const tiles = [];
@@ -3417,16 +3879,28 @@ function tipRow(i){
 function lesserTile(lesser){
   const all = BROWSE.section === 'all';
   const items = all ? lesser.items.slice(0, REGION_TOP) : lesser.items;
-  const rows = items.map(g => `<div class="row-item no-thumb"><div>
+  const rows = items.map(g => {
+    const reviewed = g.kind === 'reviewed_place';
+    const meta = reviewed
+      ? `${g.n_reviews} traveller review${g.n_reviews === 1 ? '' : 's'}`
+      : `${g.n_reviews} review${g.n_reviews === 1 ? '' : 's'} of ${g.found_in.map(escapeHtml).join(', ')} mention it`;
+    const proof = reviewed || !g.entity_id ? '' :
+      `<div class="spot-proof" data-entity="${escapeHtml(g.entity_id)}" data-found="${escapeHtml(g.found_in.join('|'))}" style="grid-column:1 / -1;"><p class="meta">Loading what travellers wrote…</p></div>`;
+    const actions = reviewed
+      ? `<button type="button" class="link-btn" data-place="${escapeHtml(g.canonical_name)}" onclick="openNearPlace(this.dataset.place, this)">What it offers</button>`
+      : `<button type="button" class="link-btn" data-place="${escapeHtml(g.canonical_name)}" onclick="openProfile(this.dataset.place, this)">What a local would tell you</button>
+         ${g.entity_id ? `<button type="button" class="link-btn" data-entity="${escapeHtml(g.entity_id)}" onclick="openNearSpot(this.dataset.entity, this)">All mentions</button>` : ''}`;
+    return `<div class="row-item no-thumb"><div>
       <h4>${escapeHtml(g.canonical_name)}</h4>
-      <div class="meta">${g.n_reviews} review${g.n_reviews === 1 ? '' : 's'} of ${g.found_in.map(escapeHtml).join(', ')} mention it</div>
-      <span class="tag-pill">${escapeHtml(VIS_LABELS[g.visibility] || g.visibility)}</span><span class="tag-pill${g.state === 'verified' ? ' ok' : ''}">${g.state === 'verified' ? 'Checked by our team' : 'Not yet checked'}</span></div>
-      <div class="spot-proof" data-entity="${escapeHtml(g.entity_id)}" data-found="${escapeHtml(g.found_in.join('|'))}" style="grid-column:1 / -1;"><p class="meta">Loading what travellers wrote…</p></div>
-      <div style="grid-column:1 / -1;"><button type="button" class="link-btn" data-entity="${escapeHtml(g.entity_id)}" onclick="openNearSpot(this.dataset.entity, this)">All mentions of ${escapeHtml(g.canonical_name)}</button></div>
-    </div>`).join('');
+      <div class="meta">${meta}</div>
+      ${tierBadge(g)}${g.tier_why ? `<div class="meta">${escapeHtml(g.tier_why)}</div>` : ''}</div>
+      ${proof}
+      <div style="grid-column:1 / -1;" class="actions">${actions}${saveBtn(g.canonical_name, g)}</div>
+    </div>`;
+  }).join('');
   const more = all && lesser.total > items.length
     ? `<div class="group-foot"><button type="button" class="kind-chip k-go" data-section="go" onclick="setBrowseSection(this.dataset.section)"><span class="dot" aria-hidden="true"></span>All ${lesser.total} spots</button></div>` : '';
-  return `<article class="tile k-go"><div class="tile-band">${REGION_KINDS.go[1].replace('<svg', '<svg aria-hidden="true"')}<span>Spots visitors here mention</span></div>
+  return `<article class="tile k-go"><div class="tile-band">${REGION_KINDS.go[1].replace('<svg', '<svg aria-hidden="true"')}<span>Hidden gems and lesser-known places</span></div>
     <div class="tile-body">${rows || '<p class="near-empty">None found in this region’s reviews yet.</p>'}${more}${belowNote(lesser)}</div></article>`;
 }
 
@@ -4058,6 +4532,7 @@ async function submitReview(event){
 }
 
 boot();
+accountInit();
 showTabFromHash();
 </script>
 </body>

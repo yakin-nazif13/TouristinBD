@@ -47,6 +47,10 @@ DEFAULT_SETTINGS = {
     # topics. One AI call per topic, so a run with this on always asks first.
     "refresh_topics": False,
     "gemini_model": "gemini-3.5-flash",
+    # Read new reviews with the AI model (pipeline v2): what travellers report about each place,
+    # whether a review is copied. Uses the free daily quota, at most the rules file's
+    # max_calls_per_run requests a run; whatever is left is read by the next run.
+    "read_reviews": True,
     # Research numbers for "How it works" and the report (only with refresh_topics).
     "refresh_research": True,
     # Re-finds topics four more times at smaller sizes: slow (adds ~10 minutes).
@@ -105,6 +109,11 @@ def steps() -> list[Step]:
              uses="paid", setting="refresh_topics", heavy=True),
         Step("name_topics", "Name the topics with AI", s("run_phase4_preference_classification.py"),
              uses="paid", setting="refresh_topics", heavy=True),
+        # Pipeline v2: the AI reads new reviews (newest first) into visitor reports. Capped per run
+        # by config/logic/<version>.json; a stopped run loses nothing and the next one carries on.
+        Step("read_reviews", "Read new reviews with AI (what travellers report)",
+             s("understand_reviews.py", "--sample", "all", "--run", "--allow-paid", "--pipeline"),
+             uses="paid", setting="read_reviews"),
         Step("find_mentions", "Find places, foods and routes in the text", s("extract_mentions.py", "--extractor", "gazetteer")),
         Step("merge_spellings", "Merge spellings of the same place", s("resolve_entities.py", "--evaluate")),
         Step("check_maps", "Check how well known each place is (maps)", s("build_gazetteer.py"), uses="internet",
@@ -173,7 +182,7 @@ def validate_settings(settings: dict) -> list[str]:
     """Plain-language problems with a settings dict (empty list = fine)."""
     problems = []
     for key in ("online_lookups", "refresh_topics", "refresh_research", "sensitivity_analysis", "weekly_schedule",
-                "weekly_may_spend", "youtube_transcripts"):
+                "weekly_may_spend", "youtube_transcripts", "read_reviews"):
         if not isinstance(settings.get(key), bool):
             problems.append(f"{key} must be on or off")
     cap = settings.get("monthly_cap_usd")
@@ -222,8 +231,12 @@ def estimate(settings: dict) -> dict:
     if summary.exists():
         topics = max(sum(1 for _ in summary.open(encoding="utf-8")) - 1, 0)
     ai_calls = topics if settings.get("refresh_topics") else 0
+    reading_calls = reading_estimate() if settings.get("read_reviews") else 0
     apify_usd, collection_notes = collection_estimate(settings)
     minutes = 15 + (15 if settings.get("refresh_topics") else 0)         + (10 if settings.get("refresh_topics") and settings.get("sensitivity_analysis") else 0)
+    reading_note = (f"Reading new reviews: at most {reading_calls} AI requests (free daily quota), newest "
+                    "reviews first; the rest wait for the next run. ") if reading_calls else ""
+    ai_calls += reading_calls
     return {
         "ai_calls": ai_calls,
         "ai_model": settings.get("gemini_model") if ai_calls else None,
@@ -233,12 +246,24 @@ def estimate(settings: dict) -> dict:
         "minutes": minutes + (15 if apify_usd else 0),
         "needs_confirmation": ai_calls > 0 or apify_usd > 0,
         "plain": (f"About {minutes + (15 if apify_usd else 0)} minutes on GitHub's computers. "
-                  + (f"Topics are re-found and re-named: about {ai_calls} AI calls to {settings.get('gemini_model')} "
-                     "(free-tier quota). " if ai_calls else "Topics stay as they are; no AI calls. ")
+                  + (f"Topics are re-found and re-named: about {ai_calls - reading_calls} AI calls to "
+                     f"{settings.get('gemini_model')} (free-tier quota). " if ai_calls - reading_calls
+                     else "Topics stay as they are. ")
+                  + reading_note
                   + (f"Collection: at most ${apify_usd:.2f} of Apify credit (usually much less, since only new "
                      "reviews are asked for). " if apify_usd else "No Apify credit. ")
                   + " ".join(collection_notes)).strip(),
     }
+
+
+def reading_estimate() -> int:
+    """The most requests the reading step makes in one run (the rules file's cap)."""
+    try:
+        version = (REPO_ROOT / "config" / "logic" / "current.txt").read_text(encoding="utf-8").strip()
+        logic = json.loads((REPO_ROOT / "config" / "logic" / f"{version}.json").read_text(encoding="utf-8"))
+        return int(logic["batch"].get("max_calls_per_run") or 0)
+    except (OSError, ValueError, KeyError):
+        return 0
 
 
 def collection_estimate(settings: dict) -> tuple[float, list[str]]:

@@ -1,0 +1,44 @@
+{
+  "logic_version": "v2026.3",
+  "model": "gemini-3.5-flash",
+  "reviews_in_sample": 2000,
+  "already_done": 91,
+  "calls": 15,
+  "cached_calls": 0,
+  "reviews_ok": 1202,
+  "reviews_failed": 95,
+  "reports": 1688,
+  "drops": {
+    "text_not_in_review": 74,
+    "where_not_in_text": 13,
+    "detail_not_in_text": 37,
+    "visit_time_not_in_text": 3
+  },
+  "reports_by_kind": {
+    "natural_spot": 63,
+    "transport": 138,
+    "water_body": 30,
+    "attraction": 192,
+    "season_tip": 140,
+    "village_or_area": 35,
+    "other_tip": 168,
+    "price": 111,
+    "food_spot": 34,
+    "accommodation": 29,
+    "problem": 499,
+    "dish": 67,
+    "activity": 150,
+    "town_or_upazila": 32
+  },
+  "reports_by_language": {
+    "bn": 578,
+    "en": 769,
+    "bn-latn": 81,
+    "mixed": 239,
+    "other": 21
+  },
+  "skipped_as_empty": 0,
+  "answers_cut_off": 2,
+  "stopped_early": "reached 15 requests, this run's limit; 612 reviews wait for the next run",
+  "finished_at": "2026-12-04T09:40:19+00:00"
+}

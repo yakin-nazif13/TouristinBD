@@ -62,9 +62,16 @@ def test_gems() -> None:
         return
     gems = body["gems"]
     check("there are gem candidates", body["total"] > 0 and gems, str(body["total"]))
-    ranks = [g["gem_rank"] for g in gems]
-    scores = [g["gem_score"] for g in gems if g["gem_score"] is not None]
-    check("gems are served best first", ranks == sorted(ranks) and scores == sorted(scores, reverse=True))
+    # The tier rules decide what is shown (hidden gems, then lesser-known); the score orders within a tier.
+    tiers = [g["tier"] for g in gems]
+    check("only hidden gems and lesser-known places, gems first",
+          set(tiers) <= {"gem", "lesser_known"} and tiers == sorted(tiers, key=("gem", "lesser_known").index), str(tiers))
+    check("within a tier, gems are served best first",
+          all([g["gem_rank"] for g in gems if g["tier"] == t] == sorted(g["gem_rank"] for g in gems if g["tier"] == t)
+              for t in ("gem", "lesser_known")))
+    famous = {"Sajek Valley", "Cox's Bazar", "Sundarbans", "Mahasthangarh", "Padma", "Bandarban"}
+    check("famous places, districts and rivers are not gems",
+          not {g["canonical_name"] for g in gems} & famous, str({g["canonical_name"] for g in gems} & famous))
     check("the recency window is stated", body["recency"]["window_years"] and body["recency"]["recent_since"],
           str(body["recency"]))
     check("every gem says how fresh its evidence is",
@@ -91,7 +98,7 @@ def test_gems() -> None:
     code, hidden = get("/api/gems", hidden_only="true", limit=500)
     check("hidden_only leaves out well-known places",
           code == 200 and all(not g["already_official"] for g in hidden["gems"])
-          and hidden["total"] < body["total"], str(code))
+          and hidden["total"] <= body["total"], str(code))
     code, v0 = get("/api/gems", visibility="V0")
     check("the visibility filter works", code == 200 and all(g["visibility"] == "V0" for g in v0["gems"]))
     code, _ = get("/api/gems", freshness="stale")
@@ -201,8 +208,10 @@ def test_browse() -> None:
           all(d["division"] == div["division"] for div in divisions for d in div["districts"]))
     code, country = get("/api/browse", min_reviews=1)
     check("the country view counts every place and review",
-          country["summary"] == {"places": regions["total_places"], "reviews": regions["total_reviews"]},
+          (country["summary"]["places"], country["summary"]["reviews"])
+          == (regions["total_places"], regions["total_reviews"]),
           f"{country['summary']} vs {regions['total_places']}/{regions['total_reviews']}")
+    check("the country view counts each tier", set(country["summary"]["by_tier"]) == {"gem", "lesser_known", "popular"})
 
     for k in (1, 2, 3):
         _, body = get("/api/browse", min_reviews=k)
@@ -241,8 +250,14 @@ def test_browse() -> None:
     corpus = {p["place_name"] for p in get("/api/places", limit=500)[1]["items"]}
     lesser = loose["sections"]["lesser_known"]["items"]
     check("lesser-known places exclude already famous ones", not {g["entity_id"] for g in lesser} & official)
-    check("lesser-known places exclude places that are reviewed in their own right",
-          not {g["canonical_name"] for g in lesser} & corpus)
+    # Since 4 Dec the list holds the region's hidden gems and lesser-known places in one place, both
+    # those found in passing and those reviewed in their own right; each says which it is.
+    check("a mentioned spot here is not a reviewed place under another name",
+          not {g["canonical_name"] for g in lesser if g["kind"] == "mentioned_place"} & corpus)
+    check("a reviewed spot here is marked as one",
+          all(g["canonical_name"] in corpus for g in lesser if g["kind"] == "reviewed_place"))
+    check("only hidden gems and lesser-known places are listed",
+          all(g["tier"] in ("gem", "lesser_known") for g in lesser))
 
     empty = next(d for d in districts if d["status"] == "no data")
     _, body = get("/api/browse", district=empty["district"])

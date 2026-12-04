@@ -1,0 +1,101 @@
+review_id,logic_version,model,status,first_hand_visit,looks_copied,visit_time_as_written,n_reports,n_dropped,processed_at
+2ecf29f044543b10,v2026.2,gemini-3.5-flash-lite,skipped_empty,,,,0,,2026-12-03T23:01:32+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNlN2Fid1hnEAE,v2026.2,gemini-3.5-flash-lite,skipped_empty,,,,0,,2026-12-03T23:01:32+00:00
+177cbaa52039aa35,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnSUR4bF9uQkVREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNadTVHWExnEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,7,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT21WWVNtMUtPVFJIVkhGYWRtMVZSRU50ZEhsUldVRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:02+00:00
+100c471d0b3c1caf,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pNMU5DMXdabGxuYkRkbGFrTk9jbXBsV1VOeVJtYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSURCaGRLWHRBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSURJNVpyWm9RRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,2,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xKek1FbFNSMVZHVlhCalNXeFlWR1F6VTFGQ1QyYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,1,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNDMDlhd1d3EAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2twRE9WbzRSMVkyWWxwTmJHdDVlbTFpV1daRldWRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25kcFVFUmFhRXBKZUZCbFFrcDJMVmxvVDIxaFNuYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNQaWJmc1ZnEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,1,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSURVenRPYXlBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,1,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNvN1oydGJREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,last eid,0,1,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNyNk9hMXRnRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,5,0,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSUR5eG8zSzJ3RRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2tsaVVHSnFSV1YxYlZWc1kzRjZiRVpDTlU5SFdsRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:02+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xSWllUaG1ha3cxYm5GWlJFbHhkV0pqUmxGclNWRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,4,0,2026-12-03T23:02:02+00:00
+ChZDSUhNMG9nS0VJQ0FnTUNvOE5XZFNREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:02+00:00
+ChdDSUhNMG9nS0VJQ0FnSUM5cFlhbHFBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnTUNZc1BPVWpBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,Rater bela,1,0,2026-12-03T23:02:28+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25oUlkyRXRVR0ZMWTJ0SmJuUTVVbTUwWVhkdlpXYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSURUbjdLemFREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+e0cb349ee6263c57,v2026.2,gemini-3.5-flash-lite,ok,yes,False,4-night stay,2,0,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUQzOU5ha2d3RRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUM4NjUzRnpRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,akdin,1,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSURtMkpIS0t3EAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,1,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSURMbU8takdBEAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNZa2JibmtRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VOaWl1WkRGdlpfdEhREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNJbk9fLU9REAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNUNmM2MGJBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25aNU0xTklhV0pMTW5WeU1WTlhUMjEzVnpWS04wRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,সকাল ৬টা-১২টা ও বিকাল ৩টা-৮টা,3,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSUM5bE5PbURREAE,v2026.2,gemini-3.5-flash-lite,missing_in_answer,,,,,,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUQwbllHTzZRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,4,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNhN05TTEJREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSURudThPa1JREAE,v2026.2,gemini-3.5-flash-lite,missing_in_answer,,,,,,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNHMk5mei1RRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:28+00:00
+ChZDSUhNMG9nS0VJQ0FnSUQzbjhUb0NBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,ছূটির দিন ব্যতিত,1,0,2026-12-03T23:02:28+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNUdmNMaTlnRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:49+00:00
+46beaa5c839735f7,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:49+00:00
+ChZDSUhNMG9nS0VJQ0FnSURwaDlMVFhREAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:49+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNEc3JmQkRBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pFeVVrdDNOVEZPZWxsNU0yazRhbXhwYTJOa2FtYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25Cb1FuWnZkbmRwUVVreVZYUkZNV0pmUVRCbVVtYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,early morning,6,0,2026-12-03T23:02:49+00:00
+ChZDSUhNMG9nS0VJQ0FnSUMyNE9XakZnEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,4,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2taSFUyNHRWVUYwUVdabFRqVlBPVEJuUlhCUk1XYxAB,v2026.2,gemini-3.5-flash-lite,missing_in_answer,,,,,,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2tsTVVsZDBOM1EyTjBKeE5YVm9jbVZNYldSaFRIYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,Khub shundor weather,1,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNsemZXMmpRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pFNGQzQnhjRkJMYW05U00weGZjMDVWYWxKcU4wRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,6,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xob1lUZEJUa1JXTlV0SFVtNUNUVXhoVURGMWNXYxAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pGclVFcGhha0p5YTJaS05GcDJXVGRGVFVwSlVIYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,4,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSURJaEt2WDBBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:02:49+00:00
+8f7b94253806182e,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnTUNneVk2N2x3RRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSUR4X3FheTdRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNJaXFfOGhBRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,0,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSURHakppanhRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:49+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNsaWZhU2tRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:02:49+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25CNE0waG9iblV4WVhKSFlWQkhTREJUYURCdFdrRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+c631ba1d93bda88d,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2twelMzVkxWa0pqVmtaaFNUaE1VV2xNUnpoMGJGRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSURWbjdEWFNBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xCdVRqUnZNVzVYVFZobVUwOXJVa3MwYVUxdFdWRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2pjNVVHMTRkRFJtVm1JNE1YZHBjbk5uT0dRdFFXYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNkalptckJBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSURPc0pmR0VnEAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,0,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT21JM1pGRkNVWGhrUVVoM1NYZ3dOR0ZRY2tkTk5HYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSURJdHVMc1p3EAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,1,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNtanJTU2N3EAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,1,0,2026-12-03T23:03:11+00:00
+ChdDSUhNMG9nS0VJQ0FnSURfaHR5OC1BRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:11+00:00
+ChdDSUhNMG9nS0VJQ0FnTURvOWFPcF9BRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+ca9b22efae6ad669,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2sxTFMwVktRV1ZVYVVkNVRtMVhaMXA0YjB0a1FXYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:03:11+00:00
+ChdDSUhNMG9nS0VJQ0FnSURydElUOHZnRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:11+00:00
+5f6258aa4ffb05d2,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNHdWFERkV3EAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:11+00:00
+Ci9DQUlRQUNvZENodHljRjlvT25Fd1kxaFpWV2gxT0ZkTVdGVnlSVmhDTUZSWE1YYxAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,০২ জুন ২০২৬,2,0,2026-12-03T23:03:11+00:00
+ChdDSUhNMG9nS0VJQ0FnTUNneWJ6MnlRRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,1,0,2026-12-03T23:03:11+00:00
+4781099e122ff976,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,2,0,2026-12-03T23:03:36+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNoN05pcl9BRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,বছরের প্রথম দিবসেই,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VQNnJ6OUwzNjdpdEpREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,5,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnTURnbklmMEhREAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,2,0,2026-12-03T23:03:36+00:00
+ChdDSUhNMG9nS0VJQ0FnSUM1eXY2cmdRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,just before evening,2,0,2026-12-03T23:03:36+00:00
+99caa9e5bd347b1b,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNSOHZycUV3EAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,শেষ বিকেলে,1,0,2026-12-03T23:03:36+00:00
+Ci9DQUlRQUNvZENodHljRjlvT2xwMlkwTlZibmx5V1hSVGEzVm5VM2gyWjA5a1prRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,4,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSURkbGNEdkVREAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUR4ME5PalhBEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,2,2026-12-03T23:03:36+00:00
+ChdDSUhNMG9nS0VJQ0FnSURxdU8tcnJBRRAB,v2026.2,gemini-3.5-flash-lite,ok,unclear,False,,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNSbmR1bEFnEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUR5c1k3Uk1BEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,1,2026-12-03T23:03:36+00:00
+ChdDSUhNMG9nS0VJQ0FnSUQ2bmJ1WmxRRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:36+00:00
+ChdDSUhNMG9nS0VJQ0FnSUNJN3ByeHBBRRAB,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,0,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUNJMzd5aFNnEAE,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,3,0,2026-12-03T23:03:36+00:00
+dd8fc9057215807b,v2026.2,gemini-3.5-flash-lite,ok,yes,False,,1,0,2026-12-03T23:03:36+00:00
+ChZDSUhNMG9nS0VJQ0FnSUQwNDVQOVJBEAE,v2026.2,gemini-3.5-flash-lite,ok,unclear,True,,1,0,2026-12-03T23:03:36+00:00

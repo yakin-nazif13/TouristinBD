@@ -395,7 +395,8 @@ class RunIn(BaseModel):
 @router.get("/pipeline")
 def pipeline_overview(_: str = Depends(require_admin)) -> dict:
     rp = _pipeline()
-    out: dict = {"connected": gh.configured(), "repo": gh.config()["repo"] or None, "error": None,
+    out: dict = {"connected": gh.configured(), "repo": gh.config()["repo"] or None,
+                 "branch": gh.config()["branch"] if gh.configured() else None, "error": None,
                  "keys": None, "runs": [], "key_help": gh.KEY_NAMES}
     try:
         settings, _sha, source = _current_settings()

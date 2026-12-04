@@ -135,7 +135,8 @@ def pressure_valve(
     conn: sqlite3.Connection = Depends(db.get_conn),
     k: int = Query(3, ge=1, le=10),
     month: int | None = Query(None, ge=1, le=12, description="Month to judge seasons by (default: this month)"),
-    include_unverified: bool = Query(False, description="Officer preview: also show unverified gem candidates"),
+    include_unverified: bool = Query(False, description="Kept for old links; gems now publish by the tier rules"),
+    news: bool = Query(True, description="Skip alternatives with a news warning in the last 7 days (needs internet)"),
 ) -> dict:
     """2-3 quieter, non-fragile, public alternatives near a place, each with its evidence."""
     month = month or date.today().month
@@ -171,21 +172,32 @@ def pressure_valve(
     pool = [dict(r, kind="reviewed_place", state="public") for r in db.rows(
         conn, "SELECT place_id, place_name AS name, district, division, lat, lng FROM places "
               "WHERE place_kind = 'attraction'")]
+    # Gems publish by the tier rules, not by a person approving them (no yearly verifier): a place
+    # found in reviews is an alternative when the rules call it a hidden gem or lesser-known.
+    from backend.routers.tiers import tier_fields, tier_index  # tiers imports this module
+    tiers = tier_index(conn)
     for g in db.rows(conn, "SELECT entity_id, canonical_name AS name, lat, lng, coord_source, state, visibility, "
                            "already_official, divisions FROM gems WHERE lat IS NOT NULL"):
         if g["name"] in {p["name"] for p in pool}:
             continue
-        if g["state"] in PROMOTABLE or include_unverified:
-            pool.append(dict(g, kind="gem", place_id=None, district=None, division=g["divisions"]))
+        item = tiers["by_entity"].get(g["entity_id"])
+        if item and item["kind"] == "mentioned_place" and item["tier"] in ("gem", "lesser_known"):
+            pool.append(dict(g, kind="gem", place_id=None, district=item.get("district"), division=g["divisions"]))
+    for c in pool:
+        c.update(tier_fields(tiers["by_name"].get(c["name"].casefold())
+                             or tiers["by_entity"].get(c.get("entity_id"))))
 
-    held_back = {"fragile": [], "restricted": [], "not_quieter": [], "unverified": 0}
-    if not include_unverified:
-        held_back["unverified"] = db.scalar(conn, "SELECT COUNT(*) FROM gems WHERE state NOT IN ('verified') "
-                                                  "AND COALESCE(already_official, 0) = 0") or 0
+    held_back = {"fragile": [], "restricted": [], "not_quieter": [], "unverified": 0, "news_warning": []}
+    from backend.routers.tiers import norm
+    origin_key = norm(origin["name"])
     scored = []
     for c in pool:
-        if c["name"].lower() == origin["name"].lower():
-            continue
+        key = norm(c["name"])
+        if key == origin_key or (min(len(key), len(origin_key)) >= 5
+                                 and (key.startswith(origin_key) or origin_key.startswith(key)
+                                      or key.replace(" ", "").startswith(origin_key.replace(" ", ""))
+                                      or origin_key.replace(" ", "").startswith(key.replace(" ", "")))):
+            continue  # "Lala Khal Zero Point" is Lalakhal itself, not somewhere else to go
         if origin_xy and c["lat"] is not None:
             distance = km(origin_xy, (c["lat"], c["lng"]))
             if distance > MAX_KM:
@@ -206,7 +218,7 @@ def pressure_valve(
         if origin_reviews and reviews and reviews >= origin_reviews:
             held_back["not_quieter"].append(c["name"])
             continue
-        if c["kind"] == "gem" and c.get("already_official"):
+        if c.get("tier") == "popular" or c.get("tier") is None:
             held_back["not_quieter"].append(c["name"])
             continue
 
@@ -227,10 +239,20 @@ def pressure_valve(
                        "managed_area": flag.get("managed_areas") or None,
                        "co_mentions": links.get(c["name"], 0)})
     scored.sort(key=lambda s: -s["score"])
-    chosen = scored[:k]
+    # Never send people somewhere the news says is blocked or unsafe this week. The origin's own
+    # news warning becomes its "heads up" when there is no recorded restriction.
+    warnings = _news_warnings([origin["name"]] + [s["name"] for s in scored[:3 * k]]) if news else {}
+    chosen = []
+    for alt in scored:
+        if alt["name"] in warnings:
+            held_back["news_warning"].append(alt["name"])
+            continue
+        chosen.append(alt)
+        if len(chosen) == k:
+            break
     for alt in chosen:
         alt.update(_evidence(conn, origin["name"], alt))
-    origin_restriction = restriction_now(statuses.get(origin["name"].lower()), month)
+    origin_restriction = restriction_now(statuses.get(origin["name"].lower()), month) or warnings.get(origin["name"])
     origin_flag = fragility.get(origin["name"].lower(), {})
     return {
         "origin": {**{k_: origin.get(k_) for k_ in ("name", "kind", "district", "division", "lat", "lng")},
@@ -245,9 +267,28 @@ def pressure_valve(
                       "restricted": sorted(set(held_back["restricted"]))},
         "weights": VALVE_WEIGHTS,
         "include_unverified": include_unverified,
-        "rule": "Alternatives are public (reviewed places or verified gems), outside protected areas and ECAs, "
-                "unrestricted this month and less reviewed than the origin.",
+        "rule": "Alternatives are hidden gems or lesser-known places (by the tier rules), outside protected areas "
+                "and ECAs, unrestricted this month, less reviewed than the origin, and with no news warning in the "
+                "last 7 days.",
     }
+
+
+def _news_warnings(names: list[str]) -> dict[str, dict]:
+    """name -> the newest news warning of the last 7 days, shaped like a restriction. Offline: {}."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from backend.routers.alerts import news_for  # alerts imports tiers, which imports this module
+    names = list(dict.fromkeys(names))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda n: news_for(n, None, 7, own_name_only=True), names))
+    out = {}
+    for name, news in zip(names, results):
+        w = next((i for i in news["items"] if i["warning"]), None)
+        if w:
+            out[name] = {"status": "In the news this week", "closed_this_month": False,
+                         "source": "news, last 7 days", "note": w["title"], "link": w["link"],
+                         "published": w["published"], "as_of": w["published"][:10], "outlet": w["outlet"]}
+    return out
 
 
 def _evidence(conn: sqlite3.Connection, origin: str, alt: dict) -> dict:
