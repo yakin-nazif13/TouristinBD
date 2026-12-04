@@ -24,35 +24,35 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 
 | entity | variants | mentions |
 | --- | --- | --- |
-| Bandarban | Bandarban, bandarban, বান্দরবন, বান্দরবান, বান্দারবান | 666 |
-| Cox's Bazar | Cox'S Bazar, Cox's Bazar, Cox's Bazar Beach, Cox's Bazar beach, Cox's bazar, cox's Bazar, cox's bazar, কক্সবাজার | 596 |
-| Picnic | PICNIC, Picnic, picnic, পিকনিক | 519 |
+| Bandarban | Bandarban, bandarban, বান্দরবন, বান্দরবান, বান্দারবান | 664 |
+| Cox's Bazar | Cox'S Bazar, Cox's Bazar, Cox's Bazar Beach, Cox's Bazar beach, Cox's bazar, cox's Bazar, cox's bazar, কক্সবাজার | 595 |
+| Picnic | PICNIC, Picnic, picnic, পিকনিক | 515 |
 | Trekking and hiking | Hike, Hiking, Trek, Trekking, hike, hiking, trek, trekking, ট্রেকিং, হাইকিং | 459 |
 | Boat ride | Boat Ride, Boat ride, Boat trip, Boating, boat Ride, boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ | 404 |
-| Padma | Padma, Padma Garden Footbridge, padma, পদ্মা | 323 |
-| CNG auto-rickshaw | CNG, cng, সিএনজি | 298 |
+| Padma | Padma, Padma Garden Footbridge, padma, পদ্মা | 322 |
+| CNG auto-rickshaw | CNG, cng, সিএনজি | 296 |
 | Guava | Guava, guava, পেয়ারা, পেয়ারা মাখা | 249 |
-| Sitakunda | Sitakunda, sitakunda, শীতাকুণ্ড, শীতাকুন্ড, সিতাকুন্ড, সীতাকুণ্ড, সীতাকুন্ড | 241 |
+| Sitakunda | Sitakunda, sitakunda, শীতাকুণ্ড, শীতাকুন্ড, সিতাকুন্ড, সীতাকুণ্ড, সীতাকুন্ড | 238 |
 | Bagerhat | Bagerhat, বাগেরহাট | 219 |
 | Sreemangal | Sreemangal, Srimangal, Srimangal Tea Garden, sreemangal, srimangal, শ্রীমঙ্গল | 177 |
 | Swimming | Swimming, swimming, সাঁতার | 166 |
-| Rangamati | Rangamati, rangamati, রাঙামাটি, রাঙ্গামটি, রাঙ্গামাটি, রাঙ্ামাটি | 160 |
+| Rangamati | Rangamati, rangamati, রাঙামাটি, রাঙ্গামটি, রাঙ্গামাটি, রাঙ্ামাটি | 159 |
 | Khagrachari | Khagrachari, Khagrachari HDCH Park, khagrachari, খগড়াছড়ি, খাগরাছড়ি, খাগড়াছড়ি | 155 |
 | Sundarbans | Sundarbans, sundarbans, সুন্দরবন | 116 |
 | Mahasthangarh | Mahasthangarh, mahasthangarh, মহাস্তানগড়, মহাস্থানগড়, মাহাস্থানগড় | 111 |
 | Kayaking | Kayak, Kayaking, kayak, kayaking, কায়াক, কায়াকিং | 110 |
 | Seafood | Sea Food, Sea food, Seafood, sea food, seafood, seafood shack, সামুদ্রিক মাছ | 106 |
 | Lalakhal | Lalakhal, lalakhal, লালাখাল | 101 |
-| Durgapur | Durgapur, durgapur, দুর্গাপুর, দূর্গাপুর | 96 |
-| Engine boat (trawler) | Engine boat, engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার | 87 |
+| Durgapur | Durgapur, durgapur, দুর্গাপুর, দূর্গাপুর | 90 |
+| Engine boat (trawler) | Engine boat, engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার | 86 |
 | Mongla | Mongla, mongla, মংলা, মোংলা | 79 |
 | Speedboat ride | Speed Boat, Speedboat, speed boat, speedboat, স্পিড বোট, স্পিডবোট | 78 |
 | Bichnakandi Tourist Spot | Bichnakandi Tourist Spot, Bisnakandi, bisnakandi, বিসনাকান্দি | 67 |
 | Jaflong | Jaflong, Jaflong Zero Point, jaflong, জাফলং | 63 |
 | Shopping | Shopping, shopping, কেনাকাটা | 60 |
 | Camping | Camping, camping, ক্যাম্পিং, তাঁবু | 59 |
-| Birisiri | Birisiri, বিরিশরির, বিরিশিরি, বিরিসিরি, বিড়িসিড়ি | 57 |
 | Sunset watching | Watching the sunset, watch the sunset, watching the sunset, সূর্যাস্ত দেখা | 50 |
+| Birisiri | Birisiri, বিরিশরির, বিরিশিরি, বিরিসিরি, বিড়িসিড়ি | 50 |
 | Fuchka | Fuchka, fuchka, phuchka, ফুচকা | 45 |
 | Green coconut (dab) | Fresh coconut, coconut water, fresh coconut, green coconut, ডাব | 42 |
 | Launch | launch ghat, লঞ্চ | 41 |
@@ -83,22 +83,22 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Parasailing | Parasailing, parasailing, প্যারাসেইলিং | 14 |
 | Peanuts (badam) | peanut, বাদাম | 14 |
 | Shrimp | prawn, shrimp, চিংড়ি | 14 |
-| Ahsan Manzil | Ahsan Manzil, Ahsan Manzil Museum, আহসান মঞ্জিল | 14 |
 | Biryani | Biriyani, biriyani, biryani, kacchi, বিরিয়ানি | 13 |
 | Kolatoli Beach | Kolatoli Beach, kolatoli beach, কলাতলি বিচ, কলাতলি বীচ, কলাতলী বিচ, কলাতলী বীচেও | 13 |
 | Nilgiri | Nilgiri, nilgiri, নীলগিরি | 13 |
 | Lobster | Lobster, lobster, লবস্টার | 12 |
+| Ahsan Manzil | Ahsan Manzil, Ahsan Manzil Museum, আহসান মঞ্জিল | 12 |
 | Jhal muri | Jhalmuri, jhal muri, jhalmuri, ঝালমুড়ি | 11 |
 | Ratargul | Ratargul Swamp Forest, ratargul, রাতারগুল | 11 |
 | Kulfi | Kulfi, Kulphi, কুলফি | 10 |
 | Bamboo raft ride | bamboo raft, raft ride, বাঁশের ভেলা | 10 |
 | Hilsa (ilish) | hilsa, ইলিশ | 10 |
-| China Matir Pahar | China Matir Pahar, China Matir pahar, চিনা মাটির পাহাড়, চীনা মাটির পাহাড় | 10 |
 | Crab fry | Crab Fry, Crab fry, crab fry, কাঁকড়া ফ্রাই, কাঁকড়া ভাজা | 9 |
 | Guliakhali Sea Beach | Guliakhali Sea Beach, Guliyakhali, guliyakhali, গুলিয়াখালি সি বিচ | 9 |
 | Cable car | cable car, ক্যাবল কার | 9 |
 | Pineapple | pineapple, আনারস | 9 |
 | Fast food and pizza | PizZa, fast food, pizza | 9 |
+| China Matir Pahar | China Matir Pahar, China Matir pahar, চিনা মাটির পাহাড়, চীনা মাটির পাহাড় | 9 |
 | Jet ski | jet ski, জেট স্কি | 8 |
 | Chandranath | Chandranath, Chandranath Hill, চন্দ্রনাথ | 8 |
 | Roasted corn | corn, ভুট্টা | 7 |

@@ -99,10 +99,24 @@ def test_real_pool() -> None:
              if rid not in by_id.index or gs.text_for(by_id.at[rid, "review_text_original"],
                                                       by_id.at[rid, "review_text_clean"]) != text]
     check("the pool's text is exactly what the extractor reads today", not stale, f"{len(stale)} differ")
-    rebuilt, _ = gs.build_pool(corpus, languages)
-    same = rebuilt["review_id"].tolist() == pool["review_id"].tolist() and \
-        rebuilt["overlap"].tolist() == pool["overlap"].tolist()
-    check("rebuilding the pool gives the same sample", same)
+    # The pool is frozen once built: annotation depends on it. Rebuilding can only be
+    # compared on the corpus it was drawn from; once the corpus has grown, a rebuild
+    # would rightly draw a different sample, and the checks above (every pooled text
+    # still in the corpus, unchanged) are what keep the frozen pool valid.
+    report_path = gs.GOLD_DIR / "gold_pool_report.json"
+    recorded = json.loads(report_path.read_text(encoding="utf-8")).get("corpus_fingerprint") \
+        if report_path.exists() else None
+    if not recorded:
+        # Pools built before the fingerprint existed (the October pool everyone annotated)
+        # carry none; they stay valid through the checks above.
+        print("  note  this pool predates the corpus fingerprint; it stays frozen")
+    if recorded and recorded == gs.corpus_fingerprint(corpus):
+        rebuilt, _ = gs.build_pool(corpus, languages)
+        same = rebuilt["review_id"].tolist() == pool["review_id"].tolist() and \
+            rebuilt["overlap"].tolist() == pool["overlap"].tolist()
+        check("rebuilding the pool from the same corpus gives the same sample", same)
+    else:
+        print("  (the corpus has changed since the pool was built; the pool stays frozen)")
     check("the sample covers every place in the corpus' strata",
           pool["place_name"].nunique() >= 100, str(pool["place_name"].nunique()))
 

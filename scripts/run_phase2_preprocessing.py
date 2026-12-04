@@ -16,7 +16,10 @@ What it does, in order:
    "Liked:/Disliked:" labels turned into sentences, newlines and runs of
    whitespace collapsed.
 3. **Drop** reviews too short to carry meaning (< 10 characters after
-   cleaning) and exact duplicates of an earlier review's cleaned text.
+   cleaning) and exact duplicates of an earlier review's cleaned text, and
+   YouTube comments that are not about the place (about the video, a question
+   to the vlogger, a greeting; `scripts/youtube_relevance.py`). Each YouTube
+   decision is written to `data/youtube_relevance.csv`.
 4. **Detect the language** for real, rather than trusting the platform tag —
    which is unreliable: many Booking rows tagged `en` are Bengali script, and
    81 rows carry Booking's placeholder tag `xu`. When a batch carries the
@@ -53,6 +56,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from corpus_schema import PROVENANCE_COLUMNS  # noqa: E402
 import place_names  # noqa: E402
+import youtube_relevance  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = Path(os.environ.get("TOURISTINBD_DATA_DIR") or (REPO_ROOT / "data"))
@@ -64,6 +68,8 @@ OUT_REPORT_JSON = DATA_DIR / "phase2_report.json"
 # Optional hand corrections for rows the detector gets wrong; see
 # `_apply_overrides`. Not required to exist.
 OVERRIDES_CSV = DATA_DIR / "language_overrides.csv"
+# Every YouTube comment with the relevance label it got (scripts/youtube_relevance.py).
+YOUTUBE_RELEVANCE_CSV = DATA_DIR / "youtube_relevance.csv"
 GEOGRAPHY_CSV = DATA_DIR / "place_geography.csv"
 
 # A review shorter than this after cleaning ("Bad. No") carries no signal for
@@ -266,6 +272,35 @@ def preprocess(
             notes.append(f"dropped as an exact duplicate of an earlier review: {text!r}")
         df = df[~duplicate_text]
 
+    # YouTube comments: keep only the ones about the place (not the video, not a
+    # question to the vlogger). The raw batch keeps every comment; the decision
+    # for each is written to data/youtube_relevance.csv.
+    youtube = df["source"].eq("youtube")
+    dropped_youtube = 0
+    if youtube.any():
+        basis = df.loc[youtube, "review_text_clean"]
+        if "review_text_original" in df.columns:
+            basis = df.loc[youtube, "review_text_original"].map(clean_text).replace("", pd.NA).fillna(basis)
+        spellings = youtube_relevance.place_spellings(DATA_DIR)
+        decided = [youtube_relevance.classify(text, spellings.get(place, []))
+                   for text, place in zip(basis, df.loc[youtube, "place_name"])]
+        decisions = pd.DataFrame({
+            "review_id": df.loc[youtube, "review_id"].to_numpy(),
+            "place_name": df.loc[youtube, "place_name"].to_numpy(),
+            "label": [d[0] for d in decided],
+            "kept": [d[0] == youtube_relevance.KEEP for d in decided],
+            "reason": [d[1] for d in decided],
+            "text": basis.to_numpy(),
+        })
+        drop_ids = set(decisions.loc[~decisions["kept"], "review_id"])
+        dropped_youtube = len(drop_ids)
+        df = df[~df["review_id"].isin(drop_ids)]
+        notes.append(
+            f"YouTube: kept {int(decisions['kept'].sum())} of {len(decisions)} comments as about the place; "
+            + ", ".join(f"{n} {label}" for label, n in decisions["label"].value_counts().items())
+            + " (details in data/youtube_relevance.csv)"
+        )
+
     has_original = "review_text_original" in df.columns
     if has_original:
         original = df["review_text_original"].map(clean_text)
@@ -290,6 +325,7 @@ def preprocess(
         "dropped_duplicate_id": duplicate_ids,
         "dropped_too_short": int(too_short.sum()),
         "dropped_duplicate_text": int(duplicate_text.sum()),
+        **({"dropped_youtube_not_about_place": dropped_youtube} if youtube.any() else {}),
         "by_source": {str(k): int(v) for k, v in out["source"].value_counts().items()},
         "by_language": {str(k): int(v) for k, v in out["detected_language"].value_counts().items()},
         "places": int(out["place_name"].nunique()),
@@ -300,6 +336,9 @@ def preprocess(
         stats["translated_by_platform"] = int(
             (with_original & (out["review_text_original"] != out["review_text_clean"])).sum()
         )
+    if youtube.any():
+        stats["youtube_labels"] = {str(k): int(v) for k, v in decisions["label"].value_counts().items()}
+        stats["_youtube_decisions"] = decisions
     return out, stats
 
 
@@ -365,7 +404,10 @@ def write_report(paths: list[Path], stats: dict, notes: list[str], warnings: lis
         f"across {stats['places']} places (from {stats['rows_in']} raw rows)",
         f"- Dropped: {stats['dropped_too_short']} too short, "
         f"{stats['dropped_duplicate_text']} duplicate text, "
-        f"{stats['dropped_duplicate_id']} duplicate id",
+        f"{stats['dropped_duplicate_id']} duplicate id"
+        + (f", {stats['dropped_youtube_not_about_place']} YouTube comments not about the place "
+           f"({stats['youtube_labels']}; see `data/{YOUTUBE_RELEVANCE_CSV.name}`)"
+           if "youtube_labels" in stats else ""),
         f"- By source: {stats['by_source']}",
         f"- By detected language: {stats['by_language']}",
     ]
@@ -409,12 +451,16 @@ def main() -> None:
 
     raw = load_batches(paths, notes)
     out, stats = preprocess(raw, notes, args.short_text_max)
+    youtube_decisions = stats.pop("_youtube_decisions", None)
     warnings = check_downstream(out, notes)
 
     print(f"  {stats['rows_in']} raw rows -> {stats['rows_out']} clean reviews")
     print(f"    dropped: {stats['dropped_too_short']} too short, "
           f"{stats['dropped_duplicate_text']} duplicate text, "
           f"{stats['dropped_duplicate_id']} duplicate id")
+    if "youtube_labels" in stats:
+        print(f"    YouTube comments not about the place: {stats['dropped_youtube_not_about_place']} "
+              f"{stats['youtube_labels']}")
     print(f"    sources:   {stats['by_source']}")
     print(f"    languages: {stats['by_language']}")
 
@@ -423,6 +469,8 @@ def main() -> None:
     else:
         out.to_csv(OUT_CSV, index=False)
         write_report(paths, stats, notes, warnings)
+        if youtube_decisions is not None:
+            youtube_decisions.to_csv(YOUTUBE_RELEVANCE_CSV, index=False)
         print(f"  wrote data/{OUT_CSV.name} and data/{OUT_REPORT_MD.name}")
 
     if warnings:

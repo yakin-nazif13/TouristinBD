@@ -27,6 +27,7 @@ data/gold/annotations/<annotator>.jsonl. Guidelines: docs/ANNOTATION_GUIDELINES.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -130,7 +131,16 @@ def build_pool(corpus: pd.DataFrame, languages: pd.DataFrame) -> tuple[pd.DataFr
     pool.insert(0, "pool_order", range(1, len(pool) + 1))
     report["total"] = len(pool)
     report["overlap_total"] = int(pool["overlap"].sum())
+    report["corpus_fingerprint"] = corpus_fingerprint(corpus)
     return pool, report
+
+
+def corpus_fingerprint(corpus: pd.DataFrame) -> str:
+    """Which reviews the pool was drawn from. The pool is frozen once built (annotation
+    depends on it), so a later, larger corpus would draw a different sample; this is how
+    the test tells "the corpus grew" from "the sampling changed"."""
+    ids = "\n".join(sorted(corpus["review_id"].astype(str)))
+    return hashlib.sha256(ids.encode("utf-8")).hexdigest()
 
 
 def assign(pool: pd.DataFrame, annotators: list[str]) -> pd.DataFrame:

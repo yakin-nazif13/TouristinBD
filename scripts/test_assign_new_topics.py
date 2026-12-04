@@ -112,6 +112,16 @@ def main() -> int:
         check("the later review joins the hill topic",
               int(out.loc[out["review_id"] == "n4", "topic_id"].iat[0]) == 1)
 
+        # A review that leaves the corpus (undone batch, filtered comment) loses its added row.
+        rows = pd.read_csv(folder / "processed_reviews.csv")
+        rows[~rows["review_id"].isin(["n1", "x1"])].to_csv(folder / "processed_reviews.csv", index=False)
+        FakeEncoder.calls = 0
+        mod.main()
+        out = pd.read_csv(folder / "reviews_with_topics.csv")
+        check("an added review that left the corpus is removed", "n1" not in set(out["review_id"]))
+        check("Phase 3's own rows stay even if their review left", "x1" in set(out["review_id"]))
+        check("removing needs no encoder", FakeEncoder.calls == 0, str(FakeEncoder.calls))
+
         # Without torch (slim website image, test workflow) the step skips cleanly.
         rows = pd.read_csv(folder / "processed_reviews.csv")
         pd.concat([rows, pd.DataFrame([["n5", "beach once more", "en"]], columns=rows.columns)]).to_csv(

@@ -7,7 +7,7 @@
 - Chart set saved as `phase7_chart_*.png`.
 
 ## Key Counts
-- Total processed reviews: 15518
+- Total processed reviews: 14947
 - Topic-preference rows: 58
 - Preferences covered: 20
 - Mainstream/long-tail topics: {'mainstream': 58}

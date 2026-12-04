@@ -18,7 +18,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 
 | gem candidate | host district(s) | on an official list? |
 |---|---|---|
-| Ahsan Manzil | Chattogram, Dhaka, Narayanganj, Rangpur | আহসান মঞ্জিল (Dhaka, exact) |
+| Ahsan Manzil | Chattogram, Dhaka, Rangpur | আহসান মঞ্জিল (Dhaka, exact) |
 | Alutila | Khagrachari, Rangamati | আলুটিলা পর্যটন কেন্দ্র (Khagrachari, exact) |
 | Bagerhat | Bagerhat, Bandarban, Chapainawabganj, Khulna | no |
 | Bandarban | Bandarban, Chattogram, Cox's Bazar, Khagrachari, Moulvibazar, Rangamati | no |
@@ -42,11 +42,11 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Muktagachha | Mymensingh | no |
 | Muradpur | Chattogram | no |
 | Nilachal | Bandarban, Manikganj | নীলাচল (Bandarban, exact) |
-| Padma | Bagerhat, Cox's Bazar, Jhalokati, Khulna, Kushtia, Narayanganj, Patuakhali, Rajshahi, Sunamganj | no |
+| Padma | Bagerhat, Cox's Bazar, Jhalokati, Khulna, Kushtia, Patuakhali, Rajshahi, Sunamganj | no |
 | Paharpur | Bogura, Chattogram, Cumilla, Rajshahi | no |
 | Pashur | Bagerhat, Noakhali | no |
 | Puthia | Dinajpur, Natore | no |
-| Rangamati | Bandarban, Chattogram, Moulvibazar, Netrokona, Rangamati | no |
+| Rangamati | Bandarban, Chattogram, Moulvibazar, Rangamati | no |
 | Ratargul | Dhaka, Jhalokati, Moulvibazar, Sunamganj, Sylhet | রাতারগুল (Sylhet, exact) |
 | Sada Matir Pahar | Netrokona | no |
 | Saint Martin | Bandarban, Cox's Bazar, Patuakhali, Rangamati | no |

@@ -13,7 +13,8 @@ its "passage: " prefix) and the same language split (Bangla reviews only join
 Bangla topics). A topic's centre is the mean embedding of the reviews BERTopic
 actually clustered into it, not the ones moved there afterwards.
 
-Nothing already assigned is changed. New rows are marked
+Nothing Phase 3 assigned is changed; a row this step added is removed again if
+its review leaves the corpus (an undone batch, a filtered comment). New rows are marked
 topic_assignment = "incremental" with their similarity, so they can be told
 apart from Phase 3's own assignments and filtered by confidence. Topic keywords
 and names are untouched; the next full refresh (refresh_topics) re-draws
@@ -105,6 +106,16 @@ def main() -> int:
         return 0
     processed = pd.read_csv(PROCESSED, low_memory=False)
     with_topics = pd.read_csv(WITH_TOPICS, low_memory=False)
+    # A review this step added can later leave the corpus (a batch undone in the admin
+    # panel, a comment the YouTube filter now drops). Its row goes too. Phase 3's own
+    # rows are left alone: they define the topics and are replaced by the next refresh.
+    gone = with_topics["topic_assignment"].eq("incremental") & ~with_topics["review_id"].astype(str).isin(
+        set(processed["review_id"].astype(str)))
+    if gone.any():
+        print(f"{int(gone.sum())} review(s) given a topic earlier are no longer in the corpus; removing them.")
+        if not args.dry_run:
+            with_topics = with_topics[~gone].reset_index(drop=True)
+            with_topics.to_csv(WITH_TOPICS, index=False)
     new = processed[~processed["review_id"].astype(str).isin(set(with_topics["review_id"].astype(str)))].copy()
     if new.empty:
         print("Every review already has a topic; nothing to do.")

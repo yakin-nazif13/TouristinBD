@@ -4,8 +4,8 @@ Foods, activities, transport and tips found in reviews, attached to the place
 each review is about. Places alone are ranked as gems; these describe them.
 Every row in `phase4_place_attributes.csv` carries a sentence from a real review.
 
-- Place / attribute pairs: **1111** across **104** places
-- With no review in the last 3 years (shown as old on a card): ACCESS 72, ACTIVITY 63, FOOD 110, TIP 99
+- Place / attribute pairs: **1110** across **104** places
+- With no review in the last 3 years (shown as old on a card): ACCESS 71, ACTIVITY 63, FOOD 110, TIP 99
 
 ## Food — most reviewed
 
@@ -31,7 +31,7 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| Picnic | 435 | 57 |
+| Picnic | 431 | 57 |
 | Boat ride | 353 | 50 |
 | Trekking and hiking | 309 | 37 |
 | Swimming | 151 | 45 |
@@ -51,8 +51,8 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| CNG auto-rickshaw | 226 | 58 |
-| Engine boat (trawler) | 57 | 22 |
+| CNG auto-rickshaw | 224 | 58 |
+| Engine boat (trawler) | 56 | 21 |
 | Chander gari (jeep) | 31 | 11 |
 | Launch | 20 | 9 |
 | bus from Barisal | 3 | 1 |

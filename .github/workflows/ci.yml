@@ -34,6 +34,10 @@ jobs:
       - name: Phase 2 — preprocessing & ingestion tests
         run: python scripts/test_phase2_preprocessing.py
 
+      # A YouTube comment counts as a review only when it is about the place.
+      - name: YouTube comments — keep only the ones about the place
+        run: python scripts/test_youtube_relevance.py
+
       - name: Provenance schema tests (BUILD_PLAN 3.5)
         run: python scripts/test_corpus_schema.py
 

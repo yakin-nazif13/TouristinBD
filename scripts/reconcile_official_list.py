@@ -223,8 +223,18 @@ def load_decisions() -> dict[tuple[str, str, str], str]:
     return {(r.district, r.official_title, r.traveller_id): r.decision for r in frame.itertuples()}
 
 
+def load_reasons() -> dict[tuple[str, str, str], str]:
+    """The reason written next to each decision, so a re-run keeps it with the decision."""
+    if not REVIEW.exists():
+        return {}
+    frame = pd.read_csv(REVIEW, dtype=str, keep_default_na=False)
+    if "reason" not in frame.columns:
+        return {}
+    return {(r.district, r.official_title, r.traveller_id): r.reason for r in frame.itertuples()}
+
+
 def reconcile(official: pd.DataFrame, names: pd.DataFrame,
-              decisions: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+              decisions: dict, reasons: dict | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Every official spot with its best match, and the possible matches for review."""
     by_district: dict[str, list] = {}
     for row in names.itertuples():
@@ -252,7 +262,8 @@ def reconcile(official: pd.DataFrame, names: pd.DataFrame,
                                       "traveller_id": cand.id, "traveller_name": cand.name,
                                       "traveller_kind": cand.kind, "matched_form": cand.form,
                                       "score": round(score, 1), "decision": decided or "pending",
-                                      "reason": ""})
+                                      "reason": (reasons or {}).get(
+                                          (spot.district, spot.title, cand.id), "") if decided else ""})
                     if decided != "accept":
                         continue
                     kind = "accepted"
@@ -400,7 +411,7 @@ def main() -> int:
     variants = pd.read_csv(IN_VARIANTS) if IN_VARIANTS.exists() else pd.DataFrame(columns=["entity_id", "surface"])
 
     names = traveller_names(places, bangla, entities, variants)
-    register, review, links = reconcile(official, names, load_decisions())
+    register, review, links = reconcile(official, names, load_decisions(), load_reasons())
     traveller = traveller_side(places, entities, links)
 
     register.to_csv(OUT_REGISTER, index=False)

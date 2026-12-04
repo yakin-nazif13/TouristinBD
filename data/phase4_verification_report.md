@@ -37,22 +37,22 @@ cannot be audited.
 | --- | --- | --- | --- | --- |
 | Gangamati | 0.91 | V0 | 12 | Barishal|Khulna |
 | Sardar Bari | 0.80 | V1 | 20 | Dhaka |
+| Birisiri | 0.75 | V1 | 18 | Mymensingh |
 | Pashur | 0.75 | V1 | 10 | Chattogram|Khulna |
-| Birisiri | 0.75 | V1 | 24 | Mymensingh |
 | Fatrar Chor | 0.69 | V0 | 3 | Barishal |
 | Nilgiri | 0.68 | V2 | 10 | Chattogram |
 | Mongla | 0.68 | V2 | 52 | Khulna |
 | Lalakhal | 0.68 | V2 | 38 | Sylhet |
 | Mahasthangarh | 0.66 | V2 | 51 | Rajshahi |
-| Sitakunda | 0.66 | V2 | 108 | Chattogram|Sylhet |
+| Sitakunda | 0.66 | V2 | 106 | Chattogram|Sylhet |
 | Kaptai | 0.65 | V2 | 19 | Chattogram|Sylhet |
 | Muradpur | 0.64 | V2 | 24 | Chattogram |
 | Sada Matir Pahar | 0.63 | V1 | 4 | Mymensingh |
 | Shashi Lodge | 0.63 | V1 | 5 | Mymensingh |
-| China Matir Pahar | 0.62 | V2 | 9 | Mymensingh |
-| Ahsan Manzil | 0.62 | V3 | 12 | Chattogram|Dhaka|Rangpur |
+| Ahsan Manzil | 0.62 | V3 | 10 | Chattogram|Dhaka|Rangpur |
 | Sundarbans | 0.60 | V3 | 87 | Barishal|Chattogram|Khulna|Mymensingh|Rangpur|Sylhet |
-| Sonargaon | 0.59 | V3 | 53 | Dhaka |
-| Padma | 0.59 | V3 | 207 | Barishal|Chattogram|Dhaka|Khulna|Rajshahi|Sylhet |
+| Padma | 0.59 | V3 | 206 | Barishal|Chattogram|Khulna|Rajshahi|Sylhet |
+| China Matir Pahar | 0.59 | V2 | 8 | Mymensingh |
 | Kolatoli Beach | 0.59 | V3 | 11 | Chattogram |
+| Sonargaon | 0.59 | V3 | 51 | Dhaka |
 

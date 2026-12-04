@@ -217,7 +217,8 @@ def test_script_run(tmp: Path) -> None:
     # place_names.csv is an input now: it holds each place's final name, and the committed
     # corpus was built with it.
     raw_batches = sorted(p.name for p in DATA_DIR.glob("real_reviews_*.csv"))
-    for name in (*raw_batches, "reviews_with_topics.csv", "place_geography.csv", "place_names.csv"):
+    for name in (*raw_batches, "reviews_with_topics.csv", "place_geography.csv", "place_names.csv",
+                 "place_names_bn.csv"):  # the YouTube filter reads the reviewed Bangla names
         if (DATA_DIR / name).exists():
             shutil.copy2(DATA_DIR / name, data / name)
 

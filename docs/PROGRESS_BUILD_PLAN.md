@@ -89,8 +89,12 @@ Everything else runs locally with `.venv\Scripts\python.exe`. Note the project d
       and `test_scaling.py` with a synthetic 10,000-review import (Yakin, 2026-10-06)
 - [x] **YouTube Data API collector** — section 3.3a (`scripts/collect_youtube.py`). First run
       2026-12-04: 20 places, 678 comments kept (676 after cleaning), all with original text.
-      Note: many comments are greetings or questions rather than reviews; a relevance filter
-      is still to do.
+- [x] **YouTube relevance filter** (`scripts/youtube_relevance.py`, applied in Phase 2,
+      2026-12-04): a comment counts as a review only if the writer says they went there,
+      describes the place, or states a fact with a number (price, fare). Questions, talk
+      about the video and greetings are dropped: 105 of 676 kept. Raw batch untouched;
+      every decision is in `data/youtube_relevance.csv`. Rule-based word lists, not yet
+      checked by a person (a sample check would give its precision).
 - [ ] Blog fetcher (trafilatura, robots.txt respected) — section 3.3b
 - [ ] Snowball round automation — section 3.2
 - [ ] **The collection itself**: target ~10,000 texts across all 8 divisions, 20%+
