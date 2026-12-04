@@ -1,0 +1,454 @@
+{
+  "generated_at_utc": "2026-12-04T12:46:09Z",
+  "annotators": [
+    "farhan",
+    "rifat",
+    "unaiza",
+    "yakin"
+  ],
+  "pairs_in_sample": 50,
+  "pairs_labelled_by_all": 50,
+  "pairwise_cohen_kappa": [
+    {
+      "annotators": [
+        "farhan",
+        "rifat"
+      ],
+      "cohen_kappa": 0.009508716323296407,
+      "interpretation": "slight",
+      "raw_agreement": 0.5,
+      "n": 50
+    },
+    {
+      "annotators": [
+        "farhan",
+        "unaiza"
+      ],
+      "cohen_kappa": 0.30662557781201855,
+      "interpretation": "fair",
+      "raw_agreement": 0.64,
+      "n": 50
+    },
+    {
+      "annotators": [
+        "farhan",
+        "yakin"
+      ],
+      "cohen_kappa": 0.25569176882662,
+      "interpretation": "fair",
+      "raw_agreement": 0.66,
+      "n": 50
+    },
+    {
+      "annotators": [
+        "rifat",
+        "unaiza"
+      ],
+      "cohen_kappa": 0.5571658615136876,
+      "interpretation": "moderate",
+      "raw_agreement": 0.78,
+      "n": 50
+    },
+    {
+      "annotators": [
+        "rifat",
+        "yakin"
+      ],
+      "cohen_kappa": 0.44794952681388006,
+      "interpretation": "moderate",
+      "raw_agreement": 0.72,
+      "n": 50
+    },
+    {
+      "annotators": [
+        "unaiza",
+        "yakin"
+      ],
+      "cohen_kappa": 0.4326777609682299,
+      "interpretation": "moderate",
+      "raw_agreement": 0.7,
+      "n": 50
+    }
+  ],
+  "mean_pairwise_cohen_kappa": 0.33493653537628876,
+  "mean_pairwise_interpretation": "fair",
+  "fleiss_kappa": 0.3265993265993266,
+  "fleiss_interpretation": "fair",
+  "consensus": {
+    "T0-P12": 0,
+    "T4-P12": 0,
+    "T6-P12": 1,
+    "T7-P11": 1,
+    "T7-P16": 1,
+    "T7-P14": 1,
+    "T7-P01": 0,
+    "T10-P12": null,
+    "T13-P11": null,
+    "T23-P11": 1,
+    "T35-P08": 1,
+    "T43-P12": 0,
+    "T45-P01": 0,
+    "T47-P12": 1,
+    "T48-P07": 1,
+    "T1-P02": null,
+    "T2-P02": 1,
+    "T15-P01": 1,
+    "T20-P18": 1,
+    "T24-P13": 1,
+    "T26-P04": 1,
+    "T30-P12": null,
+    "T32-P06": 1,
+    "T34-P13": 0,
+    "T46-P01": 1,
+    "T5-P01": null,
+    "T5-P04": 0,
+    "T5-P11": 0,
+    "T11-P18": 0,
+    "T25-P09": 0,
+    "T25-P04": 0,
+    "T30-P13": null,
+    "T37-P15": 0,
+    "T40-P08": 1,
+    "T41-P15": 0,
+    "T42-P14": null,
+    "T44-P05": 0,
+    "T44-P10": 0,
+    "T49-P12": 0,
+    "T56-P10": null,
+    "T1-P10": 0,
+    "T2-P03": 1,
+    "T15-P02": 1,
+    "T20-P04": null,
+    "T24-P12": 0,
+    "T26-P01": 1,
+    "T30-P11": 1,
+    "T32-P05": 1,
+    "T34-P11": null,
+    "T46-P03": 1
+  },
+  "ties": [
+    "T10-P12",
+    "T13-P11",
+    "T1-P02",
+    "T30-P12",
+    "T5-P01",
+    "T30-P13",
+    "T42-P14",
+    "T56-P10",
+    "T20-P04",
+    "T34-P11"
+  ],
+  "pipeline_vs_consensus": {
+    "n": 40,
+    "tp": 7,
+    "fp": 1,
+    "fn": 15,
+    "tn": 17,
+    "precision": 0.875,
+    "recall": 0.3181818181818182,
+    "f1": 0.4666666666666667,
+    "accuracy": 0.6
+  },
+  "by_pair_type": [
+    {
+      "pair_type": "hard_negative",
+      "pipeline_expects": 0,
+      "decided_pairs": 13,
+      "human_yes": 8,
+      "human_yes_rate": 0.6153846153846154
+    },
+    {
+      "pair_type": "mapped_positive",
+      "pipeline_expects": 1,
+      "decided_pairs": 8,
+      "human_yes": 7,
+      "human_yes_rate": 0.875
+    },
+    {
+      "pair_type": "random_negative",
+      "pipeline_expects": 0,
+      "decided_pairs": 11,
+      "human_yes": 1,
+      "human_yes_rate": 0.09090909090909091
+    },
+    {
+      "pair_type": "second_best_challenger",
+      "pipeline_expects": 0,
+      "decided_pairs": 8,
+      "human_yes": 6,
+      "human_yes_rate": 0.75
+    }
+  ],
+  "per_annotator": [
+    {
+      "annotator": "farhan",
+      "labelled": 50,
+      "yes_rate": 0.62,
+      "pipeline_precision": 0.7,
+      "pipeline_recall": 0.22580645161290322
+    },
+    {
+      "annotator": "rifat",
+      "labelled": 50,
+      "yes_rate": 0.48,
+      "pipeline_precision": 0.7,
+      "pipeline_recall": 0.2916666666666667
+    },
+    {
+      "annotator": "unaiza",
+      "labelled": 50,
+      "yes_rate": 0.42,
+      "pipeline_precision": 0.7,
+      "pipeline_recall": 0.3333333333333333
+    },
+    {
+      "annotator": "yakin",
+      "labelled": 50,
+      "yes_rate": 0.68,
+      "pipeline_precision": 0.9,
+      "pipeline_recall": 0.2647058823529412
+    }
+  ],
+  "disagreements": [
+    {
+      "pair_key": "T4-P12",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 4,
+      "preference_id": "P12",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T6-P12",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 6,
+      "preference_id": "P12",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T7-P11",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 7,
+      "preference_id": "P11",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T7-P14",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 7,
+      "preference_id": "P14",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T7-P01",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 7,
+      "preference_id": "P01",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T10-P12",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 10,
+      "preference_id": "P12",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T13-P11",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 13,
+      "preference_id": "P11",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T35-P08",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 35,
+      "preference_id": "P08",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T45-P01",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 45,
+      "preference_id": "P01",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T47-P12",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 47,
+      "preference_id": "P12",
+      "pair_type": "hard_negative"
+    },
+    {
+      "pair_key": "T1-P02",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 1,
+      "preference_id": "P02",
+      "pair_type": "mapped_positive"
+    },
+    {
+      "pair_key": "T2-P02",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 2,
+      "preference_id": "P02",
+      "pair_type": "mapped_positive"
+    },
+    {
+      "pair_key": "T15-P01",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 15,
+      "preference_id": "P01",
+      "pair_type": "mapped_positive"
+    },
+    {
+      "pair_key": "T30-P12",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 30,
+      "preference_id": "P12",
+      "pair_type": "mapped_positive"
+    },
+    {
+      "pair_key": "T5-P01",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 5,
+      "preference_id": "P01",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T5-P11",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 5,
+      "preference_id": "P11",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T11-P18",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 11,
+      "preference_id": "P18",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T25-P09",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 25,
+      "preference_id": "P09",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T30-P13",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 30,
+      "preference_id": "P13",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T37-P15",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 37,
+      "preference_id": "P15",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T41-P15",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 41,
+      "preference_id": "P15",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T42-P14",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 42,
+      "preference_id": "P14",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T44-P05",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 44,
+      "preference_id": "P05",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T44-P10",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 44,
+      "preference_id": "P10",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T49-P12",
+      "yes": 1,
+      "no": 3,
+      "topic_id": 49,
+      "preference_id": "P12",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T56-P10",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 56,
+      "preference_id": "P10",
+      "pair_type": "random_negative"
+    },
+    {
+      "pair_key": "T2-P03",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 2,
+      "preference_id": "P03",
+      "pair_type": "second_best_challenger"
+    },
+    {
+      "pair_key": "T15-P02",
+      "yes": 3,
+      "no": 1,
+      "topic_id": 15,
+      "preference_id": "P02",
+      "pair_type": "second_best_challenger"
+    },
+    {
+      "pair_key": "T20-P04",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 20,
+      "preference_id": "P04",
+      "pair_type": "second_best_challenger"
+    },
+    {
+      "pair_key": "T34-P11",
+      "yes": 2,
+      "no": 2,
+      "topic_id": 34,
+      "preference_id": "P11",
+      "pair_type": "second_best_challenger"
+    }
+  ]
+}
