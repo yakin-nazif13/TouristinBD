@@ -1,0 +1,347 @@
+{
+  "reference": "token-level majority (2 of the annotators who finished the review) of farhan, rifat, yakin",
+  "reviews_with_reference": 90,
+  "reviews_left_out_fewer_than_two_done": 10,
+  "reference_spans": 151,
+  "reference_by_type": {
+    "PLACE": 88,
+    "ACTIVITY": 55,
+    "FOOD": 8
+  },
+  "mapping": {
+    "gemini": {
+      "attraction": "PLACE",
+      "food_spot": "PLACE",
+      "accommodation": "PLACE",
+      "district_or_region": "PLACE",
+      "water_body": "PLACE",
+      "village_or_area": "PLACE",
+      "town_or_upazila": "PLACE",
+      "natural_spot": "PLACE",
+      "dish": "FOOD",
+      "activity": "ACTIVITY"
+    },
+    "gemini_note": "place kinds only when named",
+    "student": {
+      "attraction": "PLACE",
+      "activity": "ACTIVITY"
+    }
+  },
+  "readers": {
+    "gazetteer": {
+      "all_reference": {
+        "reviews": 90,
+        "tokens": 4812,
+        "token_kappa": 0.08522788183972027,
+        "token_kappa_ci95": [
+          0.04054324746604598,
+          0.13390471954336394
+        ],
+        "spans_exact": {
+          "precision": 0.25925925925925924,
+          "recall": 0.046357615894039736,
+          "f1": 0.07865168539325842,
+          "matched": 7,
+          "system_spans": 27,
+          "reference_spans": 151
+        },
+        "spans_overlap": {
+          "precision": 0.6666666666666666,
+          "recall": 0.11920529801324503,
+          "f1": 0.20224719101123595,
+          "matched": 18,
+          "system_spans": 27,
+          "reference_spans": 151
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.7142857142857143,
+            "recall": 0.056818181818181816,
+            "f1": 0.10526315789473684,
+            "matched": 5,
+            "system_spans": 7,
+            "reference_spans": 88
+          },
+          "FOOD": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "matched": 4,
+            "system_spans": 7,
+            "reference_spans": 8
+          },
+          "ACTIVITY": {
+            "precision": 0.6923076923076923,
+            "recall": 0.16363636363636364,
+            "f1": 0.2647058823529412,
+            "matched": 9,
+            "system_spans": 13,
+            "reference_spans": 55
+          }
+        }
+      },
+      "without_reviewed_place": {
+        "reviews": 90,
+        "tokens": 4812,
+        "token_kappa": 0.1124724184634747,
+        "token_kappa_ci95": [
+          0.05238520901515983,
+          0.18516710549904936
+        ],
+        "spans_exact": {
+          "precision": 0.2962962962962963,
+          "recall": 0.08080808080808081,
+          "f1": 0.12698412698412698,
+          "matched": 8,
+          "system_spans": 27,
+          "reference_spans": 99
+        },
+        "spans_overlap": {
+          "precision": 0.5925925925925926,
+          "recall": 0.16161616161616163,
+          "f1": 0.25396825396825395,
+          "matched": 16,
+          "system_spans": 27,
+          "reference_spans": 99
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.42857142857142855,
+            "recall": 0.08333333333333333,
+            "f1": 0.13953488372093023,
+            "matched": 3,
+            "system_spans": 7,
+            "reference_spans": 36
+          },
+          "FOOD": {
+            "precision": 0.5714285714285714,
+            "recall": 0.5,
+            "f1": 0.5333333333333333,
+            "matched": 4,
+            "system_spans": 7,
+            "reference_spans": 8
+          },
+          "ACTIVITY": {
+            "precision": 0.6923076923076923,
+            "recall": 0.16363636363636364,
+            "f1": 0.2647058823529412,
+            "matched": 9,
+            "system_spans": 13,
+            "reference_spans": 55
+          }
+        }
+      },
+      "spans_not_found_in_text": 0
+    },
+    "gemini": {
+      "all_reference": {
+        "reviews": 41,
+        "tokens": 2643,
+        "token_kappa": 0.19180592073108044,
+        "token_kappa_ci95": [
+          0.06888265768974101,
+          0.31168582173034176
+        ],
+        "spans_exact": {
+          "precision": 0.17647058823529413,
+          "recall": 0.04054054054054054,
+          "f1": 0.06593406593406594,
+          "matched": 3,
+          "system_spans": 17,
+          "reference_spans": 74
+        },
+        "spans_overlap": {
+          "precision": 0.47058823529411764,
+          "recall": 0.10810810810810811,
+          "f1": 0.17582417582417584,
+          "matched": 8,
+          "system_spans": 17,
+          "reference_spans": 74
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.125,
+            "recall": 0.023809523809523808,
+            "f1": 0.04,
+            "matched": 1,
+            "system_spans": 8,
+            "reference_spans": 42
+          },
+          "FOOD": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "matched": 1,
+            "system_spans": 1,
+            "reference_spans": 7
+          },
+          "ACTIVITY": {
+            "precision": 0.75,
+            "recall": 0.24,
+            "f1": 0.36363636363636365,
+            "matched": 6,
+            "system_spans": 8,
+            "reference_spans": 25
+          }
+        }
+      },
+      "without_reviewed_place": {
+        "reviews": 41,
+        "tokens": 2643,
+        "token_kappa": 0.2503458318742104,
+        "token_kappa_ci95": [
+          0.11255213764337835,
+          0.40657356767376296
+        ],
+        "spans_exact": {
+          "precision": 0.17647058823529413,
+          "recall": 0.05660377358490566,
+          "f1": 0.08571428571428572,
+          "matched": 3,
+          "system_spans": 17,
+          "reference_spans": 53
+        },
+        "spans_overlap": {
+          "precision": 0.47058823529411764,
+          "recall": 0.1509433962264151,
+          "f1": 0.22857142857142856,
+          "matched": 8,
+          "system_spans": 17,
+          "reference_spans": 53
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.125,
+            "recall": 0.047619047619047616,
+            "f1": 0.06896551724137931,
+            "matched": 1,
+            "system_spans": 8,
+            "reference_spans": 21
+          },
+          "FOOD": {
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "f1": 0.25,
+            "matched": 1,
+            "system_spans": 1,
+            "reference_spans": 7
+          },
+          "ACTIVITY": {
+            "precision": 0.75,
+            "recall": 0.24,
+            "f1": 0.36363636363636365,
+            "matched": 6,
+            "system_spans": 8,
+            "reference_spans": 25
+          }
+        }
+      },
+      "spans_not_found_in_text": 0
+    },
+    "student": {
+      "all_reference": {
+        "reviews": 89,
+        "tokens": 4788,
+        "token_kappa": 0.014554950024688255,
+        "token_kappa_ci95": [
+          -0.0034665009346081096,
+          0.04155844155844193
+        ],
+        "spans_exact": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "system_spans": 6,
+          "reference_spans": 150
+        },
+        "spans_overlap": {
+          "precision": 0.3333333333333333,
+          "recall": 0.013333333333333334,
+          "f1": 0.02564102564102564,
+          "matched": 2,
+          "system_spans": 6,
+          "reference_spans": 150
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.3333333333333333,
+            "recall": 0.022988505747126436,
+            "f1": 0.043010752688172046,
+            "matched": 2,
+            "system_spans": 6,
+            "reference_spans": 87
+          },
+          "FOOD": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "matched": 0,
+            "system_spans": 0,
+            "reference_spans": 8
+          },
+          "ACTIVITY": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "matched": 0,
+            "system_spans": 0,
+            "reference_spans": 55
+          }
+        }
+      },
+      "without_reviewed_place": {
+        "reviews": 89,
+        "tokens": 4788,
+        "token_kappa": 0.010199755604879656,
+        "token_kappa_ci95": [
+          -0.004367231258495184,
+          0.04427774961986711
+        ],
+        "spans_exact": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "matched": 0,
+          "system_spans": 6,
+          "reference_spans": 99
+        },
+        "spans_overlap": {
+          "precision": 0.16666666666666666,
+          "recall": 0.010101010101010102,
+          "f1": 0.01904761904761905,
+          "matched": 1,
+          "system_spans": 6,
+          "reference_spans": 99
+        },
+        "overlap_by_type": {
+          "PLACE": {
+            "precision": 0.16666666666666666,
+            "recall": 0.027777777777777776,
+            "f1": 0.047619047619047616,
+            "matched": 1,
+            "system_spans": 6,
+            "reference_spans": 36
+          },
+          "FOOD": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "matched": 0,
+            "system_spans": 0,
+            "reference_spans": 8
+          },
+          "ACTIVITY": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "matched": 0,
+            "system_spans": 0,
+            "reference_spans": 55
+          }
+        }
+      },
+      "spans_not_found_in_text": 0
+    }
+  }
+}
