@@ -120,6 +120,19 @@ def test_verdicts() -> None:
     check("a batch with no original text is HELD", report.verdict == "hold" and
           any("own words" in r for r in report.reasons), str(report.reasons))
 
+    # Most Google Maps reviews are a star rating with no text: normal, never a reason to hold.
+    rated = pd.DataFrame(clean_rows(10) + [dict(r, review_id=f"S{i}", review_text="", review_text_original=None,
+                                                review_rating=4) for i, r in enumerate(clean_rows(30))])
+    _, _, report = bc.check_batch(rated, "rating_only")
+    check("a batch of mostly star-only ratings PASSES", report.verdict == "pass", str(report.reasons))
+    check("...and they are counted as rating only, not as missing originals or empty text",
+          report.flag_counts.get("rating_only") == 30 and "translation_only" not in report.flag_counts
+          and "no_words" not in report.flag_counts, str(report.flag_counts))
+    empty = rated.drop(columns=["review_rating"])
+    _, _, report = bc.check_batch(empty, "empty")
+    check("a batch of mostly empty rows with no rating is still HELD",
+          report.verdict == "hold" and report.flag_counts.get("no_words") == 30, str(report.flag_counts))
+
     dupes = pd.DataFrame(clean_rows(10) + [dict(r, review_id=f"D{i}") for i, r in enumerate(clean_rows(10))])
     _, _, report = bc.check_batch(dupes, "dupes")
     check("a batch that repeats itself is HELD", report.verdict == "hold" and report.flag_counts.get("duplicate_text") == 10,
@@ -170,6 +183,7 @@ def test_add_reviews(tmp: Path) -> None:
     check("its report and spot-check are written",
           (tmp / "batch_reports" / "clean_batch.json").exists() and (tmp / "batch_reports" / "clean_batch_spotcheck.csv").exists())
 
+
     bad = pd.DataFrame(clean_rows(30, start=100))
     bad.loc[:9, "review_text_original"] = bad.loc[:9, "review_text_original"].map(mojibake)
     bad_csv = tmp / "export_corrupted.csv"
@@ -199,6 +213,28 @@ def test_add_reviews(tmp: Path) -> None:
     pd.DataFrame(clean_rows(20, start=300)).drop(columns=["review_text_original", "original_language"]).to_csv(accept_csv, index=False)
     r = run_add(tmp, accept_csv, "accepted_batch", "--accept-warnings")
     check("--accept-warnings adds a held batch", r.returncode == 0 and (tmp / "real_reviews_accepted_batch.csv").exists())
+
+
+def test_apify_columns() -> None:
+    print("\nA real Google Maps export's columns")
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        # The shape Apify's Google Maps reviews actor really returns: the place as `title`, the
+        # REVIEWER as `name`, and two ratings and two links. Each field must come from one column.
+        apify_csv = tmp / "export_apify.csv"
+        pd.DataFrame([{"reviewId": f"AP{i}", "title": "Sajek Valley", "name": f"Reviewer {i}", "stars": 5, "rating": 4.6,
+                       "reviewUrl": f"https://maps.example/review/{i}", "url": "https://maps.example/place",
+                       "text": f"Clouds below the resort at sunrise, day {i}.", "textTranslated": None,
+                       "originalLanguage": "en", "language": "en", "publishedAtDate": "2026-12-01T08:00:00Z"}
+                      for i in range(5)]).to_csv(apify_csv, index=False)
+        r = run_add(tmp, apify_csv, "apify_shape")
+        check("an export with both a place title and a reviewer name imports", r.returncode == 0, (r.stdout + r.stderr)[-600:])
+        if r.returncode == 0:
+            got = pd.read_csv(tmp / "real_reviews_apify_shape.csv")
+            check("the place comes from the title, never the reviewer's name",
+                  set(got["place_name"]) == {"Sajek Valley"}, str(set(got["place_name"])))
+            check("the review's own stars and link are used", set(got["review_rating"]) == {5}
+                  and got["source_url"].str.contains("/review/").all(), str(got[["review_rating", "source_url"]].head(2)))
 
 
 def test_moves(tmp: Path) -> None:
@@ -260,6 +296,7 @@ def test_admin_api(tmp: Path) -> None:
 def main() -> int:
     test_row_rules()
     test_verdicts()
+    test_apify_columns()
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
         test_fingerprints_and_drift(tmp)

@@ -145,6 +145,7 @@
         <button class="primary" id="pipelineRun" onclick="runPipeline(false)">Collect new reviews and refresh</button>
         <button id="pipelineFree" onclick="runPipeline(false, true)">Refresh without collecting (free)</button>
       </div>
+      <div id="pipelineLastRun"></div>
       <div id="pipelineRuns"></div>
       <details style="margin-top:14px;"><summary><strong>Settings</strong></summary><div id="pipelineSettings"></div></details>
       <details style="margin-top:10px;"><summary><strong>API keys</strong></summary><div id="pipelineKeys"></div></details>
@@ -320,6 +321,7 @@ async function loadPipeline(){
   document.getElementById('pipelineEstimate').textContent = 'A run now: ' + p.estimate.plain;
   document.getElementById('pipelineRun').disabled = !p.connected;
   document.getElementById('pipelineFree').disabled = !p.connected;
+  renderLastRun(p.last_run);
   renderRuns(p.runs || []);
   renderPipelineSettings(p.settings);
   renderKeys(p.keys, p.key_help);
@@ -327,6 +329,19 @@ async function loadPipeline(){
     el('li', {}, el('span', {class: s.skip ? '' : 'ok'}, s.skip ? '·' : '✓'),
        el('span', {}, s.label + (s.uses === 'paid' ? ' (paid quota)' : s.uses === 'internet' ? ' (internet)' : '')),
        s.skip ? el('span', {class: 'meta'}, 'skipped: ' + s.skip) : null)));
+}
+
+// What the last run saved: review counts, and any warning a collector raised (a batch that was
+// paid for but failed to import must not hide behind a green run).
+function renderLastRun(last){
+  const box = document.getElementById('pipelineLastRun');
+  if(!last || !last.finished_at_utc){ box.replaceChildren(); return; }
+  const b = last.before || {}, a = last.after || {};
+  const change = (b.reviews != null && a.reviews != null) ? ' Reviews: ' + b.reviews + ' → ' + a.reviews + '.' : '';
+  const warnings = last.warnings || [];
+  box.replaceChildren(
+    el('p', {class: 'meta', style: 'margin-top:14px;'}, 'Last saved run: ' + last.finished_at_utc.replace('T', ' ').slice(0, 16) + ' UTC.' + change),
+    ...warnings.map(w => el('div', {class: 'msg error'}, (w.source ? w.source + ': ' : '') + w.message)));
 }
 
 function renderRuns(runs){
@@ -421,19 +436,22 @@ function renderKeys(keys, help){
   box.replaceChildren(el('p', {class: 'meta'}, 'Keys are encrypted and stored in GitHub, never on this server, and can never be read back: you can only replace them. Each new maintainer pastes their own.'),
     ...Object.entries(help).map(([name, label]) => {
       const input = el('input', {type: 'password', autocomplete: 'off', maxlength: '400', placeholder: 'Paste a new key'});
+      const state = keys ? (keys[name] ? 'set' : 'not set') : 'unknown (GitHub not connected)';
+      const badge = el('span', {class: 'badge status'}, state);
       const go = el('button', {onclick: async () => {
         if(!input.value.trim()) return say('Paste the key first.');
         go.disabled = true;
         try{
           await api('/api/admin/pipeline/keys/' + encodeURIComponent(name), {method: 'PUT', body: JSON.stringify({value: input.value})});
+          // Clear only this key's field and badge: redrawing the whole box would wipe keys
+          // pasted into the other fields but not saved yet.
           input.value = '';
+          badge.textContent = 'set';
           say(label.split(' (')[0] + ' key saved.', 'info');
-          await loadPipeline();
         }catch(err){ if(err.message !== 'signed out') say(err.message); }
         finally{ go.disabled = false; }
       }}, 'Save');
-      const state = keys ? (keys[name] ? 'set' : 'not set') : 'unknown (GitHub not connected)';
-      return el('div', {class: 'decide'}, el('div', {class: 'row'}, el('strong', {}, label), el('span', {class: 'badge status'}, state)),
+      return el('div', {class: 'decide'}, el('div', {class: 'row'}, el('strong', {}, label), badge),
         el('div', {class: 'row'}, input, go));
     }));
 }

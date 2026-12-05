@@ -103,6 +103,11 @@ saves results only when every test passes. Render then rebuilds the live site fr
   `data/collection_state.json`. A weekly run spends only if *Let the weekly run spend* is on.
 - **Every collected batch** goes through the integrity checks; a held batch waits in the panel. On the live
   site, Accept / Undo / Restore are recorded on GitHub and carried out at the start of the next run.
+  A star rating without text (most Google Maps reviews) is normal and never holds a batch.
+- **If a paid batch fails to import**, the run still finishes, but the Pipeline box shows a red warning under
+  *Last saved run* (and GitHub's run page a yellow one), and the "newest review" bookmark is not moved.
+  Apify keeps every run's results for 7 days, so after fixing the cause, import them without paying again:
+  `python scripts/import_apify_dataset.py --list`, then `--dataset <id> --lang en` (needs `APIFY_TOKEN` in `.env`).
 - **A free refresh** keeps the current topics and takes about 15 minutes.
 - **"Re-find and re-name topics with AI"** (Settings) also re-runs BERTopic, names the topics with Gemini
   (about one AI call per topic) and refreshes the research numbers. These only run together: new topics

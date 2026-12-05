@@ -22,6 +22,8 @@ DATA_DIR = Path(os.environ.get("TOURISTINBD_DATA_DIR") or (REPO_ROOT / "data"))
 STATE_PATH = DATA_DIR / "collection_state.json"
 COLLECTED_DIR = DATA_DIR / "collected"            # raw exports; gitignored, the batches are what count
 COLLECTORS_PATH = REPO_ROOT / "config" / "collectors.json"
+# Problems a run must not hide; run_pipeline.py --summary moves them into latest.json for the admin panel.
+WARNINGS_PATH = DATA_DIR / "pipeline_runs" / "_warnings.jsonl"
 
 
 def now_iso() -> str:
@@ -76,6 +78,24 @@ def days_since(iso: str | None) -> float | None:
     return (datetime.now(timezone.utc) - then).total_seconds() / 86400
 
 
+def warn(source: str, message: str) -> None:
+    """Something went wrong that must not pass as a green step: shown as a warning on GitHub's
+    run page and, after the run, in the admin panel's Pipeline box."""
+    print(f"::warning title={source}::{message}", flush=True)
+    WARNINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with WARNINGS_PATH.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps({"source": source, "message": message, "at": now_iso()}, ensure_ascii=False) + "\n")
+
+
+def take_warnings() -> list[dict]:
+    """This run's warnings, removed from the waiting file."""
+    if not WARNINGS_PATH.exists():
+        return []
+    rows = [json.loads(line) for line in WARNINGS_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
+    WARNINGS_PATH.unlink()
+    return rows
+
+
 def import_batch(csv_path: Path, source: str, name: str, rating_scale: float = 5.0) -> str:
     """Hand an export to add_reviews.py. Returns added | held | rejected | nothing new | failed."""
     command = [sys.executable, str(REPO_ROOT / "scripts" / "add_reviews.py"), str(csv_path),
@@ -84,7 +104,9 @@ def import_batch(csv_path: Path, source: str, name: str, rating_scale: float = 5
         command += ["--rating-scale", str(rating_scale)]
     result = subprocess.run(command, cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", env={**os.environ, "TOURISTINBD_DATA_DIR": str(DATA_DIR)})
-    print("\n".join("    " + line for line in result.stdout.strip().splitlines()[-8:]))
+    # A failure prints everything add_reviews.py said, so the reason is in the run's log.
+    output = (result.stdout + ("\n" + result.stderr if result.returncode not in (0, 2) else "")).strip()
+    print("\n".join("    " + line for line in output.splitlines()[-8 if result.returncode in (0, 2) else -60:]))
     if result.returncode == 0:
         return "nothing new" if "nothing new to add" in result.stdout else "added"
     return {1: "rejected" if "REJECTED" in result.stdout else "failed", 2: "held"}.get(result.returncode, "failed")

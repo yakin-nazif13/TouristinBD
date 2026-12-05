@@ -106,8 +106,12 @@ def main() -> int:
     stamp = col.now_iso()[:10].replace("-", "")
     export = col.COLLECTED_DIR / f"{args.source}_{stamp}.csv"
     pd.json_normalize(rows, sep="/").to_csv(export, index=False, encoding="utf-8")
-    print("  " + col.import_batch(export, SOURCE_NAME[args.source], f"{args.source}_{stamp}",
-                                  rating_scale=float(cfg.get("rating_scale", 5))))
+    outcome = col.import_batch(export, SOURCE_NAME[args.source], f"{args.source}_{stamp}",
+                              rating_scale=float(cfg.get("rating_scale", 5)))
+    print("  " + outcome)
+    if outcome in ("failed", "rejected"):
+        col.warn(SOURCE_NAME[args.source], f"{len(rows)} reviews were collected but the import {outcome}, so none "
+                 "were added. The reason is in this step's log.")
     return 0
 
 

@@ -56,8 +56,10 @@ def month_usage() -> tuple[float | None, float | None]:
 
 
 def run_actor(actor: str, actor_input: dict, wait_seconds: int = 1800, poll_seconds: int = 15,
-              sleep=time.sleep) -> tuple[list[dict], float]:
-    """Start an actor, wait for it, return (its result items, what it cost in US$)."""
+              sleep=time.sleep, info: dict | None = None) -> tuple[list[dict], float]:
+    """Start an actor, wait for it, return (its result items, what it cost in US$).
+    `info`, if given, receives the run's id and dataset id: Apify keeps the results for 7 days, so
+    a batch that fails to import can be fetched again with dataset_items() without paying twice."""
     started = _call("POST", f"/acts/{actor.replace('/', '~')}/runs", actor_input)
     run = (started or {}).get("data") or {}
     run_id = run.get("id")
@@ -74,5 +76,11 @@ def run_actor(actor: str, actor_input: dict, wait_seconds: int = 1800, poll_seco
     cost = float(run.get("usageTotalUsd") or 0.0)
     if run.get("status") != "SUCCEEDED":
         raise ApifyError(f"The Apify run ended as {run.get('status')} (it cost ${cost:.2f}).")
-    items = _call("GET", f"/datasets/{run['defaultDatasetId']}/items?clean=true&format=json", timeout=300) or []
-    return items, cost
+    if info is not None:
+        info.update(run_id=run_id, dataset_id=run.get("defaultDatasetId"))
+    return dataset_items(run["defaultDatasetId"]), cost
+
+
+def dataset_items(dataset_id: str) -> list[dict]:
+    """The stored results of a finished run (reading them runs nothing and collects nothing new)."""
+    return _call("GET", f"/datasets/{dataset_id}/items?clean=true&format=json", timeout=300) or []

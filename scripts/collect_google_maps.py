@@ -155,8 +155,9 @@ def main() -> int:
         lang = body["language"]
         print(f"Collecting Google Maps reviews ({lang}) for {p['places']} places, up to {p['reviews_per_place']} each"
               + (f", newer than {p['since'][:10]}" if p["since"] else ""))
+        info: dict = {}
         try:
-            items, cost = apify.run_actor(cfg["google_maps_reviews"]["actor"], body)
+            items, cost = apify.run_actor(cfg["google_maps_reviews"]["actor"], body, info=info)
         except apify.ApifyError as exc:
             print(f"  stopped: {exc}")
             outcomes.append(f"{lang}: stopped")
@@ -168,10 +169,19 @@ def main() -> int:
             continue
         export = col.COLLECTED_DIR / f"google_maps_{stamp}_{lang}.json.csv"
         pd.json_normalize(items, sep="/").to_csv(export, index=False, encoding="utf-8")
-        dates = [i.get("publishedAtDate") for i in items if i.get("publishedAtDate")]
-        if dates:
-            newest = max([d for d in (newest, *dates) if d])
-        outcomes.append(f"{lang}: " + col.import_batch(export, "google_maps", f"gm_{stamp}_{lang}"))
+        outcome = col.import_batch(export, "google_maps", f"gm_{stamp}_{lang}")
+        outcomes.append(f"{lang}: {outcome}")
+        if outcome in ("added", "nothing new", "held"):
+            # Only reviews that reached the dataset (or wait in the panel) move the bookmark;
+            # otherwise the next run would never ask for them again.
+            dates = [i.get("publishedAtDate") for i in items if i.get("publishedAtDate")]
+            if dates:
+                newest = max([d for d in (newest, *dates) if d])
+        else:
+            col.warn("Google Maps", f"{len(items)} {lang} reviews were collected (${cost:.2f}) but the import "
+                     f"{outcome}, so none were added. The bookmark was not moved. Apify keeps them for 7 days "
+                     f"(dataset {info.get('dataset_id') or 'unknown'}): import them with "
+                     f"scripts/import_apify_dataset.py before the next run collects them again.")
 
     if p["check_closures"]:
         print(f"Checking which of the {p['places']} places Google marks closed")

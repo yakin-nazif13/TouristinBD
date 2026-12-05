@@ -328,9 +328,23 @@ class RunRecord:
     after: dict | None = None
     ok: bool | None = None
     finished_at_utc: str | None = None
+    warnings: list = field(default_factory=list)
 
 
-def run_step(step: Step, settings: dict) -> tuple[bool, str]:
+def _take_warnings() -> list[dict]:
+    """Problems the collectors reported during this run (collection.warn), for the admin panel."""
+    try:
+        if str(SCRIPTS) not in sys.path:
+            sys.path.insert(0, str(SCRIPTS))
+        import collection
+    except Exception:  # noqa: BLE001 - a broken collector config must not stop the summary
+        return []
+    return collection.take_warnings()
+
+
+def run_step(step: Step, settings: dict, echo: bool = False) -> tuple[bool, str]:
+    """Run one step. `echo` prints everything it said (on GitHub, so the run's log keeps the
+    full reason when something goes wrong, not only the last lines)."""
     env = dict(os.environ)
     if settings.get("gemini_model"):
         env["GEMINI_MODEL"] = settings["gemini_model"]
@@ -340,7 +354,10 @@ def run_step(step: Step, settings: dict) -> tuple[bool, str]:
     started = time.time()
     result = subprocess.run(command, cwd=REPO_ROOT, env=env, capture_output=True, text=True,
                             encoding="utf-8", errors="replace")
-    tail = (result.stdout + "\n" + result.stderr).strip().splitlines()[-6:]
+    output = (result.stdout + "\n" + result.stderr).strip()
+    if echo and output:
+        print(output, flush=True)
+    tail = output.splitlines()[-6:]
     detail = f"{time.time() - started:.0f}s · " + " | ".join(tail)[-500:]
     return result.returncode == 0, detail
 
@@ -386,7 +403,7 @@ def main() -> int:
             return 0
         if step.id == "verify_text":
             (RUNS_DIR / "_before.json").write_text(json.dumps(corpus_counts()), encoding="utf-8")
-        ok, detail = run_step(step, settings)
+        ok, detail = run_step(step, settings, echo=True)
         print(("done: " if ok else "FAILED: ") + step.label + "\n" + detail)
         return 0 if ok else 1
 
@@ -396,6 +413,7 @@ def main() -> int:
         before_path.unlink(missing_ok=True)
         record = {"finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   "requested_by": args.requested_by, "before": before, "after": corpus_counts(),
+                  "warnings": _take_warnings(),
                   "settings": {k: settings[k] for k in ("online_lookups", "refresh_topics", "gemini_model",
                                                         "refresh_research", "sensitivity_analysis")}}
         (RUNS_DIR / "latest.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
@@ -422,6 +440,9 @@ def main() -> int:
             print(f"     {detail}")
             break
     record.after, record.ok = corpus_counts(), ok_all
+    record.warnings = _take_warnings()
+    for w in record.warnings:
+        print(f"  !  {w['source']}: {w['message']}")
     record.finished_at_utc = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (RUNS_DIR / "latest_local.json").write_text(json.dumps(asdict(record), indent=2) + "\n", encoding="utf-8")
     print("\nAll steps finished." if ok_all else "\nStopped at the failed step; nothing after it ran.")

@@ -234,10 +234,26 @@ def resolve_text_columns(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 def normalize_columns(df: pd.DataFrame, extra_map: dict[str, str]) -> tuple[pd.DataFrame, list[str]]:
     notes: list[str] = []
     mapping = {**ALIASES, **extra_map}
-    renames = {c: mapping[c] for c in df.columns if c in mapping and mapping[c] not in df.columns}
+    # One column per field. Exports often carry several candidates for one field (Google Maps
+    # gives the place as `title` and the REVIEWER as `name`; both `stars` and `rating`; both
+    # `reviewUrl` and `url`): the first in priority order wins (--map, then ALIASES' order), and
+    # the others are left out. Renaming them all gave pandas two columns of one name.
+    renames: dict[str, str] = {}
+    filled = set(df.columns)
+    skipped: list[str] = []
+    for column in [*extra_map, *ALIASES]:
+        if column not in df.columns or column in renames:
+            continue
+        if mapping[column] in filled:
+            skipped.append(f"{column} (has {mapping[column]})")
+            continue
+        renames[column] = mapping[column]
+        filled.add(mapping[column])
     if renames:
         df = df.rename(columns=renames)
         notes.append(f"renamed {len(renames)} column(s): " + ", ".join(f"{k}->{v}" for k, v in renames.items()))
+    if skipped:
+        notes.append("not used, the field is already filled: " + ", ".join(skipped))
     keep = [c for c in df.columns if c in REQUIRED + OPTIONAL]
     dropped = [c for c in df.columns if c not in keep]
     if dropped:
@@ -276,6 +292,16 @@ def apply_place_names(df: pd.DataFrame, place_ids: pd.Series | None = None) -> t
     if filled:
         df["lat"], df["lng"] = lat, lng
         notes.append(f"filled coordinates from the place list for {filled} row(s)")
+    # A listed place's city is the list's. An export labels each review with its own locality
+    # (Google gives "Baliati" for Baliati Jamidar Bari, whose town on the list is Manikganj), and
+    # the site's city list follows the places, so only a place NOT on the list keeps the export's.
+    listed = df["place_name"].map(reg.city)
+    if listed.notna().any():
+        current = df["city"] if "city" in df.columns else pd.Series(pd.NA, index=df.index, dtype="object")
+        changed = int((listed.notna() & (current.astype("string") != listed.astype("string")).fillna(True)).sum())
+        df["city"] = listed.where(listed.notna(), current)
+        if changed:
+            notes.append(f"took the city from the place list for {changed} row(s)")
     return df, notes
 
 

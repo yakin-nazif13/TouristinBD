@@ -49,6 +49,7 @@ def check(label: str, ok: bool, detail: str = "") -> None:
 def use_folder(tmp: Path) -> None:
     """Point every collector at a throwaway data folder."""
     col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR = tmp, tmp / "collection_state.json", tmp / "collected"
+    col.WARNINGS_PATH = tmp / "pipeline_runs" / "_warnings.jsonl"
     gm.PLACES, gm.CLOSURES = tmp / "place_names.csv", tmp / "place_closures.csv"
     osm.OUT = tmp / "eat_listings.csv"
     shutil.copy(REPO_ROOT / "data" / "place_names.csv", tmp / "place_names.csv")
@@ -211,6 +212,36 @@ def test_google_maps_run(tmp: Path) -> None:
           state["sources"]["google_maps_places"].get("last_run"))
     p = gm.plan(settings, state, 4.0)
     check("the closure check waits a month before running again", p["check_closures"] is False)
+
+    # A paid batch that fails to import: the bookmark must stay put (or the next run would never
+    # ask for those reviews again), and the run must say so instead of passing as a green step.
+    later = {"en": [{**reviews["en"][0], "reviewId": "Ci9TEST-en-2", "publishedAtDate": "2026-12-01T08:00:00Z"}],
+             "bn": [{**reviews["bn"][0], "reviewId": "Ci9TEST-bn-2", "publishedAtDate": "2026-12-02T08:00:00Z"}]}
+
+    def fake_run_later(actor, body, info=None, **kw):
+        if info is not None:
+            info.update(run_id="run1", dataset_id="DATASET-" + body.get("language", "x"))
+        return (closures, 0.01) if "crawler" in actor else (later[body["language"]], 0.02)
+
+    saved = (apify.run_actor, apify.month_usage, gm.load_settings, col.import_batch)
+    apify.run_actor, apify.month_usage = fake_run_later, (lambda: (0.0, 5.0))
+    gm.load_settings = lambda: settings
+    col.import_batch = lambda *a, **k: "failed"
+    col.take_warnings()
+    try:
+        gm.main()
+    finally:
+        apify.run_actor, apify.month_usage, gm.load_settings, col.import_batch = saved
+    state = col.load_state()
+    check("a failed import does not move the bookmark",
+          state["sources"]["google_maps"]["newest_review_date"] == "2026-11-18T08:00:00Z",
+          state["sources"]["google_maps"].get("newest_review_date"))
+    check("what it cost is still recorded", abs(col.spent_this_month(state) - 0.09) < 1e-9, str(col.spent_this_month(state)))
+    warnings = col.take_warnings()
+    check("each failed pass leaves a warning for the admin panel", len(warnings) == 2, str(warnings))
+    check("the warning names Apify's stored copy, so it can be imported without paying again",
+          any("DATASET-bn" in w["message"] for w in warnings))
+    check("warnings are handed over once", col.take_warnings() == [])
 
 
 def test_other_sources(tmp: Path) -> None:

@@ -405,13 +405,22 @@ def pipeline_overview(_: str = Depends(require_admin)) -> dict:
     out.update(settings=settings, settings_source=source, estimate=rp.estimate(settings),
                steps=[{"id": s.id, "label": s.label, "uses": s.uses, "skip": reason}
                       for s, reason in rp.plan(settings, allow_paid=False)])
+    out["last_run"] = None
     if gh.configured() and not out["error"]:
         try:
             out["keys"] = gh.keys_set()
             out["runs"] = gh.recent_runs(8)
+            out["last_run"], _ = gh.read_json(LAST_RUN_FILE, missing={})
         except gh.GitHubError as exc:
             out["error"] = str(exc)
+    elif (REPO_ROOT / LAST_RUN_FILE).exists():
+        out["last_run"] = json.loads((REPO_ROOT / LAST_RUN_FILE).read_text(encoding="utf-8"))
     return out
+
+
+# The summary the last GitHub run saved: review counts before and after, and its warnings
+# (a collected batch that failed to import, say), which must not hide behind a green run.
+LAST_RUN_FILE = "data/pipeline_runs/latest.json"
 
 
 @router.put("/pipeline/settings")

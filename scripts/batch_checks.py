@@ -22,8 +22,11 @@ Row checks (one or more flags per row, joined with ";" in `integrity_flags`):
     translation_only the export gave no separate original text, so the
                     reviewer's own words cannot be shown or counted as Bangla
                     evidence. Kept, but flagged.
-    no_words        empty, or emoji/punctuation only. Kept (Phase 2 drops
-                    anything under 10 characters anyway), but counted.
+    no_words        empty, or emoji/punctuation only, and no star rating either.
+                    Kept (Phase 2 drops anything under 10 characters anyway),
+                    but counted.
+    rating_only     a star rating without text (most Google Maps reviews).
+                    Normal: kept, counted, never a reason to hold a batch.
     duplicate_text  the same long text appears more than once in this batch.
 
 Batch verdicts:
@@ -112,7 +115,8 @@ def fingerprint_source(df: pd.DataFrame) -> pd.Series:
     return df["review_text"]
 
 
-def row_flags(text: object, original: object, original_language: object, has_original_column: bool) -> list[str]:
+def row_flags(text: object, original: object, original_language: object, has_original_column: bool,
+              has_rating: bool = False) -> list[str]:
     flags: list[str] = []
     body = "" if pd.isna(text) else str(text)
     own = None if (original is None or pd.isna(original)) else str(original)
@@ -134,10 +138,12 @@ def row_flags(text: object, original: object, original_language: object, has_ori
             flags.append("bangla_broken")
         elif broken:
             flags.append("bangla_minor")  # one or two damaged words in an otherwise readable review
-    if not has_original_column or own is None:
-        flags.append("translation_only")
     if not WORD_RE.search(own or body):
-        flags.append("no_words")
+        # A star rating with no text (most Google Maps reviews) is a normal rating, not broken text,
+        # and there is nothing to translate: it never counts towards a hold.
+        flags.append("rating_only" if has_rating else "no_words")
+    elif not has_original_column or own is None:
+        flags.append("translation_only")
     return flags
 
 
@@ -176,7 +182,10 @@ def check_batch(df: pd.DataFrame, batch: str) -> tuple[pd.DataFrame, pd.DataFram
     original = df["review_text_original"] if has_original else pd.Series(pd.NA, index=df.index)
     language = df["original_language"] if "original_language" in df.columns else pd.Series(pd.NA, index=df.index)
 
-    flags = [row_flags(t, o, lang, has_original) for t, o, lang in zip(df["review_text"], original, language)]
+    rated = (pd.to_numeric(df["review_rating"], errors="coerce").notna() if "review_rating" in df.columns
+             else pd.Series(False, index=df.index))
+    flags = [row_flags(t, o, lang, has_original, r)
+             for t, o, lang, r in zip(df["review_text"], original, language, rated)]
 
     basis = fingerprint_source(df).fillna("").astype(str).str.strip()
     long_dupes = basis.str.len().ge(DUPLICATE_MIN_CHARS) & basis.duplicated(keep="first")

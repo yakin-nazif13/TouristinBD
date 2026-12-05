@@ -207,7 +207,11 @@ def main() -> int:
     stamp = col.now_iso()[:10].replace("-", "")
     export = col.COLLECTED_DIR / f"youtube_{stamp}.csv"
     pd.DataFrame(rows).drop_duplicates("reviewId").to_csv(export, index=False, encoding="utf-8")
-    print("  " + col.import_batch(export, "youtube", f"yt_{stamp}"))
+    outcome = col.import_batch(export, "youtube", f"yt_{stamp}")
+    print("  " + outcome)
+    if outcome in ("failed", "rejected"):
+        col.warn("YouTube", f"{len(rows)} comments were collected but the import {outcome}, so none were added. "
+                 "The reason is in this step's log.")
     return 0
 
 

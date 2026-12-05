@@ -44,6 +44,7 @@ class Registry:
     by_id: dict[str, str] = field(default_factory=dict)          # Google place_id -> final name
     coords: dict[str, tuple[float, float]] = field(default_factory=dict)   # final name -> (lat, lng)
     id_of: dict[str, str] = field(default_factory=dict)          # final name -> place_id
+    city: dict[str, str] = field(default_factory=dict)           # final name -> its city on the list
 
     def __bool__(self) -> bool:
         return bool(self.by_name or self.by_id)
@@ -72,6 +73,9 @@ def load_registry(data_dir: Path) -> Registry:
             if pid.strip():
                 reg.by_id[pid.strip()] = final
         reg.id_of[final] = row.place_id.strip()
+        city = str(getattr(row, "city", "") or "").strip()   # older or test place lists may have no city column
+        if city:
+            reg.city[final] = city
         try:
             reg.coords[final] = (float(row.lat), float(row.lng))
         except ValueError:
