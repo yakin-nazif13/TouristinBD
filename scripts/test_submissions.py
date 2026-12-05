@@ -68,6 +68,10 @@ def copy_data(dest: Path) -> Path:
     for pattern in ("*.csv", "*.json", "*.npz"):
         for src in DATA_DIR.glob(pattern):
             shutil.copy2(src, dest / src.name)
+    # Phase 2 never drops a gold-set review; the copy needs the gold sample to do the same.
+    if (DATA_DIR / "gold" / "gold_pool.csv").exists():
+        (dest / "gold").mkdir(exist_ok=True)
+        shutil.copy2(DATA_DIR / "gold" / "gold_pool.csv", dest / "gold" / "gold_pool.csv")
     (dest / "touristinbd.db").unlink(missing_ok=True)
     return dest
 
