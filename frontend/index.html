@@ -978,6 +978,10 @@
     .intro-video{transition:none;}
   }
 </style>
+<!-- English / Bangla switch for the whole interface (all Bangla text lives in i18n.js) -->
+<script src="i18n.js" defer></script>
+<!-- Offline mode: save a district on this phone; works with sw.js -->
+<script src="offline.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -2813,7 +2817,9 @@ async function sendReport(event){
       body: JSON.stringify({place: form.dataset.place, kind: document.getElementById('reportKind').value, text})});
     const body = await res.json().catch(() => ({}));
     if(!res.ok) throw new Error(typeof body.detail === 'string' ? body.detail : 'it could not be saved');
-    form.innerHTML = `<p><strong>Thank you.</strong> Travellers looking at ${escapeHtml(body.report.place)} now see your warning, dated today, for the next 7 days.</p>`;
+    form.innerHTML = body.queued
+      ? `<p><strong>No signal right now.</strong> Your warning is saved on this phone and will be sent by itself when you are back online.</p>`
+      : `<p><strong>Thank you.</strong> Travellers looking at ${escapeHtml(body.report.place)} now see your warning, dated today, for the next 7 days.</p>`;
   }catch(err){
     status.textContent = `Not sent: ${err.message}.`;
     btn.disabled = false;
