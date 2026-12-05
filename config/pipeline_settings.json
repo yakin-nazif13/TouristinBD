@@ -2,6 +2,7 @@
   "online_lookups": true,
   "refresh_topics": false,
   "gemini_model": "gemini-3.5-flash",
+  "read_reviews": true,
   "refresh_research": true,
   "sensitivity_analysis": false,
   "weekly_schedule": false,
@@ -17,5 +18,5 @@
   "youtube_places_per_run": 20,
   "youtube_transcripts": false,
   "districts": [],
-  "monthly_cap_usd": 4.0
+  "monthly_cap_usd": 4
 }
