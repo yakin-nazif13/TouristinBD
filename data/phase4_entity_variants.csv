@@ -352,7 +352,7 @@ E0329,boat from remakri towards Nafakhum may,1,bt frm rmkr tbrds nfkm m,True
 E0330,boat from the reserve bazaar and visit it,1,bt frm t rsrb bjr and bst it,True
 E0490,boating,60,btng,False
 E0490,boat trip,21,bt trp,False
-E0490,boat ride,218,bt rd,True
+E0490,boat ride,219,bt rd,True
 E0490,নৌকা ভ্রমণ,40,nk brmn,False
 E0490,Boat ride,15,bt rd,False
 E0490,Boating,18,btng,False
@@ -452,9 +452,9 @@ E0493,চাঁদের গাড়ি,9,cdr gr,False
 E0494,chotpoti,15,ctpt,True
 E0494,Chotpoti,4,ctpt,False
 E0494,চটপটি,11,ctpt,False
-E0495,cng,22,cng,False
+E0495,cng,24,cng,False
 E0495,CNG,131,cng,False
-E0495,সিএনজি,143,snj,True
+E0495,সিএনজি,144,snj,True
 E0496,corn,5,crn,True
 E0496,ভুট্টা,2,bt,False
 E0403,cox's bazar Beach,1,cks bjr bc,True
@@ -500,7 +500,7 @@ E0502,green coconut,6,grn cnt,False
 E0502,fresh coconut,5,frs cnt,False
 E0502,coconut water,7,cnt btr,False
 E0502,Fresh coconut,1,frs cnt,False
-E0502,ডাব,23,db,True
+E0502,ডাব,24,db,True
 E0503,hike,50,hk,False
 E0503,hiking,101,hkng,False
 E0503,trekking,119,trkng,True
@@ -510,7 +510,7 @@ E0503,Trekking,15,trkng,False
 E0503,Hike,3,hk,False
 E0503,Trek,2,trk,False
 E0503,ট্রেকিং,80,trkn,False
-E0503,হাইকিং,11,hkn,False
+E0503,হাইকিং,12,hkn,False
 E0504,hilsa,1,hls,False
 E0504,ইলিশ,9,ils,True
 E0505,horse ride,15,hrs rd,False
@@ -559,7 +559,7 @@ E0549,বাদাম,11,bdm,True
 E0516,pickle,11,pckl,True
 E0517,picnic,348,pcnc,True
 E0517,Picnic,20,pcnc,False
-E0517,পিকনিক,146,pknk,False
+E0517,পিকনিক,147,pknk,False
 E0517,PICNIC,1,pcnc,False
 E0518,pineapple,5,pnpl,True
 E0518,আনারস,4,anrs,False
@@ -645,7 +645,7 @@ E0527,টং,3,tn,False
 E0528,trawler,7,trblr,False
 E0528,engine boat,13,engn bt,False
 E0528,Engine boat,2,engn bt,False
-E0528,ট্রলার,61,trlr,True
+E0528,ট্রলার,62,trlr,True
 E0528,ইঞ্জিন নৌকা,3,injn nk,False
 E0453,varendra museum,1,brndr msm,True
 E0163,varendra research museum,1,brndr rsrc msm,False
@@ -664,15 +664,15 @@ E0463,visit in winter season,2,bst in bntr sn,True
 E0464,visit in winter when the weather is,1,bst in bntr bhn t btr is,True
 E0465,visit in winter you can take a walk,1,bst in bntr y cn tk a blk,True
 E0529,watching the sunset,14,btcng t snst,False
-E0529,সূর্যাস্ত দেখা,24,srjst dk,True
+E0529,সূর্যাস্ত দেখা,25,srjst dk,True
 E0529,watch the sunset,10,btc t snst,False
 E0529,Watching the sunset,2,btcng t snst,False
 E0552,আমড়া,8,amr,True
 E0001,Ahsan Manzil,5,ahsn mnjl,False
 E0001,আহসান মঞ্জিল,7,ahsn mnjl,True
 E0001,Ahsan Manzil Museum,0,ahsn mnjl msm,False
-E0012,কক্সবাজার,313,ksbjr,True
-E0012,Cox's Bazar,238,cks bjr,False
+E0012,কক্সবাজার,328,ksbjr,True
+E0012,Cox's Bazar,241,cks bjr,False
 E0012,cox's bazar,8,cks bjr,False
 E0012,Cox's Bazar beach,9,cks bjr bc,False
 E0012,Cox's Bazar Beach,3,cks bjr bc,False
@@ -734,7 +734,7 @@ E0033,Nilgiri,7,nlgr,True
 E0033,nilgiri,2,nlgr,False
 E0033,নীলগিরি,4,nlgr,False
 E0032,Nilachal,1,nlcl,False
-E0032,নীলাচল,2,nlcl,True
+E0032,নীলাচল,4,nlcl,True
 E0032,Nilachal Tourist Center,0,nlcl trst cntr,False
 E0137,Padma,183,pdm,True
 E0137,পদ্মা,128,pdm,False
@@ -752,8 +752,8 @@ E0002,Bagerhat,97,bgrht,False
 E0002,বাগেরহাট,122,bgrht,True
 E0003,Bandarban,383,bndrbn,True
 E0003,bandarban,28,bndrbn,False
-E0003,বান্দরবান,217,bndrbn,False
-E0003,বান্দরবন,33,bndrbn,False
+E0003,বান্দরবান,227,bndrbn,False
+E0003,বান্দরবন,35,bndrbn,False
 E0003,বান্দারবান,3,bndrbn,False
 E0554,বালিশ মিষ্টি,2,bls mst,True
 E0088,বিজয়পুর লেক,2,bjpr lk,True
@@ -828,8 +828,8 @@ E0144,সাদা মাটির পাহাড়,3,sd mtr phr,True
 E0144,Sada Matir Pahar (White Clay Hills),0,sd mtr phr bht cl hls,False
 E0044,Sitakunda,83,stknd,False
 E0044,sitakunda,8,stknd,False
-E0044,সীতাকুণ্ড,126,stknd,True
-E0044,সীতাকুন্ড,17,stknd,False
+E0044,সীতাকুণ্ড,128,stknd,True
+E0044,সীতাকুন্ড,18,stknd,False
 E0044,সিতাকুন্ড,2,stknd,False
 E0044,শীতাকুন্ড,1,stknd,False
 E0044,শীতাকুণ্ড,1,stknd,False

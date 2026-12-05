@@ -1,0 +1,29 @@
+{
+  "batch": "yt_20261205",
+  "checked_at": "2026-12-05T21:11:49+00:00",
+  "rows_in": 1135,
+  "verdict": "pass",
+  "rows_kept": 1135,
+  "rows_quarantined": 0,
+  "flag_counts": {
+    "duplicate_text": 4,
+    "no_words": 1
+  },
+  "shares": {
+    "duplicate_text": 0.0035,
+    "no_words": 0.0009,
+    "quarantined": 0.0
+  },
+  "reasons": [],
+  "language_mix": {
+    "bangla_script": 845,
+    "other": 290
+  },
+  "examples": {
+    "duplicate_text": [
+      "আসসালামুয়ালাইকুম, ভাতিজা সোহাগ, তোমার ভিডিও আমার খুব ভালো লেগেছে। তোমার ক্যামেরার কাজ খুবই পরিচ্ছন্ন এবং মার্জিত।এই রিস",
+      "ভাই সেন্টমার্টিন যাওয়ার পর একটানা কয়দিন পর্যন্ত থাকতে পারবো...?",
+      "জায়গাটা খুবই সুন্দর আমি একবার ঘুরে আসলাম"
+    ]
+  }
+}

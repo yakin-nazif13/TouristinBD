@@ -4,29 +4,29 @@ Links between places, counted in distinct reviews: a place mentioned inside a re
 of another (`found in`), or two places named in the same review (`together`).
 A link needs at least 2 reviews. Every one carries a real sentence.
 
-- Links: **168** between **104** places
+- Links: **171** between **105** places
 
 ## Strongest links
 
 | place | place | reviews | found in | together | from a review |
 | --- | --- | --- | --- | --- | --- |
 | Bagerhat | Sixty Dome Mosque | 116 | 116 | 0 | অবস্থান: বাগেরহাট জেলার দক্ষিণ-পশ্চিমে, খুলনা। |
-| Bandarban | Nilachal Tourist Center | 98 | 98 | 0 | The most amazing place to devour fantastic nature which is the nearest to bandarban city centre. |
+| Bandarban | Nilachal Tourist Center | 100 | 100 | 0 | The most amazing place to devour fantastic nature which is the nearest to bandarban city centre. |
 | Cox's Bazar | Laboni Point Sea Beach | 87 | 87 | 0 | Well-known place of cox's Bazar. |
+| Cox's Bazar | Sugondha Sea Beach | 81 | 81 | 0 | কক্সবাজার সমুদ্র সৈকত একটি মায়াবী ও রূপময়ী সমুদ্র সৈকত। |
 | Padma | T-Badh | 81 | 81 | 0 | It's located beside the Padma river in the city of Rajshashi. |
-| Cox's Bazar | Sugondha Sea Beach | 78 | 78 | 0 | কক্সবাজার সমুদ্র সৈকত একটি মায়াবী ও রূপময়ী সমুদ্র সৈকত। |
 | Bandarban | Buddha Dhatu Jadi (Golden Temple) | 75 | 75 | 0 | One of the tourist attraction in Bandarban. |
 | I-Badh | Padma | 65 | 64 | 1 | Suggestion is to visit I-Badh also. |
+| Bandarban | Boga Lake | 62 | 58 | 4 | A mostly known tourist attraction in Bandarban district ☺. |
 | Bandarban | Debotakhum | 60 | 60 | 0 | নৈসর্গীক বান্দরবানকে বলা হয় খুমের স্বর্গরাজ্য আর এই রাজ্যের শ্রেষ্ঠত্বের মুকুট নিঃসন্দেহে দেবতাখুম এর কাছেই... |
-| Bandarban | Boga Lake | 58 | 54 | 4 | A mostly known tourist attraction in Bandarban district ☺. |
+| Cox's Bazar | Kolatoli Beach | 53 | 50 | 3 | Today, Cox's Bazar is one of the most visited tourist destinations in Bangladesh, although not a major inte... |
 | Panam City | Sonargaon | 51 | 51 | 0 | Panam City (also called Panam Nagar in Bengali) was an ancient city, the archaeological ruins of which is s... |
 | Rangamati | Sajek Valley | 48 | 48 | 0 | এখানে সাজেক ভ্যালির প্রাকৃতিক সৌন্দর্য নিয়ে একটি সংক্ষিপ্ত বিবরণ দেওয়া হলো: ​মেঘের স্বর্গরাজ্য: সাজেক ভ্যাল... |
+| Cox's Bazar | Himchari Fountain and Hill | 47 | 47 | 0 | কক্সবাজারের প্রসিদ্ধ একটি জায়গা, যেখানে দর্শনার্থীরা যেতে পছন্দ করেন। |
 | Guliakhali Sea Beach | Sitakunda | 47 | 46 | 4 | সীতাকুণ্ড বাজার থেকে গুলিয়াখালি সি বীচের দূরত্ব মাত্র ৫ কিলোমিটার। |
 | Mahasthan Archaeological Museum | Mahasthangarh | 47 | 47 | 0 | Books on Mahasthangarh and other archaeological sites in Bangladesh are available at the ticket counter for... |
-| Cox's Bazar | Himchari Fountain and Hill | 46 | 46 | 0 | কক্সবাজারের প্রসিদ্ধ একটি জায়গা, যেখানে দর্শনার্থীরা যেতে পছন্দ করেন। |
-| Cox's Bazar | Kolatoli Beach | 44 | 41 | 3 | Today, Cox's Bazar is one of the most visited tourist destinations in Bangladesh, although not a major inte... |
-| Chandranath Hill | Sitakunda | 41 | 41 | 0 | কোথায় থাকবেন সীতাকুন্ড কাঁচা বাজার এলাকায় এবং সীতাকুণ্ড থানা সংলগ্ন এলাকায় মোটামুটি মানের অল্পকিছু আবাসিক হ... |
-| Bandarban | Nilgiri | 40 | 36 | 4 | A very nice place but it is 50 km far from bandarban |
+| Bandarban | Nilgiri | 45 | 41 | 4 | A very nice place but it is 50 km far from bandarban |
+| Chandranath Hill | Sitakunda | 42 | 42 | 0 | কোথায় থাকবেন সীতাকুন্ড কাঁচা বাজার এলাকায় এবং সীতাকুণ্ড থানা সংলগ্ন এলাকায় মোটামুটি মানের অল্পকিছু আবাসিক হ... |
 | Mongla | Sundarbans (Karamjal Wildlife Centre) | 40 | 40 | 0 | You can only go there by boat I think, which we can get from the Mongla Port Ghat. |
 | Lawachara National Park | Sreemangal | 38 | 37 | 1 | Trains like Paharika and Udayan Express run six days a week from Chittagong to Srimangal. |
 | Alutila Cave | Khagrachari | 37 | 37 | 0 | আলুটিলা পর্যটন কেন্দ্রে বাংলাদেশের যেকোন জায়গা থেকে যাওয়ার জন্য প্রথমে খাগড়াছড়ি আসতে হবে। |
@@ -50,15 +50,15 @@ write about. This is the pattern the gem engine is built on, made visible.
 | --- | --- | --- | --- | --- |
 | Sitakunda | V2 | Guliakhali Sea Beach | 47 | সীতাকুণ্ড বাজার থেকে গুলিয়াখালি সি বীচের দূরত্ব মাত্র ৫ কিলোমিটার। |
 | Mahasthangarh | V2 | Mahasthan Archaeological Museum | 47 | Books on Mahasthangarh and other archaeological sites in Bangladesh are available at the ticket counter for... |
-| Sitakunda | V2 | Chandranath Hill | 41 | কোথায় থাকবেন সীতাকুন্ড কাঁচা বাজার এলাকায় এবং সীতাকুণ্ড থানা সংলগ্ন এলাকায় মোটামুটি মানের অল্পকিছু আবাসিক হ... |
-| Nilgiri | V2 | Bandarban | 40 | A very nice place but it is 50 km far from bandarban |
+| Nilgiri | V2 | Bandarban | 45 | A very nice place but it is 50 km far from bandarban |
+| Sitakunda | V2 | Chandranath Hill | 42 | কোথায় থাকবেন সীতাকুন্ড কাঁচা বাজার এলাকায় এবং সীতাকুণ্ড থানা সংলগ্ন এলাকায় মোটামুটি মানের অল্পকিছু আবাসিক হ... |
 | Mongla | V2 | Sundarbans (Karamjal Wildlife Centre) | 40 | You can only go there by boat I think, which we can get from the Mongla Port Ghat. |
 | Lalakhal | V2 | Lala Khal Zero Point | 31 | Numerous bends are seen in Lalakhal river The traveler Ibn Battuta came to Bangladesh through this river. |
 | Muradpur | V2 | Guliakhali Sea Beach | 24 | স্থানীয় মানুষের কাছে এই সৈকত মুরাদপুর বীচ নামে পরিচিত। |
 | Muradpur | V2 | Sitakunda | 21 | স্থানীয় মানুষের কাছে এই সৈকত মুরাদপুর বীচ নামে পরিচিত। |
 | Sardar Bari | V1 | Bangladesh Folk Art & Crafts Foundation (Sonargaon) | 18 | এই পরিপ্রেক্ষিতে প্রাচীন রাজধানীর স্মৃতিবিজড়িত বড় সরদার বাড়ি পরিদর্শনে এর জীর্ণদশা দেখে বাংলাদেশ লোক ও কারু... |
 | Birisiri | V1 | Bijoypur Lake | 14 | ট্রেনে ময়মনসিংহ গিয়েও সেখান থেকে বাসে বিরিশিরি আসতে পারেন। |
-| Sitakunda | V2 | Khoiyachara Waterfalls | 12 | It is located in Sitakunda upazila. |
+| Sitakunda | V2 | Khoiyachara Waterfalls | 13 | It is located in Sitakunda upazila. |
 | China Matir Pahar | V2 | Durgapur | 11 | সাদা মাটির পাহাড়, বিজয়পুর দুর্গাপুর, নেত্রকোনা |
 | Kaptai | V2 | Rangamati | 10 | This is a beautiful waterfall (as I saw in many videos of others) adjacent to the Kaptai Lake in Rangamati. |
 | Birisiri | V1 | Durgapur | 8 | ট্রেনে ময়মনসিংহ গিয়েও সেখান থেকে বাসে বিরিশিরি আসতে পারেন। |
@@ -78,18 +78,18 @@ write about. This is the pattern the gem engine is built on, made visible.
 
 | place | linked places | reviews |
 | --- | --- | --- |
-| Cox's Bazar | 18 | 374 |
+| Cox's Bazar | 19 | 391 |
 | Sundarbans | 17 | 121 |
+| Bandarban | 9 | 390 |
 | Padma | 9 | 207 |
-| Bandarban | 8 | 377 |
 | Durgapur | 8 | 80 |
 | Jaflong | 8 | 56 |
-| Sitakunda | 7 | 136 |
+| Sitakunda | 7 | 138 |
 | Rangamati | 7 | 106 |
 | Sreemangal | 7 | 102 |
 | Mongla | 7 | 68 |
 | Bagerhat | 6 | 154 |
 | Guliakhali Sea Beach | 6 | 86 |
+| Nilgiri | 6 | 59 |
 | Kuakata Sea Beach | 6 | 40 |
 | The Sundarbans | 6 | 27 |
-| Khagrachari | 5 | 95 |

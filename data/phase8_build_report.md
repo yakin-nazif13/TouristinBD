@@ -1,6 +1,6 @@
 # Phase 8 — Database Build Report
 
-- Built (UTC): 2026-12-05T20:36:28Z
+- Built (UTC): 2026-12-05T21:46:43Z
 - Database: `data/touristinbd.db` (schema version 3)
 
 ## Row counts
@@ -9,7 +9,7 @@
 | --- | --- |
 | places | 116 |
 | topics | 58 |
-| reviews | 14973 |
+| reviews | 15172 |
 | preferences | 20 |
 | topic_preference_map | 80 |
 | long_tail_flags | 58 |
@@ -19,23 +19,23 @@
 | validation_manual_sample | 50 |
 | sensitivity_metrics | 5 |
 | sensitivity_mappings | 156 |
-| review_language | 14973 |
+| review_language | 15172 |
 | entities | 539 |
 | entity_variants | 840 |
-| mentions | 7597 |
+| mentions | 7641 |
 | gems | 54 |
 | place_attributes | 1110 |
 | local_specialities | 15 |
-| place_connections | 168 |
+| place_connections | 171 |
 | district_coverage | 64 |
 | official_spots | 783 |
 | official_links | 40 |
 | fragility_flags | 128 |
 | place_status | 2 |
 | eat_listings | 5739 |
-| place_closures | 0 |
+| place_closures | 100 |
 | place_popularity | 100 |
-| unlisted_candidates | 509 |
+| unlisted_candidates | 514 |
 
 ## Views
 
@@ -60,5 +60,3 @@
 - 22 near-tied topic(s) are also mapped to their runner-up preference
 - phase5 manual review sample: 40/50 pairs carry a human_label
 - gems: 1 gem(s) have no coordinates, so the map cannot show them: Madhabpur Lake
-- missing optional input: place_closures.csv (skipped)
-- place_closures.csv absent or empty

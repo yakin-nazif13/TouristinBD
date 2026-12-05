@@ -16,8 +16,8 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 | Street food | 66 | 16 |
 | Fuchka | 42 | 10 |
 | Barbecue | 31 | 16 |
+| Green coconut (dab) | 31 | 13 |
 | Tea stalls | 31 | 20 |
-| Green coconut (dab) | 30 | 13 |
 | Mango | 29 | 10 |
 | Chotpoti | 28 | 12 |
 | Fried fish | 22 | 9 |
@@ -31,15 +31,15 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| Picnic | 431 | 57 |
-| Boat ride | 353 | 50 |
-| Trekking and hiking | 309 | 37 |
+| Picnic | 432 | 57 |
+| Boat ride | 354 | 50 |
+| Trekking and hiking | 310 | 37 |
 | Swimming | 151 | 45 |
 | Kayaking | 82 | 7 |
 | Speedboat ride | 70 | 19 |
 | Shopping | 57 | 16 |
 | Camping | 52 | 13 |
-| Sunset watching | 50 | 20 |
+| Sunset watching | 51 | 20 |
 | Horse riding | 38 | 11 |
 | Bird watching | 28 | 17 |
 | Cycling | 17 | 10 |
@@ -51,8 +51,8 @@ Every row in `phase4_place_attributes.csv` carries a sentence from a real review
 
 | name | reviews | places |
 | --- | --- | --- |
-| CNG auto-rickshaw | 224 | 58 |
-| Engine boat (trawler) | 56 | 21 |
+| CNG auto-rickshaw | 226 | 58 |
+| Engine boat (trawler) | 57 | 21 |
 | Chander gari (jeep) | 31 | 11 |
 | Launch | 20 | 9 |
 | bus from Barisal | 3 | 1 |
@@ -76,7 +76,7 @@ which foods pass. A food reviewed everywhere is not anywhere's speciality.
 | --- | --- | --- | --- | --- |
 | Guava | Jhalokati | 80 / 94 | Bhimruli Floating Guava Market | Vimruli Vashoman Peyara Bazar, located in Barishal, is a unique floating guava market that thrives on the water. |
 | Seafood | Cox's Bazar | 68 / 101 | Sugondha Sea Beach, Kolatoli Beach, Cox's Bazar Beach, Saint Martin's Island West Beach, Laboni Point Sea Beach, Saint Martins Island, Himchari Fountain and Hill | It offers golden sands, clear water, and fun activities like horse rides, jet-skiing, and great seafood from beach stalls. |
-| Green coconut (dab) | Cox's Bazar | 18 / 30 | Laboni Point Sea Beach, Saint Martin's Island West Beach, Sugondha Sea Beach, Kolatoli Beach | You'll find everything here: · Food: Fresh coconuts, fuchka, grilled corn, and seafood shacks are everywhere. |
+| Green coconut (dab) | Cox's Bazar | 19 / 31 | Saint Martin's Island West Beach, Laboni Point Sea Beach, Sugondha Sea Beach, Kolatoli Beach | ফুল সিজিনে ডাব ৪০-৬০ টাকা, কোরাল, কালা চাঁদা, সুন্দরী পোয়া, ফ্লাইং ফিশ, মুরগী ১০০-১২০ এর মধ্যে পাবেন। |
 | Bamboo chicken | Rangamati | 12 / 13 | Sajek Valley | Local dishes like bamboo chicken and traditional hill food are popular, though prices are slightly higher than usual. |
 | Dried fish (shutki) | Cox's Bazar | 12 / 17 | Sugondha Sea Beach, Kolatoli Beach, Laboni Point Sea Beach, Saint Martin's Island West Beach, Saint Martins Island | ​The Burmese Market: Just a short walk away, you can find local pearls, hand-woven fabrics, and unique dried fish (shutki). |
 | Kulfi | Kushtia | 10 / 10 | Shilaidaha Rabindra Kuthibari | Ate Kushtia's famous Kulfi Malai here, which in one word is amazing to eat, incomparable taste. |

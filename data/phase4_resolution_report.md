@@ -24,15 +24,15 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 
 | entity | variants | mentions |
 | --- | --- | --- |
-| Bandarban | Bandarban, bandarban, বান্দরবন, বান্দরবান, বান্দারবান | 664 |
-| Cox's Bazar | Cox'S Bazar, Cox's Bazar, Cox's Bazar Beach, Cox's Bazar beach, Cox's bazar, cox's Bazar, cox's bazar, কক্সবাজার | 595 |
-| Picnic | PICNIC, Picnic, picnic, পিকনিক | 515 |
-| Trekking and hiking | Hike, Hiking, Trek, Trekking, hike, hiking, trek, trekking, ট্রেকিং, হাইকিং | 459 |
-| Boat ride | Boat Ride, Boat ride, Boat trip, Boating, boat Ride, boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ | 404 |
+| Bandarban | Bandarban, bandarban, বান্দরবন, বান্দরবান, বান্দারবান | 676 |
+| Cox's Bazar | Cox'S Bazar, Cox's Bazar, Cox's Bazar Beach, Cox's Bazar beach, Cox's bazar, cox's Bazar, cox's bazar, কক্সবাজার | 613 |
+| Picnic | PICNIC, Picnic, picnic, পিকনিক | 516 |
+| Trekking and hiking | Hike, Hiking, Trek, Trekking, hike, hiking, trek, trekking, ট্রেকিং, হাইকিং | 460 |
+| Boat ride | Boat Ride, Boat ride, Boat trip, Boating, boat Ride, boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ | 405 |
 | Padma | Padma, Padma Garden Footbridge, padma, পদ্মা | 322 |
-| CNG auto-rickshaw | CNG, cng, সিএনজি | 296 |
+| CNG auto-rickshaw | CNG, cng, সিএনজি | 299 |
 | Guava | Guava, guava, পেয়ারা, পেয়ারা মাখা | 249 |
-| Sitakunda | Sitakunda, sitakunda, শীতাকুণ্ড, শীতাকুন্ড, সিতাকুন্ড, সীতাকুণ্ড, সীতাকুন্ড | 238 |
+| Sitakunda | Sitakunda, sitakunda, শীতাকুণ্ড, শীতাকুন্ড, সিতাকুন্ড, সীতাকুণ্ড, সীতাকুন্ড | 241 |
 | Bagerhat | Bagerhat, বাগেরহাট | 219 |
 | Sreemangal | Sreemangal, Srimangal, Srimangal Tea Garden, sreemangal, srimangal, শ্রীমঙ্গল | 177 |
 | Swimming | Swimming, swimming, সাঁতার | 166 |
@@ -44,17 +44,17 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Seafood | Sea Food, Sea food, Seafood, sea food, seafood, seafood shack, সামুদ্রিক মাছ | 106 |
 | Lalakhal | Lalakhal, lalakhal, লালাখাল | 101 |
 | Durgapur | Durgapur, durgapur, দুর্গাপুর, দূর্গাপুর | 90 |
-| Engine boat (trawler) | Engine boat, engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার | 86 |
+| Engine boat (trawler) | Engine boat, engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার | 87 |
 | Mongla | Mongla, mongla, মংলা, মোংলা | 79 |
 | Speedboat ride | Speed Boat, Speedboat, speed boat, speedboat, স্পিড বোট, স্পিডবোট | 78 |
 | Bichnakandi Tourist Spot | Bichnakandi Tourist Spot, Bisnakandi, bisnakandi, বিসনাকান্দি | 67 |
 | Jaflong | Jaflong, Jaflong Zero Point, jaflong, জাফলং | 63 |
 | Shopping | Shopping, shopping, কেনাকাটা | 60 |
 | Camping | Camping, camping, ক্যাম্পিং, তাঁবু | 59 |
-| Sunset watching | Watching the sunset, watch the sunset, watching the sunset, সূর্যাস্ত দেখা | 50 |
+| Sunset watching | Watching the sunset, watch the sunset, watching the sunset, সূর্যাস্ত দেখা | 51 |
 | Birisiri | Birisiri, বিরিশরির, বিরিশিরি, বিরিসিরি, বিড়িসিড়ি | 50 |
 | Fuchka | Fuchka, fuchka, phuchka, ফুচকা | 45 |
-| Green coconut (dab) | Fresh coconut, coconut water, fresh coconut, green coconut, ডাব | 42 |
+| Green coconut (dab) | Fresh coconut, coconut water, fresh coconut, green coconut, ডাব | 43 |
 | Launch | launch ghat, লঞ্চ | 41 |
 | Horse riding | Horse ride, Horse riding, horse ride, horse riding | 39 |
 | Chander gari (jeep) | Chander Gari, Chander gari, chander gari, jeep ride, চাঁদের গাড়ি | 37 |
@@ -108,6 +108,7 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Rupchanda (pomfret) | Rupchanda, রূপচাঁদা | 6 |
 | Date palm juice | Khejurer Rosh, date palm juice, খেজুরের রস | 5 |
 | Kotkoti (Mahasthan sweet) | kotkoti, কটকটি | 5 |
+| Nilachal | Nilachal, Nilachal Tourist Center, নীলাচল | 5 |
 | Madhabpur Lake | Madhabpur Lake, madhabpur lake, মাধবপুর লেক | 5 |
 | Kabab | Kabab, kabab, kebab, কাবাব | 4 |
 | Sugarcane juice | sugarcane juice, আখের রস | 4 |
@@ -120,7 +121,6 @@ Spelling and local-vs-official cases — what section 5.3 is actually about.
 | Seven-layer tea | Seven Layer Tea, seven-layer tea | 3 |
 | Karamjal | Karamjal, করমজল | 3 |
 | Tanguar Haor | Tanguar Haor, টাংগুয়ার হাওর, টাংগুয়ার হাওড় | 3 |
-| Nilachal | Nilachal, Nilachal Tourist Center, নীলাচল | 3 |
 | Fatrar Chor | Fatrar Chor, ফাতরার চর | 3 |
 | Doi (curd) | দই, মহিষের দুধের দই | 3 |
 | Lawachara National Park | Lawachara, Lawachara National Park | 2 |

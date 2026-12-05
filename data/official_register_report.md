@@ -51,7 +51,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 | Sada Matir Pahar | Netrokona | no |
 | Saint Martin | Bandarban, Cox's Bazar, Patuakhali, Rangamati | no |
 | Sardar Bari | Narayanganj | no |
-| Sitakunda | Chattogram, Moulvibazar, Sylhet | no |
+| Sitakunda | Bandarban, Chattogram, Moulvibazar, Sylhet | no |
 | Sonargaon | Narayanganj | no |
 | Sreemangal | Moulvibazar, Patuakhali, Sunamganj | no |
 | Sundarbans | Bagerhat, Chattogram, Jhalokati, Khulna, Kushtia, Moulvibazar, Netrokona, Noakhali, Patuakhali, Rangpur, Sunamganj, Sylhet | সুন্দরবন (Khulna, strong) |

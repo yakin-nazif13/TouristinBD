@@ -1,27 +1,27 @@
 {
-  "n_reviews": 14973,
+  "n_reviews": 15172,
   "by_label": {
     "": 3,
-    "bn": 4136,
-    "bn-latn": 119,
-    "en": 10411,
+    "bn": 4310,
+    "bn-latn": 127,
+    "en": 10425,
     "mixed": 276,
-    "other": 28
+    "other": 31
   },
   "by_method": {
-    "heuristic": 134,
-    "lid": 8807,
+    "heuristic": 142,
+    "lid": 8818,
     "no-letters": 3,
-    "script": 4136,
+    "script": 4310,
     "script-mix": 261,
-    "short-text": 1632
+    "short-text": 1638
   },
   "by_text_basis": {
     "clean": 538,
-    "original": 14435
+    "original": 14634
   },
-  "original_text_share": 0.9641,
-  "bangla_or_banglish_share": 0.3026,
+  "original_text_share": 0.9645,
+  "bangla_or_banglish_share": 0.3106,
   "notes": [
     "no trained Banglish classifier; using the lexicon heuristic (train it with scripts/banglish_classifier.py --train)",
     "fastText lid.176 not present; using langdetect for Latin-script languages"

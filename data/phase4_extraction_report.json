@@ -1,23 +1,23 @@
 {
   "extractor": "gazetteer",
-  "n_reviews": 14973,
-  "n_mentions": 7597,
-  "reviews_with_a_mention": 3627,
+  "n_reviews": 15172,
+  "n_mentions": 7641,
+  "reviews_with_a_mention": 3665,
   "by_entity_type": {
-    "ACCESS": 564,
-    "ACTIVITY": 2041,
-    "FOOD": 997,
-    "PLACE": 3705,
+    "ACCESS": 568,
+    "ACTIVITY": 2045,
+    "FOOD": 998,
+    "PLACE": 3740,
     "TIP": 290
   },
   "distinct_surfaces": 744,
   "grounding": {
-    "candidates": 7597,
-    "kept": 7597,
+    "candidates": 7641,
+    "kept": 7641,
     "dropped": 0,
     "drop_rate": 0.0,
     "by_match_kind": {
-      "exact": 7597
+      "exact": 7641
     },
     "dropped_reasons": {},
     "dropped_examples": []
@@ -28,7 +28,7 @@
     "153 reviewed Bangla spelling(s) of those names (place_names_bn.csv)",
     "173 reviewed food / activity / transport spelling(s) (food_activity_lexicon.csv)"
   ],
-  "bangla_script_mentions": 2789,
+  "bangla_script_mentions": 2827,
   "concepts": [
     {
       "entity_type": "FOOD",
@@ -67,17 +67,17 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Green coconut (dab)",
+      "reviews": 31,
+      "mentions": 43,
+      "spellings": "coconut water, fresh coconut, green coconut, ডাব"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Tea stalls",
       "reviews": 31,
       "mentions": 32,
       "spellings": "tea stall, টং"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Green coconut (dab)",
-      "reviews": 30,
-      "mentions": 42,
-      "spellings": "coconut water, fresh coconut, green coconut, ডাব"
     },
     {
       "entity_type": "FOOD",
@@ -439,22 +439,22 @@
     {
       "entity_type": "ACTIVITY",
       "concept": "Picnic",
-      "reviews": 431,
-      "mentions": 515,
+      "reviews": 432,
+      "mentions": 516,
       "spellings": "picnic, পিকনিক"
     },
     {
       "entity_type": "ACTIVITY",
       "concept": "Boat ride",
-      "reviews": 353,
-      "mentions": 404,
+      "reviews": 354,
+      "mentions": 405,
       "spellings": "boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ"
     },
     {
       "entity_type": "ACTIVITY",
       "concept": "Trekking and hiking",
-      "reviews": 309,
-      "mentions": 459,
+      "reviews": 310,
+      "mentions": 460,
       "spellings": "hike, hiking, trek, trekking, ট্রেকিং, হাইকিং"
     },
     {
@@ -495,8 +495,8 @@
     {
       "entity_type": "ACTIVITY",
       "concept": "Sunset watching",
-      "reviews": 50,
-      "mentions": 50,
+      "reviews": 51,
+      "mentions": 51,
       "spellings": "watch the sunset, watching the sunset, সূর্যাস্ত দেখা"
     },
     {
@@ -558,15 +558,15 @@
     {
       "entity_type": "ACCESS",
       "concept": "CNG auto-rickshaw",
-      "reviews": 224,
-      "mentions": 296,
+      "reviews": 226,
+      "mentions": 299,
       "spellings": "cng, সিএনজি"
     },
     {
       "entity_type": "ACCESS",
       "concept": "Engine boat (trawler)",
-      "reviews": 56,
-      "mentions": 86,
+      "reviews": 57,
+      "mentions": 87,
       "spellings": "engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার"
     },
     {

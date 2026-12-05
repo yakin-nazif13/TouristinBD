@@ -1,8 +1,8 @@
 {
-  "candidates": 509,
-  "new": 394,
+  "candidates": 514,
+  "new": 399,
   "known_by": {
-    "new": 394,
+    "new": 399,
     "reviewed place": 65,
     "official list": 19,
     "district (administrative area)": 17,
@@ -11,7 +11,7 @@
     "division (administrative area)": 1
   },
   "decisions": {
-    "pending": 394,
+    "pending": 399,
     "known": 115
   },
   "gate": {

@@ -102,7 +102,7 @@ reviewed_place,Mangrove Forest Kuakata,Mangrove Forest Kuakata,Patuakhali,Barish
 gem_candidate,E0003,Bandarban,Bandarban|Chattogram|Cox's Bazar|Khagrachari|Moulvibazar|Rangamati,Chattogram|Sylhet,,False
 gem_candidate,E0012,Cox's Bazar,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Moulvibazar|Naogaon|Netrokona|Noakhali|Patuakhali|Rajshahi|Rangamati,Barishal|Chattogram|Khulna|Mymensingh|Rajshahi|Sylhet,,False
 gem_candidate,E0137,Padma,Bagerhat|Cox's Bazar|Jhalokati|Khulna|Kushtia|Patuakhali|Rajshahi|Sunamganj,Barishal|Chattogram|Khulna|Rajshahi|Sylhet,,False
-gem_candidate,E0044,Sitakunda,Chattogram|Moulvibazar|Sylhet,Chattogram|Sylhet,,False
+gem_candidate,E0044,Sitakunda,Bandarban|Chattogram|Moulvibazar|Sylhet,Chattogram|Sylhet,,False
 gem_candidate,E0002,Bagerhat,Bagerhat|Bandarban|Chapainawabganj|Khulna,Chattogram|Khulna|Rajshahi,,False
 gem_candidate,E0048,Sreemangal,Moulvibazar|Patuakhali|Sunamganj,Barishal|Sylhet,,False
 gem_candidate,E0037,Rangamati,Bandarban|Chattogram|Moulvibazar|Rangamati,Chattogram|Sylhet,,False
@@ -129,10 +129,10 @@ gem_candidate,E0038,Ratargul,Dhaka|Jhalokati|Moulvibazar|Sunamganj|Sylhet,Barish
 gem_candidate,E0009,Chandranath,Chattogram,Chattogram,,False
 gem_candidate,E0114,Kotka,Bagerhat|Khulna,Khulna,,False
 gem_candidate,E0030,Madhabpur Lake,Chattogram|Moulvibazar,Chattogram|Sylhet,,True
+gem_candidate,E0032,Nilachal,Bandarban|Manikganj,Chattogram|Dhaka,,True
 gem_candidate,E0157,T-badh,Rajshahi,Rajshahi,,False
 gem_candidate,E0144,Sada Matir Pahar,Netrokona,Mymensingh,,False
 gem_candidate,E0013,Fatrar Chor,Patuakhali,Barishal,,False
-gem_candidate,E0032,Nilachal,Bandarban|Manikganj,Chattogram|Dhaka,,True
 gem_candidate,E0214,Hiron Point,Khulna,Khulna,,False
 gem_candidate,E0216,Karamjal,Khulna,Khulna,,False
 gem_candidate,E0222,Puthia,Dinajpur|Natore,Rajshahi|Rangpur,,False

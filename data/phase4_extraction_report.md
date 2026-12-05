@@ -3,29 +3,29 @@
 Extractor: **gazetteer**. Section 5.2's grounding rule is applied to every
 candidate: a surface form that cannot be located in the review is dropped.
 
-- Reviews processed: **14973**
-- Grounded mentions: **7597**
-- Reviews with at least one: 3627
+- Reviews processed: **15172**
+- Grounded mentions: **7641**
+- Reviews with at least one: 3665
 - Distinct surface forms: 744
 
 ## Grounding
 
-- Candidates proposed: 7597
-- Kept: 7597
+- Candidates proposed: 7641
+- Kept: 7641
 - Dropped: 0 (**0.0%**)
 
 | match kind | mentions |
 | --- | --- |
-| exact | 7597 |
+| exact | 7641 |
 
 ## By entity type
 
 | type | mentions |
 | --- | --- |
-| ACCESS | 564 |
-| ACTIVITY | 2041 |
-| FOOD | 997 |
-| PLACE | 3705 |
+| ACCESS | 568 |
+| ACTIVITY | 2045 |
+| FOOD | 998 |
+| PLACE | 3740 |
 | TIP | 290 |
 
 ## Most-mentioned surfaces
@@ -34,16 +34,16 @@ candidate: a surface form that cannot be located in the review is dropped.
 | --- | --- |
 | Bandarban | 383 |
 | picnic | 348 |
-| কক্সবাজার | 313 |
-| Cox's Bazar | 238 |
-| boat ride | 218 |
-| বান্দরবান | 217 |
+| কক্সবাজার | 328 |
+| Cox's Bazar | 241 |
+| বান্দরবান | 227 |
+| boat ride | 219 |
 | Padma | 183 |
-| পিকনিক | 146 |
-| সিএনজি | 143 |
+| পিকনিক | 147 |
+| সিএনজি | 144 |
 | CNG | 131 |
 | পদ্মা | 128 |
-| সীতাকুণ্ড | 126 |
+| সীতাকুণ্ড | 128 |
 | বাগেরহাট | 122 |
 | পেয়ারা | 120 |
 | trekking | 119 |
@@ -55,7 +55,7 @@ candidate: a surface form that cannot be located in the review is dropped.
 
 ## Mentions written in Bangla script
 
-- **2789** mention(s) in 1150 review(s), from the reviewed spellings in `place_names_bn.csv` and `food_activity_lexicon.csv`
+- **2827** mention(s) in 1185 review(s), from the reviewed spellings in `place_names_bn.csv` and `food_activity_lexicon.csv`
 
 ## Foods, activities and transport
 
@@ -69,8 +69,8 @@ Every spelling below was found in real review text before it was added
 | FOOD | Street food | 66 | 70 | street food |
 | FOOD | Fuchka | 42 | 45 | fuchka, phuchka, ফুচকা |
 | FOOD | Barbecue | 31 | 33 | barbecue, bbq, বারবিকিউ |
+| FOOD | Green coconut (dab) | 31 | 43 | coconut water, fresh coconut, green coconut, ডাব |
 | FOOD | Tea stalls | 31 | 32 | tea stall, টং |
-| FOOD | Green coconut (dab) | 30 | 42 | coconut water, fresh coconut, green coconut, ডাব |
 | FOOD | Mango | 29 | 32 | mango, আমের |
 | FOOD | Chotpoti | 28 | 30 | chotpoti, চটপটি |
 | FOOD | Fried fish | 22 | 23 | fish fry, fried fish, ভাজা মাছ, মাছ ভাজা |
@@ -122,15 +122,15 @@ Every spelling below was found in real review text before it was added
 | FOOD | Loitta fish | 1 | 1 | লইট্টা |
 | FOOD | Mezbani | 1 | 1 | মেজবানি |
 | FOOD | Rasmalai | 1 | 2 | রসমালাই |
-| ACTIVITY | Picnic | 431 | 515 | picnic, পিকনিক |
-| ACTIVITY | Boat ride | 353 | 404 | boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ |
-| ACTIVITY | Trekking and hiking | 309 | 459 | hike, hiking, trek, trekking, ট্রেকিং, হাইকিং |
+| ACTIVITY | Picnic | 432 | 516 | picnic, পিকনিক |
+| ACTIVITY | Boat ride | 354 | 405 | boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ |
+| ACTIVITY | Trekking and hiking | 310 | 460 | hike, hiking, trek, trekking, ট্রেকিং, হাইকিং |
 | ACTIVITY | Swimming | 151 | 166 | swimming, সাঁতার |
 | ACTIVITY | Kayaking | 82 | 110 | kayak, kayaking, কায়াক, কায়াকিং |
 | ACTIVITY | Speedboat ride | 70 | 78 | speed boat, speedboat, স্পিড বোট, স্পিডবোট |
 | ACTIVITY | Shopping | 57 | 60 | shopping, কেনাকাটা |
 | ACTIVITY | Camping | 52 | 59 | camping, ক্যাম্পিং, তাঁবু |
-| ACTIVITY | Sunset watching | 50 | 50 | watch the sunset, watching the sunset, সূর্যাস্ত দেখা |
+| ACTIVITY | Sunset watching | 51 | 51 | watch the sunset, watching the sunset, সূর্যাস্ত দেখা |
 | ACTIVITY | Horse riding | 38 | 39 | horse ride, horse riding |
 | ACTIVITY | Bird watching | 28 | 32 | bird watching, birdwatching, পাখি দেখা |
 | ACTIVITY | Cycling | 17 | 17 | bicycle, cycling |
@@ -139,8 +139,8 @@ Every spelling below was found in real review text before it was added
 | ACTIVITY | Bamboo raft ride | 9 | 10 | bamboo raft, raft ride, বাঁশের ভেলা |
 | ACTIVITY | Cable car | 9 | 9 | cable car, ক্যাবল কার |
 | ACTIVITY | Jet ski | 8 | 8 | jet ski, জেট স্কি |
-| ACCESS | CNG auto-rickshaw | 224 | 296 | cng, সিএনজি |
-| ACCESS | Engine boat (trawler) | 56 | 86 | engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার |
+| ACCESS | CNG auto-rickshaw | 226 | 299 | cng, সিএনজি |
+| ACCESS | Engine boat (trawler) | 57 | 87 | engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার |
 | ACCESS | Chander gari (jeep) | 31 | 37 | chander gari, jeep ride, চাঁদের গাড়ি |
 | ACCESS | Launch | 20 | 41 | launch ghat, লঞ্চ |
 

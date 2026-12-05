@@ -44,12 +44,12 @@ and Wikidata say. Only ever raised, never lowered.
 | China Matir Pahar | V0 | V2 | China Matir Pahar | 201 |
 | Chandranath | V2 | V3 | Chandranath Hill | 2400 |
 | Panam City | V1 | V3 | Panam City | 3362 |
+| Nilachal | V1 | V3 | Nilachal Tourist Center | 6651 |
 | T-badh | V0 | V3 | T-Badh | 7902 |
 | Boga Lake | V1 | V3 | Boga Lake | 1058 |
 | Mohamaya Lake | V0 | V3 | Mohamaya Lake | 1879 |
 | Sada Matir Pahar | V0 | V1 | Sada Matir Pahar (White Clay Hills) | 91 |
 | Sajek Valley | V2 | V3 | Sajek Valley | 15776 |
-| Nilachal | V1 | V3 | Nilachal Tourist Center | 6651 |
 | Tanguar Haor | V2 | V3 | Tanguar Haor | 5300 |
 | Hiron Point | V1 | V2 | Hiron Point (Nilkamal) | 539 |
 | Karamjal | V0 | V3 | Sundarbans (Karamjal Wildlife Centre) | 2382 |
