@@ -352,6 +352,22 @@
     'No signal right now.': 'এখন নেটওয়ার্ক নেই।',
     'Your warning is saved on this phone and will be sent by itself when you are back online.': 'আপনার সতর্কতা এই ফোনে রাখা আছে, নেটওয়ার্ক ফিরলে নিজে থেকেই পাঠানো হবে।',
     'Thank you.': 'ধন্যবাদ।',
+    // visitor photos (photos.js)
+    'Photos from visitors': 'দর্শনার্থীদের তোলা ছবি', 'Loading photos…': 'ছবি লোড হচ্ছে…', 'Photo from a visitor': 'একজন দর্শনার্থীর তোলা ছবি',
+    'Report this photo': 'ছবিটি নিয়ে অভিযোগ করুন', 'Reported': 'অভিযোগ জানানো হয়েছে',
+    "Visitors' photos could not be loaded just now.": 'এই মুহূর্তে দর্শনার্থীদের ছবি লোড করা গেল না।',
+    'No photos from visitors yet. Be the first.': 'এখনো কোনো দর্শনার্থী ছবি দেননি। আপনিই প্রথম হোন।',
+    'Sign in with Google to add a photo': 'ছবি যোগ করতে গুগল দিয়ে সাইন ইন করুন',
+    'Sign in with Google to add a photo.': 'ছবি যোগ করতে গুগল দিয়ে সাইন ইন করুন।',
+    'Sign in with Google to report a photo.': 'ছবি নিয়ে অভিযোগ করতে গুগল দিয়ে সাইন ইন করুন।',
+    'Add a photo you took here': 'এখানে আপনার তোলা একটি ছবি যোগ করুন', 'Caption (optional)': 'ক্যাপশন (ইচ্ছা হলে)',
+    'e.g. The view from the helipad at sunset': 'যেমন: সূর্যাস্তের সময় হেলিপ্যাড থেকে দৃশ্য', 'Add photo': 'ছবি যোগ করুন',
+    'Only photos you took yourself, without faces of people who did not agree. A photo reported by 3 people is hidden automatically.':
+      'শুধু নিজের তোলা ছবি দিন, যাঁরা রাজি নন তাঁদের মুখ ছাড়া। ৩ জন অভিযোগ করলে ছবিটি নিজে থেকেই লুকিয়ে যায়।',
+    'Choose a photo first.': 'আগে একটি ছবি বেছে নিন।', 'That file is not a photo.': 'এই ফাইলটি ছবি নয়।', 'Uploading…': 'আপলোড হচ্ছে…',
+    'Thank you. Your photo is now on this page.': 'ধন্যবাদ। আপনার ছবি এখন এই পাতায় আছে।',
+    'Thank you. A photo reported by 3 people is hidden automatically.': 'ধন্যবাদ। ৩ জন অভিযোগ করলে ছবিটি নিজে থেকেই লুকিয়ে যায়।',
+    'You have already reported this photo.': 'আপনি আগেই এই ছবি নিয়ে অভিযোগ করেছেন।',
   });
 
   // ------------------------------------------------------------------ rules for text with numbers and names
@@ -366,6 +382,8 @@
     [/^(\d+) items could not be saved; press Update to try again\.$/, (m, a) => `${N(a)}টি জিনিস রাখা যায়নি; আবার চেষ্টা করতে "হালনাগাদ" চাপুন।`],
     [/^Couldn't save it: (.+)\.$/, (m, a) => `রাখা গেল না: ${a}।`],
     [/^Travellers looking at (.+) now see your warning, dated today, for the next 7 days\.$/, (m, a) => `এখন থেকে ৭ দিন ${a} দেখা ভ্রমণকারীরা আজকের তারিখসহ আপনার সতর্কতা দেখবেন।`],
+    [/^Not added: (.+)\.$/, (m, a) => `যোগ করা গেল না: ${a}।`],
+    [/^Not reported: (.+)\.$/, (m, a) => `অভিযোগ পাঠানো গেল না: ${a}।`],
     [/^LIVE · UPDATED (.+)$/, (m, a) => `চালু · হালনাগাদ ${N(a)}`],
     [/^(.+) and (\d+) more places?$/, (m, a, b) => `${nm(a)} ও আরও ${N(b)}টি জায়গা`],
     [/^Photo: (.+)$/, (m, a) => `ছবি: ${a}`],

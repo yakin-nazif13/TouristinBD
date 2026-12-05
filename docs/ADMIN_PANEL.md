@@ -143,26 +143,38 @@ The panel's Pipeline box then says *Connected to … (branch main)* and both run
 code on that branch on GitHub, not the code on your computer: push changes first, or set `GITHUB_BRANCH`
 to the branch you pushed.
 
-## Saved places (Google sign-in), once
+## Permanent storage and Google sign-in (Supabase), once
 
-Travellers can always save places on their own device. To let them sign in with Google and keep the list
-on every device, connect a free Supabase project:
+The free hosting wipes the server's own disk on every restart. A free Supabase project keeps what must
+last: travellers' saved places (with Google sign-in), "Report a problem" warnings, and visitors' photos.
 
-1. supabase.com → New project. Then *SQL Editor* → New query → paste `config/supabase_saved_places.sql` → Run.
-   (Each traveller can only see and change their own rows.)
+1. supabase.com → New project. Then *SQL Editor* → New query → paste all of `config/supabase_setup.sql` → Run.
+   It is safe to run again after this file changes. It sets up:
+   - **saved places**: each traveller sees and changes only their own;
+   - **problem reports**: only the site's server reads and writes them, after its own checks;
+   - **visitor photos**: anyone sees them; adding or reporting one needs Google sign-in; a photo reported
+     by 3 different people is hidden automatically; at most 20 photos per person per day, 3 MB each.
 2. *Authentication → Sign In / Providers → Google*: turn it on and paste a Google OAuth client ID and secret
    (Google Cloud Console → APIs & Services → Credentials → OAuth client ID → Web application; its
    *Authorised redirect URI* is the callback URL Supabase shows on that page).
 3. *Authentication → URL Configuration*: Site URL = the site's address (e.g. `https://<your-site>/app/`),
-   and add the same address to *Redirect URLs* (and `http://127.0.0.1:8001/app/` for local testing).
-4. *Project Settings → API*: copy the Project URL and the `anon` public key into the server's settings
-   (`.env` locally, Environment on Render), then restart:
+   and add the same address to *Redirect URLs* (and `http://127.0.0.1:8000/app/` for local testing).
+4. *Project Settings → API* (or *API Keys*): copy the Project URL, the `anon` public key and the
+   `service_role` secret key into the server's settings (`.env` locally, Environment on Render), then restart:
 
         SUPABASE_URL=https://<project>.supabase.co
         SUPABASE_ANON_KEY=<anon public key>
+        SUPABASE_SERVICE_KEY=<service_role secret key>
 
-The anon key is meant to be public; the row rules in step 1 are what protect the data. Without these two
-settings the *Saved places* page says "Saved on this device" and everything else works the same.
+The anon key is meant to be public; the row rules in step 1 are what protect the data. The service_role
+key is **secret**: it goes only in the server's settings, never in a page or in git.
+
+Without these settings everything still works: saved places stay on the traveller's device, warnings are
+kept in the server's own file (lost when free hosting restarts), and the photo section does not appear.
+
+A hidden photo is no longer listed anywhere on the site, but its file stays in the bucket. To delete it
+for good: Supabase → *Table Editor → visitor_photos* (filter `hidden = true`) for its `path`, then
+*Storage → visitor-photos* → delete that file.
 
 ## Before a public launch
 - **Use HTTPS.** Over plain `http://` a password and token can be read in transit. Local use is fine;

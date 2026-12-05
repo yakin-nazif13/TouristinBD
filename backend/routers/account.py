@@ -4,7 +4,7 @@
 
 Saved places live in the owner's Supabase project (free tier is enough): the traveller signs in with
 Google through Supabase, and their saved places are rows in `saved_places`, which only they can read
-or change (row-level security; see `config/supabase_saved_places.sql`). This server never sees the
+or change (row-level security; see `config/supabase_setup.sql`). This server never sees the
 traveller's password or Google token; it only tells the page where the Supabase project is.
 
 The two values are public by design (Supabase's "anon" key is meant to be in web pages; the

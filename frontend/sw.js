@@ -18,7 +18,7 @@ const TILES = 'tbd-tiles';      // map pieces already seen
 const PHOTOS = 'tbd-photos';    // photos already seen
 const API_MAX = 1500, TILES_MAX = 800, PHOTOS_MAX = 300;
 const NETWORK_WAIT_MS = 6000;   // slow signal: after this, show the saved copy if there is one
-const SHELL_FILES = ['./', './index.html', './i18n.js', './offline.js', './place-images.json'];
+const SHELL_FILES = ['./', './index.html', './i18n.js', './offline.js', './photos.js', './place-images.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL).then(c => Promise.all(SHELL_FILES.map(u => c.add(u).catch(() => null)))));

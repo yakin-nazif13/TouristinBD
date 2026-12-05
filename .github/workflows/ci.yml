@@ -179,6 +179,11 @@ jobs:
       - name: Collectors (OpenStreetMap, Google Maps, YouTube, other Apify sources)
         run: python scripts/test_collectors.py
 
+      # Problem reports kept in Supabase, with the server's file as the fallback
+      # (a stand-in for Supabase; no project, key or network needed).
+      - name: Permanent storage for problem reports (Supabase)
+        run: python scripts/test_supabase_store.py
+
       - name: Phase 12 — deployment configuration tests
         run: python scripts/test_phase12_deployment.py
 

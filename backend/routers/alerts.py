@@ -33,7 +33,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query
 
-from backend import db
+from backend import db, supabase_store
 from backend.routers.tiers import all_places, find_place, rules
 from backend.submissions import clean_text
 
@@ -196,23 +196,41 @@ def news_for(name: str, district: str | None, days: int, own_name_only: bool = F
 
 # --------------------------------------------------------------------------- traveller reports
 
-def _reports(place: str | None, days: int) -> list[dict]:
-    if not REPORTS_DIR.exists():
-        return []
-    since = datetime.now(timezone.utc) - timedelta(days=days)
+def _when(r: dict) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(r.get("reported_at") or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def _file_reports() -> list[dict]:
     out = []
-    for path in sorted(REPORTS_DIR.glob("*.jsonl"), reverse=True):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if datetime.fromisoformat(r["reported_at"]) < since:
-                continue
-            if place and r["place"].casefold() != place.casefold():
-                continue
-            out.append(r)
-    return sorted(out, key=lambda r: r["reported_at"], reverse=True)
+    if REPORTS_DIR.exists():
+        for path in sorted(REPORTS_DIR.glob("*.jsonl"), reverse=True):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+    return out
+
+
+def _reports(place: str | None, days: int) -> list[dict]:
+    """Traveller reports from the last `days` days: from Supabase when it is set up (permanent), plus
+    any kept in this server's own file (before Supabase was set up, or while it could not be reached)."""
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    rows = (supabase_store.recent_reports(since.isoformat(), days) or []) + _file_reports()
+    out, seen = [], set()
+    for r in rows:
+        when = _when(r)
+        if when is None or when < since or r.get("id") in seen:
+            continue
+        if place and str(r.get("place", "")).casefold() != place.casefold():
+            continue
+        seen.add(r.get("id"))
+        out.append(r)
+    return sorted(out, key=_when, reverse=True)
 
 
 @router.post("/problem-reports")
@@ -230,9 +248,10 @@ def report_problem(payload: dict = Body(...), conn=Depends(db.get_conn)) -> dict
     now = datetime.now(timezone.utc)
     report = {"id": uuid.uuid4().hex[:12], "place": place["name"], "tier": place["tier"], "kind": kind,
               "text": text, "reported_at": now.isoformat(), "source": "traveller report"}
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    with (REPORTS_DIR / f"{now:%Y-%m}.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps(report, ensure_ascii=False) + "\n")
+    if not supabase_store.save_report(report):   # not set up, or not reachable: keep it here instead
+        REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+        with (REPORTS_DIR / f"{now:%Y-%m}.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps(report, ensure_ascii=False) + "\n")
     return {"saved": True, "report": report}
 
 
