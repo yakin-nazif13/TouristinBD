@@ -223,6 +223,11 @@ def test_synthetic_import() -> None:
         for pattern in ("*.csv", "*.json"):
             for src in DATA_DIR.glob(pattern):
                 shutil.copy2(src, data / src.name)
+        # Phase 2 never drops a gold-set review, so the copy needs the gold sample too;
+        # without it the re-run corpus would silently lose those reviews.
+        if (DATA_DIR / "gold" / "gold_pool.csv").exists():
+            (data / "gold").mkdir()
+            shutil.copy2(DATA_DIR / "gold" / "gold_pool.csv", data / "gold" / "gold_pool.csv")
         before = len(pd.read_csv(data / "processed_reviews.csv"))
         export = tmp / "export.csv"
         places = synthetic_export(export)
