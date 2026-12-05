@@ -1,0 +1,21 @@
+{
+  "batch": "gm_20261205_en",
+  "checked_at": "2026-12-05T23:15:26+00:00",
+  "rows_in": 1229,
+  "verdict": "pass",
+  "rows_kept": 1229,
+  "rows_quarantined": 0,
+  "flag_counts": {
+    "rating_only": 861
+  },
+  "shares": {
+    "rating_only": 0.7006,
+    "quarantined": 0.0
+  },
+  "reasons": [],
+  "language_mix": {
+    "bangla_script": 96,
+    "other": 1133
+  },
+  "examples": {}
+}
