@@ -1,60 +1,60 @@
 dimension,group,domestic_mentions,foreign_mentions,unknown_mentions,domestic_share,foreign_share,comparable
-entity_type,PLACE,1821,0,1919,0.6008,0.0,False
-entity_type,ACTIVITY,543,4,1498,0.1791,0.5714,False
-entity_type,FOOD,373,2,623,0.1231,0.2857,False
-entity_type,ACCESS,283,0,285,0.0934,0.0,False
-entity_type,TIP,11,1,278,0.0036,0.1429,False
-division,Chattogram,1541,5,2239,0.5084,0.7143,True
-division,Sylhet,384,2,712,0.1267,0.2857,False
-division,Khulna,331,0,286,0.1092,0.0,False
-division,Barishal,236,0,279,0.0779,0.0,False
-division,Rajshahi,208,0,462,0.0686,0.0,False
-division,Mymensingh,134,0,102,0.0442,0.0,False
-division,Rangpur,102,0,193,0.0337,0.0,False
-division,Dhaka,95,0,330,0.0313,0.0,False
-visibility,V3,1420,0,1564,0.4685,0.0,False
-visibility,unknown,1210,7,2684,0.3992,1.0,True
-visibility,V2,320,0,302,0.1056,0.0,False
-visibility,V1,66,0,45,0.0218,0.0,False
-visibility,V0,15,0,8,0.0049,0.0,False
-entity,Cox's Bazar,335,0,278,0.1105,0.0,False
-entity,Bandarban,274,0,402,0.0904,0.0,False
-entity,CNG auto-rickshaw,165,0,134,0.0544,0.0,False
-entity,Picnic,156,0,360,0.0515,0.0,False
-entity,Sitakunda,152,0,89,0.0501,0.0,False
-entity,Padma,139,0,183,0.0459,0.0,False
-entity,Bagerhat,133,0,86,0.0439,0.0,False
-entity,Guava,124,0,125,0.0409,0.0,False
-entity,Trekking and hiking,101,0,359,0.0333,0.0,False
-entity,Rangamati,95,0,64,0.0313,0.0,False
-entity,Khagrachari,90,0,65,0.0297,0.0,False
-entity,Boat ride,73,1,331,0.0241,0.1429,False
-entity,Sundarbans,73,0,43,0.0241,0.0,False
-entity,Sreemangal,71,0,106,0.0234,0.0,False
-entity,Engine boat (trawler),65,0,22,0.0214,0.0,False
-entity,Durgapur,62,0,28,0.0205,0.0,False
-entity,Lalakhal,54,0,47,0.0178,0.0,False
-entity,Swimming,50,3,113,0.0165,0.4286,False
+entity_type,PLACE,1837,0,1947,0.6025,0.0,False
+entity_type,ACTIVITY,543,4,1512,0.1781,0.5714,False
+entity_type,FOOD,373,2,633,0.1223,0.2857,False
+entity_type,ACCESS,285,0,288,0.0935,0.0,False
+entity_type,TIP,11,1,280,0.0036,0.1429,False
+division,Chattogram,1545,5,2258,0.5067,0.7143,True
+division,Sylhet,389,2,718,0.1276,0.2857,False
+division,Khulna,332,0,292,0.1089,0.0,False
+division,Barishal,236,0,290,0.0774,0.0,False
+division,Rajshahi,216,0,468,0.0708,0.0,False
+division,Mymensingh,134,0,103,0.0439,0.0,False
+division,Rangpur,102,0,195,0.0335,0.0,False
+division,Dhaka,95,0,336,0.0312,0.0,False
+visibility,V3,1436,0,1587,0.471,0.0,False
+visibility,unknown,1212,7,2713,0.3975,1.0,True
+visibility,V2,320,0,306,0.105,0.0,False
+visibility,V1,66,0,45,0.0216,0.0,False
+visibility,V0,15,0,9,0.0049,0.0,False
+entity,Cox's Bazar,335,0,278,0.1099,0.0,False
+entity,Bandarban,278,0,406,0.0912,0.0,False
+entity,CNG auto-rickshaw,166,0,136,0.0544,0.0,False
+entity,Picnic,156,0,364,0.0512,0.0,False
+entity,Sitakunda,152,0,90,0.0499,0.0,False
+entity,Padma,145,0,189,0.0476,0.0,False
+entity,Bagerhat,133,0,86,0.0436,0.0,False
+entity,Guava,124,0,125,0.0407,0.0,False
+entity,Trekking and hiking,101,0,360,0.0331,0.0,False
+entity,Rangamati,95,0,66,0.0312,0.0,False
+entity,Khagrachari,90,0,65,0.0295,0.0,False
+entity,Sreemangal,75,0,109,0.0246,0.0,False
+entity,Sundarbans,75,0,45,0.0246,0.0,False
+entity,Boat ride,73,1,337,0.0239,0.1429,False
+entity,Engine boat (trawler),65,0,23,0.0213,0.0,False
+entity,Durgapur,62,0,28,0.0203,0.0,False
+entity,Lalakhal,54,0,47,0.0177,0.0,False
+entity,Swimming,50,3,113,0.0164,0.4286,False
 entity,Birisiri,45,0,5,0.0148,0.0,False
-entity,Jaflong,42,0,21,0.0139,0.0,False
-entity,Mongla,41,0,38,0.0135,0.0,False
-entity,Launch,39,0,2,0.0129,0.0,False
-entity,Mahasthangarh,38,0,73,0.0125,0.0,False
-entity,Speedboat ride,34,0,44,0.0112,0.0,False
-entity,Kayaking,28,0,82,0.0092,0.0,False
+entity,Jaflong,42,0,23,0.0138,0.0,False
+entity,Mongla,41,0,38,0.0134,0.0,False
+entity,Launch,39,0,2,0.0128,0.0,False
+entity,Mahasthangarh,38,0,75,0.0125,0.0,False
+entity,Speedboat ride,34,0,45,0.0112,0.0,False
+entity,Kayaking,28,0,83,0.0092,0.0,False
 entity,Sunset watching,25,0,26,0.0082,0.0,False
-entity,Green coconut (dab),24,0,19,0.0079,0.0,False
-entity,Camping,23,0,36,0.0076,0.0,False
+entity,Green coconut (dab),24,0,20,0.0079,0.0,False
+entity,Camping,23,0,36,0.0075,0.0,False
 entity,Shopping,20,0,40,0.0066,0.0,False
-entity,Seafood,17,0,89,0.0056,0.0,False
-entity,Dried fish (shutki),16,0,7,0.0053,0.0,False
-entity,Jackfruit,16,0,4,0.0053,0.0,False
-entity,Kuakata,16,0,3,0.0053,0.0,False
+entity,Seafood,17,0,90,0.0056,0.0,False
+entity,Dried fish (shutki),16,0,8,0.0052,0.0,False
+entity,Jackfruit,16,0,4,0.0052,0.0,False
+entity,Kuakata,16,0,3,0.0052,0.0,False
 entity,Coffee,14,0,0,0.0046,0.0,False
 entity,Fuchka,14,0,31,0.0046,0.0,False
 entity,Bird watching,13,0,19,0.0043,0.0,False
-entity,Gangamati,13,0,7,0.0043,0.0,False
-entity,Chotpoti,12,0,18,0.004,0.0,False
+entity,Gangamati,13,0,8,0.0043,0.0,False
+entity,Chotpoti,12,0,18,0.0039,0.0,False
 entity,Muradpur,11,0,17,0.0036,0.0,False
 entity,Paharpur,11,0,14,0.0036,0.0,False
 entity,Peanuts (badam),11,0,3,0.0036,0.0,False
@@ -65,10 +65,10 @@ entity,Ratargul,10,0,1,0.0033,0.0,False
 entity,Hilsa (ilish),9,0,1,0.003,0.0,False
 entity,Sardar Bari,9,0,18,0.003,0.0,False
 entity,Shashi Lodge,9,0,7,0.003,0.0,False
-entity,Kolatoli Beach,8,0,5,0.0026,0.0,False
-entity,Ahsan Manzil,7,0,5,0.0023,0.0,False
+entity,Kolatoli Beach,8,0,6,0.0026,0.0,False
+entity,Ahsan Manzil,7,0,7,0.0023,0.0,False
 entity,Hog plum (amra),7,0,1,0.0023,0.0,False
-entity,Kaptai,7,0,13,0.0023,0.0,False
+entity,Kaptai,7,0,14,0.0023,0.0,False
 entity,Shrimp,7,0,7,0.0023,0.0,False
 entity,Bichnakandi Tourist Spot,6,0,61,0.002,0.0,False
 entity,Cable car,6,0,3,0.002,0.0,False
@@ -94,10 +94,10 @@ entity,Horse riding,3,0,36,0.001,0.0,False
 entity,Jet ski,3,0,5,0.001,0.0,False
 entity,Kotka,3,0,3,0.001,0.0,False
 entity,Kotkoti (Mahasthan sweet),3,0,2,0.001,0.0,False
-entity,Kulfi,3,0,7,0.001,0.0,False
+entity,Kulfi,3,0,8,0.001,0.0,False
 entity,Madhabpur Lake,3,0,2,0.001,0.0,False
-entity,"Malai (kulfi malai, malai cha)",3,0,3,0.001,0.0,False
-entity,Mango,3,0,29,0.001,0.0,False
+entity,"Malai (kulfi malai, malai cha)",3,0,4,0.001,0.0,False
+entity,Mango,3,0,30,0.001,0.0,False
 entity,Mohamaya Lake,3,0,1,0.001,0.0,False
 entity,Muktagachha,3,0,0,0.001,0.0,False
 entity,Sada Matir Pahar,3,0,1,0.001,0.0,False
@@ -105,10 +105,10 @@ entity,Saint Martin,3,0,29,0.001,0.0,False
 entity,Tanguar Haor,3,0,0,0.001,0.0,False
 entity,Tea stalls,3,0,29,0.001,0.0,False
 entity,Balish mishti (Netrokona),2,0,0,0.0007,0.0,False
-entity,Bamboo raft ride,2,0,8,0.0007,0.0,False
+entity,Bamboo raft ride,2,0,9,0.0007,0.0,False
 entity,Bijoypur Lake,2,0,0,0.0007,0.0,False
 entity,Dal,2,0,3,0.0007,0.0,False
-entity,Date palm juice,2,0,3,0.0007,0.0,False
+entity,Date palm juice,2,0,4,0.0007,0.0,False
 entity,Fatrar Chor,2,0,1,0.0007,0.0,False
 entity,Guliakhali Sea Beach,2,0,7,0.0007,0.0,False
 entity,Hill food (pahari khabar),2,0,0,0.0007,0.0,False
@@ -122,7 +122,7 @@ entity,Pitha,2,0,0,0.0007,0.0,False
 entity,Rasmalai,2,0,0,0.0007,0.0,False
 entity,River cruise,2,0,9,0.0007,0.0,False
 entity,Roasted corn,2,0,5,0.0007,0.0,False
-entity,Sonargaon,2,0,91,0.0007,0.0,False
+entity,Sonargaon,2,0,92,0.0007,0.0,False
 entity,Banana,1,0,14,0.0003,0.0,False
 entity,Beef,1,0,3,0.0003,0.0,False
 entity,Best time to visit this place is during Rainy,1,0,0,0.0003,0.0,False
@@ -133,7 +133,7 @@ entity,Loitta fish,1,0,0,0.0003,0.0,False
 entity,Mezbani,1,0,0,0.0003,0.0,False
 entity,Panam City,1,0,7,0.0003,0.0,False
 entity,Papaya,1,0,5,0.0003,0.0,False
-entity,Pickle,1,0,10,0.0003,0.0,False
+entity,Pickle,1,0,11,0.0003,0.0,False
 entity,Ramsagar,1,0,0,0.0003,0.0,False
 entity,Sugarcane juice,1,0,3,0.0003,0.0,False
 entity,Take a train from Dhaka to Khulna Railway,1,0,0,0.0003,0.0,False
@@ -146,6 +146,7 @@ entity,boat from Mongla,1,0,1,0.0003,0.0,False
 entity,go early in the morning to,1,0,2,0.0003,0.0,False
 entity,take a boat or another vehicle to reach,1,0,0,0.0003,0.0,False
 entity,take a boat ride to the Padma chars and,1,0,0,0.0003,0.0,False
+entity,take a bus heading towards Natore,1,0,0,0.0003,0.0,False
 entity,BEST Time to visit here is in Winter season,0,0,1,0.0,0.0,False
 entity,Badam cha,0,0,1,0.0,0.0,False
 entity,Bargain politely,0,0,1,0.0,0.0,False
@@ -167,6 +168,7 @@ entity,Best time to visit at sunset time,0,0,1,0.0,0.0,False
 entity,Best time to visit during rainy season to see it,0,0,1,0.0,0.0,False
 entity,Best time to visit from 4,0,0,1,0.0,0.0,False
 entity,Best time to visit in the rainy season,0,0,1,0.0,0.0,False
+entity,Best time to visit is around sunset,0,0,1,0.0,0.0,False
 entity,Best time to visit is during cultural fairs or,0,0,1,0.0,0.0,False
 entity,Best time to visit is during or just after the,0,0,1,0.0,0.0,False
 entity,Best time to visit is early morning or late,0,0,1,0.0,0.0,False
@@ -201,7 +203,7 @@ entity,Go early in the day to avoid,0,0,1,0.0,0.0,False
 entity,Go early or before sunset to,0,0,1,0.0,0.0,False
 entity,Go in the morning to beat the crowd,0,0,1,0.0,0.0,False
 entity,Hiron Point (Nilkamal),0,0,1,0.0,0.0,False
-entity,Honey,0,0,2,0.0,0.0,False
+entity,Honey,0,0,3,0.0,0.0,False
 entity,Kachagolla,0,0,4,0.0,0.0,False
 entity,Lalbagh Fort,0,0,5,0.0,0.0,False
 entity,Lawachara National Park,0,0,2,0.0,0.0,False
@@ -216,7 +218,7 @@ entity,Sajek Valley,0,0,4,0.0,0.0,False
 entity,Seven-layer tea,0,0,3,0.0,0.0,False
 entity,Somapura Mahavihara,0,0,1,0.0,0.0,False
 entity,Squid,0,0,2,0.0,0.0,False
-entity,Street food,0,0,70,0.0,0.0,False
+entity,Street food,0,0,71,0.0,0.0,False
 entity,T-badh,0,0,5,0.0,0.0,False
 entity,Take a CNG or Auto,0,0,2,0.0,0.0,False
 entity,Take a boat ride on the Padma River to,0,0,1,0.0,0.0,False
@@ -301,6 +303,7 @@ entity,best time to visit is during the winter months,0,0,3,0.0,0.0,False
 entity,best time to visit is from November to March,0,0,1,0.0,0.0,False
 entity,best time to visit is in the afternoon but you,0,0,1,0.0,0.0,False
 entity,best time to visit is in the morning or late,0,0,1,0.0,0.0,False
+entity,best time to visit is winter,0,0,1,0.0,0.0,False
 entity,best time to visit such kind of places,0,0,1,0.0,0.0,False
 entity,best time to visit the floating market is,0,0,1,0.0,0.0,False
 entity,best time to visit the markets is the months,0,0,1,0.0,0.0,False

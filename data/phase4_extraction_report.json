@@ -1,23 +1,23 @@
 {
   "extractor": "gazetteer",
-  "n_reviews": 15172,
-  "n_mentions": 7641,
-  "reviews_with_a_mention": 3665,
+  "n_reviews": 15466,
+  "n_mentions": 7716,
+  "reviews_with_a_mention": 3705,
   "by_entity_type": {
-    "ACCESS": 568,
-    "ACTIVITY": 2045,
-    "FOOD": 998,
-    "PLACE": 3740,
-    "TIP": 290
+    "ACCESS": 573,
+    "ACTIVITY": 2059,
+    "FOOD": 1008,
+    "PLACE": 3784,
+    "TIP": 292
   },
-  "distinct_surfaces": 744,
+  "distinct_surfaces": 748,
   "grounding": {
-    "candidates": 7641,
-    "kept": 7641,
+    "candidates": 7716,
+    "kept": 7716,
     "dropped": 0,
     "drop_rate": 0.0,
     "by_match_kind": {
-      "exact": 7641
+      "exact": 7716
     },
     "dropped_reasons": {},
     "dropped_examples": []
@@ -28,13 +28,13 @@
     "153 reviewed Bangla spelling(s) of those names (place_names_bn.csv)",
     "173 reviewed food / activity / transport spelling(s) (food_activity_lexicon.csv)"
   ],
-  "bangla_script_mentions": 2827,
+  "bangla_script_mentions": 2843,
   "concepts": [
     {
       "entity_type": "FOOD",
       "concept": "Seafood",
-      "reviews": 101,
-      "mentions": 106,
+      "reviews": 102,
+      "mentions": 107,
       "spellings": "sea food, seafood, seafood shack, সামুদ্রিক মাছ"
     },
     {
@@ -47,8 +47,8 @@
     {
       "entity_type": "FOOD",
       "concept": "Street food",
-      "reviews": 66,
-      "mentions": 70,
+      "reviews": 67,
+      "mentions": 71,
       "spellings": "street food"
     },
     {
@@ -60,17 +60,17 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Green coconut (dab)",
+      "reviews": 32,
+      "mentions": 44,
+      "spellings": "coconut water, fresh coconut, green coconut, ডাব"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Barbecue",
       "reviews": 31,
       "mentions": 33,
       "spellings": "barbecue, bbq, বারবিকিউ"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Green coconut (dab)",
-      "reviews": 31,
-      "mentions": 43,
-      "spellings": "coconut water, fresh coconut, green coconut, ডাব"
     },
     {
       "entity_type": "FOOD",
@@ -82,8 +82,8 @@
     {
       "entity_type": "FOOD",
       "concept": "Mango",
-      "reviews": 29,
-      "mentions": 32,
+      "reviews": 30,
+      "mentions": 33,
       "spellings": "mango, আমের"
     },
     {
@@ -110,8 +110,8 @@
     {
       "entity_type": "FOOD",
       "concept": "Dried fish (shutki)",
-      "reviews": 17,
-      "mentions": 23,
+      "reviews": 18,
+      "mentions": 24,
       "spellings": "dried fish, shutki, শুঁটকি, শুটকি"
     },
     {
@@ -158,6 +158,13 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Pickle",
+      "reviews": 12,
+      "mentions": 12,
+      "spellings": "pickle"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Biryani",
       "reviews": 11,
       "mentions": 13,
@@ -172,24 +179,17 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Kulfi",
+      "reviews": 11,
+      "mentions": 11,
+      "spellings": "kulfi, kulphi, কুলফি"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Lobster",
       "reviews": 11,
       "mentions": 12,
       "spellings": "lobster, লবস্টার"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Pickle",
-      "reviews": 11,
-      "mentions": 11,
-      "spellings": "pickle"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Kulfi",
-      "reviews": 10,
-      "mentions": 10,
-      "spellings": "kulfi, kulphi, কুলফি"
     },
     {
       "entity_type": "FOOD",
@@ -228,6 +228,13 @@
     },
     {
       "entity_type": "FOOD",
+      "concept": "Malai (kulfi malai, malai cha)",
+      "reviews": 6,
+      "mentions": 7,
+      "spellings": "malai, মালাই"
+    },
+    {
+      "entity_type": "FOOD",
       "concept": "Papaya",
       "reviews": 6,
       "mentions": 6,
@@ -242,10 +249,10 @@
     },
     {
       "entity_type": "FOOD",
-      "concept": "Malai (kulfi malai, malai cha)",
+      "concept": "Date palm juice",
       "reviews": 5,
       "mentions": 6,
-      "spellings": "malai, মালাই"
+      "spellings": "date palm juice, khejurer rosh, খেজুরের রস"
     },
     {
       "entity_type": "FOOD",
@@ -267,13 +274,6 @@
       "reviews": 4,
       "mentions": 4,
       "spellings": "ভর্তা"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Date palm juice",
-      "reviews": 4,
-      "mentions": 5,
-      "spellings": "date palm juice, khejurer rosh, খেজুরের রস"
     },
     {
       "entity_type": "FOOD",
@@ -309,6 +309,13 @@
       "reviews": 3,
       "mentions": 3,
       "spellings": "দই, মহিষের দুধের দই"
+    },
+    {
+      "entity_type": "FOOD",
+      "concept": "Honey",
+      "reviews": 3,
+      "mentions": 3,
+      "spellings": "honey"
     },
     {
       "entity_type": "FOOD",
@@ -358,13 +365,6 @@
       "reviews": 2,
       "mentions": 2,
       "spellings": "পাহাড়ি খাবার"
-    },
-    {
-      "entity_type": "FOOD",
-      "concept": "Honey",
-      "reviews": 2,
-      "mentions": 2,
-      "spellings": "honey"
     },
     {
       "entity_type": "FOOD",
@@ -439,22 +439,22 @@
     {
       "entity_type": "ACTIVITY",
       "concept": "Picnic",
-      "reviews": 432,
-      "mentions": 516,
+      "reviews": 435,
+      "mentions": 520,
       "spellings": "picnic, পিকনিক"
     },
     {
       "entity_type": "ACTIVITY",
       "concept": "Boat ride",
-      "reviews": 354,
-      "mentions": 405,
+      "reviews": 359,
+      "mentions": 411,
       "spellings": "boat ride, boat trip, boating, নৌকা ভ্রমণ, নৌকা ভ্রমন, নৌকাভ্রমণ"
     },
     {
       "entity_type": "ACTIVITY",
       "concept": "Trekking and hiking",
-      "reviews": 310,
-      "mentions": 460,
+      "reviews": 311,
+      "mentions": 461,
       "spellings": "hike, hiking, trek, trekking, ট্রেকিং, হাইকিং"
     },
     {
@@ -467,15 +467,15 @@
     {
       "entity_type": "ACTIVITY",
       "concept": "Kayaking",
-      "reviews": 82,
-      "mentions": 110,
+      "reviews": 83,
+      "mentions": 111,
       "spellings": "kayak, kayaking, কায়াক, কায়াকিং"
     },
     {
       "entity_type": "ACTIVITY",
       "concept": "Speedboat ride",
-      "reviews": 70,
-      "mentions": 78,
+      "reviews": 71,
+      "mentions": 79,
       "spellings": "speed boat, speedboat, স্পিড বোট, স্পিডবোট"
     },
     {
@@ -529,17 +529,17 @@
     },
     {
       "entity_type": "ACTIVITY",
+      "concept": "Bamboo raft ride",
+      "reviews": 10,
+      "mentions": 11,
+      "spellings": "bamboo raft, raft ride, বাঁশের ভেলা"
+    },
+    {
+      "entity_type": "ACTIVITY",
       "concept": "River cruise",
       "reviews": 10,
       "mentions": 11,
       "spellings": "cruise"
-    },
-    {
-      "entity_type": "ACTIVITY",
-      "concept": "Bamboo raft ride",
-      "reviews": 9,
-      "mentions": 10,
-      "spellings": "bamboo raft, raft ride, বাঁশের ভেলা"
     },
     {
       "entity_type": "ACTIVITY",
@@ -558,15 +558,15 @@
     {
       "entity_type": "ACCESS",
       "concept": "CNG auto-rickshaw",
-      "reviews": 226,
-      "mentions": 299,
+      "reviews": 229,
+      "mentions": 302,
       "spellings": "cng, সিএনজি"
     },
     {
       "entity_type": "ACCESS",
       "concept": "Engine boat (trawler)",
-      "reviews": 57,
-      "mentions": 87,
+      "reviews": 58,
+      "mentions": 88,
       "spellings": "engine boat, trawler, ইঞ্জিন নৌকা, ট্রলার"
     },
     {

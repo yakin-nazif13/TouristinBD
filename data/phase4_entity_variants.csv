@@ -34,6 +34,7 @@ E0183,Best time to visit at sunset time,1,bst tm t bst at snst tm,True
 E0184,Best time to visit during rainy season to see it,1,bst tm t bst drng rn sn t s it,True
 E0185,Best time to visit from 4,1,bst tm t bst frm 4,True
 E0186,Best time to visit in the rainy season,1,bst tm t bst in t rn sn,True
+E0555,Best time to visit is around sunset,1,bst tm t bst is arnd snst,True
 E0187,Best time to visit is during cultural fairs or,1,bst tm t bst is drng cltrl frs or,True
 E0188,Best time to visit is during or just after the,1,bst tm t bst is drng or jst aftr t,True
 E0189,Best time to visit is early morning or late,1,bst tm t bst is erl mrng or lt,True
@@ -110,8 +111,8 @@ E0214,Hiron Point,1,hrn pnt,True
 E0214,Hiron point,1,hrn pnt,False
 E0214,hiron point,1,hrn pnt,False
 E0106,Hiron Point (Nilkamal),1,hrn pnt nlkml,True
-E0478,Honey,1,hn,True
-E0478,honey,1,hn,False
+E0478,Honey,1,hn,False
+E0478,honey,2,hn,True
 E0023,Hoque Tower International,0,hk tbr intrntnl,True
 E0107,Hum Hum Waterfall,0,hm hm btrfl,True
 E0108,I-Badh,1,ibd,True
@@ -126,7 +127,7 @@ E0480,Khichuri,1,kcr,False
 E0480,খিচুড়ি,2,kcr,True
 E0112,Khoiyachara Waterfalls,0,kcr btrfls,True
 E0026,Kollol Hotel,0,kl htl,True
-E0481,Kulfi,6,klf,True
+E0481,Kulfi,7,klf,True
 E0481,Kulphi,1,klf,False
 E0481,কুলফি,3,klf,False
 E0116,Laboni Point Sea Beach,0,lbn pnt s bc,True
@@ -136,7 +137,7 @@ E0029,Lawachara,1,lbcr,False
 E0029,Lawachara National Park,1,lbcr ntnl prk,True
 E0120,Mahasthan Archaeological Museum,0,mhstn arclgcl msm,True
 E0121,Mahasthangarh Tourism Park,0,mhstngrh trsm prk,True
-E0544,Malai,3,ml,True
+E0544,Malai,4,ml,True
 E0544,মালাই,3,ml,False
 E0122,Mangrove Forest Kuakata,0,mngrb frst kt,True
 E0123,Mayung Kopal (Stairs to Heaven),0,mng kpl strs t hbn,True
@@ -187,11 +188,11 @@ E0152,Shuvolong Waterfalls,0,sblng btrfls,True
 E0045,Sixty Dome Mosque,0,skst dm msk,True
 E0225,Somapura Mahavihara,1,smpr mhbhr,True
 E0153,Somapura Mahavihara (Paharpur),0,smpr mhbhr phrpr,True
-E0047,Sonargaon,92,snrgn,True
+E0047,Sonargaon,93,snrgn,True
 E0047,sonargaon,1,snrgn,False
 E0154,Sreepur (Rangpani) Zero Point,0,srpr rngpn jr pnt,True
 E0483,Street food,4,strt fd,False
-E0483,street food,63,strt fd,True
+E0483,street food,64,strt fd,True
 E0483,Street Food,2,strt fd,False
 E0483,street Food,1,strt fd,False
 E0155,Sugondha Sea Beach,0,sgnd s bc,True
@@ -231,7 +232,7 @@ E0484,Bamboo Chicken,2,bmb ckn,False
 E0484,Bamboo chicken,1,bmb ckn,False
 E0484,ব্যাম্বু চিকেন,2,bjmb ckn,False
 E0484,বাঁশ মুরগি,1,bs mrg,False
-E0485,bamboo raft,8,bmb rft,True
+E0485,bamboo raft,9,bmb rft,True
 E0485,raft ride,1,rft rd,False
 E0485,বাঁশের ভেলা,1,bsr bl,False
 E0486,banana,15,bn,True
@@ -316,6 +317,7 @@ E0301,best time to visit is during the winter months,3,bst tm t bst is drng t bn
 E0302,best time to visit is from November to March,1,bst tm t bst is frm nbmbr t mrc,True
 E0303,best time to visit is in the afternoon but you,1,bst tm t bst is in t aftrn bt y,True
 E0304,best time to visit is in the morning or late,1,bst tm t bst is in t mrng or lt,True
+E0556,best time to visit is winter,1,bst tm t bst is bntr,True
 E0305,best time to visit such kind of places,1,bst tm t bst sc knd of plcs,True
 E0306,best time to visit the floating market is,1,bst tm t bst t fltng mrkt is,True
 E0307,best time to visit the markets is the months,1,bst tm t bst t mrkts is t mnts,True
@@ -350,12 +352,12 @@ E0328,boat from here,1,bt frm hr,True
 E0063,boat from kaptai station,1,bt frm kpt stn,True
 E0329,boat from remakri towards Nafakhum may,1,bt frm rmkr tbrds nfkm m,True
 E0330,boat from the reserve bazaar and visit it,1,bt frm t rsrb bjr and bst it,True
-E0490,boating,60,btng,False
+E0490,boating,61,btng,False
 E0490,boat trip,21,bt trp,False
-E0490,boat ride,219,bt rd,True
+E0490,boat ride,223,bt rd,True
 E0490,নৌকা ভ্রমণ,40,nk brmn,False
 E0490,Boat ride,15,bt rd,False
-E0490,Boating,18,btng,False
+E0490,Boating,19,btng,False
 E0490,Boat Ride,6,bt rd,False
 E0490,Boat trip,1,bt trp,False
 E0490,boat Ride,1,bt rd,False
@@ -453,14 +455,14 @@ E0494,chotpoti,15,ctpt,True
 E0494,Chotpoti,4,ctpt,False
 E0494,চটপটি,11,ctpt,False
 E0495,cng,24,cng,False
-E0495,CNG,131,cng,False
-E0495,সিএনজি,144,snj,True
+E0495,CNG,133,cng,False
+E0495,সিএনজি,145,snj,True
 E0496,corn,5,crn,True
 E0496,ভুট্টা,2,bt,False
 E0403,cox's bazar Beach,1,cks bjr bc,True
 E0497,cruise,11,crs,True
 E0546,dal,5,dl,True
-E0498,date palm juice,2,dt plm jc,True
+E0498,date palm juice,3,dt plm jc,True
 E0498,Khejurer Rosh,1,kjr rs,False
 E0498,খেজুরের রস,2,kjr rs,False
 E0499,duck curry,2,dck cr,True
@@ -498,12 +500,12 @@ E0471,go in winter,1,g in bntr,True
 E0416,go in winter or during migration,1,g in bntr or drng mgrtn,True
 E0502,green coconut,6,grn cnt,False
 E0502,fresh coconut,5,frs cnt,False
-E0502,coconut water,7,cnt btr,False
+E0502,coconut water,8,cnt btr,False
 E0502,Fresh coconut,1,frs cnt,False
 E0502,ডাব,24,db,True
 E0503,hike,50,hk,False
 E0503,hiking,101,hkng,False
-E0503,trekking,119,trkng,True
+E0503,trekking,120,trkng,True
 E0503,Hiking,6,hkng,False
 E0503,trek,72,trk,False
 E0503,Trekking,15,trkng,False
@@ -528,7 +530,7 @@ E0508,jhalmuri,3,jlmr,False
 E0508,Jhalmuri,4,jlmr,True
 E0508,jhal muri,3,jl mr,False
 E0508,ঝালমুড়ি,1,jlmr,False
-E0509,kayaking,56,kng,True
+E0509,kayaking,57,kng,True
 E0509,kayak,7,k,False
 E0509,Kayaking,19,kng,False
 E0509,Kayak,1,k,False
@@ -543,7 +545,7 @@ E0511,কটকটি,3,ktkt,True
 E0512,lobster,4,lbstr,False
 E0512,Lobster,2,lbstr,False
 E0512,লবস্টার,6,lbstr,True
-E0513,mango,27,mng,True
+E0513,mango,28,mng,True
 E0513,Mango,4,mng,False
 E0513,আমের,1,amr,False
 E0548,milk tea,2,mlk t,True
@@ -556,8 +558,8 @@ E0138,patenga sea beach,1,ptng s bc,True
 E0138,Patenga Sea Beach,0,ptng s bc,False
 E0549,peanut,3,pnt,False
 E0549,বাদাম,11,bdm,True
-E0516,pickle,11,pckl,True
-E0517,picnic,348,pcnc,True
+E0516,pickle,12,pckl,True
+E0517,picnic,352,pcnc,True
 E0517,Picnic,20,pcnc,False
 E0517,পিকনিক,147,pknk,False
 E0517,PICNIC,1,pcnc,False
@@ -569,7 +571,7 @@ E0550,PizZa,2,pj,False
 E0519,prawn,2,prbn,False
 E0519,shrimp,5,srmp,False
 E0519,চিংড়ি,7,cnr,True
-E0520,seafood,64,sfd,True
+E0520,seafood,65,sfd,True
 E0520,sea food,17,s fd,False
 E0520,Seafood,5,sfd,False
 E0520,seafood shack,2,sfd sck,False
@@ -583,13 +585,13 @@ E0522,Shopping,7,spng,False
 E0522,কেনাকাটা,20,knkt,False
 E0523,shutki,2,stk,False
 E0523,Shutki,2,stk,False
-E0523,dried fish,3,drd fs,False
+E0523,dried fish,4,drd fs,False
 E0523,শুঁটকি,8,stk,True
 E0523,শুটকি,8,stk,False
-E0524,speedboat,23,spdbt,False
+E0524,speedboat,24,spdbt,True
 E0524,speed boat,21,spd bt,False
 E0524,Speedboat,1,spdbt,False
-E0524,স্পিডবোট,24,spdbt,True
+E0524,স্পিডবোট,24,spdbt,False
 E0524,Speed Boat,2,spd bt,False
 E0524,স্পিড বোট,7,spd bt,False
 E0551,squid,2,skd,True
@@ -630,6 +632,7 @@ E0440,take a bus from Dhaka to Bagerhat,1,tk a bs frm dk t bgrht,True
 E0441,take a bus from Dhaka to Fakirapul or,1,tk a bs frm dk t fkrpl or,True
 E0442,take a bus from Dhaka to Kurigram,1,tk a bs frm dk t krgrm,True
 E0443,take a bus from Nathullabad bus terminal,1,tk a bs frm ntlbd bs trmnl,True
+E0557,take a bus heading towards Natore,1,tk a bs hdng tbrds ntr,True
 E0444,take a bus or a CNG to Kacchaptali,1,tk a bs or a cng t kcptl,True
 E0445,take a bus or an auto,1,tk a bs or an at,True
 E0446,take a bus to Badalgachi and then a CNG,1,tk a bs t bdlgc and tn a cng,True
@@ -642,7 +645,7 @@ E0452,take a rickshaw or van inside to visit the,1,tk a rcksb or bn insd t bst t
 E0527,tea stall,27,t stl,True
 E0527,Tea stall,2,t stl,False
 E0527,টং,3,tn,False
-E0528,trawler,7,trblr,False
+E0528,trawler,8,trblr,False
 E0528,engine boat,13,engn bt,False
 E0528,Engine boat,2,engn bt,False
 E0528,ট্রলার,62,trlr,True
@@ -668,9 +671,9 @@ E0529,সূর্যাস্ত দেখা,25,srjst dk,True
 E0529,watch the sunset,10,btc t snst,False
 E0529,Watching the sunset,2,btcng t snst,False
 E0552,আমড়া,8,amr,True
-E0001,Ahsan Manzil,5,ahsn mnjl,False
+E0001,Ahsan Manzil,6,ahsn mnjl,False
 E0001,আহসান মঞ্জিল,7,ahsn mnjl,True
-E0001,Ahsan Manzil Museum,0,ahsn mnjl msm,False
+E0001,Ahsan Manzil Museum,1,ahsn mnjl msm,False
 E0012,কক্সবাজার,328,ksbjr,True
 E0012,Cox's Bazar,241,cks bjr,False
 E0012,cox's bazar,8,cks bjr,False
@@ -683,13 +686,13 @@ E0530,কফি,14,kf,True
 E0216,Karamjal,1,krmjl,False
 E0216,করমজল,2,krmjl,True
 E0113,kolatoli beach,2,kltl bc,False
-E0113,Kolatoli Beach,3,kltl bc,False
-E0113,কলাতলী বিচ,4,kltl bc,True
+E0113,Kolatoli Beach,4,kltl bc,True
+E0113,কলাতলী বিচ,4,kltl bc,False
 E0113,কলাতলি বীচ,1,kltl bc,False
 E0113,কলাতলি বিচ,2,kltl bc,False
 E0113,কলাতলী বীচেও,1,kltl bc,False
-E0025,Kaptai Lake,4,kpt lk,False
-E0025,Kaptai lake,5,kpt lk,True
+E0025,Kaptai Lake,5,kpt lk,True
+E0025,Kaptai lake,5,kpt lk,False
 E0025,Kaptai,4,kpt,False
 E0025,কাপ্তাই,5,kpt,False
 E0025,কাপ্তায়,1,kpt,False
@@ -709,7 +712,7 @@ E0111,খাগরাছড়ি,2,kgrcr,False
 E0111,খগড়াছড়ি,1,kgrcr,False
 E0111,Khagrachari HDCH Park,0,kgrcr hdc prk,False
 E0016,গঙ্গামতি,9,gngmt,True
-E0016,Gangamati,7,gngmt,False
+E0016,Gangamati,8,gngmt,False
 E0016,গঙ্গামাটি,4,gngmt,False
 E0531,ঘোল,3,gl,True
 E0009,Chandranath,3,cndrnt,False
@@ -719,7 +722,7 @@ E0091,China Matir Pahar,5,cn mtr phr,True
 E0091,চিনা মাটির পাহাড়,2,cn mtr phr,False
 E0091,চীনা মাটির পাহাড়,1,cn mtr phr,False
 E0091,China Matir pahar,1,cn mtr phr,False
-E0024,Jaflong,18,jflng,False
+E0024,Jaflong,20,jflng,False
 E0024,jaflong,5,jflng,False
 E0024,Jaflong Zero Point,1,jflng jr pnt,False
 E0024,জাফলং,39,jfln,True
@@ -736,8 +739,8 @@ E0033,নীলগিরি,4,nlgr,False
 E0032,Nilachal,1,nlcl,False
 E0032,নীলাচল,4,nlcl,True
 E0032,Nilachal Tourist Center,0,nlcl trst cntr,False
-E0137,Padma,183,pdm,True
-E0137,পদ্মা,128,pdm,False
+E0137,Padma,189,pdm,True
+E0137,পদ্মা,134,pdm,False
 E0137,padma,11,pdm,False
 E0137,Padma Garden Footbridge,0,pdm grdn ftbrdg,False
 E0221,Paharpur,19,phrpr,True
@@ -750,9 +753,9 @@ E0006,Boga Lake,3,bg lk,True
 E0006,বগা লেক,1,bg lk,False
 E0002,Bagerhat,97,bgrht,False
 E0002,বাগেরহাট,122,bgrht,True
-E0003,Bandarban,383,bndrbn,True
-E0003,bandarban,28,bndrbn,False
-E0003,বান্দরবান,227,bndrbn,False
+E0003,Bandarban,387,bndrbn,True
+E0003,bandarban,29,bndrbn,False
+E0003,বান্দরবান,230,bndrbn,False
 E0003,বান্দরবন,35,bndrbn,False
 E0003,বান্দারবান,3,bndrbn,False
 E0554,বালিশ মিষ্টি,2,bls mst,True
@@ -775,7 +778,7 @@ E0031,মোংলা,19,mnl,False
 E0126,mohamaya lake,1,mhm lk,False
 E0126,মহামায়া লেক,3,mhm lk,True
 E0126,Mohamaya Lake,0,mhm lk,False
-E0219,Mahasthangarh,79,mhstngrh,True
+E0219,Mahasthangarh,81,mhstngrh,True
 E0219,mahasthangarh,1,mhstngrh,False
 E0219,মহাস্থানগড়,29,mhstngr,False
 E0219,মহাস্তানগড়,1,mhstngr,False
@@ -793,7 +796,7 @@ E0073,মুরাদপুর,11,mrdpr,False
 E0073,muradpur,1,mrdpr,False
 E0536,মেজবানি,1,mjbn,True
 E0537,রসমালাই,2,rsml,True
-E0037,Rangamati,63,rngmt,True
+E0037,Rangamati,65,rngmt,True
 E0037,rangamati,3,rngmt,False
 E0037,রাঙ্গামাটি,37,rngmt,False
 E0037,রাঙামাটি,54,rnmt,False
@@ -812,11 +815,11 @@ E0218,Lalakhal,40,lkl,False
 E0218,lalakhal,7,lkl,False
 E0218,লালাখাল,54,lkl,True
 E0542,লেবুর শরবত,2,lbr srbt,True
-E0048,Sreemangal,75,srmngl,True
+E0048,Sreemangal,78,srmngl,True
 E0048,Srimangal,21,srmngl,False
 E0048,sreemangal,11,srmngl,False
 E0048,srimangal,2,srmngl,False
-E0048,শ্রীমঙ্গল,68,srmngl,False
+E0048,শ্রীমঙ্গল,72,srmngl,False
 E0048,Srimangal Tea Garden,0,srmngl t grdn,False
 E0042,Sardar bari,1,srdr br,False
 E0042,Sardar Bari,14,srdr br,True
@@ -826,15 +829,15 @@ E0042,সরদার বাড়ি,4,srdr br,False
 E0144,SADA MATIR PAHAR,1,sd mtr phr,False
 E0144,সাদা মাটির পাহাড়,3,sd mtr phr,True
 E0144,Sada Matir Pahar (White Clay Hills),0,sd mtr phr bht cl hls,False
-E0044,Sitakunda,83,stknd,False
+E0044,Sitakunda,84,stknd,False
 E0044,sitakunda,8,stknd,False
 E0044,সীতাকুণ্ড,128,stknd,True
 E0044,সীতাকুন্ড,18,stknd,False
 E0044,সিতাকুন্ড,2,stknd,False
 E0044,শীতাকুন্ড,1,stknd,False
 E0044,শীতাকুণ্ড,1,stknd,False
-E0050,Sundarbans,43,sndrbns,False
-E0050,সুন্দরবন,72,sndrbn,True
+E0050,Sundarbans,45,sndrbns,False
+E0050,সুন্দরবন,74,sndrbn,True
 E0050,sundarbans,1,sndrbns,False
 E0040,Saint martin,1,snt mrtn,False
 E0040,Saint Martin,28,snt mrtn,True

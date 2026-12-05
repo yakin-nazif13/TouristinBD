@@ -1,11 +1,11 @@
 {
-  "n_reviews": 15172,
+  "n_reviews": 15466,
   "by_audience": {
-    "unknown": 10226,
-    "domestic": 4884,
+    "unknown": 10440,
+    "domestic": 4964,
     "foreign": 62
   },
-  "labelled_share": 0.326,
+  "labelled_share": 0.325,
   "min_cell": 5,
   "excluded_proxy": "reviewer_is_local_guide",
   "any_comparable_group": true,
@@ -13,10 +13,10 @@
     "entity_type": [
       {
         "group": "PLACE",
-        "domestic_mentions": 1821,
+        "domestic_mentions": 1837,
         "foreign_mentions": 0,
-        "unknown_mentions": 1919,
-        "domestic_share": 0.6008,
+        "unknown_mentions": 1947,
+        "domestic_share": 0.6025,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -24,8 +24,8 @@
         "group": "ACTIVITY",
         "domestic_mentions": 543,
         "foreign_mentions": 4,
-        "unknown_mentions": 1498,
-        "domestic_share": 0.1791,
+        "unknown_mentions": 1512,
+        "domestic_share": 0.1781,
         "foreign_share": 0.5714,
         "comparable": false
       },
@@ -33,17 +33,17 @@
         "group": "FOOD",
         "domestic_mentions": 373,
         "foreign_mentions": 2,
-        "unknown_mentions": 623,
-        "domestic_share": 0.1231,
+        "unknown_mentions": 633,
+        "domestic_share": 0.1223,
         "foreign_share": 0.2857,
         "comparable": false
       },
       {
         "group": "ACCESS",
-        "domestic_mentions": 283,
+        "domestic_mentions": 285,
         "foreign_mentions": 0,
-        "unknown_mentions": 285,
-        "domestic_share": 0.0934,
+        "unknown_mentions": 288,
+        "domestic_share": 0.0935,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -51,7 +51,7 @@
         "group": "TIP",
         "domestic_mentions": 11,
         "foreign_mentions": 1,
-        "unknown_mentions": 278,
+        "unknown_mentions": 280,
         "domestic_share": 0.0036,
         "foreign_share": 0.1429,
         "comparable": false
@@ -60,28 +60,28 @@
     "division": [
       {
         "group": "Chattogram",
-        "domestic_mentions": 1541,
+        "domestic_mentions": 1545,
         "foreign_mentions": 5,
-        "unknown_mentions": 2239,
-        "domestic_share": 0.5084,
+        "unknown_mentions": 2258,
+        "domestic_share": 0.5067,
         "foreign_share": 0.7143,
         "comparable": true
       },
       {
         "group": "Sylhet",
-        "domestic_mentions": 384,
+        "domestic_mentions": 389,
         "foreign_mentions": 2,
-        "unknown_mentions": 712,
-        "domestic_share": 0.1267,
+        "unknown_mentions": 718,
+        "domestic_share": 0.1276,
         "foreign_share": 0.2857,
         "comparable": false
       },
       {
         "group": "Khulna",
-        "domestic_mentions": 331,
+        "domestic_mentions": 332,
         "foreign_mentions": 0,
-        "unknown_mentions": 286,
-        "domestic_share": 0.1092,
+        "unknown_mentions": 292,
+        "domestic_share": 0.1089,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -89,17 +89,17 @@
         "group": "Barishal",
         "domestic_mentions": 236,
         "foreign_mentions": 0,
-        "unknown_mentions": 279,
-        "domestic_share": 0.0779,
+        "unknown_mentions": 290,
+        "domestic_share": 0.0774,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "Rajshahi",
-        "domestic_mentions": 208,
+        "domestic_mentions": 216,
         "foreign_mentions": 0,
-        "unknown_mentions": 462,
-        "domestic_share": 0.0686,
+        "unknown_mentions": 468,
+        "domestic_share": 0.0708,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -107,8 +107,8 @@
         "group": "Mymensingh",
         "domestic_mentions": 134,
         "foreign_mentions": 0,
-        "unknown_mentions": 102,
-        "domestic_share": 0.0442,
+        "unknown_mentions": 103,
+        "domestic_share": 0.0439,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -116,8 +116,8 @@
         "group": "Rangpur",
         "domestic_mentions": 102,
         "foreign_mentions": 0,
-        "unknown_mentions": 193,
-        "domestic_share": 0.0337,
+        "unknown_mentions": 195,
+        "domestic_share": 0.0335,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -125,8 +125,8 @@
         "group": "Dhaka",
         "domestic_mentions": 95,
         "foreign_mentions": 0,
-        "unknown_mentions": 330,
-        "domestic_share": 0.0313,
+        "unknown_mentions": 336,
+        "domestic_share": 0.0312,
         "foreign_share": 0.0,
         "comparable": false
       }
@@ -134,19 +134,19 @@
     "visibility": [
       {
         "group": "V3",
-        "domestic_mentions": 1420,
+        "domestic_mentions": 1436,
         "foreign_mentions": 0,
-        "unknown_mentions": 1564,
-        "domestic_share": 0.4685,
+        "unknown_mentions": 1587,
+        "domestic_share": 0.471,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "unknown",
-        "domestic_mentions": 1210,
+        "domestic_mentions": 1212,
         "foreign_mentions": 7,
-        "unknown_mentions": 2684,
-        "domestic_share": 0.3992,
+        "unknown_mentions": 2713,
+        "domestic_share": 0.3975,
         "foreign_share": 1.0,
         "comparable": true
       },
@@ -154,8 +154,8 @@
         "group": "V2",
         "domestic_mentions": 320,
         "foreign_mentions": 0,
-        "unknown_mentions": 302,
-        "domestic_share": 0.1056,
+        "unknown_mentions": 306,
+        "domestic_share": 0.105,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -164,7 +164,7 @@
         "domestic_mentions": 66,
         "foreign_mentions": 0,
         "unknown_mentions": 45,
-        "domestic_share": 0.0218,
+        "domestic_share": 0.0216,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -172,7 +172,7 @@
         "group": "V0",
         "domestic_mentions": 15,
         "foreign_mentions": 0,
-        "unknown_mentions": 8,
+        "unknown_mentions": 9,
         "domestic_share": 0.0049,
         "foreign_share": 0.0,
         "comparable": false
@@ -184,24 +184,24 @@
         "domestic_mentions": 335,
         "foreign_mentions": 0,
         "unknown_mentions": 278,
-        "domestic_share": 0.1105,
+        "domestic_share": 0.1099,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "Bandarban",
-        "domestic_mentions": 274,
+        "domestic_mentions": 278,
         "foreign_mentions": 0,
-        "unknown_mentions": 402,
-        "domestic_share": 0.0904,
+        "unknown_mentions": 406,
+        "domestic_share": 0.0912,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "CNG auto-rickshaw",
-        "domestic_mentions": 165,
+        "domestic_mentions": 166,
         "foreign_mentions": 0,
-        "unknown_mentions": 134,
+        "unknown_mentions": 136,
         "domestic_share": 0.0544,
         "foreign_share": 0.0,
         "comparable": false
@@ -210,8 +210,8 @@
         "group": "Picnic",
         "domestic_mentions": 156,
         "foreign_mentions": 0,
-        "unknown_mentions": 360,
-        "domestic_share": 0.0515,
+        "unknown_mentions": 364,
+        "domestic_share": 0.0512,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -219,17 +219,17 @@
         "group": "Sitakunda",
         "domestic_mentions": 152,
         "foreign_mentions": 0,
-        "unknown_mentions": 89,
-        "domestic_share": 0.0501,
+        "unknown_mentions": 90,
+        "domestic_share": 0.0499,
         "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "Padma",
-        "domestic_mentions": 139,
+        "domestic_mentions": 145,
         "foreign_mentions": 0,
-        "unknown_mentions": 183,
-        "domestic_share": 0.0459,
+        "unknown_mentions": 189,
+        "domestic_share": 0.0476,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -238,7 +238,7 @@
         "domestic_mentions": 133,
         "foreign_mentions": 0,
         "unknown_mentions": 86,
-        "domestic_share": 0.0439,
+        "domestic_share": 0.0436,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -247,7 +247,7 @@
         "domestic_mentions": 124,
         "foreign_mentions": 0,
         "unknown_mentions": 125,
-        "domestic_share": 0.0409,
+        "domestic_share": 0.0407,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -255,8 +255,8 @@
         "group": "Trekking and hiking",
         "domestic_mentions": 101,
         "foreign_mentions": 0,
-        "unknown_mentions": 359,
-        "domestic_share": 0.0333,
+        "unknown_mentions": 360,
+        "domestic_share": 0.0331,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -264,8 +264,8 @@
         "group": "Rangamati",
         "domestic_mentions": 95,
         "foreign_mentions": 0,
-        "unknown_mentions": 64,
-        "domestic_share": 0.0313,
+        "unknown_mentions": 66,
+        "domestic_share": 0.0312,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -274,7 +274,25 @@
         "domestic_mentions": 90,
         "foreign_mentions": 0,
         "unknown_mentions": 65,
-        "domestic_share": 0.0297,
+        "domestic_share": 0.0295,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Sreemangal",
+        "domestic_mentions": 75,
+        "foreign_mentions": 0,
+        "unknown_mentions": 109,
+        "domestic_share": 0.0246,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Sundarbans",
+        "domestic_mentions": 75,
+        "foreign_mentions": 0,
+        "unknown_mentions": 45,
+        "domestic_share": 0.0246,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -282,35 +300,17 @@
         "group": "Boat ride",
         "domestic_mentions": 73,
         "foreign_mentions": 1,
-        "unknown_mentions": 331,
-        "domestic_share": 0.0241,
+        "unknown_mentions": 337,
+        "domestic_share": 0.0239,
         "foreign_share": 0.1429,
-        "comparable": false
-      },
-      {
-        "group": "Sundarbans",
-        "domestic_mentions": 73,
-        "foreign_mentions": 0,
-        "unknown_mentions": 43,
-        "domestic_share": 0.0241,
-        "foreign_share": 0.0,
-        "comparable": false
-      },
-      {
-        "group": "Sreemangal",
-        "domestic_mentions": 71,
-        "foreign_mentions": 0,
-        "unknown_mentions": 106,
-        "domestic_share": 0.0234,
-        "foreign_share": 0.0,
         "comparable": false
       },
       {
         "group": "Engine boat (trawler)",
         "domestic_mentions": 65,
         "foreign_mentions": 0,
-        "unknown_mentions": 22,
-        "domestic_share": 0.0214,
+        "unknown_mentions": 23,
+        "domestic_share": 0.0213,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -319,7 +319,7 @@
         "domestic_mentions": 62,
         "foreign_mentions": 0,
         "unknown_mentions": 28,
-        "domestic_share": 0.0205,
+        "domestic_share": 0.0203,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -328,7 +328,7 @@
         "domestic_mentions": 54,
         "foreign_mentions": 0,
         "unknown_mentions": 47,
-        "domestic_share": 0.0178,
+        "domestic_share": 0.0177,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -337,7 +337,7 @@
         "domestic_mentions": 50,
         "foreign_mentions": 3,
         "unknown_mentions": 113,
-        "domestic_share": 0.0165,
+        "domestic_share": 0.0164,
         "foreign_share": 0.4286,
         "comparable": false
       },
@@ -354,8 +354,8 @@
         "group": "Jaflong",
         "domestic_mentions": 42,
         "foreign_mentions": 0,
-        "unknown_mentions": 21,
-        "domestic_share": 0.0139,
+        "unknown_mentions": 23,
+        "domestic_share": 0.0138,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -364,7 +364,7 @@
         "domestic_mentions": 41,
         "foreign_mentions": 0,
         "unknown_mentions": 38,
-        "domestic_share": 0.0135,
+        "domestic_share": 0.0134,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -373,7 +373,7 @@
         "domestic_mentions": 39,
         "foreign_mentions": 0,
         "unknown_mentions": 2,
-        "domestic_share": 0.0129,
+        "domestic_share": 0.0128,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -381,7 +381,7 @@
         "group": "Mahasthangarh",
         "domestic_mentions": 38,
         "foreign_mentions": 0,
-        "unknown_mentions": 73,
+        "unknown_mentions": 75,
         "domestic_share": 0.0125,
         "foreign_share": 0.0,
         "comparable": false
@@ -390,7 +390,7 @@
         "group": "Speedboat ride",
         "domestic_mentions": 34,
         "foreign_mentions": 0,
-        "unknown_mentions": 44,
+        "unknown_mentions": 45,
         "domestic_share": 0.0112,
         "foreign_share": 0.0,
         "comparable": false
@@ -399,7 +399,7 @@
         "group": "Kayaking",
         "domestic_mentions": 28,
         "foreign_mentions": 0,
-        "unknown_mentions": 82,
+        "unknown_mentions": 83,
         "domestic_share": 0.0092,
         "foreign_share": 0.0,
         "comparable": false
@@ -417,7 +417,7 @@
         "group": "Green coconut (dab)",
         "domestic_mentions": 24,
         "foreign_mentions": 0,
-        "unknown_mentions": 19,
+        "unknown_mentions": 20,
         "domestic_share": 0.0079,
         "foreign_share": 0.0,
         "comparable": false
@@ -427,7 +427,7 @@
         "domestic_mentions": 23,
         "foreign_mentions": 0,
         "unknown_mentions": 36,
-        "domestic_share": 0.0076,
+        "domestic_share": 0.0075,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -444,7 +444,7 @@
         "group": "Seafood",
         "domestic_mentions": 17,
         "foreign_mentions": 0,
-        "unknown_mentions": 89,
+        "unknown_mentions": 90,
         "domestic_share": 0.0056,
         "foreign_share": 0.0,
         "comparable": false
@@ -453,8 +453,8 @@
         "group": "Dried fish (shutki)",
         "domestic_mentions": 16,
         "foreign_mentions": 0,
-        "unknown_mentions": 7,
-        "domestic_share": 0.0053,
+        "unknown_mentions": 8,
+        "domestic_share": 0.0052,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -463,7 +463,7 @@
         "domestic_mentions": 16,
         "foreign_mentions": 0,
         "unknown_mentions": 4,
-        "domestic_share": 0.0053,
+        "domestic_share": 0.0052,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -472,7 +472,7 @@
         "domestic_mentions": 16,
         "foreign_mentions": 0,
         "unknown_mentions": 3,
-        "domestic_share": 0.0053,
+        "domestic_share": 0.0052,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -507,7 +507,7 @@
         "group": "Gangamati",
         "domestic_mentions": 13,
         "foreign_mentions": 0,
-        "unknown_mentions": 7,
+        "unknown_mentions": 8,
         "domestic_share": 0.0043,
         "foreign_share": 0.0,
         "comparable": false
@@ -517,7 +517,7 @@
         "domestic_mentions": 12,
         "foreign_mentions": 0,
         "unknown_mentions": 18,
-        "domestic_share": 0.004,
+        "domestic_share": 0.0039,
         "foreign_share": 0.0,
         "comparable": false
       },
@@ -615,7 +615,7 @@
         "group": "Kolatoli Beach",
         "domestic_mentions": 8,
         "foreign_mentions": 0,
-        "unknown_mentions": 5,
+        "unknown_mentions": 6,
         "domestic_share": 0.0026,
         "foreign_share": 0.0,
         "comparable": false
@@ -624,7 +624,7 @@
         "group": "Ahsan Manzil",
         "domestic_mentions": 7,
         "foreign_mentions": 0,
-        "unknown_mentions": 5,
+        "unknown_mentions": 7,
         "domestic_share": 0.0023,
         "foreign_share": 0.0,
         "comparable": false
@@ -642,7 +642,7 @@
         "group": "Kaptai",
         "domestic_mentions": 7,
         "foreign_mentions": 0,
-        "unknown_mentions": 13,
+        "unknown_mentions": 14,
         "domestic_share": 0.0023,
         "foreign_share": 0.0,
         "comparable": false
@@ -876,7 +876,7 @@
         "group": "Kulfi",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 7,
+        "unknown_mentions": 8,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -894,7 +894,7 @@
         "group": "Malai (kulfi malai, malai cha)",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 3,
+        "unknown_mentions": 4,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -903,7 +903,7 @@
         "group": "Mango",
         "domestic_mentions": 3,
         "foreign_mentions": 0,
-        "unknown_mentions": 29,
+        "unknown_mentions": 30,
         "domestic_share": 0.001,
         "foreign_share": 0.0,
         "comparable": false
@@ -975,7 +975,7 @@
         "group": "Bamboo raft ride",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 8,
+        "unknown_mentions": 9,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1002,7 +1002,7 @@
         "group": "Date palm juice",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 3,
+        "unknown_mentions": 4,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1128,7 +1128,7 @@
         "group": "Sonargaon",
         "domestic_mentions": 2,
         "foreign_mentions": 0,
-        "unknown_mentions": 91,
+        "unknown_mentions": 92,
         "domestic_share": 0.0007,
         "foreign_share": 0.0,
         "comparable": false
@@ -1227,7 +1227,7 @@
         "group": "Pickle",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
-        "unknown_mentions": 10,
+        "unknown_mentions": 11,
         "domestic_share": 0.0003,
         "foreign_share": 0.0,
         "comparable": false
@@ -1333,6 +1333,15 @@
       },
       {
         "group": "take a boat ride to the Padma chars and",
+        "domestic_mentions": 1,
+        "foreign_mentions": 0,
+        "unknown_mentions": 0,
+        "domestic_share": 0.0003,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "take a bus heading towards Natore",
         "domestic_mentions": 1,
         "foreign_mentions": 0,
         "unknown_mentions": 0,
@@ -1522,6 +1531,15 @@
       },
       {
         "group": "Best time to visit in the rainy season",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "Best time to visit is around sunset",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -1839,7 +1857,7 @@
         "group": "Honey",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
-        "unknown_mentions": 2,
+        "unknown_mentions": 3,
         "domestic_share": 0.0,
         "foreign_share": 0.0,
         "comparable": false
@@ -1974,7 +1992,7 @@
         "group": "Street food",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
-        "unknown_mentions": 70,
+        "unknown_mentions": 71,
         "domestic_share": 0.0,
         "foreign_share": 0.0,
         "comparable": false
@@ -2728,6 +2746,15 @@
       },
       {
         "group": "best time to visit is in the morning or late",
+        "domestic_mentions": 0,
+        "foreign_mentions": 0,
+        "unknown_mentions": 1,
+        "domestic_share": 0.0,
+        "foreign_share": 0.0,
+        "comparable": false
+      },
+      {
+        "group": "best time to visit is winter",
         "domestic_mentions": 0,
         "foreign_mentions": 0,
         "unknown_mentions": 1,
@@ -4350,9 +4377,9 @@
   },
   "notes": [
     "reviewer_is_local_guide is deliberately not used: it is Google's contribution-volume badge, not a residency signal, and 274 of the 300 reviews that carry it are True \u2014 a proxy that says yes to nine in ten reviewers cannot separate two audiences",
-    "4946/15172 reviews could be labelled (32.6%); user_location is supplied by Booking.com but not by Google Maps",
+    "5026/15466 reviews could be labelled (32.5%); user_location is supplied by Booking.com but not by Google Maps",
     "no entity_type group has at least 5 mentions from both audiences, so no comparison is reported for it",
     "no entity group has at least 5 mentions from both audiences, so no comparison is reported for it",
-    "4603 of 7641 mentions sit in reviews that cannot be labelled. user_location comes from Booking.com, whose reviews are about hotels and rarely name another place, while almost every mention comes from a Google Maps review, which supplies no location. The source that identifies the reviewer is not the source that carries the evidence."
+    "4660 of 7716 mentions sit in reviews that cannot be labelled. user_location comes from Booking.com, whose reviews are about hotels and rarely name another place, while almost every mention comes from a Google Maps review, which supplies no location. The source that identifies the reviewer is not the source that carries the evidence."
   ]
 }

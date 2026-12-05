@@ -37,8 +37,8 @@ and Wikidata say. Only ever raised, never lowered.
 | Kantajew Temple | V2 | V3 | Kantajew Temple | 4827 |
 | Alutila | V2 | V3 | Alutila Cave | 5418 |
 | Kuakata | V2 | V3 | Kuakata Sea Beach | 6898 |
-| Nilgiri | V1 | V2 | Nilgiri | 600 |
 | Kolatoli Beach | V1 | V3 | Kolatoli Beach | 4676 |
+| Nilgiri | V1 | V2 | Nilgiri | 600 |
 | Ratargul | V2 | V3 | Ratargul Swamp Forest | 7366 |
 | Guliakhali Sea Beach | V0 | V3 | Guliakhali Sea Beach | 4448 |
 | China Matir Pahar | V0 | V2 | China Matir Pahar | 201 |

@@ -1,79 +1,79 @@
 entity_id,canonical_name,entity_type,n_variants,n_mentions,n_reviews,districts,divisions,languages
-E0003,Bandarban,PLACE,5,676,376,Bandarban|Chattogram|Cox's Bazar|Khagrachari|Moulvibazar|Rangamati,Chattogram|Sylhet,bn|bn-latn|en|mixed|other
+E0003,Bandarban,PLACE,5,684,382,Bandarban|Chattogram|Cox's Bazar|Khagrachari|Moulvibazar|Rangamati,Chattogram|Sylhet,bn|bn-latn|en|mixed|other
 E0012,Cox's Bazar,PLACE,8,613,361,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Moulvibazar|Naogaon|Netrokona|Noakhali|Patuakhali|Rajshahi|Rangamati,Barishal|Chattogram|Khulna|Mymensingh|Rajshahi|Sylhet,bn|en|mixed
-E0517,Picnic,ACTIVITY,4,516,432,Bagerhat|Bandarban|Barishal|Bogura|Chapainawabganj|Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Gazipur|Jashore|Jhalokati|Khagrachari|Khulna|Kushtia|Manikganj|Meherpur|Moulvibazar|Mymensingh|Naogaon|Narayanganj|Natore|Netrokona|Rajshahi|Rangamati|Rangpur|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|bn-latn|en|mixed
-E0503,Trekking and hiking,ACTIVITY,10,460,310,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Gazipur|Khagrachari|Khulna|Moulvibazar|Naogaon|Netrokona|Patuakhali|Rajshahi|Rangamati|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en|mixed
-E0490,Boat ride,ACTIVITY,11,405,354,Bagerhat|Bandarban|Barishal|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Gazipur|Jashore|Jhalokati|Khagrachari|Khulna|Mymensingh|Narayanganj|Netrokona|Noakhali|Patuakhali|Pirojpur|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|bn-latn|en|mixed
-E0137,Padma,PLACE,4,322,206,Bagerhat|Cox's Bazar|Jhalokati|Khulna|Kushtia|Patuakhali|Rajshahi|Sunamganj,Barishal|Chattogram|Khulna|Rajshahi|Sylhet,bn|en|mixed
-E0495,CNG auto-rickshaw,ACCESS,3,299,226,Bagerhat|Bandarban|Barishal|Bogura|Chapainawabganj|Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Khagrachari|Kushtia|Manikganj|Meherpur|Moulvibazar|Naogaon|Narayanganj|Netrokona|Noakhali|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en|mixed
+E0517,Picnic,ACTIVITY,4,520,435,Bagerhat|Bandarban|Barishal|Bogura|Chapainawabganj|Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Gazipur|Jashore|Jhalokati|Khagrachari|Khulna|Kushtia|Manikganj|Meherpur|Moulvibazar|Mymensingh|Naogaon|Narayanganj|Natore|Netrokona|Rajshahi|Rangamati|Rangpur|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|bn-latn|en|mixed
+E0503,Trekking and hiking,ACTIVITY,10,461,311,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Gazipur|Khagrachari|Khulna|Moulvibazar|Naogaon|Netrokona|Patuakhali|Rajshahi|Rangamati|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en|mixed
+E0490,Boat ride,ACTIVITY,11,411,359,Bagerhat|Bandarban|Barishal|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Gazipur|Jashore|Jhalokati|Khagrachari|Khulna|Mymensingh|Narayanganj|Netrokona|Noakhali|Patuakhali|Pirojpur|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|bn-latn|en|mixed
+E0137,Padma,PLACE,4,334,212,Bagerhat|Cox's Bazar|Jhalokati|Khulna|Kushtia|Patuakhali|Rajshahi|Sunamganj,Barishal|Chattogram|Khulna|Rajshahi|Sylhet,bn|en|mixed
+E0495,CNG auto-rickshaw,ACCESS,3,302,229,Bagerhat|Bandarban|Barishal|Bogura|Chapainawabganj|Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Khagrachari|Kushtia|Manikganj|Meherpur|Moulvibazar|Naogaon|Narayanganj|Netrokona|Noakhali|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en|mixed
 E0477,Guava,FOOD,4,249,94,Chattogram|Dhaka|Jhalokati|Khagrachari|Rajshahi,Barishal|Chattogram|Dhaka|Rajshahi,bn|en|mixed
-E0044,Sitakunda,PLACE,7,241,109,Bandarban|Chattogram|Moulvibazar|Sylhet,Chattogram|Sylhet,bn|en|mixed
+E0044,Sitakunda,PLACE,7,242,110,Bandarban|Chattogram|Moulvibazar|Sylhet,Chattogram|Sylhet,bn|en|mixed
 E0002,Bagerhat,PLACE,2,219,132,Bagerhat|Bandarban|Chapainawabganj|Khulna,Chattogram|Khulna|Rajshahi,bn|en|mixed
-E0048,Sreemangal,PLACE,6,177,101,Moulvibazar|Patuakhali|Sunamganj,Barishal|Sylhet,bn|en|mixed
+E0048,Sreemangal,PLACE,6,184,104,Moulvibazar|Patuakhali|Sunamganj,Barishal|Sylhet,bn|en|mixed
 E0526,Swimming,ACTIVITY,3,166,151,Bagerhat|Bandarban|Barishal|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Khagrachari|Khulna|Kushtia|Moulvibazar|Natore|Netrokona|Noakhali|Patuakhali|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en|mixed
-E0037,Rangamati,PLACE,6,159,87,Bandarban|Chattogram|Moulvibazar|Rangamati,Chattogram|Sylhet,bn|en|mixed|other
+E0037,Rangamati,PLACE,6,161,88,Bandarban|Chattogram|Moulvibazar|Rangamati,Chattogram|Sylhet,bn|en|mixed|other
 E0111,Khagrachari,PLACE,6,155,79,Bandarban|Chattogram|Khagrachari|Rangamati,Chattogram,bn|en|mixed
-E0050,Sundarbans,PLACE,3,116,87,Bagerhat|Chattogram|Jhalokati|Khulna|Kushtia|Moulvibazar|Netrokona|Noakhali|Patuakhali|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Khulna|Mymensingh|Rangpur|Sylhet,bn|en|mixed
-E0219,Mahasthangarh,PLACE,5,111,51,Bogura|Naogaon|Rajshahi,Rajshahi,bn|en|mixed
-E0509,Kayaking,ACTIVITY,6,110,82,Bandarban|Barishal|Chattogram|Netrokona|Rangamati|Sylhet,Barishal|Chattogram|Mymensingh|Sylhet,bn|en
-E0520,Seafood,FOOD,7,106,101,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en|mixed
+E0050,Sundarbans,PLACE,3,120,90,Bagerhat|Chattogram|Jhalokati|Khulna|Kushtia|Moulvibazar|Netrokona|Noakhali|Patuakhali|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Khulna|Mymensingh|Rangpur|Sylhet,bn|en|mixed
+E0219,Mahasthangarh,PLACE,5,113,52,Bogura|Naogaon|Rajshahi,Rajshahi,bn|en|mixed
+E0509,Kayaking,ACTIVITY,6,111,83,Bandarban|Barishal|Chattogram|Netrokona|Rangamati|Sylhet,Barishal|Chattogram|Mymensingh|Sylhet,bn|en
+E0520,Seafood,FOOD,7,107,102,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en|mixed
 E0218,Lalakhal,PLACE,3,101,38,Moulvibazar|Sylhet,Sylhet,bn|en
-E0047,Sonargaon,PLACE,2,93,51,Narayanganj,Dhaka,bn-latn|en|mixed
+E0047,Sonargaon,PLACE,2,94,52,Narayanganj,Dhaka,bn-latn|en|mixed
 E0211,Durgapur,PLACE,4,90,65,Chattogram|Netrokona,Chattogram|Mymensingh,bn|en|mixed
-E0528,Engine boat (trawler),ACCESS,5,87,57,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Dinajpur|Jhalokati|Khulna|Moulvibazar|Noakhali|Patuakhali|Pirojpur|Rajshahi|Rangamati|Sunamganj|Sylhet,Barishal|Chattogram|Khulna|Rajshahi|Rangpur|Sylhet,bn|en
+E0528,Engine boat (trawler),ACCESS,5,88,58,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Dinajpur|Jhalokati|Khulna|Moulvibazar|Noakhali|Patuakhali|Pirojpur|Rajshahi|Rangamati|Sunamganj|Sylhet,Barishal|Chattogram|Khulna|Rajshahi|Rangpur|Sylhet,bn|en
 E0031,Mongla,PLACE,4,79,52,Bagerhat|Khulna,Khulna,bn|en|mixed
-E0524,Speedboat ride,ACTIVITY,6,78,70,Bagerhat|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Kushtia|Patuakhali|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Rajshahi|Rangpur|Sylhet,bn|en|mixed
-E0483,Street food,FOOD,4,70,66,Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Mymensingh|Rajshahi|Sylhet,Chattogram|Dhaka|Mymensingh|Rajshahi|Rangpur|Sylhet,en
+E0524,Speedboat ride,ACTIVITY,6,79,71,Bagerhat|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Kushtia|Patuakhali|Rajshahi|Rangamati|Rangpur|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Rajshahi|Rangpur|Sylhet,bn|en|mixed
+E0483,Street food,FOOD,4,71,67,Chattogram|Cox's Bazar|Cumilla|Dhaka|Dinajpur|Mymensingh|Rajshahi|Sylhet,Chattogram|Dhaka|Mymensingh|Rajshahi|Rangpur|Sylhet,en
 E0087,Bichnakandi Tourist Spot,PLACE,4,67,29,Moulvibazar|Sylhet,Sylhet,bn|en|mixed|other
-E0024,Jaflong,PLACE,4,63,45,Moulvibazar|Netrokona|Sylhet,Mymensingh|Sylhet,bn|en|mixed
+E0024,Jaflong,PLACE,4,65,47,Moulvibazar|Netrokona|Sylhet,Mymensingh|Sylhet,bn|en|mixed
 E0522,Shopping,ACTIVITY,3,60,57,Bandarban|Chattogram|Cox's Bazar|Dhaka|Dinajpur|Khagrachari|Kushtia|Narayanganj|Natore|Netrokona|Patuakhali|Rangpur|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en
 E0492,Camping,ACTIVITY,4,59,52,Bandarban|Chattogram|Cox's Bazar|Dinajpur|Jashore|Netrokona|Noakhali|Rangamati|Sunamganj,Chattogram|Khulna|Mymensingh|Rangpur|Sylhet,bn|en|mixed
 E0529,Sunset watching,ACTIVITY,4,51,51,Bagerhat|Bandarban|Barishal|Chattogram|Cox's Bazar|Dinajpur|Patuakhali|Rajshahi|Rangamati,Barishal|Chattogram|Khulna|Rajshahi|Rangpur,bn|en
 E0197,Birisiri,PLACE,5,50,18,Netrokona,Mymensingh,bn|en|mixed
 E0501,Fuchka,FOOD,4,45,42,Chattogram|Cox's Bazar|Dhaka|Dinajpur|Mymensingh|Rajshahi,Chattogram|Dhaka|Mymensingh|Rajshahi|Rangpur,bn|bn-latn|en|mixed
-E0502,Green coconut (dab),FOOD,5,43,31,Bandarban|Chattogram|Cox's Bazar|Dhaka|Khagrachari|Kushtia|Narayanganj|Patuakhali,Barishal|Chattogram|Dhaka|Khulna,bn|en|mixed
+E0502,Green coconut (dab),FOOD,5,44,32,Bandarban|Chattogram|Cox's Bazar|Dhaka|Khagrachari|Kushtia|Narayanganj|Patuakhali,Barishal|Chattogram|Dhaka|Khulna,bn|en|mixed
 E0541,Launch,ACCESS,2,41,20,Bagerhat|Barishal|Cox's Bazar|Jhalokati|Khulna|Noakhali|Patuakhali|Pirojpur|Rangpur,Barishal|Chattogram|Khulna|Rangpur,bn|en
 E0505,Horse riding,ACTIVITY,4,39,38,Chattogram|Cox's Bazar|Gazipur|Khagrachari|Natore|Patuakhali|Sylhet,Barishal|Chattogram|Dhaka|Rajshahi|Sylhet,en|mixed
 E0493,Chander gari (jeep),ACCESS,5,37,31,Bandarban|Cox's Bazar|Khagrachari|Moulvibazar|Noakhali|Rangamati,Chattogram|Sylhet,bn|en|mixed
 E0487,Barbecue,FOOD,5,33,31,Bandarban|Chattogram|Cox's Bazar|Netrokona|Patuakhali|Rangamati|Rangpur|Sunamganj,Barishal|Chattogram|Mymensingh|Rangpur|Sylhet,bn|en|mixed
+E0513,Mango,FOOD,3,33,30,Chattogram|Dhaka|Dinajpur|Kushtia|Meherpur|Rajshahi|Rangpur|Sylhet,Chattogram|Dhaka|Khulna|Rajshahi|Rangpur|Sylhet,bn|en|mixed
 E0004,Best Time to Visit,TIP,4,32,31,Bandarban|Chapainawabganj|Chattogram|Cox's Bazar|Dhaka|Jhalokati|Moulvibazar|Patuakhali|Rajshahi|Rangamati|Sylhet,Barishal|Chattogram|Dhaka|Rajshahi|Sylhet,bn|en|mixed
 E0040,Saint Martin,PLACE,3,32,21,Bandarban|Cox's Bazar|Patuakhali|Rangamati,Barishal|Chattogram,bn|en
 E0489,Bird watching,ACTIVITY,4,32,28,Bagerhat|Barishal|Cox's Bazar|Dhaka|Dinajpur|Gazipur|Khulna|Moulvibazar|Netrokona|Patuakhali|Sunamganj|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rangpur|Sylhet,bn|en
-E0513,Mango,FOOD,3,32,29,Chattogram|Dhaka|Dinajpur|Kushtia|Meherpur|Rajshahi|Rangpur|Sylhet,Chattogram|Dhaka|Khulna|Rajshahi|Rangpur|Sylhet,bn|en|mixed
 E0527,Tea stalls,FOOD,3,32,31,Bagerhat|Cox's Bazar|Dhaka|Dinajpur|Jhalokati|Khagrachari|Moulvibazar|Mymensingh|Narayanganj|Patuakhali|Rajshahi|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en
 E0494,Chotpoti,FOOD,3,30,28,Chattogram|Cox's Bazar|Dinajpur|Jhalokati|Mymensingh|Narayanganj|Rajshahi,Barishal|Chattogram|Dhaka|Mymensingh|Rajshahi|Rangpur,bn|en|mixed
 E0073,Muradpur,PLACE,3,28,24,Chattogram,Chattogram,bn|en
 E0042,Sardar Bari,PLACE,5,27,20,Narayanganj,Dhaka,bn|en
 E0221,Paharpur,PLACE,2,25,20,Bogura|Chattogram|Cumilla|Rajshahi,Chattogram|Rajshahi,bn|en|mixed
 E0110,Kantajew Temple,PLACE,3,24,19,Chattogram|Dinajpur|Rajshahi,Chattogram|Rajshahi|Rangpur,bn|en|mixed
+E0523,Dried fish (shutki),FOOD,5,24,18,Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
 E0500,Fried fish,FOOD,5,23,22,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en|mixed
-E0523,Dried fish (shutki),FOOD,5,23,17,Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
 E0547,Ice cream,FOOD,3,22,21,Chattogram|Dhaka|Khagrachari|Kushtia|Mymensingh|Narayanganj|Rajshahi,Chattogram|Dhaka|Khulna|Mymensingh|Rajshahi,bn|en
-E0016,Gangamati,PLACE,3,20,12,Bagerhat|Patuakhali,Barishal|Khulna,bn|en
-E0025,Kaptai,PLACE,6,20,19,Bandarban|Chattogram|Rangamati|Sunamganj,Chattogram|Sylhet,bn|en|other
+E0016,Gangamati,PLACE,3,21,13,Bagerhat|Patuakhali,Barishal|Khulna,bn|en
+E0025,Kaptai,PLACE,6,21,20,Bandarban|Chattogram|Rangamati|Sunamganj,Chattogram|Sylhet,bn|en|other
 E0506,Jackfruit,FOOD,2,20,16,Barishal|Chattogram|Gazipur|Khagrachari|Kushtia|Moulvibazar|Rangpur|Sylhet,Barishal|Chattogram|Dhaka|Khulna|Rangpur|Sylhet,bn|en|mixed
 E0081,Alutila,PLACE,5,19,14,Khagrachari|Rangamati,Chattogram,bn|en
 E0115,Kuakata,PLACE,4,19,6,Bagerhat|Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram|Khulna,bn|en
 E0488,Cycling,ACTIVITY,2,17,17,Chattogram|Cox's Bazar|Dhaka|Dinajpur|Gazipur,Chattogram|Dhaka|Rangpur,en
 E0148,Shashi Lodge,PLACE,3,16,5,Mymensingh,Mymensingh,bn|en
 E0486,Banana,FOOD,1,15,14,Bagerhat|Bandarban|Chattogram|Cox's Bazar|Gazipur|Jhalokati|Khagrachari|Kushtia|Moulvibazar|Rangamati,Barishal|Chattogram|Dhaka|Khulna|Sylhet,en|mixed
+E0001,Ahsan Manzil,PLACE,3,14,12,Chattogram|Dhaka|Manikganj|Rangpur,Chattogram|Dhaka|Rangpur,bn|en
+E0113,Kolatoli Beach,PLACE,6,14,12,Cox's Bazar,Chattogram,bn|en
 E0484,Bamboo chicken,FOOD,5,14,13,Bandarban|Rangamati,Chattogram,bn|en
 E0515,Parasailing,ACTIVITY,3,14,14,Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
 E0519,Shrimp,FOOD,3,14,14,Chattogram|Cox's Bazar|Jhalokati|Noakhali|Patuakhali|Sylhet,Barishal|Chattogram|Sylhet,bn|en
 E0530,Coffee,FOOD,1,14,12,Bandarban|Chattogram|Cox's Bazar|Dhaka|Natore|Rangpur,Chattogram|Dhaka|Rajshahi|Rangpur,bn
 E0549,Peanuts (badam),FOOD,2,14,12,Bagerhat|Cox's Bazar|Dinajpur|Jashore|Moulvibazar|Mymensingh|Rajshahi|Sylhet,Chattogram|Khulna|Mymensingh|Rajshahi|Rangpur|Sylhet,bn|en
 E0033,Nilgiri,PLACE,3,13,10,Bandarban|Chattogram|Khagrachari,Chattogram,bn|en|mixed
-E0113,Kolatoli Beach,PLACE,6,13,11,Cox's Bazar,Chattogram,bn|en
 E0475,Biryani,FOOD,5,13,11,Bandarban|Cumilla|Dhaka|Jhalokati|Mymensingh|Narayanganj|Natore|Rangamati|Sylhet,Barishal|Chattogram|Dhaka|Mymensingh|Rajshahi|Sylhet,bn|en
-E0001,Ahsan Manzil,PLACE,3,12,10,Chattogram|Dhaka|Rangpur,Chattogram|Dhaka|Rangpur,bn|en
 E0512,Lobster,FOOD,3,12,11,Chattogram|Cox's Bazar|Patuakhali|Rajshahi,Barishal|Chattogram|Rajshahi,bn|en
+E0516,Pickle,FOOD,1,12,12,Cox's Bazar|Dhaka|Rajshahi|Sylhet,Chattogram|Dhaka|Rajshahi|Sylhet,en|mixed
 E0036,Pashur,PLACE,2,11,10,Bagerhat|Noakhali,Chattogram|Khulna,en
 E0038,Ratargul,PLACE,3,11,9,Dhaka|Jhalokati|Moulvibazar|Sunamganj|Sylhet,Barishal|Dhaka|Sylhet,bn|en
+E0481,Kulfi,FOOD,3,11,11,Kushtia,Khulna,bn|en
+E0485,Bamboo raft ride,ACTIVITY,3,11,10,Bandarban,Chattogram,bn|en|mixed
 E0497,River cruise,ACTIVITY,1,11,10,Bagerhat|Chattogram|Cox's Bazar|Dhaka|Khulna|Rajshahi|Sunamganj|Sylhet,Chattogram|Dhaka|Khulna|Rajshahi|Sylhet,en|mixed
 E0508,Jhal muri,FOOD,4,11,11,Chattogram|Cox's Bazar|Dhaka|Dinajpur|Narayanganj|Rajshahi,Chattogram|Dhaka|Rajshahi|Rangpur,bn|en|mixed
-E0516,Pickle,FOOD,1,11,11,Cox's Bazar|Dhaka|Rajshahi|Sylhet,Chattogram|Dhaka|Rajshahi|Sylhet,en|mixed
-E0481,Kulfi,FOOD,3,10,10,Kushtia,Khulna,bn|en
-E0485,Bamboo raft ride,ACTIVITY,3,10,9,Bandarban,Chattogram,bn|en|mixed
 E0504,Hilsa (ilish),FOOD,2,10,6,Cox's Bazar|Dhaka|Noakhali|Patuakhali,Barishal|Chattogram|Dhaka,bn|en
 E0020,Guliakhali Sea Beach,PLACE,4,9,7,Chattogram,Chattogram,bn|en|mixed
 E0091,China Matir Pahar,PLACE,4,9,8,Netrokona,Mymensingh,bn|en
@@ -86,18 +86,18 @@ E0035,Panam City,PLACE,3,8,8,Narayanganj,Dhaka,bn|en
 E0507,Jet ski,ACTIVITY,2,8,8,Cox's Bazar|Patuakhali,Barishal|Chattogram,bn|en
 E0552,Hog plum (amra),FOOD,1,8,6,Cox's Bazar|Jhalokati,Barishal|Chattogram,bn|en
 E0496,Roasted corn,FOOD,2,7,5,Bandarban|Cox's Bazar|Khagrachari|Rajshahi,Chattogram|Rajshahi,bn|en
+E0544,"Malai (kulfi malai, malai cha)",FOOD,2,7,6,Chattogram|Kushtia,Chattogram|Khulna,bn|en
 E0062,best time to visit this place,TIP,1,6,6,Cumilla|Khagrachari|Naogaon|Netrokona|Noakhali|Sylhet,Chattogram|Mymensingh|Rajshahi|Sylhet,en
 E0114,Kotka,PLACE,4,6,5,Bagerhat|Khulna,Khulna,bn|en
 E0239,bargain,TIP,1,6,5,Cox's Bazar|Narayanganj|Patuakhali|Sylhet,Barishal|Chattogram|Dhaka|Sylhet,en
 E0482,Papaya,FOOD,3,6,6,Bandarban|Chattogram|Rangamati,Chattogram,bn|en
+E0498,Date palm juice,FOOD,3,6,5,Noakhali,Chattogram,bn|en
 E0539,Rupchanda (pomfret),FOOD,2,6,4,Cox's Bazar,Chattogram,bn|en
-E0544,"Malai (kulfi malai, malai cha)",FOOD,2,6,5,Chattogram|Kushtia,Chattogram|Khulna,bn|en
 E0028,Lalbagh Fort,PLACE,1,5,5,Chattogram|Dhaka,Chattogram|Dhaka,en
 E0030,Madhabpur Lake,PLACE,3,5,4,Chattogram|Moulvibazar,Chattogram|Sylhet,bn|en|mixed
 E0032,Nilachal,PLACE,3,5,5,Bandarban|Manikganj,Chattogram|Dhaka,bn|en
 E0157,T-badh,PLACE,3,5,4,Rajshahi,Rajshahi,en
 E0236,visit early in the morning or,TIP,2,5,5,Chattogram|Cox's Bazar|Dhaka|Narayanganj|Sylhet,Chattogram|Dhaka|Sylhet,en
-E0498,Date palm juice,FOOD,3,5,4,Noakhali,Chattogram,bn|en
 E0511,Kotkoti (Mahasthan sweet),FOOD,2,5,4,Bogura,Rajshahi,bn|en|mixed
 E0546,Dal,FOOD,1,5,5,Bandarban|Chattogram|Sunamganj|Sylhet,Chattogram|Sylhet,bn|bn-latn|en
 E0006,Boga Lake,PLACE,2,4,4,Bandarban,Chattogram,bn|en
@@ -125,6 +125,7 @@ E0374,carry food,TIP,1,3,3,Bandarban|Gazipur,Chattogram|Dhaka,en
 E0410,go early in the morning or,TIP,1,3,3,Bandarban|Dhaka|Natore,Chattogram|Dhaka|Rajshahi,en
 E0411,go early in the morning to,TIP,2,3,3,Moulvibazar|Sylhet,Sylhet,en|mixed
 E0461,visit in winter,TIP,1,3,3,Narayanganj|Rajshahi|Sylhet,Dhaka|Rajshahi|Sylhet,en
+E0478,Honey,FOOD,2,3,3,Khulna|Noakhali,Chattogram|Khulna,en
 E0480,Khichuri,FOOD,2,3,3,Bandarban|Moulvibazar|Rajshahi,Chattogram|Rajshahi|Sylhet,bn|en
 E0521,Seven-layer tea,FOOD,2,3,3,Moulvibazar,Sylhet,en
 E0531,Ghol (buttermilk),FOOD,1,3,2,Jhalokati|Khulna,Barishal|Khulna,bn
@@ -148,7 +149,6 @@ E0418,take a CNG,ACCESS,1,2,2,Bagerhat|Chattogram,Chattogram|Khulna,en
 E0427,take a boat ride,ACCESS,1,2,2,Chattogram|Rajshahi,Chattogram|Rajshahi,en
 E0454,visit early in the morning,TIP,1,2,2,Dinajpur|Sylhet,Rangpur|Sylhet,en
 E0463,visit in winter season,TIP,1,2,2,Bandarban|Cumilla,Chattogram,en
-E0478,Honey,FOOD,2,2,2,Khulna,Khulna,en
 E0499,Duck curry,FOOD,1,2,2,Chattogram|Noakhali,Chattogram,en
 E0514,Paan,FOOD,2,2,2,Cox's Bazar|Natore,Chattogram|Rajshahi,en
 E0532,Pitha,FOOD,1,2,2,Khagrachari|Mymensingh,Chattogram|Mymensingh,bn
@@ -462,6 +462,9 @@ E0474,Badam cha,FOOD,1,1,1,Sylhet,Sylhet,en
 E0536,Mezbani,FOOD,1,1,1,Chattogram,Chattogram,bn
 E0538,Ramsagar,PLACE,1,1,1,Barishal,Barishal,bn
 E0540,Loitta fish,FOOD,1,1,1,Cox's Bazar,Chattogram,bn
+E0555,Best time to visit is around sunset,TIP,1,1,1,Rajshahi,Rajshahi,en
+E0556,best time to visit is winter,TIP,1,1,1,Noakhali,Chattogram,en
+E0557,take a bus heading towards Natore,ACCESS,1,1,1,Rajshahi,Rajshahi,mixed
 E0011,Civic Inn,PLACE,1,0,0,Dhaka,Dhaka,
 E0019,Green Edge Hotel,PLACE,1,0,0,Dhaka,Dhaka,
 E0022,Heritage Hotel Chittagong,PLACE,1,0,0,Chattogram,Chattogram,

@@ -1,5 +1,5 @@
 {
-  "next": 555,
+  "next": 558,
   "surfaces": {
     "Adventure World Family Tourism Park": "E0079",
     "Ahsan Manzil": "E0001",
@@ -42,6 +42,7 @@
     "Best time to visit during rainy season to see it": "E0184",
     "Best time to visit from 4": "E0185",
     "Best time to visit in the rainy season": "E0186",
+    "Best time to visit is around sunset": "E0555",
     "Best time to visit is during cultural fairs or": "E0187",
     "Best time to visit is during or just after the": "E0188",
     "Best time to visit is early morning or late": "E0189",
@@ -396,6 +397,7 @@
     "best time to visit is from November to March": "E0302",
     "best time to visit is in the afternoon but you": "E0303",
     "best time to visit is in the morning or late": "E0304",
+    "best time to visit is winter": "E0556",
     "best time to visit such kind of places": "E0305",
     "best time to visit the floating market is": "E0306",
     "best time to visit the markets is the months": "E0307",
@@ -665,6 +667,7 @@
     "take a bus from Dhaka to Fakirapul or": "E0441",
     "take a bus from Dhaka to Kurigram": "E0442",
     "take a bus from Nathullabad bus terminal": "E0443",
+    "take a bus heading towards Natore": "E0557",
     "take a bus or a CNG to Kacchaptali": "E0444",
     "take a bus or an auto": "E0445",
     "take a bus to Badalgachi and then a CNG": "E0446",

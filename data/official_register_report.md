@@ -18,7 +18,7 @@ These are bounded by the corpus: an official spot nobody in *this* data mentions
 
 | gem candidate | host district(s) | on an official list? |
 |---|---|---|
-| Ahsan Manzil | Chattogram, Dhaka, Rangpur | আহসান মঞ্জিল (Dhaka, exact) |
+| Ahsan Manzil | Chattogram, Dhaka, Manikganj, Rangpur | আহসান মঞ্জিল (Dhaka, exact) |
 | Alutila | Khagrachari, Rangamati | আলুটিলা পর্যটন কেন্দ্র (Khagrachari, exact) |
 | Bagerhat | Bagerhat, Bandarban, Chapainawabganj, Khulna | no |
 | Bandarban | Bandarban, Chattogram, Cox's Bazar, Khagrachari, Moulvibazar, Rangamati | no |

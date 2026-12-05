@@ -1,6 +1,6 @@
 # Phase 8 — Database Build Report
 
-- Built (UTC): 2026-12-05T21:46:43Z
+- Built (UTC): 2026-12-05T23:22:10Z
 - Database: `data/touristinbd.db` (schema version 3)
 
 ## Row counts
@@ -9,7 +9,7 @@
 | --- | --- |
 | places | 116 |
 | topics | 58 |
-| reviews | 15172 |
+| reviews | 15466 |
 | preferences | 20 |
 | topic_preference_map | 80 |
 | long_tail_flags | 58 |
@@ -19,14 +19,14 @@
 | validation_manual_sample | 50 |
 | sensitivity_metrics | 5 |
 | sensitivity_mappings | 156 |
-| review_language | 15172 |
-| entities | 539 |
-| entity_variants | 840 |
-| mentions | 7641 |
+| review_language | 15466 |
+| entities | 542 |
+| entity_variants | 843 |
+| mentions | 7716 |
 | gems | 54 |
-| place_attributes | 1110 |
+| place_attributes | 1114 |
 | local_specialities | 15 |
-| place_connections | 171 |
+| place_connections | 173 |
 | district_coverage | 64 |
 | official_spots | 783 |
 | official_links | 40 |
@@ -35,7 +35,7 @@
 | eat_listings | 5739 |
 | place_closures | 100 |
 | place_popularity | 100 |
-| unlisted_candidates | 514 |
+| unlisted_candidates | 515 |
 
 ## Views
 

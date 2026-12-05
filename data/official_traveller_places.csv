@@ -123,7 +123,7 @@ gem_candidate,E0016,Gangamati,Bagerhat|Patuakhali,Barishal|Khulna,,False
 gem_candidate,E0025,Kaptai,Bandarban|Chattogram|Rangamati|Sunamganj,Chattogram|Sylhet,,True
 gem_candidate,E0081,Alutila,Khagrachari|Rangamati,Chattogram,,True
 gem_candidate,E0115,Kuakata,Bagerhat|Chattogram|Cox's Bazar|Patuakhali,Barishal|Chattogram|Khulna,,True
-gem_candidate,E0001,Ahsan Manzil,Chattogram|Dhaka|Rangpur,Chattogram|Dhaka|Rangpur,,True
+gem_candidate,E0001,Ahsan Manzil,Chattogram|Dhaka|Manikganj|Rangpur,Chattogram|Dhaka|Rangpur,,True
 gem_candidate,E0036,Pashur,Bagerhat|Noakhali,Chattogram|Khulna,,False
 gem_candidate,E0038,Ratargul,Dhaka|Jhalokati|Moulvibazar|Sunamganj|Sylhet,Barishal|Dhaka|Sylhet,,True
 gem_candidate,E0009,Chandranath,Chattogram,Chattogram,,False

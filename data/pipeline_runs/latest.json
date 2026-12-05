@@ -1,18 +1,25 @@
 {
-  "finished_at_utc": "2026-12-05T21:46:53+00:00",
-  "requested_by": "unaizanawar7@gmail.com",
+  "finished_at_utc": "2026-12-05T23:22:21+00:00",
+  "requested_by": "unaizanawar7@gmail.com (free refresh for the Dec 5 batch)",
   "before": {
-    "reviews": 14973,
-    "places_mentioned": 539,
-    "gem_candidates": 54,
-    "local_specialities": 15
-  },
-  "after": {
     "reviews": 15172,
     "places_mentioned": 539,
     "gem_candidates": 54,
     "local_specialities": 15
   },
+  "after": {
+    "reviews": 15466,
+    "places_mentioned": 542,
+    "gem_candidates": 54,
+    "local_specialities": 15
+  },
+  "warnings": [
+    {
+      "source": "YouTube",
+      "message": "1195 comments were collected but the import failed, so none were added. The reason is in this step's log.",
+      "at": "2026-12-05T23:19:00+00:00"
+    }
+  ],
   "settings": {
     "online_lookups": true,
     "refresh_topics": false,
