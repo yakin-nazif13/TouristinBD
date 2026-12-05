@@ -34,7 +34,16 @@ def _load_env_file(path: Path) -> None:
             os.environ[key] = value
 
 
-_load_env_file(Path(__file__).resolve().parents[1] / ".env")
+def _running_a_test() -> bool:
+    """A test script (scripts/test_*.py) must never reach the owner's real GitHub repository or
+    Supabase project: with the keys loaded, the admin panel's tests would commit to the repository.
+    Tests run without .env, exactly as they do on GitHub's CI."""
+    import sys
+    return Path(sys.argv[0] if sys.argv else "").name.startswith("test_")
+
+
+if not _running_a_test():
+    _load_env_file(Path(__file__).resolve().parents[1] / ".env")
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
