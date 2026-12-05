@@ -1,0 +1,9 @@
+[
+  {
+    "batch": "clean_batch",
+    "action": "undo",
+    "by": "owner@example.com",
+    "at": "2026-12-05T20:00:11+00:00",
+    "applied": null
+  }
+]
