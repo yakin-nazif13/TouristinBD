@@ -101,6 +101,15 @@ create trigger photo_reported after insert on public.photo_reports
   for each row execute function public.photo_reported();
 
 
+-- Table access for the Data API. Newer projects no longer grant this automatically; the row rules
+-- above still decide which rows each person can touch.
+grant select, insert, update, delete on public.saved_places   to authenticated;
+grant select                         on public.visitor_photos to anon, authenticated;
+grant insert, delete                 on public.visitor_photos to authenticated;
+grant insert                         on public.photo_reports  to authenticated;
+grant all on public.saved_places, public.problem_reports, public.visitor_photos, public.photo_reports to service_role;
+
+
 -- 4. The bucket for the image files ----------------------------------------------------------------
 -- Public to read (the site shows them), 3 MB at most, JPEG/PNG/WebP only. The page shrinks photos
 -- before upload, so most are well under 1 MB; the free plan holds 1 GB.

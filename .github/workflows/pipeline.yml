@@ -193,7 +193,19 @@ jobs:
           git add data/ config/
           if git diff --cached --quiet; then
             echo "Nothing changed."
-          else
-            git commit -m "Pipeline run requested by $REQUESTED_BY"
-            git push
+            exit 0
           fi
+          git commit -m "Pipeline run requested by $REQUESTED_BY"
+          # Someone may have pushed while this ran (a setting saved in the admin panel, a code
+          # change): put this run's results on top of theirs and try again, so nothing is lost.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "The branch moved during the run; adding these results on top (try $attempt of 3)."
+            if ! git pull --rebase; then
+              git rebase --abort
+              echo "The new commits change the same files as this run; nothing was saved. Run the pipeline again."
+              exit 1
+            fi
+          done
+          echo "Could not save the results after 3 tries. Run the pipeline again."
+          exit 1
