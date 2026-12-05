@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T15:38:21Z",
+  "generated_at_utc": "2026-12-05T20:35:07Z",
   "inputs": [
     "real_reviews_all_trimmed.csv",
     "real_reviews_bangla_runs.csv",
@@ -81,7 +81,5 @@
     "YouTube: 26 comment(s) the filter would drop are kept because people annotated them in the gold set",
     "YouTube: kept 131 of 676 comments as about the place; 262 question, 199 off_topic, 110 about_video, 105 about_place (details in data/youtube_relevance.csv)"
   ],
-  "warnings": [
-    "26 review(s) have no topic assignment yet. They will load with topic_id NULL — counted in ratings and totals, but contributing no preference evidence to recommendations or itineraries. Re-run Phase 3 (and then Phase 4) to cluster them."
-  ]
+  "warnings": []
 }

@@ -75,7 +75,7 @@ which foods pass. A food reviewed everywhere is not anywhere's speciality.
 | food | district | reviews there / total | where | from a review |
 | --- | --- | --- | --- | --- |
 | Guava | Jhalokati | 80 / 94 | Bhimruli Floating Guava Market | Vimruli Vashoman Peyara Bazar, located in Barishal, is a unique floating guava market that thrives on the water. |
-| Seafood | Cox's Bazar | 68 / 101 | Sugondha Sea Beach, Kolatoli Beach, Cox's Bazar Beach, Laboni Point Sea Beach, Saint Martin's Island West Beach, Saint Martins Island, Himchari Fountain and Hill | It offers golden sands, clear water, and fun activities like horse rides, jet-skiing, and great seafood from beach stalls. |
+| Seafood | Cox's Bazar | 68 / 101 | Sugondha Sea Beach, Kolatoli Beach, Cox's Bazar Beach, Saint Martin's Island West Beach, Laboni Point Sea Beach, Saint Martins Island, Himchari Fountain and Hill | It offers golden sands, clear water, and fun activities like horse rides, jet-skiing, and great seafood from beach stalls. |
 | Green coconut (dab) | Cox's Bazar | 18 / 30 | Laboni Point Sea Beach, Saint Martin's Island West Beach, Sugondha Sea Beach, Kolatoli Beach | You'll find everything here: · Food: Fresh coconuts, fuchka, grilled corn, and seafood shacks are everywhere. |
 | Bamboo chicken | Rangamati | 12 / 13 | Sajek Valley | Local dishes like bamboo chicken and traditional hill food are popular, though prices are slightly higher than usual. |
 | Dried fish (shutki) | Cox's Bazar | 12 / 17 | Sugondha Sea Beach, Kolatoli Beach, Laboni Point Sea Beach, Saint Martin's Island West Beach, Saint Martins Island | ​The Burmese Market: Just a short walk away, you can find local pearls, hand-woven fabrics, and unique dried fish (shutki). |
