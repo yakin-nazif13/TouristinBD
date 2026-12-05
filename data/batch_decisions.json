@@ -19,5 +19,12 @@
     "by": "owner@example.com",
     "at": "2026-12-05T20:12:02+00:00",
     "applied": null
+  },
+  {
+    "batch": "clean_batch",
+    "action": "restore",
+    "by": "owner@example.com",
+    "at": "2026-12-05T20:12:04+00:00",
+    "applied": null
   }
 ]
