@@ -148,4 +148,16 @@ and Gemini on the rest of the gold set. None of them is run under this plan with
 
 ## Changes to this plan
 
-None yet.
+**6 Dec 2026, before E9 was written or run: details the plan left open.**
+
+* Caps: the non-Bangla group gets the cap c (20, 40, 60, none) and the Bangla group c / 2 (10, 20, 30, none),
+  keeping the draft's 2 : 1 ratio (40 and 20). "None" means BERTopic does not reduce the topics at all.
+* Seeds: UMAP seeds 42 (the draft's), 43 and 44.
+* Data: the snapshot's 14,841 topic-model reviews (`topic_assignment` cluster or reassigned), split by
+  `detected_language` as the draft's script does, with the draft's own code for embeddings, clustering and
+  outlier reassignment (read from the snapshot), so only the cap and the seed change.
+* The library versions behind the draft are not recorded (`requirements.txt` does not pin them), so a refit
+  with the draft's settings need not reproduce its partition. E9 records the versions it ran with and reports
+  the adjusted Rand index against the draft's partition instead of assuming equality.
+* Size test: the draft's four sizes, its stratified sampling and its preference mapping (MiniLM against the
+  fixed taxonomy, no LLM), but Track A's configuration (two language groups, caps 40 and 20).
