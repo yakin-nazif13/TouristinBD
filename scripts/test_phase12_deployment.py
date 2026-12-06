@@ -181,6 +181,11 @@ def test_host_config() -> None:
     check("starts the app module", "python -m backend.main" in render, "no start command")
     check("uses /health as the health check", "healthCheckPath: /health" in render, "missing")
     check("binds 0.0.0.0", "0.0.0.0" in render, "would bind loopback only")
+    check("trusts the visitor address Render's proxy forwards (per-visitor limits)",
+          "FORWARDED_ALLOW_IPS" in render, "every visitor would share the proxy's address")
+    check("no secret value is written in the blueprint",
+          all(f"key: {k}" in render and render.split(f"key: {k}")[1].split("\n", 2)[1].strip() == "sync: false"
+              for k in ("SUPABASE_SERVICE_KEY", "GITHUB_TOKEN", "TOURISTINBD_ADMIN_PASSWORD")), "a secret has a value")
     check(
         "installs only the slim requirements",
         "requirements-api.txt" in render and "-r requirements.txt" not in render,

@@ -169,6 +169,18 @@ jobs:
       - name: Near me — hidden spots, local food, places to eat, getting there
         run: python scripts/test_nearby.py
 
+      # Tiers from the plain-number rules, place profiles, 7-day alerts (news is
+      # faked, so no network) and traveller problem reports.
+      - name: Tiers, place profiles, alerts and problem reports
+        run: python scripts/test_tiers_alerts.py
+
+      # The reading step's grounding rule and batching, with the LLM replaced.
+      - name: Review reading (LLM replaced by a stand-in)
+        run: python scripts/test_understand_reviews.py
+
+      - name: Decision desk (the owner's step-9 review of new names)
+        run: python scripts/test_decision_desk.py
+
       # The one-click pipeline: steps in order, topics only with names, the
       # workflow matching the step list, keys encrypted and never returned.
       - name: One-click pipeline and its admin routes
