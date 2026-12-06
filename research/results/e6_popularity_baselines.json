@@ -1,0 +1,442 @@
+{
+ "experiment": "E6",
+ "snapshot": "paper-ieee-2026-12-04",
+ "seed": 20261206,
+ "bootstrap": 5000,
+ "places": 26,
+ "class_counts_used_by_B2_B3": {
+  "gem": 6,
+  "popular": 15
+ },
+ "places_without_google_count": 8,
+ "measures": {
+  "system (draft's tiers)": {
+   "kappa": 0.479,
+   "accuracy": 0.692,
+   "agree": "18/26",
+   "gem_precision": 1.0,
+   "gem_recall": 0.857,
+   "predicted": {
+    "gem": 6,
+    "lesser_known": 5,
+    "popular": 15
+   },
+   "kappa_95": [
+    0.145,
+    0.743
+   ]
+  },
+  "B1 Google count, draft cut-offs": {
+   "kappa": 0.344,
+   "accuracy": 0.577,
+   "agree": "15/26",
+   "gem_precision": 0.6,
+   "gem_recall": 0.857,
+   "predicted": {
+    "gem": 10,
+    "lesser_known": 6,
+    "popular": 10
+   },
+   "kappa_95": [
+    0.046,
+    0.627
+   ]
+  },
+  "B1' as B1, no Google count = lesser-known": {
+   "kappa": 0.137,
+   "accuracy": 0.423,
+   "agree": "11/26",
+   "gem_precision": 1.0,
+   "gem_recall": 0.286,
+   "predicted": {
+    "gem": 2,
+    "lesser_known": 14,
+    "popular": 10
+   },
+   "kappa_95": [
+    -0.144,
+    0.391
+   ]
+  },
+  "B2 Google count, system's class counts": {
+   "kappa": 0.088,
+   "accuracy": 0.462,
+   "agree": "12/26",
+   "gem_precision": 0.5,
+   "gem_recall": 0.429,
+   "predicted": {
+    "gem": 6,
+    "lesser_known": 5,
+    "popular": 15
+   },
+   "kappa_95": [
+    -0.176,
+    0.358
+   ]
+  },
+  "B3 our review count, system's class counts": {
+   "kappa": 0.218,
+   "accuracy": 0.538,
+   "agree": "14/26",
+   "gem_precision": 0.667,
+   "gem_recall": 0.571,
+   "predicted": {
+    "gem": 6,
+    "lesser_known": 5,
+    "popular": 15
+   },
+   "kappa_95": [
+    -0.067,
+    0.493
+   ]
+  }
+ },
+ "paired_kappa_difference": {
+  "B1 Google count, draft cut-offs": {
+   "system_minus_baseline": 0.135,
+   "ci_95": [
+    -0.104,
+    0.36
+   ],
+   "verdict": "no detectable difference"
+  },
+  "B1' as B1, no Google count = lesser-known": {
+   "system_minus_baseline": 0.342,
+   "ci_95": [
+    0.059,
+    0.589
+   ],
+   "verdict": "system better"
+  },
+  "B2 Google count, system's class counts": {
+   "system_minus_baseline": 0.391,
+   "ci_95": [
+    0.074,
+    0.687
+   ],
+   "verdict": "system better"
+  },
+  "B3 our review count, system's class counts": {
+   "system_minus_baseline": 0.261,
+   "ci_95": [
+    -0.045,
+    0.551
+   ],
+   "verdict": "no detectable difference"
+  }
+ },
+ "rows": [
+  {
+   "place": "Ratargul",
+   "matched_as": "Ratargul Swamp Forest",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 7366,
+   "traveller_reviews": 179,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "China Matir Pahar",
+   "matched_as": "China Matir Pahar",
+   "person": "gem",
+   "system": "lesser_known",
+   "google_reviews": 201,
+   "traveller_reviews": 69,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "lesser_known"
+  },
+  {
+   "place": "Madhabpur Lake",
+   "matched_as": "Madhabpur Lake",
+   "person": "popular",
+   "system": "lesser_known",
+   "google_reviews": null,
+   "traveller_reviews": 4,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "lesser_known",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Kaptai",
+   "matched_as": "Kaptai Lake",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": null,
+   "traveller_reviews": 39,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "lesser_known"
+  },
+  {
+   "place": "Guliakhali Sea Beach",
+   "matched_as": "Guliakhali Sea Beach",
+   "person": "lesser_known",
+   "system": "popular",
+   "google_reviews": 4448,
+   "traveller_reviews": 177,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Mahasthangarh",
+   "matched_as": "Mahasthangarh Tourism Park",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 150,
+   "traveller_reviews": 105,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "lesser_known",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Gangamati",
+   "matched_as": "Gangamati",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": null,
+   "traveller_reviews": 12,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Cox's Bazar",
+   "matched_as": "Cox's Bazar Beach",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": null,
+   "traveller_reviews": 20,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Sada Matir Pahar",
+   "matched_as": "Sada Matir Pahar (White Clay Hills)",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": 91,
+   "traveller_reviews": 46,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "gem",
+   "B2 Google count, system's class counts": "lesser_known",
+   "B3 our review count, system's class counts": "lesser_known"
+  },
+  {
+   "place": "Boga Lake",
+   "matched_as": "Boga Lake",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 1058,
+   "traveller_reviews": 172,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Nilachal",
+   "matched_as": "Nilachal Tourist Center",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 6651,
+   "traveller_reviews": 171,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Puthia",
+   "matched_as": "Puthia Rajbari",
+   "person": "lesser_known",
+   "system": "popular",
+   "google_reviews": 4666,
+   "traveller_reviews": 173,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Sardar Bari",
+   "matched_as": "Sardar Bari",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": null,
+   "traveller_reviews": 20,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "lesser_known",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Hiron Point",
+   "matched_as": "Hiron Point (Nilkamal)",
+   "person": "popular",
+   "system": "lesser_known",
+   "google_reviews": 539,
+   "traveller_reviews": 155,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Jaflong",
+   "matched_as": "Jaflong Zero Point",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 5402,
+   "traveller_reviews": 215,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Lalakhal",
+   "matched_as": "Lalakhal",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": null,
+   "traveller_reviews": 38,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "lesser_known"
+  },
+  {
+   "place": "Nilgiri",
+   "matched_as": "Nilgiri",
+   "person": "lesser_known",
+   "system": "popular",
+   "google_reviews": 600,
+   "traveller_reviews": 164,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Birisiri",
+   "matched_as": "Birisiri",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": null,
+   "traveller_reviews": 24,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Shashi Lodge",
+   "matched_as": "Shashi Lodge",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": 66,
+   "traveller_reviews": 46,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "gem",
+   "B2 Google count, system's class counts": "lesser_known",
+   "B3 our review count, system's class counts": "lesser_known"
+  },
+  {
+   "place": "Bichnakandi Tourist Spot",
+   "matched_as": "Bichnakandi Tourist Spot",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 5263,
+   "traveller_reviews": 199,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Fatrar Chor",
+   "matched_as": "Fatrar Chor",
+   "person": "gem",
+   "system": "gem",
+   "google_reviews": null,
+   "traveller_reviews": 3,
+   "B1 Google count, draft cut-offs": "gem",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "gem",
+   "B3 our review count, system's class counts": "gem"
+  },
+  {
+   "place": "Alutila",
+   "matched_as": "Alutila Cave",
+   "person": "lesser_known",
+   "system": "popular",
+   "google_reviews": 5418,
+   "traveller_reviews": 184,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "Sajek Valley",
+   "matched_as": "Sajek Valley",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 15776,
+   "traveller_reviews": 224,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "হিমছড়ি পাহাড়",
+   "matched_as": "Himchari Fountain and Hill",
+   "person": "popular",
+   "system": "popular",
+   "google_reviews": 13743,
+   "traveller_reviews": 219,
+   "B1 Google count, draft cut-offs": "popular",
+   "B1' as B1, no Google count = lesser-known": "popular",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "শাপলা বিল",
+   "matched_as": "Dibir Haor Shapla Bil",
+   "person": "popular",
+   "system": "lesser_known",
+   "google_reviews": 163,
+   "traveller_reviews": 79,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  },
+  {
+   "place": "হাম ঝর্ণা",
+   "matched_as": "Hum Hum Waterfall",
+   "person": "lesser_known",
+   "system": "lesser_known",
+   "google_reviews": 836,
+   "traveller_reviews": 166,
+   "B1 Google count, draft cut-offs": "lesser_known",
+   "B1' as B1, no Google count = lesser-known": "lesser_known",
+   "B2 Google count, system's class counts": "popular",
+   "B3 our review count, system's class counts": "popular"
+  }
+ ]
+}

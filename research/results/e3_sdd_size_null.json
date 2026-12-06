@@ -1,0 +1,1640 @@
+{
+ "experiment": "E3",
+ "snapshot": "paper-ieee-2026-12-04",
+ "seed": 20261206,
+ "draws_per_topic": 200,
+ "bootstrap": 5000,
+ "threshold": 0.6,
+ "topics": 58,
+ "reviews_in_topic_model": 14841,
+ "real_sdd_differs_from_e1_by_at_most": {
+  "ctfidf_mean": 0.0,
+  "ctfidf_mean_same_group": 0.0
+ },
+ "e3a_spearman_log_size_vs_sdd": {
+  "ctfidf_mean": {
+   "rho": -0.42675855102717897,
+   "ci_low": -0.6538016541006668,
+   "ci_high": -0.16557126385456125
+  },
+  "ctfidf_mean_same_group": {
+   "rho": -0.48770208401339876,
+   "ci_low": -0.6934761586077041,
+   "ci_high": -0.2465797980076566
+  },
+  "paper_label_embedding": {
+   "rho": -0.4037319633944771,
+   "ci_low": -0.6018187048312351,
+   "ci_high": -0.15815331563834134
+  }
+ },
+ "e3b_summary": [
+  {
+   "scarcity_cut": "paper min(2%, 0.5/|T|)",
+   "sdd_definition": "ctfidf_mean",
+   "scarce_topics": 38,
+   "long_tail_by_rule": 38,
+   "median_N1_share_above_0.6": 1.0,
+   "median_N2_share_above_0.6": 1.0,
+   "sizes_where_half_of_N1_or_N2_pass": 38,
+   "distinct_beyond_size": 38,
+   "distinct_beyond_size_labels": [
+    "Historic Panam City and Sonargaon Heritage",
+    "Sreemangal Tea Gardens and Estates",
+    "Sylhet Historical And Cultural Museums",
+    "National Parks and Nature Escapes",
+    "Historic Rabindranath Tagore Heritage Site",
+    "Bandarban Hill Views and Clouds",
+    "Scenic Hill Valley and Nature Exploration",
+    "Chattogram Coastal Beach and Sea Attractions",
+    "Wetland and Haor Nature Tours",
+    "Kuakata coastal scenery and sunset",
+    "Sylhet Border Rivers and Hills",
+    "Historic Dhaka Palaces and Museums",
+    "Historic Mosque Architecture and Heritage",
+    "Urban Green Spaces and Parks",
+    "Ratargul Swamp Forest Boat Rides",
+    "Floating Guava Markets And Boating",
+    "Guliakhali Sea Beach Scenic Exploration",
+    "Cox's Bazar Laboni Beach Point",
+    "Historic Mughal Architecture and Gardens",
+    "North Bengal Amusement And Theme Parks",
+    "Saint Martin Island Beach Tourism",
+    "Sylhet Border Nature and Water Attractions",
+    "Kantajew Temple Terracotta Heritage",
+    "Sitakunda Trekking and Hill Adventures",
+    "Literary Heritage and Poet Memorials",
+    "Boga Lake Scenic Mountain Attraction",
+    "Cox's Bazar Hill and Waterfall",
+    "National Parks and Wildlife Forests",
+    "Ancient Buddhist Archaeological Sites and Monasteries",
+    "Coastal Beaches And Sea Attractions",
+    "Remote Islands And Adventure Khums",
+    "Historic Kantajew Temple Terracotta Architecture",
+    "Alutila Cave Exploration and Adventure",
+    "Barisal Floating Guava Market Tourism",
+    "Mujibnagar Liberation War Historic Site",
+    "Bandarban Golden Temple Buddhist Heritage",
+    "Himchari hill waterfall and sea views",
+    "Chandranath Hill Trekking and Temples"
+   ]
+  },
+  {
+   "scarcity_cut": "paper min(2%, 0.5/|T|)",
+   "sdd_definition": "ctfidf_mean_same_group",
+   "scarce_topics": 38,
+   "long_tail_by_rule": 38,
+   "median_N1_share_above_0.6": 0.025,
+   "median_N2_share_above_0.6": 0.752,
+   "sizes_where_half_of_N1_or_N2_pass": 21,
+   "distinct_beyond_size": 37,
+   "distinct_beyond_size_labels": [
+    "Historic Panam City and Sonargaon Heritage",
+    "Sreemangal Tea Gardens and Estates",
+    "Sylhet Historical And Cultural Museums",
+    "National Parks and Nature Escapes",
+    "Historic Rabindranath Tagore Heritage Site",
+    "Bandarban Hill Views and Clouds",
+    "Scenic Hill Valley and Nature Exploration",
+    "Chattogram Coastal Beach and Sea Attractions",
+    "Wetland and Haor Nature Tours",
+    "Kuakata coastal scenery and sunset",
+    "Sylhet Border Rivers and Hills",
+    "Historic Dhaka Palaces and Museums",
+    "Historic Mosque Architecture and Heritage",
+    "Urban Green Spaces and Parks",
+    "Ratargul Swamp Forest Boat Rides",
+    "Floating Guava Markets And Boating",
+    "Guliakhali Sea Beach Scenic Exploration",
+    "Cox's Bazar Laboni Beach Point",
+    "Historic Mughal Architecture and Gardens",
+    "North Bengal Amusement And Theme Parks",
+    "Saint Martin Island Beach Tourism",
+    "Sylhet Border Nature and Water Attractions",
+    "Kantajew Temple Terracotta Heritage",
+    "Sitakunda Trekking and Hill Adventures",
+    "Literary Heritage and Poet Memorials",
+    "Boga Lake Scenic Mountain Attraction",
+    "Cox's Bazar Hill and Waterfall",
+    "National Parks and Wildlife Forests",
+    "Ancient Buddhist Archaeological Sites and Monasteries",
+    "Coastal Beaches And Sea Attractions",
+    "Remote Islands And Adventure Khums",
+    "Historic Kantajew Temple Terracotta Architecture",
+    "Alutila Cave Exploration and Adventure",
+    "Barisal Floating Guava Market Tourism",
+    "Mujibnagar Liberation War Historic Site",
+    "Bandarban Golden Temple Buddhist Heritage",
+    "Chandranath Hill Trekking and Temples"
+   ]
+  },
+  {
+   "scarcity_cut": "Zhang et al. 2%",
+   "sdd_definition": "ctfidf_mean",
+   "scarce_topics": 51,
+   "long_tail_by_rule": 51,
+   "median_N1_share_above_0.6": 1.0,
+   "median_N2_share_above_0.6": 1.0,
+   "sizes_where_half_of_N1_or_N2_pass": 51,
+   "distinct_beyond_size": 50,
+   "distinct_beyond_size_labels": [
+    "Cox's Bazar Coastal Beach Destinations",
+    "Historic Zamindar Palaces and Rajbaris",
+    "Ancient Archaeological Sites and Museums",
+    "Sylhet Shrines And Nature Attractions",
+    "General Leisure and Experience Feedback",
+    "Historic Mosques and Architectural Heritage",
+    "Historic Panam City and Sonargaon Heritage",
+    "Sreemangal Tea Gardens and Estates",
+    "Sylhet Historical And Cultural Museums",
+    "National Parks and Nature Escapes",
+    "Scenic Nature Spots and Attractions",
+    "Historic Rabindranath Tagore Heritage Site",
+    "Bandarban Hill Views and Clouds",
+    "Scenic Hill Valley and Nature Exploration",
+    "Chattogram Coastal Beach and Sea Attractions",
+    "Wetland and Haor Nature Tours",
+    "Kuakata coastal scenery and sunset",
+    "Sylhet Border Rivers and Hills",
+    "Historic Dhaka Palaces and Museums",
+    "Historic Mosque Architecture and Heritage",
+    "Urban Green Spaces and Parks",
+    "Ratargul Swamp Forest Boat Rides",
+    "Floating Guava Markets And Boating",
+    "Guliakhali Sea Beach Scenic Exploration",
+    "Cox's Bazar Laboni Beach Point",
+    "Historic Mughal Architecture and Gardens",
+    "North Bengal Amusement And Theme Parks",
+    "Saint Martin Island Beach Tourism",
+    "Sylhet Border Nature and Water Attractions",
+    "Kantajew Temple Terracotta Heritage",
+    "Sitakunda Trekking and Hill Adventures",
+    "Literary Heritage and Poet Memorials",
+    "Boga Lake Scenic Mountain Attraction",
+    "Cox's Bazar Hill and Waterfall",
+    "Historical Zamindar Palaces and Heritage Sites",
+    "Historic Landmarks and Mughal Heritage",
+    "Historic Architectural Mosques and Heritage",
+    "Scenic Lakes and Natural Water Bodies",
+    "Historic Heritage Sites and Archaeological Museums",
+    "National Parks and Wildlife Forests",
+    "Ancient Buddhist Archaeological Sites and Monasteries",
+    "Coastal Beaches And Sea Attractions",
+    "Remote Islands And Adventure Khums",
+    "Historic Kantajew Temple Terracotta Architecture",
+    "Alutila Cave Exploration and Adventure",
+    "Barisal Floating Guava Market Tourism",
+    "Mujibnagar Liberation War Historic Site",
+    "Bandarban Golden Temple Buddhist Heritage",
+    "Himchari hill waterfall and sea views",
+    "Chandranath Hill Trekking and Temples"
+   ]
+  },
+  {
+   "scarcity_cut": "Zhang et al. 2%",
+   "sdd_definition": "ctfidf_mean_same_group",
+   "scarce_topics": 51,
+   "long_tail_by_rule": 51,
+   "median_N1_share_above_0.6": 0.005,
+   "median_N2_share_above_0.6": 0.685,
+   "sizes_where_half_of_N1_or_N2_pass": 27,
+   "distinct_beyond_size": 50,
+   "distinct_beyond_size_labels": [
+    "Cox's Bazar Coastal Beach Destinations",
+    "Historic Zamindar Palaces and Rajbaris",
+    "Ancient Archaeological Sites and Museums",
+    "Sylhet Shrines And Nature Attractions",
+    "General Leisure and Experience Feedback",
+    "Historic Mosques and Architectural Heritage",
+    "Historic Panam City and Sonargaon Heritage",
+    "Sreemangal Tea Gardens and Estates",
+    "Sylhet Historical And Cultural Museums",
+    "National Parks and Nature Escapes",
+    "Scenic Nature Spots and Attractions",
+    "Historic Rabindranath Tagore Heritage Site",
+    "Bandarban Hill Views and Clouds",
+    "Scenic Hill Valley and Nature Exploration",
+    "Chattogram Coastal Beach and Sea Attractions",
+    "Wetland and Haor Nature Tours",
+    "Kuakata coastal scenery and sunset",
+    "Sylhet Border Rivers and Hills",
+    "Historic Dhaka Palaces and Museums",
+    "Historic Mosque Architecture and Heritage",
+    "Urban Green Spaces and Parks",
+    "Ratargul Swamp Forest Boat Rides",
+    "Floating Guava Markets And Boating",
+    "Guliakhali Sea Beach Scenic Exploration",
+    "Cox's Bazar Laboni Beach Point",
+    "Historic Mughal Architecture and Gardens",
+    "North Bengal Amusement And Theme Parks",
+    "Saint Martin Island Beach Tourism",
+    "Sylhet Border Nature and Water Attractions",
+    "Kantajew Temple Terracotta Heritage",
+    "Sitakunda Trekking and Hill Adventures",
+    "Literary Heritage and Poet Memorials",
+    "Boga Lake Scenic Mountain Attraction",
+    "Cox's Bazar Hill and Waterfall",
+    "Historical Zamindar Palaces and Heritage Sites",
+    "Historic Landmarks and Mughal Heritage",
+    "Historic Architectural Mosques and Heritage",
+    "Scenic Lakes and Natural Water Bodies",
+    "Historic Heritage Sites and Archaeological Museums",
+    "National Parks and Wildlife Forests",
+    "Ancient Buddhist Archaeological Sites and Monasteries",
+    "Coastal Beaches And Sea Attractions",
+    "Bijoypur Hills and Natural Attractions",
+    "Remote Islands And Adventure Khums",
+    "Historic Kantajew Temple Terracotta Architecture",
+    "Alutila Cave Exploration and Adventure",
+    "Barisal Floating Guava Market Tourism",
+    "Mujibnagar Liberation War Historic Site",
+    "Bandarban Golden Temple Buddhist Heritage",
+    "Chandranath Hill Trekking and Temples"
+   ]
+  }
+ ],
+ "e3b_topics": [
+  {
+   "topic_id": 5,
+   "label": "Cox's Bazar Coastal Beach Destinations",
+   "group": "other",
+   "reviews": 241,
+   "share": 0.0162,
+   "ctfidf_mean": {
+    "real": 0.747,
+    "N1_mean": 0.63,
+    "N1_p95": 0.636,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.672,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.65,
+    "N1_mean": 0.491,
+    "N1_p95": 0.498,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.548,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 6,
+   "label": "Historic Zamindar Palaces and Rajbaris",
+   "group": "other",
+   "reviews": 243,
+   "share": 0.0164,
+   "ctfidf_mean": {
+    "real": 0.751,
+    "N1_mean": 0.63,
+    "N1_p95": 0.636,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.671,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.66,
+    "N1_mean": 0.49,
+    "N1_p95": 0.499,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.546,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 7,
+   "label": "Ancient Archaeological Sites and Museums",
+   "group": "other",
+   "reviews": 220,
+   "share": 0.0148,
+   "ctfidf_mean": {
+    "real": 0.748,
+    "N1_mean": 0.632,
+    "N1_p95": 0.638,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.671,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.66,
+    "N1_mean": 0.493,
+    "N1_p95": 0.502,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.547,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 8,
+   "label": "Sylhet Shrines And Nature Attractions",
+   "group": "other",
+   "reviews": 231,
+   "share": 0.0156,
+   "ctfidf_mean": {
+    "real": 0.738,
+    "N1_mean": 0.632,
+    "N1_p95": 0.638,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.673,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.641,
+    "N1_mean": 0.493,
+    "N1_p95": 0.502,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.55,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 9,
+   "label": "General Leisure and Experience Feedback",
+   "group": "other",
+   "reviews": 210,
+   "share": 0.0141,
+   "ctfidf_mean": {
+    "real": 0.95,
+    "N1_mean": 0.628,
+    "N1_p95": 0.634,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.669,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.931,
+    "N1_mean": 0.486,
+    "N1_p95": 0.495,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.542,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 10,
+   "label": "Historic Mosques and Architectural Heritage",
+   "group": "other",
+   "reviews": 162,
+   "share": 0.0109,
+   "ctfidf_mean": {
+    "real": 0.81,
+    "N1_mean": 0.641,
+    "N1_p95": 0.65,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.678,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.742,
+    "N1_mean": 0.505,
+    "N1_p95": 0.518,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.556,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 11,
+   "label": "Historic Panam City and Sonargaon Heritage",
+   "group": "other",
+   "reviews": 116,
+   "share": 0.0078,
+   "ctfidf_mean": {
+    "real": 0.778,
+    "N1_mean": 0.655,
+    "N1_p95": 0.666,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.688,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.697,
+    "N1_mean": 0.525,
+    "N1_p95": 0.54,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.57,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 12,
+   "label": "Sreemangal Tea Gardens and Estates",
+   "group": "other",
+   "reviews": 118,
+   "share": 0.008,
+   "ctfidf_mean": {
+    "real": 0.837,
+    "N1_mean": 0.653,
+    "N1_p95": 0.664,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.687,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.78,
+    "N1_mean": 0.521,
+    "N1_p95": 0.537,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.567,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 13,
+   "label": "Sylhet Historical And Cultural Museums",
+   "group": "other",
+   "reviews": 109,
+   "share": 0.0073,
+   "ctfidf_mean": {
+    "real": 0.837,
+    "N1_mean": 0.655,
+    "N1_p95": 0.666,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.689,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.778,
+    "N1_mean": 0.525,
+    "N1_p95": 0.54,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.571,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 14,
+   "label": "National Parks and Nature Escapes",
+   "group": "other",
+   "reviews": 88,
+   "share": 0.0059,
+   "ctfidf_mean": {
+    "real": 0.767,
+    "N1_mean": 0.669,
+    "N1_p95": 0.683,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.699,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.679,
+    "N1_mean": 0.544,
+    "N1_p95": 0.563,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.585,
+    "N2_share_above_0.6": 0.005,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 15,
+   "label": "Scenic Nature Spots and Attractions",
+   "group": "other",
+   "reviews": 269,
+   "share": 0.0181,
+   "ctfidf_mean": {
+    "real": 0.793,
+    "N1_mean": 0.626,
+    "N1_p95": 0.632,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.673,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.715,
+    "N1_mean": 0.485,
+    "N1_p95": 0.493,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.548,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 16,
+   "label": "Historic Rabindranath Tagore Heritage Site",
+   "group": "other",
+   "reviews": 82,
+   "share": 0.0055,
+   "ctfidf_mean": {
+    "real": 0.833,
+    "N1_mean": 0.67,
+    "N1_p95": 0.687,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.7,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.771,
+    "N1_mean": 0.546,
+    "N1_p95": 0.57,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.586,
+    "N2_share_above_0.6": 0.03,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 17,
+   "label": "Bandarban Hill Views and Clouds",
+   "group": "other",
+   "reviews": 88,
+   "share": 0.0059,
+   "ctfidf_mean": {
+    "real": 0.742,
+    "N1_mean": 0.67,
+    "N1_p95": 0.682,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.7,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.646,
+    "N1_mean": 0.545,
+    "N1_p95": 0.562,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.586,
+    "N2_share_above_0.6": 0.02,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 18,
+   "label": "Scenic Hill Valley and Nature Exploration",
+   "group": "other",
+   "reviews": 72,
+   "share": 0.0049,
+   "ctfidf_mean": {
+    "real": 0.791,
+    "N1_mean": 0.679,
+    "N1_p95": 0.694,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.707,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.711,
+    "N1_mean": 0.558,
+    "N1_p95": 0.578,
+    "N1_share_above_0.6": 0.005,
+    "N2_mean": 0.595,
+    "N2_share_above_0.6": 0.29,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 19,
+   "label": "Chattogram Coastal Beach and Sea Attractions",
+   "group": "other",
+   "reviews": 75,
+   "share": 0.0051,
+   "ctfidf_mean": {
+    "real": 0.753,
+    "N1_mean": 0.679,
+    "N1_p95": 0.695,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.707,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.658,
+    "N1_mean": 0.558,
+    "N1_p95": 0.581,
+    "N1_share_above_0.6": 0.005,
+    "N2_mean": 0.595,
+    "N2_share_above_0.6": 0.265,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 20,
+   "label": "Wetland and Haor Nature Tours",
+   "group": "other",
+   "reviews": 76,
+   "share": 0.0051,
+   "ctfidf_mean": {
+    "real": 0.798,
+    "N1_mean": 0.676,
+    "N1_p95": 0.693,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.704,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.724,
+    "N1_mean": 0.554,
+    "N1_p95": 0.578,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.592,
+    "N2_share_above_0.6": 0.105,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 21,
+   "label": "Kuakata coastal scenery and sunset",
+   "group": "other",
+   "reviews": 73,
+   "share": 0.0049,
+   "ctfidf_mean": {
+    "real": 0.761,
+    "N1_mean": 0.68,
+    "N1_p95": 0.694,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.708,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.672,
+    "N1_mean": 0.559,
+    "N1_p95": 0.58,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.597,
+    "N2_share_above_0.6": 0.32,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 22,
+   "label": "Sylhet Border Rivers and Hills",
+   "group": "other",
+   "reviews": 70,
+   "share": 0.0047,
+   "ctfidf_mean": {
+    "real": 0.781,
+    "N1_mean": 0.682,
+    "N1_p95": 0.697,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.708,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.699,
+    "N1_mean": 0.562,
+    "N1_p95": 0.584,
+    "N1_share_above_0.6": 0.005,
+    "N2_mean": 0.597,
+    "N2_share_above_0.6": 0.395,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 23,
+   "label": "Historic Dhaka Palaces and Museums",
+   "group": "other",
+   "reviews": 65,
+   "share": 0.0044,
+   "ctfidf_mean": {
+    "real": 0.805,
+    "N1_mean": 0.685,
+    "N1_p95": 0.701,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.71,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.734,
+    "N1_mean": 0.566,
+    "N1_p95": 0.589,
+    "N1_share_above_0.6": 0.015,
+    "N2_mean": 0.6,
+    "N2_share_above_0.6": 0.56,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 24,
+   "label": "Historic Mosque Architecture and Heritage",
+   "group": "other",
+   "reviews": 67,
+   "share": 0.0045,
+   "ctfidf_mean": {
+    "real": 0.82,
+    "N1_mean": 0.683,
+    "N1_p95": 0.7,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.708,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.755,
+    "N1_mean": 0.564,
+    "N1_p95": 0.588,
+    "N1_share_above_0.6": 0.025,
+    "N2_mean": 0.597,
+    "N2_share_above_0.6": 0.355,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 25,
+   "label": "Urban Green Spaces and Parks",
+   "group": "other",
+   "reviews": 78,
+   "share": 0.0053,
+   "ctfidf_mean": {
+    "real": 0.776,
+    "N1_mean": 0.674,
+    "N1_p95": 0.689,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.704,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.69,
+    "N1_mean": 0.552,
+    "N1_p95": 0.573,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.591,
+    "N2_share_above_0.6": 0.085,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 26,
+   "label": "Ratargul Swamp Forest Boat Rides",
+   "group": "other",
+   "reviews": 68,
+   "share": 0.0046,
+   "ctfidf_mean": {
+    "real": 0.787,
+    "N1_mean": 0.684,
+    "N1_p95": 0.704,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.709,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.706,
+    "N1_mean": 0.565,
+    "N1_p95": 0.592,
+    "N1_share_above_0.6": 0.015,
+    "N2_mean": 0.599,
+    "N2_share_above_0.6": 0.43,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 27,
+   "label": "Floating Guava Markets And Boating",
+   "group": "other",
+   "reviews": 69,
+   "share": 0.0046,
+   "ctfidf_mean": {
+    "real": 0.871,
+    "N1_mean": 0.678,
+    "N1_p95": 0.694,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.707,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.824,
+    "N1_mean": 0.557,
+    "N1_p95": 0.579,
+    "N1_share_above_0.6": 0.005,
+    "N2_mean": 0.595,
+    "N2_share_above_0.6": 0.275,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 28,
+   "label": "Guliakhali Sea Beach Scenic Exploration",
+   "group": "other",
+   "reviews": 63,
+   "share": 0.0042,
+   "ctfidf_mean": {
+    "real": 0.761,
+    "N1_mean": 0.688,
+    "N1_p95": 0.704,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.714,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.67,
+    "N1_mean": 0.57,
+    "N1_p95": 0.591,
+    "N1_share_above_0.6": 0.025,
+    "N2_mean": 0.606,
+    "N2_share_above_0.6": 0.745,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 29,
+   "label": "Cox's Bazar Laboni Beach Point",
+   "group": "other",
+   "reviews": 61,
+   "share": 0.0041,
+   "ctfidf_mean": {
+    "real": 0.795,
+    "N1_mean": 0.689,
+    "N1_p95": 0.707,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.715,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.716,
+    "N1_mean": 0.572,
+    "N1_p95": 0.597,
+    "N1_share_above_0.6": 0.03,
+    "N2_mean": 0.606,
+    "N2_share_above_0.6": 0.76,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 30,
+   "label": "Historic Mughal Architecture and Gardens",
+   "group": "other",
+   "reviews": 58,
+   "share": 0.0039,
+   "ctfidf_mean": {
+    "real": 0.826,
+    "N1_mean": 0.691,
+    "N1_p95": 0.708,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.715,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.762,
+    "N1_mean": 0.574,
+    "N1_p95": 0.598,
+    "N1_share_above_0.6": 0.04,
+    "N2_mean": 0.607,
+    "N2_share_above_0.6": 0.78,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 31,
+   "label": "North Bengal Amusement And Theme Parks",
+   "group": "other",
+   "reviews": 102,
+   "share": 0.0069,
+   "ctfidf_mean": {
+    "real": 0.742,
+    "N1_mean": 0.664,
+    "N1_p95": 0.676,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.696,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.644,
+    "N1_mean": 0.537,
+    "N1_p95": 0.553,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.58,
+    "N2_share_above_0.6": 0.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 32,
+   "label": "Saint Martin Island Beach Tourism",
+   "group": "other",
+   "reviews": 55,
+   "share": 0.0037,
+   "ctfidf_mean": {
+    "real": 0.831,
+    "N1_mean": 0.694,
+    "N1_p95": 0.714,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.719,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.768,
+    "N1_mean": 0.579,
+    "N1_p95": 0.605,
+    "N1_share_above_0.6": 0.11,
+    "N2_mean": 0.612,
+    "N2_share_above_0.6": 0.96,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 33,
+   "label": "Sylhet Border Nature and Water Attractions",
+   "group": "other",
+   "reviews": 64,
+   "share": 0.0043,
+   "ctfidf_mean": {
+    "real": 0.73,
+    "N1_mean": 0.689,
+    "N1_p95": 0.704,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.715,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.63,
+    "N1_mean": 0.572,
+    "N1_p95": 0.594,
+    "N1_share_above_0.6": 0.02,
+    "N2_mean": 0.607,
+    "N2_share_above_0.6": 0.825,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 34,
+   "label": "Kantajew Temple Terracotta Heritage",
+   "group": "other",
+   "reviews": 56,
+   "share": 0.0038,
+   "ctfidf_mean": {
+    "real": 0.837,
+    "N1_mean": 0.693,
+    "N1_p95": 0.714,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.717,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.78,
+    "N1_mean": 0.577,
+    "N1_p95": 0.607,
+    "N1_share_above_0.6": 0.075,
+    "N2_mean": 0.609,
+    "N2_share_above_0.6": 0.87,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 35,
+   "label": "Sitakunda Trekking and Hill Adventures",
+   "group": "other",
+   "reviews": 52,
+   "share": 0.0035,
+   "ctfidf_mean": {
+    "real": 0.791,
+    "N1_mean": 0.7,
+    "N1_p95": 0.722,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.724,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.715,
+    "N1_mean": 0.587,
+    "N1_p95": 0.618,
+    "N1_share_above_0.6": 0.225,
+    "N2_mean": 0.619,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 36,
+   "label": "Literary Heritage and Poet Memorials",
+   "group": "other",
+   "reviews": 50,
+   "share": 0.0034,
+   "ctfidf_mean": {
+    "real": 0.868,
+    "N1_mean": 0.699,
+    "N1_p95": 0.72,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.723,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.82,
+    "N1_mean": 0.585,
+    "N1_p95": 0.615,
+    "N1_share_above_0.6": 0.17,
+    "N2_mean": 0.617,
+    "N2_share_above_0.6": 0.965,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 37,
+   "label": "Boga Lake Scenic Mountain Attraction",
+   "group": "other",
+   "reviews": 69,
+   "share": 0.0046,
+   "ctfidf_mean": {
+    "real": 0.795,
+    "N1_mean": 0.682,
+    "N1_p95": 0.699,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.709,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.719,
+    "N1_mean": 0.562,
+    "N1_p95": 0.586,
+    "N1_share_above_0.6": 0.005,
+    "N2_mean": 0.599,
+    "N2_share_above_0.6": 0.405,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 38,
+   "label": "Cox's Bazar Hill and Waterfall",
+   "group": "other",
+   "reviews": 46,
+   "share": 0.0031,
+   "ctfidf_mean": {
+    "real": 0.756,
+    "N1_mean": 0.709,
+    "N1_p95": 0.732,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.73,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.663,
+    "N1_mean": 0.599,
+    "N1_p95": 0.631,
+    "N1_share_above_0.6": 0.445,
+    "N2_mean": 0.627,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 41,
+   "label": "Historical Zamindar Palaces and Heritage Sites",
+   "group": "bangla",
+   "reviews": 216,
+   "share": 0.0146,
+   "ctfidf_mean": {
+    "real": 0.859,
+    "N1_mean": 0.809,
+    "N1_p95": 0.829,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.852,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.689,
+    "N1_mean": 0.551,
+    "N1_p95": 0.563,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.605,
+    "N2_share_above_0.6": 0.785,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 42,
+   "label": "Historic Landmarks and Mughal Heritage",
+   "group": "bangla",
+   "reviews": 220,
+   "share": 0.0148,
+   "ctfidf_mean": {
+    "real": 0.866,
+    "N1_mean": 0.807,
+    "N1_p95": 0.826,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.853,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.703,
+    "N1_mean": 0.549,
+    "N1_p95": 0.56,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.606,
+    "N2_share_above_0.6": 0.855,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 43,
+   "label": "Historic Architectural Mosques and Heritage",
+   "group": "bangla",
+   "reviews": 170,
+   "share": 0.0115,
+   "ctfidf_mean": {
+    "real": 0.899,
+    "N1_mean": 0.812,
+    "N1_p95": 0.835,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.855,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.764,
+    "N1_mean": 0.559,
+    "N1_p95": 0.574,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.61,
+    "N2_share_above_0.6": 0.87,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 44,
+   "label": "Scenic Lakes and Natural Water Bodies",
+   "group": "bangla",
+   "reviews": 168,
+   "share": 0.0113,
+   "ctfidf_mean": {
+    "real": 0.881,
+    "N1_mean": 0.816,
+    "N1_p95": 0.838,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.861,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.642,
+    "N1_mean": 0.568,
+    "N1_p95": 0.586,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.627,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 45,
+   "label": "Historic Heritage Sites and Archaeological Museums",
+   "group": "bangla",
+   "reviews": 149,
+   "share": 0.01,
+   "ctfidf_mean": {
+    "real": 0.898,
+    "N1_mean": 0.817,
+    "N1_p95": 0.839,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.86,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.705,
+    "N1_mean": 0.569,
+    "N1_p95": 0.584,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.622,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 46,
+   "label": "National Parks and Wildlife Forests",
+   "group": "bangla",
+   "reviews": 93,
+   "share": 0.0063,
+   "ctfidf_mean": {
+    "real": 0.907,
+    "N1_mean": 0.83,
+    "N1_p95": 0.856,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.871,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.738,
+    "N1_mean": 0.598,
+    "N1_p95": 0.616,
+    "N1_share_above_0.6": 0.43,
+    "N2_mean": 0.649,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 47,
+   "label": "Ancient Buddhist Archaeological Sites and Monasteries",
+   "group": "bangla",
+   "reviews": 78,
+   "share": 0.0053,
+   "ctfidf_mean": {
+    "real": 0.885,
+    "N1_mean": 0.836,
+    "N1_p95": 0.86,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.872,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.771,
+    "N1_mean": 0.61,
+    "N1_p95": 0.634,
+    "N1_share_above_0.6": 0.745,
+    "N2_mean": 0.654,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 48,
+   "label": "Coastal Beaches And Sea Attractions",
+   "group": "bangla",
+   "reviews": 74,
+   "share": 0.005,
+   "ctfidf_mean": {
+    "real": 0.912,
+    "N1_mean": 0.838,
+    "N1_p95": 0.866,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.876,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.734,
+    "N1_mean": 0.62,
+    "N1_p95": 0.649,
+    "N1_share_above_0.6": 0.945,
+    "N2_mean": 0.668,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 49,
+   "label": "Bijoypur Hills and Natural Attractions",
+   "group": "bangla",
+   "reviews": 162,
+   "share": 0.0109,
+   "ctfidf_mean": {
+    "real": 0.659,
+    "N1_mean": 0.81,
+    "N1_p95": 0.83,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.852,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 0.0,
+    "distinct_beyond_size": false
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.907,
+    "N1_mean": 0.548,
+    "N1_p95": 0.564,
+    "N1_share_above_0.6": 0.0,
+    "N2_mean": 0.604,
+    "N2_share_above_0.6": 0.685,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 50,
+   "label": "Remote Islands And Adventure Khums",
+   "group": "bangla",
+   "reviews": 61,
+   "share": 0.0041,
+   "ctfidf_mean": {
+    "real": 0.905,
+    "N1_mean": 0.844,
+    "N1_p95": 0.872,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.88,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.787,
+    "N1_mean": 0.632,
+    "N1_p95": 0.662,
+    "N1_share_above_0.6": 0.97,
+    "N2_mean": 0.676,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 51,
+   "label": "Historic Kantajew Temple Terracotta Architecture",
+   "group": "bangla",
+   "reviews": 40,
+   "share": 0.0027,
+   "ctfidf_mean": {
+    "real": 0.921,
+    "N1_mean": 0.861,
+    "N1_p95": 0.887,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.889,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.792,
+    "N1_mean": 0.669,
+    "N1_p95": 0.704,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.704,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 52,
+   "label": "Alutila Cave Exploration and Adventure",
+   "group": "bangla",
+   "reviews": 33,
+   "share": 0.0022,
+   "ctfidf_mean": {
+    "real": 0.937,
+    "N1_mean": 0.869,
+    "N1_p95": 0.899,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.897,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.802,
+    "N1_mean": 0.686,
+    "N1_p95": 0.728,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.724,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 53,
+   "label": "Barisal Floating Guava Market Tourism",
+   "group": "bangla",
+   "reviews": 28,
+   "share": 0.0019,
+   "ctfidf_mean": {
+    "real": 0.944,
+    "N1_mean": 0.875,
+    "N1_p95": 0.904,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.901,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.838,
+    "N1_mean": 0.706,
+    "N1_p95": 0.749,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.735,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 54,
+   "label": "Mujibnagar Liberation War Historic Site",
+   "group": "bangla",
+   "reviews": 29,
+   "share": 0.002,
+   "ctfidf_mean": {
+    "real": 0.928,
+    "N1_mean": 0.872,
+    "N1_p95": 0.9,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.896,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.859,
+    "N1_mean": 0.696,
+    "N1_p95": 0.741,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.727,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 55,
+   "label": "Bandarban Golden Temple Buddhist Heritage",
+   "group": "bangla",
+   "reviews": 23,
+   "share": 0.0015,
+   "ctfidf_mean": {
+    "real": 0.927,
+    "N1_mean": 0.883,
+    "N1_p95": 0.912,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.906,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.794,
+    "N1_mean": 0.723,
+    "N1_p95": 0.764,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.749,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 99.0,
+    "distinct_beyond_size": true
+   }
+  },
+  {
+   "topic_id": 56,
+   "label": "Himchari hill waterfall and sea views",
+   "group": "bangla",
+   "reviews": 30,
+   "share": 0.002,
+   "ctfidf_mean": {
+    "real": 0.913,
+    "N1_mean": 0.873,
+    "N1_p95": 0.902,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.9,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.74,
+    "N1_mean": 0.707,
+    "N1_p95": 0.745,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.737,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 93.0,
+    "distinct_beyond_size": false
+   }
+  },
+  {
+   "topic_id": 57,
+   "label": "Chandranath Hill Trekking and Temples",
+   "group": "bangla",
+   "reviews": 23,
+   "share": 0.0015,
+   "ctfidf_mean": {
+    "real": 0.929,
+    "N1_mean": 0.885,
+    "N1_p95": 0.915,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.906,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 100.0,
+    "distinct_beyond_size": true
+   },
+   "ctfidf_mean_same_group": {
+    "real": 0.778,
+    "N1_mean": 0.726,
+    "N1_p95": 0.776,
+    "N1_share_above_0.6": 1.0,
+    "N2_mean": 0.751,
+    "N2_share_above_0.6": 1.0,
+    "percentile_in_N1": 96.5,
+    "distinct_beyond_size": true
+   }
+  }
+ ],
+ "notes": [
+  "c-TF-IDF as in E1: review_text_clean of the topic model's reviews, Bangla-safe token pattern, no stop words; a pseudo-topic replaces the real topic, so idf is recomputed every time.",
+  "N2 pseudo-topics are subsets of the largest topic of the same language group: by construction they are mainstream, not a distinct interest.",
+  "The draft's own SDD (label embeddings of Gemini topic names) cannot be computed for pseudo-topics without naming them, so E3b covers the c-TF-IDF definitions only."
+ ]
+}

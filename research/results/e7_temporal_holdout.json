@@ -1,0 +1,112 @@
+{
+ "experiment": "E7",
+ "snapshot": "paper-ieee-2026-12-04",
+ "snapshot_commit": "7aa9e6c9e88cca3317f53fc9b8831ff72b3b39c6",
+ "later_commit": "78cdeab137f6e29d8afddbfd2d7d68224669c8b3",
+ "places_in_both_databases": 115,
+ "tier_inputs_changed": {
+  "traveller_reviews": {
+   "places": 96,
+   "examples": [
+    {
+     "place": "Adventure World Family Tourism Park",
+     "before": 156,
+     "after": 158
+    },
+    {
+     "place": "Ahsan Manzil Museum",
+     "before": 261,
+     "after": 194
+    },
+    {
+     "place": "Ali Amjad's Clock",
+     "before": 77,
+     "after": 81
+    },
+    {
+     "place": "Alutila Cave",
+     "before": 184,
+     "after": 187
+    },
+    {
+     "place": "Baliati Jamidar Bari",
+     "before": 185,
+     "after": 176
+    },
+    {
+     "place": "Bangladesh Folk Art & Crafts Foundation (Sonargaon)",
+     "before": 181,
+     "after": 175
+    },
+    {
+     "place": "Bhawal National Park",
+     "before": 235,
+     "after": 188
+    },
+    {
+     "place": "Bichnakandi Tourist Spot",
+     "before": 199,
+     "after": 203
+    },
+    {
+     "place": "Bijoypur Lake",
+     "before": 257,
+     "after": 193
+    },
+    {
+     "place": "Bijoypur Pahar (border hill)",
+     "before": 82,
+     "after": 79
+    },
+    {
+     "place": "Birisiri",
+     "before": 24,
+     "after": 18
+    },
+    {
+     "place": "Boga Lake",
+     "before": 172,
+     "after": 217
+    },
+    {
+     "place": "Buddha Dhatu Jadi (Golden Temple)",
+     "before": 170,
+     "after": 174
+    },
+    {
+     "place": "Chandranath Hill",
+     "before": 175,
+     "after": 189
+    },
+    {
+     "place": "China Matir Pahar",
+     "before": 69,
+     "after": 65
+    }
+   ]
+  },
+  "google_reviews": {
+   "places": 0,
+   "examples": []
+  }
+ },
+ "tier_rules": "paper-ieee-2026-12-04:config/tier_rules.json (both)",
+ "data_files_changed_since_snapshot": 62,
+ "tiers_before": {
+  "popular": 81,
+  "lesser_known": 28,
+  "gem": 6
+ },
+ "tiers_after": {
+  "popular": 81,
+  "lesser_known": 28,
+  "gem": 6
+ },
+ "in_both": 115,
+ "unchanged": 115,
+ "unchanged_share": 1.0,
+ "kappa_before_vs_after": 1.0,
+ "changed": [],
+ "new_in_a_tier": [],
+ "no_longer_in_a_tier": []
+}

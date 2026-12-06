@@ -23,7 +23,8 @@ Scripts in `research/experiments/`, results in `research/results/`, one ID each:
 |---|---|---|---|
 | E1 | Does "no long-tail topic" depend on the SDD definition? | snapshot | done 6 Dec |
 | E2 | How sensitive are the tiers to their cut-offs, and the gem ranking to its weights? | snapshot | done 6 Dec |
-| E3–E9 | see `research/PREREGISTRATION.md` | snapshot (E7 also later data) | planned before running |
+| E3, E5, E6, E7, E8 | see `research/PREREGISTRATION.md` | snapshot (E7 also commit `78cdeab`) | done 6 Dec; plan pushed first (`78cdeab`) |
+| E9 | topic cap and the corrected size test | snapshot, refitted on GitHub Actions | planned |
 
 "Reads snapshot" means `git show paper-ieee-2026-12-04:<path>`, never the live `data/` folder. An experiment that
 also reads later data (the temporal hold-out) names the commit it read in its result file.

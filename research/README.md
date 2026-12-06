@@ -13,7 +13,15 @@ Reviews Where Topic-Level Long-Tail Mining Fails"), and keeps that experiment ap
 | `verify_paper_numbers.py` | Recomputes the paper's numbers from the frozen snapshot with its own statistics code |
 | `experiments/sdd_definitions.py` | E1: the long-tail rule under five definitions of the semantic difference degree |
 | `experiments/tier_sensitivity.py` | E2: tiers and gem score under other cut-offs and weights |
-| `results/` | The outputs of the three scripts above (JSON and Markdown) |
+| [VERSIONS.md](VERSIONS.md) | The draft, the experiments after it and the journal manuscript, kept apart |
+| [PREREGISTRATION.md](PREREGISTRATION.md) | The plan for E3–E9 and H1–H5, pushed before any of them ran |
+| `experiments/sdd_size_null.py` | E3: is a high semantic difference just a small topic? (size-matched nulls) |
+| `experiments/lda_baseline.py` | E5: LDA against the draft's BERTopic topics |
+| `experiments/popularity_baselines.py` | E6: the tiers against popularity alone |
+| `experiments/temporal_holdout.py` | E7: the snapshot's tier rules on later data |
+| `experiments/place_concentration.py` | E8: are the small topics single places? |
+| [CHANGES_FROM_DRAFT.md](CHANGES_FROM_DRAFT.md) | Each finding that changes from the draft, with the experiment behind it |
+| `results/` | The outputs of the scripts above (JSON and Markdown) |
 
 ## The frozen experiment
 
@@ -33,6 +41,11 @@ git fetch --tags                                   # the snapshot tag
 python research/verify_paper_numbers.py --tiers    # 86 checks, ~2 min (rebuilds the snapshot database)
 python research/experiments/sdd_definitions.py     # E1, ~20 s
 python research/experiments/tier_sensitivity.py    # E2, ~2 min
+python research/experiments/sdd_size_null.py       # E3, ~3 min
+python research/experiments/lda_baseline.py        # E5, ~9 min
+python research/experiments/popularity_baselines.py  # E6, ~1 min (rebuilds the snapshot database)
+python research/experiments/temporal_holdout.py    # E7, ~3 min (two database rebuilds; reads HEAD's data too)
+python research/experiments/place_concentration.py # E8, < 1 min
 python research/make_snapshot_manifest.py          # hashes of the snapshot's inputs and outputs
 ```
 

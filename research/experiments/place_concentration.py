@@ -72,8 +72,9 @@ def h8(scarce: np.ndarray, abundant: np.ndarray) -> dict:
 
 
 def share_ci(k: int, n: int) -> dict:
-    lo, hi = wilson(k, n)
-    return {"count": k, "of": n, "share": round(k / n, 3) if n else None, "wilson_95": [round(lo, 3), round(hi, 3)]}
+    lo, hi = wilson(k, n)   # clamped: floating-point error can put a bound a hair outside [0, 1]
+    return {"count": k, "of": n, "share": round(k / n, 3) if n else None,
+            "wilson_95": [round(max(0.0, lo), 3), round(min(1.0, hi), 3)]}
 
 
 def analyse(reviews: pd.DataFrame, ids: list[int], scarce: np.ndarray, group: dict, rng: np.random.Generator) -> dict:
