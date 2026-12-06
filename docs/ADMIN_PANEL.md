@@ -31,6 +31,12 @@ No restart is needed. The password is typed at a hidden prompt, never on the com
 least 10 characters, and is stored only as a salted hash in `data/admin_users.json`.
 **Never commit that file** (git ignores it). Changing the password signs everyone out.
 
+**On a host that erases its files (the free Render plan)**, set the accounts in the host's settings instead,
+with no terminal: `TOURISTINBD_ADMIN_PASSWORD` (the shared password, 10–200 characters) and
+`TOURISTINBD_ADMIN_OWNERS` (emails separated by commas). The server hashes the password in memory at start.
+If both a file and these settings exist, the owners are combined and the file's password wins. An owner set in
+the host's settings can only be removed there.
+
 ## Using it
 
 1. Open **`/admin`** (for example http://127.0.0.1:8000/admin, or the "Owner login" link in the site footer) and sign in with your email and the shared password.
@@ -72,8 +78,11 @@ Your email on every decision comes from your login. It cannot be typed in or cha
 
 | Environment variable | Meaning | Default |
 |---|---|---|
+| `TOURISTINBD_ADMIN_PASSWORD` | the shared password, set in the host's settings (instead of the file) | (unset) |
+| `TOURISTINBD_ADMIN_OWNERS` | owner emails, comma-separated, set in the host's settings | (unset) |
 | `TOURISTINBD_ADMIN_USERS_FILE` | where the owner accounts are stored | `data/admin_users.json` |
-| `TOURISTINBD_UPLOADS_DIR` | where visitor reviews are stored | `data/visitor_uploads` |
+| `TOURISTINBD_UPLOADS_DIR` | where visitor reviews are stored (also copied to Supabase when it is set up) | `data/visitor_uploads` |
+| `TOURISTINBD_REPORT_LIMIT` | "Report a problem" warnings one visitor may send per hour | `10` |
 | `GITHUB_REPO` | the repository the pipeline button runs on | (unset: button off) |
 | `GITHUB_TOKEN` | lets the button start runs, save keys and save settings | (unset: button off) |
 | `GITHUB_BRANCH` | the branch runs use | `main` |
@@ -133,7 +142,9 @@ Generate new token → *Repository access*: only this repository → *Permission
 expiry date and put a reminder in the calendar to renew it. A collaborator who is not the owner can use a
 classic token with the `repo` and `workflow` scopes instead.
 
-**API keys** (Apify, YouTube, Gemini) are then pasted in the panel under *API keys*. They are encrypted on
+**API keys** (Apify, YouTube, Gemini) are then pasted in the panel under *API keys*. Before saving, the server
+asks the provider whether the key works (one free request): a refused key is **not saved** and the panel says
+why; if the provider cannot be reached, the key is saved and marked *not checked*. Saved keys are encrypted on
 the server with the repository's public key and stored as GitHub secrets: the server never keeps them,
 and nobody can read them back, only replace them. Each new maintainer pastes their own.
 
@@ -154,9 +165,11 @@ The free hosting wipes the server's own disk on every restart. A free Supabase p
 last: travellers' saved places (with Google sign-in), "Report a problem" warnings, and visitors' photos.
 
 1. supabase.com → New project. Then *SQL Editor* → New query → paste all of `config/supabase_setup.sql` → Run.
-   It is safe to run again after this file changes. It sets up:
+   It is safe to run again after this file changes (**run it again after 6 Dec 2026**: section 5 is new). It sets up:
    - **saved places**: each traveller sees and changes only their own;
-   - **problem reports**: only the site's server reads and writes them, after its own checks;
+   - **problem reports**: only the site's server reads and writes them, after its own checks; warnings that
+     were kept in the server's file while Supabase was unreachable are moved over automatically;
+   - **visitor reviews waiting for a decision**: only the server; a restarted server gets them back from here;
    - **visitor photos**: anyone sees them; adding or reporting one needs Google sign-in; a photo reported
      by 3 different people is hidden automatically; at most 20 photos per person per day, 3 MB each.
 2. *Authentication → Sign In / Providers → Google*: turn it on and paste a Google OAuth client ID and secret
@@ -174,8 +187,9 @@ last: travellers' saved places (with Google sign-in), "Report a problem" warning
 The anon key is meant to be public; the row rules in step 1 are what protect the data. The service_role
 key is **secret**: it goes only in the server's settings, never in a page or in git.
 
-Without these settings everything still works: saved places stay on the traveller's device, warnings are
-kept in the server's own file (lost when free hosting restarts), and the photo section does not appear.
+Without these settings everything still works: saved places stay on the traveller's device, warnings and
+visitor reviews are kept in the server's own files (lost when free hosting restarts), and the photo section
+does not appear.
 
 A hidden photo is no longer listed anywhere on the site, but its file stays in the bucket. To delete it
 for good: Supabase → *Table Editor → visitor_photos* (filter `hidden = true`) for its `path`, then
@@ -184,9 +198,9 @@ for good: Supabase → *Table Editor → visitor_photos* (filter `hidden = true`
 ## Before a public launch
 - **Use HTTPS.** Over plain `http://` a password and token can be read in transit. Local use is fine;
   Render and similar hosts give HTTPS automatically.
-- **Saved disk.** The free Render plan erases files on every restart, so `admin_users.json` and the
-  pending reviews would disappear. Put `TOURISTINBD_ADMIN_USERS_FILE` and `TOURISTINBD_UPLOADS_DIR`
-  on a persistent disk, or move them into a database.
+- **Saved disk.** The free Render plan erases files on every restart. Owner accounts therefore go in the
+  host's settings (`TOURISTINBD_ADMIN_PASSWORD`, `TOURISTINBD_ADMIN_OWNERS`), and visitor reviews and
+  warnings are kept in Supabase (section 5 of `config/supabase_setup.sql` must have been run).
 - **"Add to dataset" needs the research packages** (`rapidfuzz`, `scikit-learn`, `vaderSentiment`,
   `langdetect`) and the pipeline scripts. The slim public image does not include them, so the panel
   says so instead of half-running. Either build a fuller image, or approve on the public site and run
@@ -202,7 +216,7 @@ for good: Supabase → *Table Editor → visitor_photos* (filter `hidden = true`
   (`docs/BUILD_PLAN.txt`, section 7.3). Every owner can currently do everything the panel offers.
 
 ## Tests
-`scripts/test_admin.py` (117 checks): the shared password and owner emails (including "the right password
+`scripts/test_admin.py` (129 checks): the shared password and owner emails (including "the right password
 with an unregistered email is refused"), sessions, lock-out, every admin route refusing a
 visitor, the approver coming from the login, the full background ingest on a throwaway copy of the
 data (including a second run being refused), and the page itself (no stored credentials, no HTML built

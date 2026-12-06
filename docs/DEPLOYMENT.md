@@ -42,10 +42,12 @@ to `http://127.0.0.1:8000` and shows a banner if the API is not up.
 
 ## 2. Deploy to Render (free tier)
 
-`render.yaml` is a blueprint, so there is nothing to configure by hand:
+`render.yaml` is a blueprint. The only things typed by hand are the secrets, which Render asks for:
 
 1. Push this repository to GitHub.
-2. Render dashboard → **New → Blueprint** → pick the repo.
+2. Render dashboard → **New → Blueprint** → pick the repo. Render asks for the values marked `sync: false`
+   (owner password and emails, Supabase, GitHub); each may be left empty, and that part of the site then
+   switches itself off. Step-by-step values: `docs/HANDOVER.md` §4.4.
 3. Render runs the build (`pip install -r requirements-api.txt && python
    scripts/build_phase8_database.py`), then `python -m backend.main`.
 4. Open `https://<service>.onrender.com/app/`.
@@ -116,6 +118,8 @@ container build that boots the image and checks `/health` and `/app/`.
 | `HOST` | `127.0.0.1` | Bind address. Managed hosts need `0.0.0.0`. |
 | `PORT` | `8000` | Injected by most hosts. |
 | `TOURISTINBD_DATA_DIR` | `<repo>/data` | Where the artifacts and the SQLite file live. Read by both the build script and the API. |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Set to `*` behind a host's proxy (done in `render.yaml`), so the spam limits see each visitor's address instead of the proxy's. |
+| Admin, Supabase and GitHub settings | (unset) | See `docs/ADMIN_PANEL.md` → Settings, and `docs/HANDOVER.md` §4. |
 
 ## Troubleshooting
 
