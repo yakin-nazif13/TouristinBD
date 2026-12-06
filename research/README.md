@@ -20,6 +20,8 @@ Reviews Where Topic-Level Long-Tail Mining Fails"), and keeps that experiment ap
 | `experiments/popularity_baselines.py` | E6: the tiers against popularity alone |
 | `experiments/temporal_holdout.py` | E7: the snapshot's tier rules on later data |
 | `experiments/place_concentration.py` | E8: are the small topics single places? |
+| `experiments/topic_cap.py` | E9: the topic cap and the corrected size test (needs torch: runs on GitHub Actions, `.github/workflows/research-e9.yml`) |
+| [annotation/](annotation/README.md) | H1–H5: kits, guidelines and scoring for the human checks |
 | [CHANGES_FROM_DRAFT.md](CHANGES_FROM_DRAFT.md) | Each finding that changes from the draft, with the experiment behind it |
 | `results/` | The outputs of the scripts above (JSON and Markdown) |
 

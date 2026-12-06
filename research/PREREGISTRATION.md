@@ -161,3 +161,15 @@ and Gemini on the rest of the gold set. None of them is run under this plan with
   the adjusted Rand index against the draft's partition instead of assuming equality.
 * Size test: the draft's four sizes, its stratified sampling and its preference mapping (MiniLM against the
   fixed taxonomy, no LLM), but Track A's configuration (two language groups, caps 40 and 20).
+
+**6 Dec 2026, before any annotation was handed out or collected: how H2 and H3 are scored.**
+
+* H3 is a sample of pairs, not a full clustering, so B-cubed is computed on the judged pairs only: their
+  spellings are grouped once by the system's merges and once by the majority's "same", using the same pairs
+  for both. Precision, recall and F1 over the judged pairs are reported next to it, and so are the three kinds
+  of pair separately (one per multi-spelling entity, near misses, near merges).
+* H2's districts: an answer matches ours when it names the same district in an old or new official spelling
+  (Chittagong and Chattogram, for example); every other answer is listed for a person to check.
+* With alpha, every task also reports the share of answer pairs that agree, since alpha is low when nearly all
+  answers are the same.
+* Added as exploratory, outside the plan: E8's automatic "bound to one place" flag against H5's "single".

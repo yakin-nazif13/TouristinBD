@@ -29,3 +29,8 @@ data/collected/
 data/pipeline_runs/latest_local.json
 # A run's own working files (_before.json, _warnings.jsonl, _collected.json, _failed_step.json)
 data/pipeline_runs/_*
+
+# Per-annotator annotation kits: built locally and handed out, never committed (research/annotation/README.md)
+research/annotation/kits/
+# Filled-in annotation sheets: they quote reviews, so they stay local; only the answers go to research/annotation/labels/
+research/annotation/returned/
