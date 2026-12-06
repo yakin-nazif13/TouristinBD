@@ -1,0 +1,3518 @@
+{
+ "snapshot": "7aa9e6c",
+ "tiers": {
+  "baseline": {
+   "setting": {
+    "popular.google_reviews_at_least": 1000,
+    "popular.official_list_and_traveller_reviews_at_least": 20,
+    "gem.google_reviews_at_most": 100,
+    "gem.traveller_reviews_at_least": 2
+   },
+   "n": 26,
+   "agree": 18,
+   "kappa": 0.479,
+   "gem_precision": 1.0,
+   "gem_recall": 0.86,
+   "lesser_known_precision": 0.2,
+   "lesser_known_recall": 0.2,
+   "popular_precision": 0.73,
+   "popular_recall": 0.79,
+   "counts": {
+    "gem": 6,
+    "lesser_known": 28,
+    "popular": 81
+   }
+  },
+  "one_at_a_time": [
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   }
+  ],
+  "grid": {
+   "settings": 144,
+   "kappa_min": 0.226,
+   "kappa_median": 0.4525,
+   "kappa_max": 0.554,
+   "gem_count_min": 4,
+   "gem_count_max": 6,
+   "gem_precision_min": 1.0,
+   "share_of_settings_with_gem_precision_1": 1.0
+  },
+  "grid_rows": [
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.325,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 23,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.454,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.71,
+    "popular_recall": 0.86,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 21,
+     "popular": 88
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.226,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 25,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.226,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 25,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.226,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 25,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 500,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.348,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.0,
+    "lesser_known_recall": 0.0,
+    "popular_precision": 0.67,
+    "popular_recall": 0.71,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 23,
+     "popular": 86
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 30,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 28,
+     "popular": 81
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 32,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 32,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 32,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 1000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 30,
+     "popular": 79
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.355,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 37,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 18,
+    "kappa": 0.479,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.73,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 35,
+     "popular": 74
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 39,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 39,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 14,
+    "kappa": 0.259,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.11,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 39,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 2000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 16,
+    "kappa": 0.376,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.14,
+    "lesser_known_recall": 0.2,
+    "popular_precision": 0.69,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 37,
+     "popular": 72
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 10,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.432,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 47,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 20,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 19,
+    "kappa": 0.554,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.33,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.79,
+    "popular_recall": 0.79,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 45,
+     "popular": 64
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 15,
+    "kappa": 0.335,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 49,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 15,
+    "kappa": 0.335,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 49,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 50,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 15,
+    "kappa": 0.335,
+    "gem_precision": 1.0,
+    "gem_recall": 0.57,
+    "lesser_known_precision": 0.2,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 4,
+     "lesser_known": 49,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 100,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 200,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 1
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 2
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   },
+   {
+    "setting": {
+     "popular.google_reviews_at_least": 5000,
+     "popular.official_list_and_traveller_reviews_at_least": 50,
+     "gem.google_reviews_at_most": 300,
+     "gem.traveller_reviews_at_least": 3
+    },
+    "n": 26,
+    "agree": 17,
+    "kappa": 0.451,
+    "gem_precision": 1.0,
+    "gem_recall": 0.86,
+    "lesser_known_precision": 0.25,
+    "lesser_known_recall": 0.4,
+    "popular_precision": 0.75,
+    "popular_recall": 0.64,
+    "counts": {
+     "gem": 6,
+     "lesser_known": 47,
+     "popular": 62
+    }
+   }
+  ]
+ },
+ "gem_score": {
+  "declared_weights": {
+   "mentions": 0.3,
+   "hidden": 0.3,
+   "distinct": 0.15,
+   "sentiment": 0.15,
+   "recency": 0.1
+  },
+  "rescoring_max_abs_error": 5.5e-05,
+  "published_top5": [
+   "Gangamati",
+   "Sardar Bari",
+   "Pashur",
+   "Birisiri",
+   "Fatrar Chor"
+  ],
+  "leave_one_term_out": {
+   "without mentions": {
+    "top5_overlap": 3,
+    "top10_overlap": 6,
+    "kendall_tau": 0.47,
+    "top5": [
+     "Gangamati",
+     "Fatrar Chor",
+     "Sada Matir Pahar",
+     "Sardar Bari",
+     "Shashi Lodge"
+    ]
+   },
+   "without hidden": {
+    "top5_overlap": 2,
+    "top10_overlap": 4,
+    "kendall_tau": 0.656,
+    "top5": [
+     "Ahsan Manzil",
+     "Gangamati",
+     "Sardar Bari",
+     "Sundarbans",
+     "Sonargaon"
+    ]
+   },
+   "without distinct": {
+    "top5_overlap": 5,
+    "top10_overlap": 10,
+    "kendall_tau": 0.936,
+    "top5": [
+     "Gangamati",
+     "Sardar Bari",
+     "Pashur",
+     "Birisiri",
+     "Fatrar Chor"
+    ]
+   },
+   "without sentiment": {
+    "top5_overlap": 5,
+    "top10_overlap": 10,
+    "kendall_tau": 0.92,
+    "top5": [
+     "Gangamati",
+     "Sardar Bari",
+     "Pashur",
+     "Birisiri",
+     "Fatrar Chor"
+    ]
+   },
+   "without recency": {
+    "top5_overlap": 4,
+    "top10_overlap": 9,
+    "kendall_tau": 0.862,
+    "top5": [
+     "Gangamati",
+     "Birisiri",
+     "Sardar Bari",
+     "Pashur",
+     "Nilgiri"
+    ]
+   }
+  },
+  "random_reweighting": {
+   "draws": 1000,
+   "concentration": 20,
+   "top5_overlap_mean": 4.31,
+   "top5_identical_share": 0.42,
+   "top10_overlap_mean": 8.57,
+   "kendall_tau_median": 0.856,
+   "kendall_tau_p05": 0.713,
+   "gangamati_first_share": 0.999
+  }
+ }
+}

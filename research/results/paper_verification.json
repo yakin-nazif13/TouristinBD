@@ -1,0 +1,822 @@
+{
+ "snapshot": "7aa9e6c",
+ "commit": "7aa9e6c9e88cca3317f53fc9b8831ff72b3b39c6",
+ "results": [
+  {
+   "section": "Table I",
+   "claim": "reviews",
+   "paper": 15518,
+   "reproduced": 15518,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "places",
+   "paper": 116,
+   "reproduced": 116,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "divisions",
+   "paper": 8,
+   "reproduced": 8,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "source google_maps",
+   "paper": 14603,
+   "reproduced": 14603,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "source youtube",
+   "paper": 676,
+   "reproduced": 676,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "source booking.com",
+   "paper": 238,
+   "reproduced": 238,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "source visitor",
+   "paper": 1,
+   "reproduced": 1,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language labels cover every review",
+   "paper": 15518,
+   "reproduced": 15518,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language en",
+   "paper": 10481,
+   "reproduced": 10481,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language bn",
+   "paper": 4521,
+   "reproduced": 4521,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language mixed",
+   "paper": 281,
+   "reproduced": 281,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language bn-latn",
+   "paper": 148,
+   "reproduced": 148,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "language other",
+   "paper": 84,
+   "reproduced": 84,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "Bangla, Banglish or mixed (%)",
+   "paper": 31.9,
+   "reproduced": 31.9,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "labelled from the reviewer's own words (%)",
+   "paper": 96.5,
+   "reproduced": 96.5,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "14980 reviews keep the original text"
+  },
+  {
+   "section": "Table I",
+   "claim": "mean rating",
+   "paper": 4.51,
+   "reproduced": 4.51,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "five-star share (%)",
+   "paper": 66.8,
+   "reproduced": 66.8,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table I",
+   "claim": "date range",
+   "paper": "2011-08 .. 2026-12",
+   "reproduced": "2011-08 .. 2026-12",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Data",
+   "claim": "median length (words)",
+   "paper": 33,
+   "reproduced": 33,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "PAPER_RESULTS.md; the paper does not quote it"
+  },
+  {
+   "section": "V-A",
+   "claim": "topics",
+   "paper": 58,
+   "reproduced": 58,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "non-Bangla / Bangla topics",
+   "paper": "39/19",
+   "reproduced": "39/19",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "preferences",
+   "paper": 20,
+   "reproduced": 20,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "mean topic-preference similarity",
+   "paper": 0.734,
+   "reproduced": 0.734,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "similarity range",
+   "paper": "0.510-0.924",
+   "reproduced": "0.510-0.924",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "share of topics above 0.6 (%)",
+   "paper": 91.4,
+   "reproduced": 91.4,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "topics below 0.4",
+   "paper": 0,
+   "reproduced": 0,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "scarce topics (below min(2%, 0.5/|T|))",
+   "paper": 38,
+   "reproduced": 38,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "reviews in scarce topics",
+   "paper": 2502,
+   "reproduced": 2502,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "share of reviews in scarce topics (%)",
+   "paper": 16.9,
+   "reproduced": 16.9,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "of 14841 reviews with a topic"
+  },
+  {
+   "section": "V-B",
+   "claim": "topics below 2%",
+   "paper": 51,
+   "reproduced": 51,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "highest SDD among scarce topics",
+   "paper": 0.479,
+   "reproduced": 0.479,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "long-tail topics",
+   "paper": 0,
+   "reproduced": 0,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "Direction 1 pass / close calls",
+   "paper": "36/22",
+   "reproduced": "36/22",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "Direction 2 adequate / too few / too many",
+   "paper": "11/9/0",
+   "reproduced": "11/9/0",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "Table II",
+   "claim": "reviews in the preference table",
+   "paper": 14841,
+   "reproduced": 14841,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table II",
+   "claim": "preference rows equal the sum of their topics' reviews",
+   "paper": 0,
+   "reproduced": 0,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table II",
+   "claim": "reviews: Wildlife and Forest Exploration",
+   "paper": 6447,
+   "reproduced": 6447,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table II",
+   "claim": "reviews: Waterfalls and Parks Visits",
+   "paper": 3600,
+   "reproduced": 3600,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table II",
+   "claim": "reviews: Cave Exploration and Adventure",
+   "paper": 33,
+   "reproduced": 33,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "In the snapshot, 670 of the 676 YouTube comments added after the topic model were assigned to 'Wildlife and Forest Exploration' by nearest topic. Together with that preference's 43.4% share, this suggests its largest topics act as a catch-all for short generic praise rather than a nature interest; the paper reads the share as 'nature dominates'.",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-B",
+   "claim": "The size test retrains one BERTopic model on all reviews (no Bangla/other split, no Gemini topic names) and maps its topics to the fixed preferences; its mean similarity is 0.431, 0.445, 0.431, 0.431, against 0.734 for the main model. It tests the stability of a different configuration from the one in Track A.",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-B",
+   "claim": "topics at each corpus size",
+   "paper": "39, 39, 39, 39",
+   "reproduced": "39, 39, 39, 39",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-B",
+   "claim": "Every BERTopic run with more than 2,000 reviews is reduced to nr_topics=40 (corpus_scaling.LARGE_CORPUS_MAX_TOPICS), and the Bangla group to 20 (BANGLA_MAX_TOPICS). So 58 = 39 + 19 and '39 topics at every size' follow from the caps, not from the data. The paper does not state the cap.",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "Table III",
+   "claim": "Fleiss' kappa (4 annotators, 50 pairs)",
+   "paper": 0.327,
+   "reproduced": 0.327,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "mean pairwise Cohen's kappa",
+   "paper": 0.335,
+   "reproduced": 0.335,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "pairs with a majority",
+   "paper": 40,
+   "reproduced": 40,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "precision vs majority",
+   "paper": 0.875,
+   "reproduced": 0.875,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "recall vs majority",
+   "paper": 0.318,
+   "reproduced": 0.318,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "F1 vs majority",
+   "paper": 0.467,
+   "reproduced": 0.467,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table III",
+   "claim": "'yes' share: own / second-best / random",
+   "paper": "0.88/0.75/0.09",
+   "reproduced": "0.88/0.75/0.09",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-A",
+   "claim": "11 of the 50 sampled pairs are secondary links the pipeline makes for close calls (T4-P12, T10-P12, T13-P11, T43-P12, T47-P12, T48-P07, T49-P12, T24-P12, T30-P11, T34-P11, T46-P03), but the evaluation scores them as a pipeline 'no'. Counting them as 'yes': precision 0.688, recall 0.500, F1 0.579 (TP 11 FP 5 FN 11 TN 13) on the same 40 decided pairs.",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-C",
+   "claim": "grounded mentions",
+   "paper": 7630,
+   "reproduced": 7630,
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "grounded mentions (rows)",
+   "paper": 7630,
+   "reproduced": 7630,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "reviews with a mention",
+   "paper": 3656,
+   "reproduced": 3656,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "PLACE/ACTIVITY/FOOD/ACCESS/TIP",
+   "paper": "3731/2045/997/567/290",
+   "reproduced": "3731/2045/997/567/290",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "mentions in Bangla script",
+   "paper": 2818,
+   "reproduced": 2818,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "reviews with a Bangla-script mention",
+   "paper": 1175,
+   "reproduced": 1175,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "surface forms resolved",
+   "paper": 840,
+   "reproduced": 840,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "entities",
+   "paper": 539,
+   "reproduced": 539,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "entities with more than one spelling",
+   "paper": 122,
+   "reproduced": 122,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "B-cubed precision / recall / F1",
+   "paper": "0.966/0.966/0.966",
+   "reproduced": "0.966/0.966/0.966",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "The resolution gold set has 35 spellings in 22 groups; 29 spellings (22 groups) occur in the corpus, and only 6 of those groups have more than one spelling. The paper's '29 hand-made groups of spelling variants' is 29 spellings, mostly singletons, written by the developers (basis: BUILD_PLAN and corpus surfaces).",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-C",
+   "claim": "visibility of checked places V0/V1/V2/V3",
+   "paper": "2/8/18/42",
+   "reproduced": "2/8/18/42",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "70 rows in the gazetteer"
+  },
+  {
+   "section": "V-C",
+   "claim": "gem candidates (of 146 entities)",
+   "paper": 54,
+   "reproduced": 54,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Table IV",
+   "claim": "five highest gem scores",
+   "paper": "Gangamati 0.91 V0 12; Sardar Bari 0.80 V1 20; Pashur 0.75 V1 10; Birisiri 0.75 V1 24; Fatrar Chor 0.69 V0 3",
+   "reproduced": "Gangamati 0.91 V0 12; Sardar Bari 0.80 V1 20; Pashur 0.75 V1 10; Birisiri 0.75 V1 24; Fatrar Chor 0.69 V0 3",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "Ethics",
+   "claim": "fragile places: protected / ECA",
+   "paper": "13/9",
+   "reproduced": "13/9",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-C",
+   "claim": "tiers gem / lesser-known / popular",
+   "paper": "6/28/81",
+   "reproduced": "6/28/81",
+   "status": "MATCH",
+   "how": "rebuilt",
+   "note": "snapshot database rebuilt with the snapshot's own build script and tier rules"
+  },
+  {
+   "section": "V-D",
+   "claim": "places in a tier by both, in the committed comparison file",
+   "paper": 23,
+   "reproduced": 23,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "the file predates the three hand matches below"
+  },
+  {
+   "section": "V-D",
+   "claim": "system tiers in the comparison file equal the rebuilt snapshot's tiers",
+   "paper": 0,
+   "reproduced": 0,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "The paper's 26-place tier comparison needs three Bangla sheet names matched by hand (PAPER_RESULTS.md s.10); no committed script performs that step. Reproduced here from the documented matches: হিমছড়ি পাহাড় = Himchari Fountain and Hill (popular); হাম ঝর্ণা = Hum Hum Waterfall (lesser_known); শাপলা বিল = Dibir Haor Shapla Bil (lesser_known)",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-D",
+   "claim": "places in a tier by both",
+   "paper": 26,
+   "reproduced": 26,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "agreement",
+   "paper": "18/26",
+   "reproduced": "18/26",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "Cohen's kappa (tiers)",
+   "paper": 0.479,
+   "reproduced": 0.479,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "kappa 95% bootstrap lower bound",
+   "paper": 0.15,
+   "reproduced": 0.16,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "percentile bootstrap, 5,000 resamples; Python's generator differs from the original numpy one, so bounds within 0.03 count as reproduced"
+  },
+  {
+   "section": "V-D",
+   "claim": "kappa 95% bootstrap upper bound",
+   "paper": 0.74,
+   "reproduced": 0.74,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "gem precision/recall",
+   "paper": "1.00/0.86",
+   "reproduced": "1.00/0.86",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "popular precision/recall",
+   "paper": "0.73/0.79",
+   "reproduced": "0.73/0.79",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "lesser_known precision/recall",
+   "paper": "0.20/0.20",
+   "reproduced": "0.20/0.20",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "published places judged real",
+   "paper": "27 of 28",
+   "reproduced": "27 of 28",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "share real, 95% Wilson",
+   "paper": "96.4 (82.3-99.4)",
+   "reproduced": "96.4 (82.3-99.4)",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "hidden gems judged real",
+   "paper": "6 of 6",
+   "reproduced": "6 of 6",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-D",
+   "claim": "15 of the 27 'real' answers are '?b' (real, unsure of the district), and one answer is '?', outside the sheet's codes (counted as unknown). The committed sheet has the system's tier in a column next to the answer; the paper says the annotator had not seen the tiers. Whether the column was visible while labelling cannot be told from the repository.",
+   "status": "FINDING",
+   "how": "inspection"
+  },
+  {
+   "section": "V-E",
+   "claim": "detector-misread texts that are Banglish or mixed",
+   "paper": "11/12 (64.6-98.5)",
+   "reproduced": "11/12 (64.6-98.5)",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-E",
+   "claim": "detector wrong for all 12, Wilson lower bound (%)",
+   "paper": 75.7,
+   "reproduced": 75.75,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "exactly 75.75; the paper rounds it down"
+  },
+  {
+   "section": "V-E",
+   "claim": "entities kept by translation",
+   "paper": 0.69,
+   "reproduced": 0.69,
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": "68/99 named items in 285 paired reviews"
+  },
+  {
+   "section": "V-E",
+   "claim": "places kept by translation",
+   "paper": "58 of 84",
+   "reproduced": "58 of 84",
+   "status": "MATCH",
+   "how": "recomputed",
+   "note": ""
+  },
+  {
+   "section": "V-E",
+   "claim": "Banglish reviews whose meaning translation kept",
+   "paper": "0 of 10",
+   "reproduced": "0 of 10",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-F",
+   "claim": "official spots / mentioned by travellers",
+   "paper": "783 / 29",
+   "reproduced": "783 / 29",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-F",
+   "claim": "reviewed places on their own district's list",
+   "paper": "20 of 100",
+   "reproduced": "20 of 100",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-F",
+   "claim": "districts no data / thin / covered",
+   "paper": "32/13/19",
+   "reproduced": "32/13/19",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "V-F",
+   "claim": "share of reviews in the three busiest districts (%)",
+   "paper": 33,
+   "reproduced": 33,
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "VI",
+   "claim": "reviewer origin known (%) / domestic / foreign",
+   "paper": "33.4 / 5121 / 62",
+   "reproduced": "33.4 / 5121 / 62",
+   "status": "MATCH",
+   "how": "read",
+   "note": ""
+  },
+  {
+   "section": "III-E",
+   "claim": "test suites",
+   "paper": 38,
+   "reproduced": 38,
+   "status": "MATCH",
+   "how": "counted",
+   "note": "test_*.py files in the snapshot; CI ran fewer of them, see the readiness report"
+  }
+ ]
+}
