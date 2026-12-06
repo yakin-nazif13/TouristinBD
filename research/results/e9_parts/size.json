@@ -1,0 +1,402 @@
+{
+ "part": "size",
+ "fake": false,
+ "versions": {
+  "bertopic": "0.17.4",
+  "umap-learn": "0.6.0",
+  "hdbscan": "0.8.44",
+  "sentence-transformers": "6.3.0",
+  "torch": "2.15.0+cpu",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "python": "3.12.16"
+ },
+ "sizes": [
+  4155,
+  6827,
+  10982,
+  14841
+ ],
+ "caps": {
+  "other": 40,
+  "bangla": 20
+ },
+ "stable_at_jaccard": 0.95,
+ "seeds": {
+  "42": {
+   "rows": [
+    {
+     "size": 4155,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 16,
+     "jaccard_vs_previous": 1.0,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P18",
+      "P20"
+     ]
+    },
+    {
+     "size": 6827,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 19,
+     "jaccard_vs_previous": 0.75,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    },
+    {
+     "size": 10982,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 19,
+     "jaccard_vs_previous": 0.9,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    },
+    {
+     "size": 14841,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 19,
+     "jaccard_vs_previous": 0.9,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+     ]
+    }
+   ],
+   "stable_from": null
+  },
+  "43": {
+   "rows": [
+    {
+     "size": 4155,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 20,
+     "jaccard_vs_previous": 1.0,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    },
+    {
+     "size": 6827,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 20,
+     "jaccard_vs_previous": 1.0,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    },
+    {
+     "size": 10982,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 18,
+     "jaccard_vs_previous": 0.9,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+     ]
+    },
+    {
+     "size": 14841,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 20,
+     "jaccard_vs_previous": 0.9,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    }
+   ],
+   "stable_from": 6827
+  },
+  "44": {
+   "rows": [
+    {
+     "size": 4155,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 18,
+     "jaccard_vs_previous": 1.0,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+     ]
+    },
+    {
+     "size": 6827,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 18,
+     "jaccard_vs_previous": 0.8947,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P19",
+      "P20"
+     ]
+    },
+    {
+     "size": 10982,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 19,
+     "jaccard_vs_previous": 0.85,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19"
+     ]
+    },
+    {
+     "size": 14841,
+     "topics_by_group": {
+      "other": 39,
+      "bangla": 19
+     },
+     "preferences_covered": 20,
+     "jaccard_vs_previous": 0.95,
+     "mapped": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ]
+    }
+   ],
+   "stable_from": 14841
+  }
+ }
+}

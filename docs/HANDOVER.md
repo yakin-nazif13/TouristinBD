@@ -231,7 +231,7 @@ a public launch (research/PUBLICATION_READINESS.md §9).
 | What | Backup | Rollback |
 |---|---|---|
 | Reviews and processed data | every pipeline run is a commit on GitHub | `git revert <run commit>` and push; Render redeploys. Or *Undo* a single batch in the panel. |
-| The paper's experiment | tag `paper-ieee-2026-12-04` (push it to GitHub: not done yet) | read-only; see `research/` |
+| The paper's experiment | tag `paper-ieee-2026-12-04`, on GitHub | read-only; see `research/` |
 | Supabase data | the free plan has no downloadable backups | export each table now and then: Table Editor → table → *Export to CSV* |
 | Owner accounts | Render Environment | edit there |
 | API keys | cannot be read back from GitHub | keep the originals in a password manager; paste again if lost |
@@ -266,35 +266,17 @@ a public launch (research/PUBLICATION_READINESS.md §9).
 
 1. The public site has not been deployed (§4.4).
 2. Google sign-in is limited to test users until the OAuth app is published (§4.2).
-3. Supabase section 5 has not been run on the live project (§4.2).
-4. A paid batch that fails to import 3 times needs the maintainer to fix the cause (§6); the panel can then
+3. A paid batch that fails to import 3 times needs the maintainer to fix the cause (§6); the panel can then
    queue it once more, while Apify keeps it (7 days).
-5. Supabase free plan: no downloadable backups; check whether it pauses inactive projects.
-6. Chat understands English and Banglish; Bangla-script questions fall back to search.
-7. The alerts watch list is slow when its cache is cold (about 17 s).
-8. Booking.com, TripAdvisor and Agoda collectors are untested on live runs.
-9. One shared owner password; no roles (every owner can do everything).
-10. The data's terms-of-use questions are open (§7).
-11. Feature ideas discussed with Yakin (tier sections, price warnings, …) are not built.
+4. Supabase free plan: no downloadable backups; check whether it pauses inactive projects.
+5. Chat understands English and Banglish; Bangla-script questions fall back to search.
+6. The alerts watch list is slow when its cache is cold (about 17 s).
+7. Booking.com, TripAdvisor and Agoda collectors are untested on live runs.
+8. One shared owner password; no roles (every owner can do everything).
+9. The data's terms-of-use questions are open (§7).
+10. Feature ideas discussed with Yakin (tier sections, price warnings, …) are not built.
 
 ## 12. Scorecard A: product readiness
 
-Scale: 5 = ready for the public as is; 4 = minor work; 3 = works, with gaps an owner will notice; 2 = important
-pieces missing; 1 = not done.
-
-| Area | Score | Evidence |
-|---|:-:|---|
-| Traveller features | **4** | all features work locally; 51/53 API calls as expected; bilingual and offline modes tested; Bangla chat limited |
-| Pipeline automation | **4** | one click, ran end to end (free and paid); results saved only when every test passes; monthly money limit enforced; failed imports now warn |
-| Admin independence | **3** | keys (now checked before saving), settings, runs, batches and review decisions need no terminal; owners are set in Render; adding visitor reviews and recovering a failed import still need one |
-| Permanent storage | **3** | problem reports verified end to end in Supabase; pending reviews moved to Supabase in code and tests, but the live table is not created yet (4 once §4.2 step 1 is done) |
-| Deployment | **2** | blueprint complete and tested (60 checks), never deployed; no public address yet |
-| Security | **3** | row-level security checked live; secrets out of git; scrypt hashing, lock-outs, spam limits that work behind the proxy; shared password; OAuth in testing |
-| Testing and reliability | **4** | 41 test files, 40 in CI; all pass locally after the fixes, one after a rerun (FINAL_ASSESSMENT §2.1) |
-| Integrations | **3** | four sources active and tested; three paid sources untested live |
-| Documentation | **4** | this guide plus the existing operator guides, updated for the audit's changes |
-| Legal and data rights | **2** | platform terms not reviewed by the university |
-
-**Overall.** Ready for the 8 December demo on a laptop today, and for a public site once §4.2 (steps 1 and 4) and
-§4.4 are done, which is about an hour of the maintainer's time plus Google's review of the sign-in app. The terms
-of use should be settled before the site is promoted.
+The current product scorecard, with the evidence for each area and what is still outstanding, is in
+[FINAL_ASSESSMENT_2026-12-06.md](FINAL_ASSESSMENT_2026-12-06.md) §1. Update it there when something changes.

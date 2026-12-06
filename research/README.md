@@ -51,6 +51,11 @@ python research/experiments/place_concentration.py # E8, < 1 min
 python research/make_snapshot_manifest.py          # hashes of the snapshot's inputs and outputs
 ```
 
+E9 needs torch, so it runs on GitHub Actions: **Actions → research-e9 → Run workflow** (about 40 minutes on
+GitHub's free runners, no secrets). Download the `e9-results` artifact and copy its files into `research/results/`.
+On a machine where torch loads: `python research/experiments/topic_cap.py embed --out e9_embeddings.npy`, then
+`cap --cap 20` (also 40, 60 and 0 for none) and `size`, each with `--embeddings e9_embeddings.npy`, then `summarise`.
+
 `verify_paper_numbers.py` exits with code 1 if any recomputed number disagrees with the paper. On 6 Dec 2026 it
 reported **86 match, 0 differ, 7 findings** (the findings are methodological points, listed in
 PUBLICATION_READINESS.md §3).

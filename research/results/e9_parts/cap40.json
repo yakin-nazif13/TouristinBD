@@ -1,0 +1,168 @@
+{
+ "part": "cap40",
+ "caps": {
+  "other": 40,
+  "bangla": 20
+ },
+ "fake": false,
+ "versions": {
+  "bertopic": "0.17.4",
+  "umap-learn": "0.6.0",
+  "hdbscan": "0.8.44",
+  "sentence-transformers": "6.3.0",
+  "torch": "2.15.0+cpu",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "python": "3.12.16"
+ },
+ "runs": [
+  {
+   "seed": 42,
+   "topics_by_group": {
+    "other": 39,
+    "bangla": 19
+   },
+   "outlier_share": {
+    "other": 0.32580490148966845,
+    "bangla": 0.3385933273219116
+   },
+   "ari_with_draft": 0.7079,
+   "topics": 58,
+   "size_min": 23,
+   "size_median": 76.5,
+   "size_max": 3151,
+   "by_cut": {
+    "paper min(2%, 0.5/|T|)": {
+     "scarce": 41,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 41,
+      "ctfidf_mean_same_group": 41,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 41,
+      "ctfidf_mean_same_group": 41
+     },
+     "single_place_scarce_exploratory": 36
+    },
+    "Zhang et al. 2%": {
+     "scarce": 52,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 52,
+      "ctfidf_mean_same_group": 52,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 51,
+      "ctfidf_mean_same_group": 52
+     },
+     "single_place_scarce_exploratory": 37
+    }
+   },
+   "seconds": 230
+  },
+  {
+   "seed": 43,
+   "topics_by_group": {
+    "other": 39,
+    "bangla": 19
+   },
+   "outlier_share": {
+    "other": 0.3332051898125901,
+    "bangla": 0.33385933273219115
+   },
+   "ari_with_draft": 0.7332,
+   "topics": 58,
+   "size_min": 23,
+   "size_median": 76.5,
+   "size_max": 2598,
+   "by_cut": {
+    "paper min(2%, 0.5/|T|)": {
+     "scarce": 39,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 39,
+      "ctfidf_mean_same_group": 39,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 39,
+      "ctfidf_mean_same_group": 39
+     },
+     "single_place_scarce_exploratory": 36
+    },
+    "Zhang et al. 2%": {
+     "scarce": 49,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 49,
+      "ctfidf_mean_same_group": 49,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 48,
+      "ctfidf_mean_same_group": 49
+     },
+     "single_place_scarce_exploratory": 37
+    }
+   },
+   "seconds": 75
+  },
+  {
+   "seed": 44,
+   "topics_by_group": {
+    "other": 39,
+    "bangla": 19
+   },
+   "outlier_share": {
+    "other": 0.1233061028351754,
+    "bangla": 0.2989179440937782
+   },
+   "ari_with_draft": 0.5712,
+   "topics": 58,
+   "size_min": 23,
+   "size_median": 74.0,
+   "size_max": 4584,
+   "by_cut": {
+    "paper min(2%, 0.5/|T|)": {
+     "scarce": 43,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 43,
+      "ctfidf_mean_same_group": 43,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 43,
+      "ctfidf_mean_same_group": 43
+     },
+     "single_place_scarce_exploratory": 36
+    },
+    "Zhang et al. 2%": {
+     "scarce": 52,
+     "long_tail_by_rule": {
+      "ctfidf_mean": 52,
+      "ctfidf_mean_same_group": 52,
+      "centroid_mean": 0,
+      "centroid_max_to_abundant": 0
+     },
+     "distinct_beyond_size": {
+      "ctfidf_mean": 51,
+      "ctfidf_mean_same_group": 52
+     },
+     "single_place_scarce_exploratory": 37
+    }
+   },
+   "seconds": 77
+  }
+ ],
+ "ari_between_seeds": [
+  0.7905,
+  0.7029,
+  0.5799
+ ]
+}

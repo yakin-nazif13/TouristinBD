@@ -233,39 +233,59 @@ well measured.
 
 In order of value per effort. Items 1–4 need only the existing data and scripts; items 5–8 need people.
 
-| # | Work | Needs | Answers |
-|---|---|---|---|
-| 1 | Disclose the topic caps and report the uncapped run; rerun the size test with the Track A configuration | torch machine (Colab), ~1 day | F1, F9 |
-| 2 | Report E1: both SDD definitions and the reframed claim | text only (results exist) | F2 |
-| 3 | Report both scorings of the secondary links; outlier shares per preference; corpus with and without off-topic YouTube | existing data, ~1 day | F3, F7, F8 |
-| 4 | Pin the environment, refit once, tag a new snapshot; commit the 3 hand matches as data | ~1 day | F5, F12 |
-| 5 | Two more blind annotators for the tier labels and the discovery check | 2 people × ~3 hours | F6, single-annotator limitation |
-| 6 | Larger, independent resolution gold set (150–200 spellings) | 2 people × ~4 hours | F4 |
-| 7 | Extend the span gold set (FOOD, ACCESS, TIP; same reviews for every reader); replace the AI reference in Table V | 2–3 people × ~6 hours; Gemini calls for the uncovered reviews (**paid**, ask first) | F10, F11 |
-| 8 | At least one Track B baseline (popularity, translate-then-NER, or LLM-direct) and one Track A baseline (LDA) | 2–3 days; the LLM baseline costs Gemini quota (**paid**, ask first) | baselines |
-| 9 | Hold-out evaluation on reviews collected after the rules were fixed | existing 6 Dec batches, ~1 day | generalisation |
-| 10 | Systematic related-work search; ethics and data-rights advice from the university | library access; supervisor | §8, §9 |
+| # | Work | Needs | Answers | Status (6 Dec, evening) |
+|---|---|---|---|---|
+| 1 | Disclose the topic caps and report the uncapped run; rerun the size test with the Track A configuration | torch machine (Colab), ~1 day | F1, F9 | **Done**: E9, on GitHub Actions (CHANGES_FROM_DRAFT §4c) |
+| 2 | Report E1: both SDD definitions and the reframed claim | text only (results exist) | F2 | **Done** in CHANGES_FROM_DRAFT §1; to be written into the journal manuscript |
+| 3 | Report both scorings of the secondary links; outlier shares per preference; corpus with and without off-topic YouTube | existing data, ~1 day | F3, F7, F8 | Partly: both scorings in CHANGES_FROM_DRAFT §6; without the reassigned outliers in E8 (b) |
+| 4 | Pin the environment, refit once, tag a new snapshot; commit the 3 hand matches as data | ~1 day | F5, F12 | Pending: the journal snapshot (E9 records its library versions) |
+| 5 | Two more blind annotators for the tier labels and the discovery check | 2 people × ~3 hours | F6, single-annotator limitation | Materials ready (H1, H2 in `annotation/`); people needed |
+| 6 | Larger, independent resolution gold set (150–200 spellings) | 2 people × ~4 hours | F4 | Materials ready (H3, 192 pairs); people needed |
+| 7 | Extend the span gold set (FOOD, ACCESS, TIP; same reviews for every reader); replace the AI reference in Table V | 2–3 people × ~6 hours; Gemini calls for the uncovered reviews (**paid**, ask first) | F10, F11 | Pending: the span tool needs ACCESS and TIP (H4); paid part needs approval |
+| 8 | At least one Track B baseline (popularity, translate-then-NER, or LLM-direct) and one Track A baseline (LDA) | 2–3 days; the LLM baseline costs Gemini quota (**paid**, ask first) | baselines | **Done** for LDA (E5) and popularity (E6); LLM-direct pending (paid) |
+| 9 | Hold-out evaluation on reviews collected after the rules were fixed | existing 6 Dec batches, ~1 day | generalisation | **Done**, weak: E7 (two days of new reviews, same places) |
+| 10 | Systematic related-work search; ethics and data-rights advice from the university | library access; supervisor | §8, §9 | Started: 18 checked candidates (private notes); systematic search and university advice pending |
 
 Nothing in this list requires changing the professor-review draft, which stays as it is for comparison. The journal
 version is a new manuscript with its own frozen snapshot (see research/VERSIONS.md).
 
-## 11. Possible venues
+## 11. Target journals (rankings checked on 6 December 2026)
 
-Rankings change every year and differ by subject category. Check each on SCImago (scimagojr.com) and on Journal
-Citation Reports through the university before choosing. What the audit could confirm:
+The figures are SCImago's (Scopus data as of March 2026; 2025 is the latest year). SCImago refuses automated
+reading, so its pages were read through a search index, not opened directly: **confirm each figure in a browser
+before choosing** (about a minute per journal), and in Journal Citation Reports through the university library if
+the department counts JCR quartiles rather than SCImago's.
 
-| Venue | Ranking found | Source | Fit |
+| Journal | SJR 2025 (2024) | Quartiles shown by SCImago | Fit |
 |---|---|---|---|
-| IEEE Access | SJR 2024 0.849, Q1 (overall best quartile) | IEEE Access bibliometrics page | Broad scope; fast review; suits a system + evaluation paper |
-| Expert Systems with Applications | SJR 2024 1.854, best quartile Q1 | secondary aggregator (not SCImago itself) | Needs the baselines (item 8) |
-| Information Processing & Management | SJR 2024 2.062; Q1 in JCR "Computer Science, Information Systems" per a secondary source | secondary aggregators | Highest bar; needs items 1–9 |
-| Information Technology & Tourism | SJR 2024 1.604; quartile **not confirmed** | secondary aggregator | Closest topic fit (Bellogín et al. published there) |
-| IEEE Trans. on Computational Social Systems | SJR 2024 1.257; quartile **not confirmed** | secondary aggregator | Social-computing angle (translation loss, coverage gaps) |
+| **Information Technology & Tourism** (Springer) | 1.876 (1.604) | Q1 in 2024 in all three of its categories (Tourism, Leisure and Hospitality Management; Information Systems; Computer Science Applications); best quartile Q1 in 2025, 13th of 156 in Tourism, Leisure and Hospitality Management | The closest scope: information technology in tourism, technical and social-science papers both accepted, double-blind review. Bellogín et al. (2025) published related work there |
+| **Information Processing & Management** (Elsevier) | 1.845 (2.062) | Q1 in 2025 in Computer Science Applications, Information Systems, Library and Information Sciences, Media Technology, and Management Science and Operations Research | The methodological finding (a topic-level long-tail rule that measures review counts) is its kind of contribution; the highest bar here |
+| Expert Systems with Applications (Elsevier) | 1.939 | Q1 in 2025 in Artificial Intelligence, Computer Science Applications, Engineering (miscellaneous) | Applied AI systems with evaluation; a very large journal |
+| IEEE Transactions on Computational Social Systems | 1.220 (1.257) | Q1 in 2025 in Social Sciences (miscellaneous); Q1 in Modeling and Simulation and in Human-Computer Interaction in recent years | The social-computing angle: translation loss, gaps in what platforms cover |
+| IEEE Access | 0.884 | Q1 in 2025 in Computer Science, Engineering and Materials Science (each "miscellaneous") | Broad and fast; fully open access, so the authors pay an article fee |
+| Language Resources and Evaluation (Springer) | 0.574 | Q1 in Linguistics and Language (2019–2025) and Library and Information Sciences; Q2 in Computer Science Applications | Only if the paper centres on the annotated Bangla/Banglish resource, which the platforms' terms restrict (§9) |
 
-No venue's acceptance can be predicted from these figures. The subject category in which a journal is Q1 is not
-always the category a paper is judged in.
+**Recommendation.**
 
-## 12. Scorecard B: research and publication readiness
+1. **First choice: Information Technology & Tourism.** It is the closest fit, Q1 in every category SCImago lists
+   for it, and the contribution the evidence now supports is of its kind: in a multilingual, low-resource
+   setting, topic-level long-tail detection measures how many reviews a place has (E1, E3, E8); place-level
+   discovery with grounded extraction and an outside visibility signal, compared with popularity baselines (E6);
+   measured translation loss for Bangla and Banglish.
+2. **If the human checks come out strong: Information Processing & Management.** A higher bar and a more
+   methodological readership; it would need H1, H3 and H5 complete and a systematic related-work search.
+3. **Alternatives:** IEEE Transactions on Computational Social Systems, or Expert Systems with Applications.
+
+Not first choices: IEEE Access (an article fee, and the breadth gives the paper no natural readership) and
+Language Resources and Evaluation (it would need the annotated reviews released, which §9 advises against for
+now). Before submitting anywhere: H1 and H5 at least, the data statement (§9), an AI-use statement, and the
+systematic related-work search (item 10). No journal's decision can be predicted from these figures, and the
+category a journal is Q1 in is not always the one a paper is judged in.
+
+## 12. Scorecard B as audited on the morning of 6 December
+
+Kept as the audit found it. The current research scorecard is in
+[docs/FINAL_ASSESSMENT_2026-12-06.md](../docs/FINAL_ASSESSMENT_2026-12-06.md) §2.
 
 Scale: 5 = ready for a Q1 journal as is; 4 = minor work; 3 = clear gaps that can be fixed with existing data;
 2 = gaps that need new evidence; 1 = missing.
@@ -304,3 +324,11 @@ reasonable; acceptance cannot be guaranteed.
 - LLM-enhanced BERTopic in tourism (found in search): [SAGE/FAIA](https://journals.sagepub.com/doi/reader/10.3233/FAIA250575)
 - Expert Systems with Applications and Information Processing & Management (secondary): [scijournal.org ESWA](https://scijournal.org/expert-syst-appl), [researcher.life IP&M](https://researcher.life/journal/information-processing-management/4555)
 - IEEE TCSS (secondary): [scijournal.org](https://scijournal.org/ieee-transactions-on-computational-social-sys)
+- SCImago pages, read through a search index on 6 Dec 2026 (the site refuses automated reading):
+  [Information Technology and Tourism](https://www.scimagojr.com/journalsearch.php?q=21100304858&tip=sid&clean=0),
+  [Information Processing and Management](https://www.scimagojr.com/journalsearch.php?q=12689&tip=sid&clean=0),
+  [Expert Systems with Applications](https://www.scimagojr.com/journalsearch.php?q=24201&tip=sid),
+  [IEEE Transactions on Computational Social Systems](https://www.scimagojr.com/journalsearch.php?q=21100364916&tip=sid&clean=0),
+  [IEEE Access](https://www.scimagojr.com/journalsearch.php?q=21100374601&tip=sid&clean=0),
+  [Language Resources and Evaluation](https://www.scimagojr.com/journalsearch.php?q=145663&tip=sid)
+- Information Technology & Tourism, aims and scope: [Springer](https://link.springer.com/journal/40558/aims-and-scope)
