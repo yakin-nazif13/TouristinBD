@@ -1,7 +1,7 @@
 # TouristinBD research artefact
 
-This folder lets someone other than the original developers check the results of the IEEE conference paper
-submitted on 4 December 2026 ("TouristinBD: Finding Hidden Destinations in Bangla, Banglish and English Traveller
+This folder lets someone other than the original developers check the results of the IEEE-format draft of
+4 December 2026, which went to the supervising professor for review and was not submitted to any venue ("TouristinBD: Finding Hidden Destinations in Bangla, Banglish and English Traveller
 Reviews Where Topic-Level Long-Tail Mining Fails"), and keeps that experiment apart from the live website's data.
 
 | File | What it is |

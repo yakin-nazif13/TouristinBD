@@ -1,4 +1,4 @@
-"""Write research/paper_snapshot_manifest.json: every input and output of the submitted paper, with hashes.
+"""Write research/paper_snapshot_manifest.json: every input and output of the 4 Dec 2026 draft, with hashes.
 
 For each file in the frozen paper snapshot that the paper's numbers come from, it records the git blob id,
 the SHA-256 of the bytes, the size and (for CSV) the row count. Anyone can rerun it and compare: a single
@@ -93,7 +93,7 @@ def git_bytes(rev: str, path: str) -> bytes | None:
 
 
 def main() -> int:
-    commit = subprocess.run(["git", "rev-parse", ref()], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(["git", "rev-parse", ref() + "^{commit}"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     rows = []
     for role, path in FILES:
         data = git_bytes(ref(), path)
@@ -114,7 +114,7 @@ def main() -> int:
         entry["in_HEAD_now"] = "same" if head == blob else "changed since" if head else "deleted since"
         rows.append(entry)
     out = {"snapshot_ref": ref(), "commit": commit, "short": SNAPSHOT_COMMIT,
-           "note": "Inputs and outputs of the IEEE paper submitted on 4 Dec 2026. sha256 is of the bytes stored in git "
+           "note": "Inputs and outputs of the IEEE-format professor-review draft of 4 Dec 2026. sha256 is of the bytes stored in git "
                    "(LF line endings). 'in_HEAD_now' compares git's copy at the snapshot with the latest commit when this "
                    "manifest was written; later pipeline runs change many outputs.",
            "files": rows}

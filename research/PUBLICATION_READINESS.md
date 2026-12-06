@@ -1,8 +1,9 @@
 # Research and publication readiness
 
-Audit date: 6 December 2026. Subject: the IEEE conference paper submitted on 4 December 2026 ("TouristinBD:
+Audit date: 6 December 2026. Subject: the IEEE-format draft of 4 December 2026, shared with the supervising professor for review and not
+submitted to any venue ("TouristinBD:
 Finding Hidden Destinations in Bangla, Banglish and English Traveller Reviews Where Topic-Level Long-Tail Mining
-Fails") and what a journal version would need. The submitted paper was **not** changed. No number in it was
+Fails"), and what a journal version would need. The draft was **not** changed. No number in it was
 "corrected" to match the live database. No new annotation was created, and no AI output is presented here as a
 human label.
 
@@ -14,7 +15,7 @@ Companion files: [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) (every claim �
 
 ## 1. Summary
 
-**The conference paper is reproducible.** Every number checked could be traced to committed code and data. A
+**The professor-review draft is reproducible.** Every number checked could be traced to committed code and data. A
 new, independent script recomputed 86 of the paper's figures from the frozen snapshot and all 86 match. That
 includes the tier counts (6 / 28 / 81), which were rebuilt from scratch with the snapshot's own code. The
 15,518 in the paper and the 15,466 on the live site are both correct; they describe different datasets
@@ -41,7 +42,7 @@ A journal version is realistic if the work in §10 is done. No venue or outcome 
 | Check | Tool | Result |
 |---|---|---|
 | Recompute the paper's numbers from the frozen snapshot | `research/verify_paper_numbers.py --tiers` (own statistics code: Wilson, Cohen, Fleiss, B-cubed, precision/recall) | **86 match, 0 differ**, 7 methodological findings |
-| Freeze the experiment | tag `paper-ieee-2026-12-04` → commit `7aa9e6c` (4 Dec 2026, 21:35) | tag is local; it should be pushed (needs your approval) |
+| Freeze the experiment | tag `paper-ieee-2026-12-04` → commit `7aa9e6c` (4 Dec 2026, 21:35) | tag pushed to GitHub on 6 Dec 2026 (it is an annotated tag: its own id is `9e0134e`, the commit it points to is `7aa9e6c`) |
 | Hash the inputs and outputs | `research/make_snapshot_manifest.py` → `paper_snapshot_manifest.json` | 61 files. The raw batches and every human label file are unchanged since; 18 derived files changed |
 | Explain 15,518 vs 15,466 | git history, batch ledger, pipeline runs | YouTube relevance filter (−545), then two new batches (+199 YouTube, +294 Google Maps) |
 | Was each setting fixed before the test labels? | git commit order | tier rules v2026.2 committed with a **blank** sheet at 17:27; labels at 20:03. Resolution weights in git since 6 Oct |
@@ -65,7 +66,7 @@ Findings F1–F6 come from the verification script. The others came up while tra
 | **F3** | 11 of the 50 sampled topic–preference pairs are secondary links that the pipeline creates for close calls, but the evaluation scores them as a pipeline "no". | Counting them as "yes": P 0.688, R 0.500, F1 0.579 (paper: 0.875 / 0.318 / 0.467). The paper reports ranges for the 10 *tied* pairs, not this. | Report both scorings, and say which one reflects the deployed system. |
 | **F4** | The resolution gold set has 35 spellings in 22 groups. 29 spellings occur in the corpus, and only 6 of the groups have more than one spelling. It was written by the developers. | "29 hand-made groups of spelling variants" overstates it. B-cubed 0.966 on mostly singletons says little about merging. | A larger gold set made by people who did not build the resolver, sampled from the 122 multi-spelling entities and the near-threshold pairs. |
 | **F5** | The 26-place tier comparison needs three Bangla sheet names matched to entities by hand (documented in `docs/PAPER_RESULTS.md` §10). No committed script does it; the committed comparison file has 23 places. | Reproducible only with the documented matches (now in `verify_paper_numbers.py`). | Commit the matching as code and data. |
-| **F6** | In the discovery check, 15 of the 27 "real" answers are "?b" (real, unsure of the district) and one answer is "?", which is not one of the sheet's codes. The committed sheet has the system's tier in a column next to each answer. | The paper says the annotator had not seen the tiers. That cannot be confirmed from the repository. | The annotator should state whether the column was hidden. A second, blind annotator would settle it. |
+| **F6** | In the discovery check, 15 of the 27 "real" answers are "?b" (real, unsure of the district) and one answer is "?", which is not one of the sheet's codes. The committed sheet has the system's tier in a column next to each answer. | The paper says the annotator had not seen the tiers. That cannot be confirmed from the repository. | **Answered 6 Dec 2026:** the annotator states the tier column was not visible while labelling, so the check was blind as the draft says. The 15 "?b" answers (district unsure) remain; a second blind annotator (H2) is still needed for agreement. |
 | F7 | 4,864 of the 14,841 topic-model reviews (32.8%) were HDBSCAN outliers moved to their nearest topic. The share is 52% for "Waterfalls and Parks Visits" and 60% for "Hotel Stay and Staff Service". | Table II mixes real cluster members with forced assignments. Not reported. | Report the outlier share per preference, or Table II without reassigned outliers. |
 | F8 | 670 of the 676 YouTube comments were given the topic "Wildlife and Forest Exploration" by nearest topic, and 545 of the 676 were later judged not about the place. | They are counted in Table I, in the 31.9% language share and in Track B's input (7,630 mentions). The topic model (14,841 reviews) did not use them. | Use the filtered corpus or justify keeping them (PAPER_SNAPSHOT.md). |
 | F9 | The size test fits one BERTopic model on all reviews with no Bangla/other split and no Gemini names. Its mean topic–preference similarity is 0.43, against 0.734 for the main model. | It tests a different configuration from Track A. | Run the size test with the Track A configuration. |
@@ -133,7 +134,7 @@ long-tail mining fails" without the qualification is not.
 | Topic–preference links | 4 project members, labelling separately | 50 pairs (40 decided by majority) | Fleiss κ 0.327 | Fair agreement only. The annotators built the system. |
 | Gold set of spans | 3 project members | 100 reviews → 90 with a majority, 151 spans | token κ 0.405–0.414 | 8 FOOD spans; no ACCESS or TIP spans at all, though Track B extracts them |
 | Tier labels | 1 project member | 44 places (26 scored) | — (single annotator) | No inter-annotator agreement possible |
-| Discovery (is it real?) | 1 project member | 34 places | — | Possible exposure to system tiers (F6) |
+| Discovery (is it real?) | 1 project member | 34 places | — | Blind (annotator's statement, 6 Dec; F6) |
 | Banglish detector misreads | 1 project member | 12 texts | — | Small sample (the paper reports the interval) |
 | Entity resolution | developers | 29 spellings | — | Not independent, mostly singletons (F4) |
 | Reader comparison (Table V) | **AI assistant**, not people | 40 reviews | — | Not a human reference (F11) |
@@ -217,7 +218,7 @@ well measured.
   (`data/collected/`, not in git) do contain names. The paper's "We store no personal data" should be reworded
   (F13), and the raw exports should be deleted after import or kept in an access-controlled place.
 * **Annotators.** All human labels came from the four project members (Farhan, Rifat, Unaiza, Yakin). No ethics approval was needed for that, but a
-  journal will ask how annotators were chosen and whether they were blind; F6 has to be answered.
+  journal will ask how annotators were chosen and whether they were blind (F6 was answered on 6 Dec: blind).
 * **Harm to places.** The paper's fragility rule (protected areas and ECAs are never suggested as alternatives)
   is implemented and tested (`test_valve_officer.py`). The live site also leaves out places marked `sensitive`
   (added after the paper).
@@ -245,8 +246,8 @@ In order of value per effort. Items 1–4 need only the existing data and script
 | 9 | Hold-out evaluation on reviews collected after the rules were fixed | existing 6 Dec batches, ~1 day | generalisation |
 | 10 | Systematic related-work search; ethics and data-rights advice from the university | library access; supervisor | §8, §9 |
 
-Nothing in this list requires changing the conference paper. The journal version would be a new manuscript with
-its own frozen snapshot.
+Nothing in this list requires changing the professor-review draft, which stays as it is for comparison. The journal
+version is a new manuscript with its own frozen snapshot (see research/VERSIONS.md).
 
 ## 11. Possible venues
 
@@ -276,7 +277,7 @@ Scale: 5 = ready for a Q1 journal as is; 4 = minor work; 3 = clear gaps that can
 | Pre-registration of settings | **4** | tier rules and resolution weights committed before the test labels (git order) |
 | Method disclosure | **3** | topic caps, SDD variant, secondary-link scoring, outlier share not stated (F1–F3, F7) |
 | Validity of the headline claim | **2** | the long-tail result reverses under Zhang et al.'s SDD (E1); needs reframing |
-| Human validation | **2** | single annotator for tiers and discovery; developer-made resolution gold; AI reference in Table V; possible unblinding (F4, F6, F11) |
+| Human validation | **2** | single annotator for tiers and discovery; developer-made resolution gold; AI reference in Table V (F4, F11); the discovery check was blind (F6, answered) |
 | Extraction evaluation | **2** | honest, but recall 12–16% against people and only 8 FOOD spans (F10) |
 | Robustness and sensitivity | **3** | E2: gem precision 1.00 in all 144 settings, κ 0.23–0.55; E1: Track A fragile |
 | Baselines | **1** | none run (item 8) |
@@ -284,7 +285,7 @@ Scale: 5 = ready for a Q1 journal as is; 4 = minor work; 3 = clear gaps that can
 | Related work and positioning | **2** | 28 references, few recent ones in the closest areas (§8) |
 | Ethics and data rights | **2** | fragility rule implemented; platform terms and the personal-data statement need attention (§9) |
 
-**Overall.** As a conference paper: sound, honest about most of its limits, and reproducible. For a Q1 journal:
+**Overall.** As a conference-style draft: sound, honest about most of its limits, and reproducible. For a Q1 journal:
 not ready today. Items 1–4 and 9 can be done with what exists. Items 5–8 need more people and some paid LLM
 calls. After them, a submission to a journal such as IEEE Access or Information Technology & Tourism would be
 reasonable; acceptance cannot be guaranteed.

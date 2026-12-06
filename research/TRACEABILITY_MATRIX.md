@@ -1,6 +1,6 @@
 # Research-to-implementation traceability matrix
 
-Paper: IEEE conference submission of 4 Dec 2026. Snapshot: tag `paper-ieee-2026-12-04` (commit `7aa9e6c`).
+Paper: the IEEE-format professor-review draft of 4 Dec 2026 (not submitted to any venue). Snapshot: tag `paper-ieee-2026-12-04` (commit `7aa9e6c`).
 Evidence: `research/results/paper_verification.json` (run 6 Dec 2026, 86 match / 0 differ / 7 findings),
 `research/results/e1_sdd_definitions.*`, `research/results/e2_tier_sensitivity.*`.
 
@@ -77,8 +77,8 @@ the saved output is the only record (LLM, GPU, or unrecorded environment).
 |---|---|---|---|---|
 | Tiers vs a person: 26 places, 18 agree (69.2%), κ 0.479 (0.15–0.74), gem P 1.00 R 0.86, popular 0.73 / 0.79, lesser-known 0.20 | no committed script for the 26-place version | `gold/tier_examples_unaiza.csv`, `v2/results/tiers_vs_person.json` | identical **after** adding 3 documented hand matches | ⚠️ the committed comparison has 23 places; the step that makes 26 is manual (F5) |
 | Without Birisiri: 68.0%, κ 0.444 | — | — | not recomputed | — |
-| 96.4% of published places real (27/28, Wilson 82.3–99.4); gems 6/6 | — | `gold/discovery_check_unaiza.csv` | identical | ⚠️ 15 of the 27 "real" are "real, unsure of district"; the committed sheet shows the system tier beside each answer (F6) |
-| Annotator "had not seen the system's tiers" | — | same | — | ⚠️ cannot be verified from the repository (F6) |
+| 96.4% of published places real (27/28, Wilson 82.3–99.4); gems 6/6 | — | `gold/discovery_check_unaiza.csv` | identical | ⚠️ 15 of the 27 "real" are "real, unsure of district" (F6) |
+| Annotator "had not seen the system's tiers" | — | same | — | ✅ confirmed by the annotator on 6 Dec 2026: the tier column was not visible while labelling (F6) |
 | District right for 10 of 11 | — | same | not recomputed | — |
 | Gold set: 3 annotators, 100 reviews, token κ 0.405–0.414, span F1 0.44–0.49; majority → 90 reviews, 151 spans (88 / 55 / 8) | `scripts/gold_agreement.py`, `gold_vs_systems.py` | `gold/annotations/*.jsonl`, `extractors_vs_human_gold.json` | 90 reviews / 151 spans (read) | ⚠️ FOOD has 8 spans; Gemini was scored on 41 of the 90 reviews, the others on 89–90 |
 | Gazetteer P .67, R .12, F1 .20 vs the human majority | same | same | read | ⏸ |

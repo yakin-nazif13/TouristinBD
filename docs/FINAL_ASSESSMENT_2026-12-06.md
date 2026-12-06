@@ -5,8 +5,9 @@ Two separate questions, answered separately:
 * **A. Is the product ready to hand over and run in public?** Details: [HANDOVER.md](HANDOVER.md).
 * **B. Is the research ready for a strong journal?** Details: [research/PUBLICATION_READINESS.md](../research/PUBLICATION_READINESS.md).
 
-A good answer to one says nothing about the other. The submitted conference paper was not changed, and none of
-its numbers were updated to match the live data.
+A good answer to one says nothing about the other. The IEEE-format draft of 4 December (shared with the supervising
+professor for review, not submitted to any venue) was not changed, and none of its numbers were updated to match the
+live data.
 
 ---
 
@@ -34,7 +35,7 @@ Scale for both: 5 = ready as is; 4 = minor work; 3 = works or holds, with gaps t
 maintainer (Supabase SQL section 5, publishing the Google sign-in app, creating the Render service), about an
 hour of work plus Google's review time. The data's terms of use should be settled before the site is promoted.
 
-**B, overall.** The conference paper is reproducible: 86 of 86 checked numbers recompute from the frozen
+**B, overall.** The 4 December draft is reproducible: 86 of 86 checked numbers recompute from the frozen
 snapshot. It is not ready for a Q1 journal: the long-tail result depends on the SDD definition, the topic count
 is capped in code without saying so, the human checks of Track B are thin, and there are no baselines or
 hold-out tests. With the work listed in PUBLICATION_READINESS.md §10, a journal submission is reasonable;
@@ -117,12 +118,18 @@ committed.
 
 ---
 
-## 4. Decisions needed
+## 4. Decisions needed (answers recorded later on 6 December)
 
-1. **Commit and push** the changes above (to `traveller-features`, then `main`)?
-2. **Push the tag** `paper-ieee-2026-12-04` so the snapshot exists on GitHub?
-3. **Commit the status report** `docs/STATUS_REPORT_2026-12-06.md`, or keep it out as before?
-4. **Run section 5** of `config/supabase_setup.sql` in the Supabase SQL Editor.
-5. **Discovery check (F6):** while labelling `data/gold/discovery_check_unaiza.csv`, was the system's tier column
-   visible? The paper says the annotator had not seen the tiers; only the annotator can confirm it.
-6. **Publish the Google sign-in app** and **create the Render service** when you want the site public (HANDOVER §4).
+1. **Commit and push** the changes above: done, `d73e5aa` on `traveller-features` and `main`.
+2. **Push the tag** `paper-ieee-2026-12-04`: done; it points at `7aa9e6c` on GitHub.
+3. **The status report** `docs/STATUS_REPORT_2026-12-06.md`: kept out for now (the maintainer's choice).
+4. **Section 5** of `config/supabase_setup.sql`: run by the maintainer. Tested live the same day: a pending review
+   sent through the running site reached `visitor_submissions`, was invisible to the public key, and came back
+   after the server's uploads folder was wiped (8 of 8 checks; the test row was removed afterwards).
+5. **Discovery check (F6):** the annotator confirms the tier column was not visible while labelling: the check was
+   blind, as the draft says.
+6. **Publishing Google sign-in and creating the Render service:** on hold until everything has been verified on
+   the maintainer's computer (the maintainer's choice).
+
+The paper of 4 December is the draft shared with the supervising professor for review; it was not submitted to any
+venue. See `research/VERSIONS.md`.

@@ -1,10 +1,10 @@
 # The paper's dataset and how the live dataset moved away from it
 
-## The submitted experiment
+## The professor-review draft's experiment
 
 | | |
 |---|---|
-| Paper | IEEE conference format, submitted 4 Dec 2026 (copy of the source: `paper/main.tex`, kept out of git by `.git/info/exclude`; the zipped submission differs from it by one sentence in §V-A) |
+| Paper | IEEE conference format; shared with the supervising professor for review on 4 Dec 2026, not submitted to any venue. Source: `paper/main.tex`, kept out of this public repository by `.git/info/exclude`; its own private history is in `paper/.git` (tag `professor-review-2026-12-04`). The zip of 21:48 differs from the 22:35 copy by one sentence in §V-A. The PDF the professor received (`IEEE Paper CSE499B.pdf`, compiled on Overleaf) differs from the 22:35 copy in the author names (placeholders in `main.tex`), a "none: 3" entry added to Table I's language row (10,481 + 4,521 + 281 + 148 + 84 + 3 = 15,518), the acknowledgment (removed) and some wording; every number printed in the PDF also appears in `main.tex` (checked 6 Dec 2026). |
 | Commit | `7aa9e6c9e88cca3317f53fc9b8831ff72b3b39c6`, 4 Dec 2026 21:35 Bangladesh time, "Student model training data and bundle" |
 | Tag | `paper-ieee-2026-12-04` (annotated; created 6 Dec 2026 during the audit) |
 | Results summary written for the paper | `docs/PAPER_RESULTS.md` at that commit |

@@ -1,4 +1,4 @@
-"""Independent check of the numbers in the submitted IEEE paper (4 Dec 2026).
+"""Independent check of the numbers in the IEEE-format professor-review draft (4 Dec 2026).
 
 Every input is read from the frozen paper snapshot in git (`git show <commit>:<path>`), never from the
 working tree, so later pipeline runs cannot change the answer. The statistics (Cohen's and Fleiss' kappa,
@@ -471,7 +471,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tiers", action="store_true", help="rebuild the snapshot database to check the tier counts")
     args = parser.parse_args()
-    commit = subprocess.run(["git", "rev-parse", ref()], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(["git", "rev-parse", ref() + "^{commit}"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     print(f"Paper snapshot: {ref()} = {commit}\n")
     corpus()
     track_a()

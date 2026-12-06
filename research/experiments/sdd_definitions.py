@@ -1,6 +1,6 @@
 """Experiment E1: does "no long-tail topic" depend on how the semantic difference degree (SDD) is defined?
 
-The submitted paper (Section IV-A) adapts the long-tail rule of Zhang et al. in two ways:
+The 4 Dec draft (Section IV-A) adapts the long-tail rule of Zhang et al. in two ways:
   * SDD(t) = 1 - max cosine similarity of the topic's *label embedding* to any *abundant* topic,
     where Zhang et al. use the *mean* cosine dissimilarity of *c-TF-IDF* vectors to *all other* topics;
   * a topic is scarce below min(2%, 0.5/|T|) instead of a fixed 2%.
@@ -17,7 +17,7 @@ frozen paper snapshot under several SDD definitions, without a model or an API, 
 Each definition is crossed with both scarcity cut-offs. It also reports how many reviews in each topic are
 BERTopic outliers that were moved to their nearest topic, which inflates large topics.
 
-This is a new, separate analysis. It does not change any number in the submitted paper.
+This is a new, separate analysis. It does not change any number in the 4 Dec draft.
 
     python research/experiments/sdd_definitions.py
 Writes research/results/e1_sdd_definitions.json and .md.

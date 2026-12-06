@@ -1,8 +1,8 @@
 {
  "snapshot_ref": "paper-ieee-2026-12-04",
- "commit": "9e0134ecb451b0a2b38e15751189de9b1da2183b",
+ "commit": "7aa9e6c9e88cca3317f53fc9b8831ff72b3b39c6",
  "short": "7aa9e6c",
- "note": "Inputs and outputs of the IEEE paper submitted on 4 Dec 2026. sha256 is of the bytes stored in git (LF line endings). 'in_HEAD_now' compares git's copy at the snapshot with the latest commit when this manifest was written; later pipeline runs change many outputs.",
+ "note": "Inputs and outputs of the IEEE-format professor-review draft of 4 Dec 2026. sha256 is of the bytes stored in git (LF line endings). 'in_HEAD_now' compares git's copy at the snapshot with the latest commit when this manifest was written; later pipeline runs change many outputs.",
  "files": [
   {
    "role": "raw batch",
