@@ -1,0 +1,126 @@
+# Research experiment E9 (research/PREREGISTRATION.md): the topic cap and the corrected size test.
+#
+# Needs torch and BERTopic, which cannot load on the project laptop (Windows Smart App Control), so it runs
+# here. Manual trigger only. No secrets and no cost on a public repository: the models come from the Hugging
+# Face hub, which needs no token for public models.
+#
+# The jobs commit nothing. They read the frozen paper snapshot (tag paper-ieee-2026-12-04) and upload the
+# results as an artifact; a person downloads them and commits them, so a result never enters the repository
+# without someone looking at it.
+#
+# Layout: one job computes the embeddings once (so every condition uses identical vectors), five jobs run in
+# parallel (caps 20, 40, 60, none, and the size test), and a last job merges their results.
+name: research-e9
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-e9
+  cancel-in-progress: false
+
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the snapshot tag and its history
+      - run: git fetch --tags --force
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the research stack (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Cache the Hugging Face hub
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-e9-${{ hashFiles('requirements.txt') }}
+          restore-keys: hf-
+      - name: Embed the snapshot's 14,841 topic-model reviews (multilingual-e5-base, the draft's encoder)
+        run: python research/experiments/topic_cap.py embed --out e9_embeddings.npy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e9-embeddings
+          path: e9_embeddings.npy
+          retention-days: 7
+
+  run:
+    needs: embed
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [cap20, cap40, cap60, cap0, size]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags --force
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the research stack (CPU-only torch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Cache the Hugging Face hub
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-e9-${{ hashFiles('requirements.txt') }}
+          restore-keys: hf-
+      - uses: actions/download-artifact@v4
+        with:
+          name: e9-embeddings
+      - name: Run ${{ matrix.part }}
+        run: |
+          if [ "${{ matrix.part }}" = "size" ]; then
+            python research/experiments/topic_cap.py size --embeddings e9_embeddings.npy
+          else
+            cap="${{ matrix.part }}"
+            python research/experiments/topic_cap.py cap --cap "${cap#cap}" --embeddings e9_embeddings.npy
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e9-part-${{ matrix.part }}
+          path: research/results/e9_parts/
+          retention-days: 30
+
+  summarise:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --tags --force
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-api.txt scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e9-part-*
+          path: research/results/e9_parts/
+          merge-multiple: true
+      - run: python research/experiments/topic_cap.py summarise
+      - run: cat research/results/e9_topic_cap.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e9-results
+          path: |
+            research/results/e9_topic_cap.json
+            research/results/e9_topic_cap.md
+            research/results/e9_parts/
+          retention-days: 90
