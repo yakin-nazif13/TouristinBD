@@ -313,6 +313,32 @@ def test_youtube(tmp: Path) -> None:
     e = yt.estimate(dict(settings, youtube_places_per_run=20), {"sources": {}})
     check("the quota estimate stays well inside the free daily quota", e["quota_units"] <= 10000 and e["usd"] == 0.0)
 
+    # Batches are named by date: a second run on the same day must get its own name, not be refused.
+    (tmp / "real_reviews_yt_20261205.csv").write_text("x", encoding="utf-8")
+    (tmp / "held_batches").mkdir(exist_ok=True)
+    (tmp / "held_batches" / "real_reviews_yt_20261205_2.csv").write_text("x", encoding="utf-8")
+    check("a second batch on the same day gets the next free name (held batches count too)",
+          col.unused_batch_name("yt_20261205") == "yt_20261205_3", col.unused_batch_name("yt_20261205"))
+    check("a new name is used as it is", col.unused_batch_name("yt_20991231") == "yt_20991231")
+
+    # A failed import puts the place rotation back, so those places are searched again next run.
+    col.save_state({"sources": {"youtube": {"next_index": 7, "searched": {}}}})
+    saved = (yt.load_settings, yt.search_videos, yt.comment_rows, col.import_batch)
+    yt.load_settings = lambda: dict(settings, youtube_places_per_run=2)
+    yt.search_videos = lambda place, since=None: [video]
+    yt.comment_rows = lambda v, name: [{"reviewId": f"yt:{name}", "title": name, "text": long_bn, "textTranslated": ""}]
+    col.import_batch = lambda *a, **k: "failed"
+    col.take_warnings()
+    sys.argv = ["collect_youtube.py"]
+    try:
+        yt.main()
+    finally:
+        yt.load_settings, yt.search_videos, yt.comment_rows, col.import_batch = saved
+    after = col.load_state()["sources"]["youtube"]
+    check("a failed YouTube import puts the rotation back", after.get("next_index") == 7 and not after.get("searched"),
+          str({k: after.get(k) for k in ("next_index", "searched")}))
+    check("...and says so in the run's warnings", any(w["source"] == "YouTube" for w in col.take_warnings()))
+
 
 def test_closures_hide_places() -> None:
     print("\nPermanently closed places are never suggested")

@@ -96,8 +96,22 @@ def take_warnings() -> list[dict]:
     return rows
 
 
+def unused_batch_name(name: str) -> str:
+    """`name`, or name_2, name_3, ...: batches are named by date, and a second run on the same day
+    (GitHub counts days in UTC) must not be refused for clashing with the first one's batch."""
+    def taken(candidate: str) -> bool:
+        file = f"real_reviews_{candidate}.csv"
+        return any((folder / file).exists() for folder in (DATA_DIR, DATA_DIR / "held_batches", DATA_DIR / "batch_trash"))
+    candidate, n = name, 1
+    while taken(candidate):
+        n += 1
+        candidate = f"{name}_{n}"
+    return candidate
+
+
 def import_batch(csv_path: Path, source: str, name: str, rating_scale: float = 5.0) -> str:
     """Hand an export to add_reviews.py. Returns added | held | rejected | nothing new | failed."""
+    name = unused_batch_name(name)
     command = [sys.executable, str(REPO_ROOT / "scripts" / "add_reviews.py"), str(csv_path),
                "--source", source, "--name", name, "--no-preprocess"]
     if rating_scale != 5.0:

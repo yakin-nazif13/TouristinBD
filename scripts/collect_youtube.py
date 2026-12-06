@@ -182,6 +182,7 @@ def main() -> int:
         return 0
 
     yt = col.source_state(state, "youtube")
+    before = json.loads(json.dumps(yt))   # to put the rotation back if the import fails
     searched = yt.setdefault("searched", {})
     patterns = name_patterns() if settings.get("youtube_transcripts") else None
     rows: list[dict] = []
@@ -210,8 +211,12 @@ def main() -> int:
     outcome = col.import_batch(export, "youtube", f"yt_{stamp}")
     print("  " + outcome)
     if outcome in ("failed", "rejected"):
-        col.warn("YouTube", f"{len(rows)} comments were collected but the import {outcome}, so none were added. "
-                 "The reason is in this step's log.")
+        # Put the place rotation back, so these places are searched again next run, not weeks later.
+        yt.clear()
+        yt.update(before, last_run=col.now_iso())
+        col.save_state(state)
+        col.warn("YouTube", f"{len(rows)} comments were collected but the import {outcome}, so none were added; "
+                 "these places will be searched again next run. The reason is in this step's log.")
     return 0
 
 
