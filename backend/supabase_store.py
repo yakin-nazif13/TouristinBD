@@ -42,13 +42,13 @@ def configured() -> bool:
     return _config() is not None
 
 
-def _request(method: str, path: str, body: object | None = None) -> object:
+def _request(method: str, path: str, body: object | None = None, prefer: str = "return=minimal") -> object:
     url, key = _config()  # type: ignore[misc]
     req = urllib.request.Request(
         f"{url}/rest/v1/{path}", method=method,
         data=None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8"),
         headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
-                 "Prefer": "return=minimal"})
+                 "Prefer": prefer})
     with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as res:
         raw = res.read()
     return json.loads(raw) if raw else None
@@ -86,3 +86,94 @@ def recent_reports(since_iso: str, days: int) -> list[dict] | None:
     with _lock:
         _cache.update(at=time.time(), days=days, rows=rows)
     return list(rows)
+
+
+# --- reports kept in the server's file while Supabase was unreachable ---------------------------------
+
+def upload_file_reports(reports_dir) -> int:
+    """Move reports that were kept in the server's own file (Supabase not set up yet, or unreachable at the
+    time) into Supabase, so the next restart of a free host cannot erase them. A report that cannot be sent
+    stays in the file. Returns how many were moved."""
+    from pathlib import Path
+    if not configured():
+        return 0
+    moved = 0
+    for path in sorted(Path(reports_dir).glob("*.jsonl")):
+        keep = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                report = json.loads(line)
+            except json.JSONDecodeError:
+                keep.append(line)
+                continue
+            if _upsert(TABLE, {k: report.get(k) for k in FIELDS}):
+                moved += 1
+            else:
+                keep.append(line)
+        if keep:
+            path.write_text("\n".join(keep) + "\n", encoding="utf-8")
+        else:
+            path.unlink()
+    if moved:
+        with _lock:
+            _cache["rows"] = None
+    return moved
+
+
+def _upsert(table: str, row: dict) -> bool:
+    """Insert, or replace the row with the same id. False if Supabase could not be reached."""
+    try:
+        _request("POST", f"{table}?on_conflict=id", row, prefer="resolution=merge-duplicates,return=minimal")
+        return True
+    except urllib.error.HTTPError as err:
+        if err.code == 404 and table == SUBMISSIONS_TABLE:
+            _warn_missing_table()
+        return False
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
+
+
+# --- visitor reviews waiting for an owner ---------------------------------------------------------------
+#
+# backend/submissions.py keeps each visitor review as a small JSON file in pending/, approved/, rejected/ or
+# ingested/. On a free host those files vanish at every restart, so each write is also kept in the
+# `visitor_submissions` table (config/supabase_setup.sql, section 6), and a restarted server rebuilds the
+# missing files from it before it lists or saves anything.
+
+SUBMISSIONS_TABLE = "visitor_submissions"
+
+
+_warned = {"missing_table": False}
+
+
+def _warn_missing_table() -> None:
+    if not _warned["missing_table"]:
+        _warned["missing_table"] = True
+        print(f"WARNING: Supabase has no {SUBMISSIONS_TABLE} table, so visitor reviews are kept only in this server's "
+              "files and a restart of a free host will erase them. Run section 5 of config/supabase_setup.sql in the "
+              "Supabase SQL Editor.", flush=True)
+
+
+def save_submission(record: dict) -> bool:
+    if not configured():
+        return False
+    return _upsert(SUBMISSIONS_TABLE, {"id": record["id"], "status": record.get("status"), "record": record,
+                                       "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+
+
+def all_submissions() -> list[dict] | None:
+    """Every stored visitor review record; None if Supabase is not set up or not reachable."""
+    if not configured():
+        return None
+    try:
+        rows = _request("GET", f"{SUBMISSIONS_TABLE}?select=record&order=id.asc&limit=10000") or []
+    except urllib.error.HTTPError as err:
+        if err.code == 404:        # the table was never created: nothing to rebuild, and no point asking again
+            _warn_missing_table()
+            return []
+        return None
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+    return [r["record"] for r in rows if isinstance(r, dict) and isinstance(r.get("record"), dict)]

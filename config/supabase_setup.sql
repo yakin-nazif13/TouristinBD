@@ -7,6 +7,7 @@
 --   3. visitor_photos   photos travellers upload (signed in with Google); hidden automatically after
 --      photo_reports   reports from 3 different signed-in people
 --   4. the storage bucket "visitor-photos" for the image files
+--   5. visitor_submissions  visitor reviews waiting for an owner (and their decisions); only the server
 --
 -- The free hosting wipes the server's own disk on every restart, which is why these live here.
 
@@ -123,3 +124,18 @@ create policy "visitor photos: signed-in upload to own folder" on storage.object
   with check (bucket_id = 'visitor-photos' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "visitor photos: owner removes own" on storage.objects for delete to authenticated
   using (bucket_id = 'visitor-photos' and owner_id = auth.uid()::text);
+
+
+-- 5. Visitor reviews waiting for an owner -----------------------------------------------------------
+-- The "Add a review" form keeps each review as a file on the server; on a free host those files vanish
+-- at every restart. The server also writes every review and every approve/reject decision here, and a
+-- restarted server rebuilds its files from this table. Only the server (service key) reads or writes it:
+-- row level security is on and there is no rule for anyone else.
+create table if not exists public.visitor_submissions (
+  id         text        primary key check (id ~ '^V[0-9T]+-[0-9a-f]{6}$'),
+  status     text        not null check (status in ('pending', 'approved', 'rejected', 'ingested')),
+  record     jsonb       not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.visitor_submissions enable row level security;
+grant all on public.visitor_submissions to service_role;

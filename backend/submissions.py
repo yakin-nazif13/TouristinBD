@@ -30,6 +30,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from backend import supabase_store
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATES = ("pending", "approved", "rejected", "ingested")
 DIVISIONS = ["Barishal", "Chattogram", "Dhaka", "Khulna", "Mymensingh", "Rajshahi", "Rangpur", "Sylhet"]
@@ -177,9 +179,32 @@ def _write_json(path: Path, payload: dict) -> None:
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(path)
+    if payload.get("id") and payload.get("status") in STATES:
+        supabase_store.save_submission(payload)   # survives a restart of a free host; no-op without Supabase
+
+
+_restored = {"done": False}
+
+
+def _restore_from_supabase() -> None:
+    """After a restart that erased the uploads folder, rebuild the records kept in Supabase. Runs once per
+    server process; a record that is already on disk is left as it is."""
+    if _restored["done"] or not supabase_store.configured():
+        return
+    records = supabase_store.all_submissions()
+    if records is None:            # not reachable right now: try again on the next request
+        return
+    _restored["done"] = True
+    on_disk = {p.stem for state in STATES for p in folder(state).glob("V*.json")}
+    for record in records:
+        rid, state = str(record.get("id", "")), record.get("status")
+        if state in STATES and re.fullmatch(r"V[0-9T]+-[0-9a-f]{6}", rid) and rid not in on_disk:
+            target = folder(state) / f"{rid}.json"
+            target.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def all_files() -> list[Path]:
+    _restore_from_supabase()
     return [p for state in STATES for p in sorted(folder(state).glob("V*.json"))]
 
 
@@ -202,6 +227,7 @@ def max_pending() -> int:
 
 def save_pending(clean: dict) -> dict:
     """Write a validated submission into pending/. Refuses repeats and a full inbox."""
+    _restore_from_supabase()
     if len(list(folder("pending").glob("V*.json"))) >= max_pending():
         raise InboxFull("The inbox is full. Please try again later.")
     fingerprint = text_fingerprint(clean["review_text"])
@@ -228,6 +254,7 @@ def find(submission_id: str) -> tuple[dict, Path]:
     # IDs come from the command line; never let one escape the uploads folder.
     if not re.fullmatch(r"V[0-9T]+-[0-9a-f]{6}", submission_id or ""):
         raise KeyError(submission_id)
+    _restore_from_supabase()
     for state in STATES:
         path = folder(state) / f"{submission_id}.json"
         if path.exists():
@@ -236,6 +263,7 @@ def find(submission_id: str) -> tuple[dict, Path]:
 
 
 def list_submissions(status: str | None = None) -> list[dict]:
+    _restore_from_supabase()
     states = [status] if status else list(STATES)
     rows = []
     for state in states:

@@ -19,6 +19,7 @@ warning with its date. A report older than the window stops showing.
 from __future__ import annotations
 
 import json
+import os
 import re
 import threading
 import time
@@ -31,11 +32,11 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Query
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
 
 from backend import db, supabase_store
 from backend.routers.tiers import all_places, find_place, rules
-from backend.submissions import clean_text
+from backend.submissions import RateLimiter, clean_text
 
 router = APIRouter(prefix="/api", tags=["alerts"])
 
@@ -216,10 +217,24 @@ def _file_reports() -> list[dict]:
     return out
 
 
+_last_upload = {"at": 0.0}
+
+
+def _move_file_reports_to_supabase() -> None:
+    """Reports kept in the file while Supabase was not set up or not reachable go to Supabase as soon as it
+    is, at most once a minute, so a restart of the free host cannot erase them."""
+    if not supabase_store.configured() or not REPORTS_DIR.exists() or time.time() - _last_upload["at"] < 60:
+        return
+    _last_upload["at"] = time.time()
+    with _lock:
+        supabase_store.upload_file_reports(REPORTS_DIR)
+
+
 def _reports(place: str | None, days: int) -> list[dict]:
     """Traveller reports from the last `days` days: from Supabase when it is set up (permanent), plus
     any kept in this server's own file (before Supabase was set up, or while it could not be reached)."""
     since = datetime.now(timezone.utc) - timedelta(days=days)
+    _move_file_reports_to_supabase()
     rows = (supabase_store.recent_reports(since.isoformat(), days) or []) + _file_reports()
     out, seen = [], set()
     for r in rows:
@@ -233,9 +248,23 @@ def _reports(place: str | None, days: int) -> list[dict]:
     return sorted(out, key=_when, reverse=True)
 
 
+def _report_limit() -> int:
+    try:
+        return max(1, int(os.environ.get("TOURISTINBD_REPORT_LIMIT", "10")))
+    except ValueError:
+        return 10
+
+
+# Reports are published without a person approving them, so one visitor may send at most this many an hour.
+# Same in-memory brake as visitor reviews: the address is never written anywhere.
+report_limiter = RateLimiter(limit=_report_limit())
+
+
 @router.post("/problem-reports")
-def report_problem(payload: dict = Body(...), conn=Depends(db.get_conn)) -> dict:
+def report_problem(request: Request, payload: dict = Body(...), conn=Depends(db.get_conn)) -> dict:
     """A traveller tells others what is wrong right now. Shown as a dated warning on the place."""
+    if not report_limiter.allow(request.client.host if request.client else "unknown"):
+        raise HTTPException(status_code=429, detail="You have sent several warnings already. Please try again later.")
     place = find_place(conn, str(payload.get("place") or ""))
     kind = str(payload.get("kind") or "other")
     if kind not in PROBLEM_KINDS:

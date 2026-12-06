@@ -187,6 +187,7 @@ async function flushReports() {
     for (const it of items) {
       try {
         const res = await fetch('/api/problem-reports', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: it.body});
+        if (res.status === 429) break;   // too many sent for now: keep it and every later one for the next try
         if (res.ok || (res.status >= 400 && res.status < 500)) {   // sent, or refused for good: stop retrying either way
           await new Promise(r => { const t = d.transaction(STORE, 'readwrite'); t.objectStore(STORE).delete(it.id); t.oncomplete = r; t.onerror = r; });
           if (res.ok) sent++;
