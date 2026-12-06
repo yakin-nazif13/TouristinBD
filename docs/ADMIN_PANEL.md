@@ -49,12 +49,18 @@ the host's settings can only be removed there.
    - **Reject**: type a reason.
    - You can change your mind about an approved or rejected review until it has been added to the
      dataset. Both decisions stay on record.
-4. When you have approved what you want, press **Add N approved reviews to the dataset**. It runs
-   these steps and shows each one as it goes: add -> clean -> language label -> mentions -> merge
-   spellings -> check maps -> gem score -> verification queue -> rebuild database. It takes a few
-   minutes.
-   - *Skip the live map lookups* works without internet (new names are then "unknown", never "hidden").
-   - *Only add and clean* skips the later steps.
+4. When you have approved what you want, press **Add N approved reviews to the dataset**. What it does
+   depends on where the panel runs:
+   - **On the live site, or any server connected to GitHub**: the button becomes *Send to the next
+     pipeline run*. The approved reviews are written to the repository (`data/visitor_queue/`), and the
+     next pipeline run adds them; a free refresh is enough. The card then says how many are waiting. Once
+     a run has added them, the panel marks them as added (it checks at most once a minute). A review that
+     has been sent can no longer be changed.
+   - **On a computer without a GitHub connection**: it runs the steps here and shows each one as it goes:
+     add -> clean -> language label -> mentions -> merge spellings -> check maps -> gem score ->
+     verification queue -> rebuild database. It takes a few minutes. *Skip the live map lookups* works
+     without internet (new names are then "unknown", never "hidden"); *Only add and clean* skips the
+     later steps.
 5. If a step fails, the approved reviews stay where they are. Fix the cause and press the button again.
 6. Sign out when you finish. Sessions also end after 8 hours, or when the server restarts.
 
@@ -115,8 +121,15 @@ saves results only when every test passes. Render then rebuilds the live site fr
   A star rating without text (most Google Maps reviews) is normal and never holds a batch.
 - **If a paid batch fails to import**, the run still finishes, but the Pipeline box shows a red warning under
   *Last saved run* (and GitHub's run page a yellow one), and the "newest review" bookmark is not moved.
-  Apify keeps every run's results for 7 days, so after fixing the cause, import them without paying again:
-  `python scripts/import_apify_dataset.py --list`, then `--dataset <id> --lang en` (needs `APIFY_TOKEN` in `.env`).
+  The batch is listed under *Paid batches that did not import*, and **every following run imports it again
+  from Apify's stored copy** (step *Bring in paid batches that failed to import*): free, nothing is scraped
+  again, possible for 7 days. After 3 failed tries it stops and the panel offers *Try again at the next run*.
+  By hand, the same is `python scripts/import_apify_dataset.py --retry-failed`, or `--list` and then
+  `--dataset <id> --lang en` (needs `APIFY_TOKEN` in `.env`).
+- **If a step fails after collecting**, nothing processed is published (the site keeps showing the last good
+  run), but what was collected is kept: step *Keep what was collected* commits it before any processing
+  starts, and the workflow's last step pushes it and records where the run stopped. The Pipeline box then
+  says *The last run stopped at "…"* and which batches were kept; the next run processes them.
 - **A free refresh** keeps the current topics and takes about 15 minutes.
 - **"Re-find and re-name topics with AI"** (Settings) also re-runs BERTopic, names the topics with Gemini
   (about one AI call per topic) and refreshes the research numbers. These only run together: new topics

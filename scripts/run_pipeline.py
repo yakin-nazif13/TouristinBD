@@ -18,6 +18,14 @@ confirmation before it passes that).
 The last steps are a quality gate: the database is rebuilt and the API tests
 run against it. The workflow only saves results when they pass, so a broken
 run can never reach the live site.
+
+What was collected is the exception: reviews may have been paid for, so a run
+that stops after collecting keeps them. On GitHub, the keep_collected step
+commits what the collection steps changed before any processing starts; if a
+later step fails, the workflow pushes that commit alone (--keep-collected),
+throws the half-processed rest away and records where the run stopped. The
+website reads only the processed files, so kept reviews change nothing on the
+live site until a run processes them.
 """
 
 from __future__ import annotations
@@ -89,6 +97,12 @@ def steps() -> list[Step]:
     return [
         Step("apply_decisions", "Carry out batch decisions made in the admin panel", s("batch_checks.py", "--apply-decisions")),
         Step("verify_text", "Check no collected review has been altered", s("batch_checks.py", "--verify"), gate=True),
+        # A paid batch whose import failed last time is read back from Apify's stored copy (free, 7 days).
+        Step("retry_imports", "Bring in paid batches that failed to import (free)",
+             s("import_apify_dataset.py", "--retry-failed"), uses="internet"),
+        # Reviews an owner approved and queued on the live site (data/visitor_queue/).
+        Step("add_visitor_reviews", "Add visitor reviews approved in the admin panel",
+             s("process_submissions.py", "--from-queue")),
         # Collection: each export goes through add_reviews.py's integrity checks.
         Step("collect_osm", "Update places to eat from OpenStreetMap (monthly)", s("collect_osm.py", "--monthly"),
              uses="internet", setting="sources.openstreetmap"),
@@ -102,6 +116,9 @@ def steps() -> list[Step]:
              uses="paid", setting="sources.tripadvisor"),
         Step("collect_agoda", "Collect Agoda reviews", s("collect_apify_reviews.py", "agoda"),
              uses="paid", setting="sources.agoda"),
+        # Everything above only adds or moves batches; everything below processes them.
+        Step("keep_collected", "Keep what was collected, even if a later step fails",
+             s("run_pipeline.py", "--mark-collected")),
         Step("clean", "Clean the reviews and detect languages", s("run_phase2_preprocessing.py")),
         Step("label_language", "Label Bangla, Banglish and English", s("run_phase3_language_pipeline.py")),
         # Topics: found, named and validated together, or not at all (see DEFAULT_SETTINGS).
@@ -342,6 +359,103 @@ def _take_warnings() -> list[dict]:
     return collection.take_warnings()
 
 
+# --- keeping what was collected when a later step fails ------------------------------
+# Files a run keeps for itself are named _*.json in data/pipeline_runs/ and never committed (.gitignore).
+COLLECTED_MARK = "_collected.json"
+FAILED_STEP = "_failed_step.json"
+# If one of these fails, nothing has been collected yet, so there is nothing to keep.
+BEFORE_COLLECTION = ("apply_decisions", "verify_text")
+
+
+def _git(root: Path, *args: str) -> str:
+    result = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8",
+                            errors="replace")
+    if result.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args[:2])} failed: {(result.stderr or result.stdout).strip()[-300:]}")
+    return result.stdout
+
+
+def changed_paths(root: Path = REPO_ROOT) -> list[str]:
+    """Files under data/ and config/ that differ from the last commit, new ones included (ignored ones are not)."""
+    out = _git(root, "status", "--porcelain", "-z", "--untracked-files=all", "--", "data", "config")
+    return sorted(entry[3:] for entry in out.split("\0") if len(entry) > 3 and entry[2] == " ")
+
+
+def mark_collected(root: Path = REPO_ROOT, runs_dir: Path | None = None, on_github: bool | None = None,
+                   by: str | None = None) -> dict:
+    """The keep_collected step, right after collection and before any processing.
+
+    On GitHub it commits what the run has changed so far: batch decisions carried out, batches collected and
+    imported, the collection bookmarks and the spending record. The commit is not pushed here: the workflow pushes
+    it with the rest of the results, or on its own (keep_collected below) if a later step fails, so a failure can no
+    longer throw away reviews that were paid for. On a computer nothing is committed; the maintainer does that."""
+    runs_dir = runs_dir or RUNS_DIR
+    on_github = os.environ.get("GITHUB_ACTIONS") == "true" if on_github is None else on_github
+    by = (by or os.environ.get("REQUESTED_BY") or "the admin panel")[:100]
+    changed = changed_paths(root)
+    mark = {"files": changed, "commit": None, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if on_github and changed:
+        _git(root, "add", "--", "data", "config")
+        _git(root, "commit", "-q", "-m", f"Collected in the pipeline run requested by {by} (kept even if a later step fails)")
+        mark["commit"] = _git(root, "rev-parse", "HEAD").strip()
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    (runs_dir / COLLECTED_MARK).write_text(json.dumps(mark, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(changed)} file(s) changed by the steps so far"
+          + (f"; committed as {mark['commit'][:7]}, so a later failure cannot lose them" if mark["commit"] else
+             "" if changed else "; nothing to keep") + ".")
+    return mark
+
+
+def _discard_unsaved(root: Path) -> None:
+    """Throw away half-processed files: back to the last commit (ignored files, e.g. _*.json, stay)."""
+    _git(root, "checkout", "--", "data", "config")
+    _git(root, "clean", "-fdq", "--", "data", "config")
+
+
+def keep_collected(root: Path = REPO_ROOT, runs_dir: Path | None = None, by: str = "command line",
+                   settings: dict | None = None, take_warnings=None) -> dict:
+    """Only after a failed step, on GitHub: keep what was collected, drop the half-processed rest, and save a run
+    record saying where the run stopped, so the admin panel shows it. Commits locally; the workflow pushes."""
+    runs_dir = runs_dir or RUNS_DIR
+    failed_path, mark_path = runs_dir / FAILED_STEP, runs_dir / COLLECTED_MARK
+    failed = (json.loads(failed_path.read_text(encoding="utf-8")) if failed_path.exists()
+              else {"id": None, "label": "a step outside the pipeline (setup or summary)", "detail": ""})
+    mark = json.loads(mark_path.read_text(encoding="utf-8")) if mark_path.exists() else None
+    if mark is not None:
+        # The collection was committed before processing began; the rest is half-finished.
+        _discard_unsaved(root)
+        kept = mark["files"] if mark.get("commit") else []
+    elif failed.get("id") in BEFORE_COLLECTION:
+        _discard_unsaved(root)
+        kept = []
+    else:
+        # It stopped while collecting: everything changed so far was collected or imported, so keep it.
+        kept = changed_paths(root)
+        if kept:
+            _git(root, "add", "--", "data", "config")
+            _git(root, "commit", "-q", "-m",
+                 f"Collected in the pipeline run requested by {by[:100]} (the run stopped before processing)")
+    before_path = runs_dir / "_before.json"
+    settings = settings or load_settings()
+    record = {"finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "requested_by": by,
+              "ok": False, "stopped_at": failed.get("label"), "stopped_detail": (failed.get("detail") or "")[-400:],
+              "kept_files": len(kept),
+              "kept_batches": [Path(p).name for p in kept if Path(p).name.startswith("real_reviews_")],
+              "before": json.loads(before_path.read_text(encoding="utf-8")) if before_path.exists() else {},
+              "after": corpus_counts(), "warnings": (take_warnings or _take_warnings)(),
+              "settings": {k: settings.get(k) for k in ("online_lookups", "refresh_topics", "gemini_model",
+                                                        "refresh_research", "sensitivity_analysis")}}
+    before_path.unlink(missing_ok=True)
+    latest = runs_dir / "latest.json"
+    latest.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    _git(root, "add", "--", str(latest.relative_to(root)) if latest.is_relative_to(root) else str(latest))
+    _git(root, "commit", "-q", "-m", f"Pipeline run requested by {by[:100]} stopped at: {record['stopped_at'][:80]}"
+                                     + ("; what was collected was kept" if kept else ""))
+    for path in (failed_path, mark_path):
+        path.unlink(missing_ok=True)
+    return record
+
+
 def run_step(step: Step, settings: dict, echo: bool = False) -> tuple[bool, str]:
     """Run one step. `echo` prints everything it said (on GitHub, so the run's log keeps the
     full reason when something goes wrong, not only the last lines)."""
@@ -373,9 +487,20 @@ def main() -> int:
     parser.add_argument("--skip-heavy", action="store_true", help="skip steps that need torch (e.g. on Windows)")
     parser.add_argument("--write-workflow", action="store_true",
                         help="regenerate the steps in .github/workflows/pipeline.yml after changing steps()")
+    parser.add_argument("--mark-collected", action="store_true",
+                        help="the keep_collected step: on GitHub, commit what was collected so far (not pushed)")
+    parser.add_argument("--keep-collected", action="store_true",
+                        help="after a failed step on GitHub: keep what was collected and record where the run stopped")
     args = parser.parse_args()
     if args.write_workflow:
         print("pipeline.yml updated" if write_workflow() else "pipeline.yml already matches")
+        return 0
+    if args.mark_collected:
+        mark_collected()
+        return 0
+    if args.keep_collected:
+        record = keep_collected(by=args.requested_by)
+        print(json.dumps(record, indent=2))
         return 0
     settings = load_settings()
     problems = validate_settings(settings)
@@ -405,14 +530,18 @@ def main() -> int:
             (RUNS_DIR / "_before.json").write_text(json.dumps(corpus_counts()), encoding="utf-8")
         ok, detail = run_step(step, settings, echo=True)
         print(("done: " if ok else "FAILED: ") + step.label + "\n" + detail)
+        if not ok:   # the workflow's last step reads this to say where the run stopped
+            (RUNS_DIR / FAILED_STEP).write_text(json.dumps({"id": step.id, "label": step.label, "detail": detail}),
+                                                encoding="utf-8")
         return 0 if ok else 1
 
     if args.summary:
         before_path = RUNS_DIR / "_before.json"
         before = json.loads(before_path.read_text(encoding="utf-8")) if before_path.exists() else {}
         before_path.unlink(missing_ok=True)
+        (RUNS_DIR / COLLECTED_MARK).unlink(missing_ok=True)
         record = {"finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                  "requested_by": args.requested_by, "before": before, "after": corpus_counts(),
+                  "requested_by": args.requested_by, "ok": True, "before": before, "after": corpus_counts(),
                   "warnings": _take_warnings(),
                   "settings": {k: settings[k] for k in ("online_lookups", "refresh_topics", "gemini_model",
                                                         "refresh_research", "sensitivity_analysis")}}

@@ -451,6 +451,64 @@ def test_ingest(client, auth, subs, data: Path, ctx: dict) -> None:
         check("the Bangla review is on the site", any(ts.BANGLA in (x.get("review_text_clean") or "") for x in reviews), "")
 
 
+def test_live_site_queue(client, auth, subs, data: Path, ctx: dict) -> None:
+    """On the live site (GitHub connected) the button sends approved reviews to the repository for the next
+    pipeline run instead of running anything on a server that lacks the packages and erases its disk."""
+    print("\nthe live site: approved reviews go to the next pipeline run")
+    headers = ctx["headers"]
+    router = importlib.import_module("backend.routers.admin")
+    gh = router.gh
+    saved = {n: getattr(gh, n) for n in ("configured", "queue_visitor_reviews", "visitor_reviews_added")}
+    sent: list = []
+    added: dict = {}
+    gh.configured = lambda: True
+    gh.queue_visitor_reviews = lambda entries, by: (sent.append((entries, by)), "data/visitor_queue/qTEST.json")[1]
+    gh.visitor_reviews_added = lambda: dict(added)
+    try:
+        ids = []
+        for text in ("Dawn at the ghat is quiet; boatmen sell fresh date juice in winter, go before seven.",
+                     "The river path floods in July, so take the upper road past the school instead."):
+            r = client.post("/api/submissions", json={"place_name": "Lalbagh Fort", "is_new_place": False,
+                                                      "district": None, "rating": 4, "website": "", "review_text": text})
+            ids.append(r.json().get("id"))
+            client.post(f"/api/admin/submissions/{ids[-1]}/approve", headers=headers, json={"reason": "useful tip"})
+        summary = client.get("/api/admin/summary", headers=headers).json()
+        check("the panel knows it adds reviews through the pipeline here",
+              summary.get("mode") == "pipeline" and summary.get("waiting") == 2 and summary.get("queued") == 0, str(summary)[:200])
+        r = client.post("/api/admin/ingest", headers=headers, json={})
+        check("the button sends the approved reviews to the repository, not to a local run",
+              r.status_code == 202 and r.json().get("state") == "queued" and r.json().get("queued") == 2
+              and client.get("/api/admin/ingest/status", headers=headers).json()["state"] != "running", r.text[:200])
+        entries, by = sent[-1] if sent else ([], None)
+        check("…with who sent them", by == OWNER, str(by))
+        check("…and only what adding them needs (no fingerprint, nothing about the visitor)",
+              entries and all(set(e) == set(subs.QUEUE_FIELDS) for e in entries) and "text_hash" not in str(entries), "")
+        r = client.post(f"/api/admin/submissions/{ids[0]}/reject", headers=headers, json={"reason": "changed my mind"})
+        check("a review on its way to the dataset can no longer be changed (422)", r.status_code == 422, r.text[:150])
+        r = client.post("/api/admin/ingest", headers=headers, json={})
+        check("pressing again sends nothing twice (400)", r.status_code == 400 and len(sent) == 1, r.text[:150])
+        summary = client.get("/api/admin/summary", headers=headers).json()
+        check("the panel shows them as waiting for the next run", summary.get("queued") == 2 and summary.get("waiting") == 0,
+              str(summary)[:200])
+
+        # the next pipeline run added one, and found the other already in the dataset
+        added.update({ids[0]: {"batch": "visitor_20261206", "at_utc": "2026-12-06T10:00:00+00:00"},
+                      ids[1]: {"batch": "visitor_20261206", "at_utc": "2026-12-06T10:00:00+00:00",
+                               "note": "not added: duplicate of an existing review or removed by cleaning"}})
+        router._added_sync["at"] = 0.0
+        summary = client.get("/api/admin/summary", headers=headers).json()
+        first, _ = subs.find(ids[0])
+        second, _ = subs.find(ids[1])
+        check("once a run has added them, the panel marks them as added",
+              summary.get("queued") == 0 and first["status"] == "ingested" and first["ingested_batch"] == "visitor_20261206",
+              str(summary)[:200])
+        check("…and keeps the run's note on the one it did not add", "duplicate" in (second.get("ingest_note") or ""), "")
+    finally:
+        for name, fn in saved.items():
+            setattr(gh, name, fn)
+        router._added_sync["at"] = 0.0
+
+
 # ---------------------------------------------------------------------------
 # 4. the page
 # ---------------------------------------------------------------------------
@@ -505,6 +563,7 @@ def main() -> None:
         client, auth, subs = boot(data, users_file)
         ctx = test_api(client, auth, subs, data)
         test_ingest(client, auth, subs, data, ctx)
+        test_live_site_queue(client, auth, subs, data, ctx)
         test_page(client)
     check("the real data folder is exactly as it was", ts.fingerprint_dir(DATA_DIR) == real_before, "")
     accounts_after = (DATA_DIR / "admin_users.json").read_bytes() if (DATA_DIR / "admin_users.json").exists() else None

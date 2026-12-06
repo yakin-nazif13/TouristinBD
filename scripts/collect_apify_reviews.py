@@ -84,14 +84,19 @@ def main() -> int:
 
     cfg = col.collectors()[SOURCES[args.source]]
     rows: list[dict] = []
+    parts: list[dict] = []    # where Apify stored each page's results, in case the import fails
+    spent = 0.0
     for page in targets(cfg).itertuples():
         body = {**cfg["input"], cfg["input_list_field"]: [{"url": page.url}]}
+        info: dict = {}
         try:
-            items, cost = apify.run_actor(cfg["actor"], body)
+            items, cost = apify.run_actor(cfg["actor"], body, info=info)
         except apify.ApifyError as exc:
             print(f"  {page.place_name}: stopped ({exc})")
             continue
         col.record_spend(state, cost, f"{args.source} {page.place_name}")
+        spent += cost
+        parts.append({"dataset_id": info.get("dataset_id"), "title": page.place_name, "url": page.url})
         for item in items:
             rows.append({**item, "title": page.place_name, "url": item.get("url") or page.url})
         print(f"  {page.place_name}: {len(items)} reviews, ${cost:.2f}")
@@ -110,8 +115,13 @@ def main() -> int:
                               rating_scale=float(cfg.get("rating_scale", 5)))
     print("  " + outcome)
     if outcome in ("failed", "rejected"):
+        entry = col.record_failed_import(args.source, SOURCE_NAME[args.source], f"{args.source}_{stamp}", parts,
+                                         len(rows), spent, outcome,
+                                         {"rating_scale": float(cfg.get("rating_scale", 5)), "stamp": stamp})
         col.warn(SOURCE_NAME[args.source], f"{len(rows)} reviews were collected but the import {outcome}, so none "
-                 "were added. The reason is in this step's log.")
+                 "were added. The reason is in this step's log. "
+                 + ("The next pipeline run imports them again from Apify's stored copy (free, within 7 days)."
+                    if entry["status"] == "waiting" else "They cannot be imported again automatically."))
     return 0
 
 

@@ -62,10 +62,10 @@ A website for travellers in Bangladesh: "I'm stuck somewhere: what would a local
 |---|---|
 | Traveller site | ✅ works locally: 51 of 53 checked API calls behave as expected (the other 2 ask for something the page never asks for) |
 | Admin panel and pipeline | ✅ connected to GitHub; 3 runs from the panel, including one paid run, all steps passed |
-| Supabase | ✅ sign-in, saved places, photos, problem reports tested live. ⚠️ The table for pending visitor reviews **does not exist yet**: run section 5 of `config/supabase_setup.sql` (§4.2) |
-| Public website | ❌ **not deployed yet**. `render.yaml` is ready and tested; nobody has created the Render service |
-| Google sign-in for the public | ❌ the Google OAuth app is in **Testing** mode: only listed test users can sign in (§4.2) |
-| `main` branch | same as `traveller-features` at `799fcc2`; the audit's changes are not committed yet |
+| Supabase | ✅ sign-in, saved places, photos, problem reports tested live; the pending visitor reviews table (section 5 of `config/supabase_setup.sql`) created and tested live, 8 of 8 checks |
+| Public website | ⏸️ **not deployed, on purpose**: the owner wants everything checked on the project computer first. `render.yaml` is ready and tested |
+| Google sign-in for the public | ⏸️ the Google OAuth app stays in **Testing** mode (only listed test users can sign in, §4.2) until the site goes public |
+| `main` branch | kept the same as `traveller-features` (fast-forward only); check with `git log -1 origin/main` |
 
 ---
 
@@ -155,8 +155,9 @@ Pending reviews show as cards. **Approve** (give a reason; for a new place also 
 **Reject** (give a reason). Your email is recorded on each decision. With Supabase section 5 in place, pending
 and approved reviews survive restarts.
 
-*Adding approved reviews to the dataset* runs the processing steps and **does not work on the free public
-server** (it lacks the research packages). See §6.
+*Add N approved reviews to the dataset*: on the public site this sends them to the repository, and the next
+pipeline run adds them (a free refresh is enough). The panel marks them as added afterwards. No computer or
+terminal is needed.
 
 ### 5.2 API keys
 
@@ -181,8 +182,11 @@ the weekly schedule, and whether the weekly run may spend. Saving a setting make
 * **Collect new reviews and refresh**: shows the most it could spend, then asks. About 45 minutes.
 * The Pipeline box shows each step. The results are saved (a commit on GitHub) **only if every test passes**;
   Render then redeploys with the new data.
-* **Red warning under "Last saved run"**: a paid batch failed to import. The money is not lost; Apify keeps
-  results for 7 days. Tell the maintainer (§6).
+* **Red warning under "Last saved run"**: a paid batch failed to import. The money is not lost: the next runs
+  import it again from Apify's stored copy (free, within 7 days) and the panel lists it under *Paid batches
+  that did not import*. After 3 failed tries, press *Try again at the next run*, or tell the maintainer (§6).
+* **"The last run stopped at …"**: a step failed. Nothing half-done was published; what the run collected was
+  kept, and the next run processes it. Run it again; if it stops at the same step twice, tell the maintainer.
 
 ### 5.5 Review batches
 
@@ -200,8 +204,8 @@ recorded on GitHub and carried out at the start of the next run.
 
 | Task | Why | How |
 |---|---|---|
-| Add approved visitor reviews to the dataset | the free server lacks the research packages, and its disk is wiped | On a computer with `.env` set (Supabase included): start the site, sign in to `/admin` there, press *Add N approved reviews*. The approved reviews come from Supabase. Then commit and push `data/`. |
-| Recover a paid batch that failed to import | rare (it happened once, on 5 Dec, and the cause was fixed) | `python scripts/import_apify_dataset.py --list`, then `--dataset <id> --lang en`, within 7 days. Then run a free refresh from the panel. |
+| Recover a paid batch the automatic retries could not import | only if importing fails 3 times (a bug to fix first) | fix the cause, then the panel's *Try again at the next run*; by hand: `python scripts/import_apify_dataset.py --retry-failed` (or `--list`, then `--dataset <id> --lang en`), within 7 days |
+| A run that stops at the same step twice | a bug or a broken input | the run's log on GitHub (the panel's *Open on GitHub*) |
 | Change the topic model's settings or the tier rules | research decisions | `config/tier_rules.json`; `scripts/corpus_scaling.py` |
 | Renew the GitHub token | it expires | §4.3, then update `GITHUB_TOKEN` on Render |
 | Add a new collector (e.g. switch on Booking.com) | actor inputs not yet confirmed on a live run | `config/collectors.json`, `config/targets_<source>.csv`; test with a small paid run, after asking |
@@ -263,8 +267,8 @@ a public launch (research/PUBLICATION_READINESS.md §9).
 1. The public site has not been deployed (§4.4).
 2. Google sign-in is limited to test users until the OAuth app is published (§4.2).
 3. Supabase section 5 has not been run on the live project (§4.2).
-4. Adding approved visitor reviews and recovering a failed paid import need a computer and the terminal (§6).
-   A pipeline step that takes approved reviews from Supabase would remove this; it is not built.
+4. A paid batch that fails to import 3 times needs the maintainer to fix the cause (§6); the panel can then
+   queue it once more, while Apify keeps it (7 days).
 5. Supabase free plan: no downloadable backups; check whether it pauses inactive projects.
 6. Chat understands English and Banglish; Bangla-script questions fall back to search.
 7. The alerts watch list is slow when its cache is cold (about 17 s).

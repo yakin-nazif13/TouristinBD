@@ -125,8 +125,8 @@
     <section class="card" id="ingestCard" hidden>
       <div class="row"><strong id="ingestTitle">Add approved reviews to the dataset</strong></div>
       <p class="meta" id="ingestHelp">Approved reviews join the dataset and go through the pipeline: clean, language label, mentions, spelling merge, map check, gem score, queue, database rebuild. This takes a few minutes.</p>
-      <label class="check"><input type="checkbox" id="ingestOffline"> Skip the live map lookups (works without internet)</label>
-      <label class="check"><input type="checkbox" id="ingestSkip"> Only add and clean (skip the rest of the pipeline)</label>
+      <label class="check" id="ingestOfflineRow"><input type="checkbox" id="ingestOffline"> Skip the live map lookups (works without internet)</label>
+      <label class="check" id="ingestSkipRow"><input type="checkbox" id="ingestSkip"> Only add and clean (skip the rest of the pipeline)</label>
       <div class="actions"><button class="primary" id="ingestBtn" onclick="startIngest()">Add to dataset</button></div>
       <ol class="steps" id="ingestSteps"></ol>
       <div id="ingestResult"></div>
@@ -146,6 +146,7 @@
         <button id="pipelineFree" onclick="runPipeline(false, true)">Refresh without collecting (free)</button>
       </div>
       <div id="pipelineLastRun"></div>
+      <div id="pipelineFailedImports"></div>
       <div id="pipelineRuns"></div>
       <details style="margin-top:14px;"><summary><strong>Settings</strong></summary><div id="pipelineSettings"></div></details>
       <details style="margin-top:10px;"><summary><strong>API keys</strong></summary><div id="pipelineKeys"></div></details>
@@ -278,6 +279,7 @@ async function refresh(){
     ]);
     COUNTS = summary.counts;
     renderChips();
+    SUMMARY = summary;
     renderIngest(summary.ingest);
     renderList(list.items);
     await Promise.all([loadBatches(), loadPipeline()]);
@@ -302,6 +304,7 @@ const SOURCES = {google_maps: 'Google Maps (Apify)', youtube: 'YouTube comments 
   agoda: 'Agoda (Apify, needs config/targets_agoda.csv)'};
 const STEP_MARK = {completed: '✓', in_progress: '…', queued: '○', waiting: '○', pending: '○'};
 let PIPELINE = null;
+let SUMMARY = null;
 
 async function loadPipeline(){
   try{
@@ -322,6 +325,7 @@ async function loadPipeline(){
   document.getElementById('pipelineRun').disabled = !p.connected;
   document.getElementById('pipelineFree').disabled = !p.connected;
   renderLastRun(p.last_run);
+  renderFailedImports(p.failed_imports || []);
   renderRuns(p.runs || []);
   renderPipelineSettings(p.settings);
   renderKeys(p.keys, p.key_help);
@@ -339,9 +343,38 @@ function renderLastRun(last){
   const b = last.before || {}, a = last.after || {};
   const change = (b.reviews != null && a.reviews != null) ? ' Reviews: ' + b.reviews + ' → ' + a.reviews + '.' : '';
   const warnings = last.warnings || [];
-  box.replaceChildren(
-    el('p', {class: 'meta', style: 'margin-top:14px;'}, 'Last saved run: ' + last.finished_at_utc.replace('T', ' ').slice(0, 16) + ' UTC.' + change),
-    ...warnings.map(w => el('div', {class: 'msg error'}, (w.source ? w.source + ': ' : '') + w.message)));
+  const when = last.finished_at_utc.replace('T', ' ').slice(0, 16) + ' UTC';
+  const stopped = last.ok === false
+    ? el('div', {class: 'msg error'}, 'The last run stopped at "' + (last.stopped_at || 'a step') + '" (' + when + '). Nothing it processed was published, so the site still shows the run before it. ' +
+        (last.kept_batches && last.kept_batches.length
+          ? 'What it collected was kept (' + last.kept_batches.join(', ') + ') and the next run processes it.'
+          : 'It had collected nothing new.') + ' Open its steps below to see why; usually running it again is enough.')
+    : null;
+  box.replaceChildren(...[
+    el('p', {class: 'meta', style: 'margin-top:14px;'}, (last.ok === false ? 'Last run: ' : 'Last saved run: ') + when + '.' + change),
+    stopped,
+    ...warnings.map(w => el('div', {class: 'msg error'}, (w.source ? w.source + ': ' : '') + w.message))].filter(Boolean));
+}
+
+// Paid batches whose import failed. Each run tries them again from Apify's stored copy (free, 7 days).
+function renderFailedImports(items){
+  const box = document.getElementById('pipelineFailedImports');
+  const open = items.map((f, i) => ({...f, index: i})).filter(f => f.status !== 'imported' && f.status !== 'expired');
+  if(!open.length){ box.replaceChildren(); return; }
+  box.replaceChildren(el('p', {class: 'meta', style: 'margin-top:14px;'}, 'Paid batches that did not import'), ...open.map(f => {
+    const what = (f.source_name || f.source) + ': ' + f.items + ' reviews collected ' + String(f.at || '').slice(0, 10) +
+      (f.usd != null ? ' ($' + Number(f.usd).toFixed(2) + ')' : '') + '. ';
+    const state = f.status === 'waiting'
+      ? 'The next run imports them again from Apify\'s stored copy (free)' + (f.attempts ? ', try ' + (f.attempts + 1) + ' of 3.' : '.')
+      : f.status === 'gave up' ? 'Importing again failed 3 times (' + (f.last_outcome || 'see the run log') + ').'
+      : 'Apify did not say where it stored them; a maintainer has to import them by hand.';
+    const again = f.status === 'gave up' ? el('button', {onclick: async (ev) => {
+      ev.target.disabled = true;
+      try{ const r = await api('/api/admin/pipeline/failed-imports/' + f.index + '/retry', {method: 'POST'}); say(r.next); await loadPipeline(); }
+      catch(err){ if(err.message !== 'signed out') say(err.message); ev.target.disabled = false; }
+    }}, 'Try again at the next run') : null;
+    return el('div', {class: 'history'}, el('div', {class: 'row'}, el('span', {}, what + state), again));
+  }));
 }
 
 function renderRuns(runs){
@@ -612,6 +645,9 @@ const MARK = {waiting: '○', running: '…', ok: '✓', failed: '✗'};
 
 function renderIngest(job){
   const card = document.getElementById('ingestCard');
+  if(SUMMARY && SUMMARY.mode === 'pipeline') return renderQueue(card);
+  document.getElementById('ingestOfflineRow').hidden = false;
+  document.getElementById('ingestSkipRow').hidden = false;
   const approved = COUNTS.approved || 0;
   const running = job && job.state === 'running';
   card.hidden = !(approved > 0 || running || (job && (job.state === 'done' || job.state === 'failed')));
@@ -636,8 +672,33 @@ function renderIngest(job){
   if(!running && POLL){ clearInterval(POLL); POLL = null; }
 }
 
+// On the live site approved reviews are sent to the repository; the next pipeline run adds them.
+function renderQueue(card){
+  const waiting = SUMMARY.waiting || 0, queued = SUMMARY.queued || 0;
+  card.hidden = !(waiting > 0 || queued > 0);
+  document.getElementById('ingestTitle').textContent = waiting > 0
+    ? `Add ${waiting} approved review${waiting === 1 ? '' : 's'} to the dataset` : 'Approved reviews on their way';
+  document.getElementById('ingestHelp').textContent = 'This site adds approved reviews through the pipeline: the button sends them to the repository, and the next pipeline run adds them (a free refresh is enough). They show on the site once that run has finished.';
+  document.getElementById('ingestOfflineRow').hidden = true;
+  document.getElementById('ingestSkipRow').hidden = true;
+  const btn = document.getElementById('ingestBtn');
+  btn.textContent = 'Send to the next pipeline run';
+  btn.disabled = waiting === 0;
+  document.getElementById('ingestSteps').replaceChildren();
+  document.getElementById('ingestResult').replaceChildren(...(queued > 0 ? [el('div', {class: 'msg info'},
+    `${queued} approved review${queued === 1 ? ' waits' : 's wait'} for the next pipeline run. Start one in the Pipeline box below.`)] : []));
+}
+
 async function startIngest(){
   say('');
+  if(SUMMARY && SUMMARY.mode === 'pipeline'){
+    try{
+      const r = await api('/api/admin/ingest', {method: 'POST', body: JSON.stringify({})});
+      say(r.next);
+      await refresh();
+    }catch(err){ if(err.message !== 'signed out') say(err.message); }
+    return;
+  }
   try{
     const job = await api('/api/admin/ingest', {
       method: 'POST',

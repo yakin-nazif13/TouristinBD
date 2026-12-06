@@ -292,6 +292,9 @@ def decide(submission_id: str, state: str, by: str, reason: str, geography: dict
     record, path = find(submission_id)
     if record["status"] == "ingested":
         raise ValueError(f"{submission_id} is already in the dataset and cannot be changed")
+    if record["status"] == "approved" and record.get("queued_at_utc"):
+        raise ValueError(f"{submission_id} is waiting to be added by the next pipeline run, so it can no longer be "
+                         "changed")
 
     if state == "approved" and record["is_new_place"]:
         division = (geography or {}).get("division")
@@ -313,6 +316,44 @@ def decide(submission_id: str, state: str, by: str, reason: str, geography: dict
     if target != path:
         path.unlink()
     return record
+
+
+# --- the live site's queue (no research packages, and a disk that is erased) ------------
+# The admin panel writes approved reviews into the repository (backend/github_actions.py), and the
+# next pipeline run adds them (scripts/process_submissions.py --from-queue). Only what adding a
+# review needs travels: never the text fingerprint, and there is nothing about the visitor to send.
+QUEUE_FIELDS = ("id", "submitted_at_utc", "place_name", "review_text", "rating", "kind", "district",
+                "is_new_place", "geography", "decisions")
+
+
+def queue_entry(record: dict) -> dict:
+    return {key: record.get(key) for key in QUEUE_FIELDS}
+
+
+def waiting_to_queue() -> list[dict]:
+    """Approved reviews not yet sent to the repository."""
+    return [r for r in list_submissions("approved") if not r.get("queued_at_utc")]
+
+
+def mark_queued(submission_id: str, by: str, where: str) -> dict:
+    record, path = find(submission_id)
+    if record["status"] != "approved":
+        raise ValueError(f"{submission_id} is {record['status']}, not approved")
+    record.update(queued_at_utc=_now(), queued_by=by, queue_file=where)
+    _write_json(path, record)
+    return record
+
+
+def record_added(added: dict) -> int:
+    """Mark as ingested every queued review the pipeline reports as added (data/visitor_queue/added.json:
+    {id: {"batch", "at_utc", "note"}}). Returns how many records changed."""
+    changed = 0
+    for record in list_submissions("approved"):
+        done = added.get(record["id"])
+        if done and record.get("queued_at_utc"):
+            mark_ingested(record["id"], done.get("batch") or "pipeline", note=done.get("note"))
+            changed += 1
+    return changed
 
 
 def mark_ingested(submission_id: str, batch: str, note: str | None = None) -> dict:

@@ -87,6 +87,38 @@ def warn(source: str, message: str) -> None:
         handle.write(json.dumps({"source": source, "message": message, "at": now_iso()}, ensure_ascii=False) + "\n")
 
 
+# Paid batches whose import failed. Apify keeps every run's results for 7 days, so the next pipeline
+# run reads them back and imports them again (import_apify_dataset.py --retry-failed): free, no new scraping.
+# Committed, so it survives between runs; the admin panel lists it.
+FAILED_IMPORTS_PATH = DATA_DIR / "pipeline_runs" / "failed_imports.json"
+RETRY_LIMIT = 3
+
+
+def failed_imports() -> list[dict]:
+    if not FAILED_IMPORTS_PATH.exists():
+        return []
+    return json.loads(FAILED_IMPORTS_PATH.read_text(encoding="utf-8"))
+
+
+def save_failed_imports(entries: list[dict]) -> None:
+    FAILED_IMPORTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    FAILED_IMPORTS_PATH.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def record_failed_import(source: str, source_name: str, batch: str, parts: list[dict], items: int, usd: float,
+                         outcome: str, extra: dict | None = None) -> dict:
+    """Remember a paid batch that did not import. `parts` lists the Apify runs it came from: each has its
+    dataset_id, and for page-by-page collectors the title and url that were added to every review."""
+    entry = {"source": source, "source_name": source_name, "batch": batch, "parts": parts, "items": items,
+             "usd": round(usd, 4), "outcome": outcome, "at": now_iso(), "attempts": 0,
+             "status": "waiting" if parts and all(p.get("dataset_id") for p in parts) else "needs a person",
+             **(extra or {})}
+    entries = failed_imports()
+    entries.append(entry)
+    save_failed_imports(entries)
+    return entry
+
+
 def take_warnings() -> list[dict]:
     """This run's warnings, removed from the waiting file."""
     if not WARNINGS_PATH.exists():

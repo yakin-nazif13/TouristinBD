@@ -156,6 +156,30 @@ def save_settings(settings: dict, sha: str | None, by: str) -> None:
     write_json(SETTINGS_FILE, settings, sha, f"Pipeline settings changed by {by[:100]} in the admin panel")
 
 
+# Visitor reviews approved on the live site. Each press of the button writes a NEW file, and only the
+# pipeline writes added.json, so the panel and a running pipeline never edit the same file.
+VISITOR_QUEUE_DIR = "data/visitor_queue"
+VISITOR_ADDED_FILE = f"{VISITOR_QUEUE_DIR}/added.json"
+
+
+def queue_visitor_reviews(entries: list[dict], by: str) -> str:
+    """Write approved reviews for the next pipeline run to add. Returns the file's path."""
+    import secrets
+    from datetime import datetime, timezone
+
+    now = datetime.now(timezone.utc)
+    path = f"{VISITOR_QUEUE_DIR}/q{now.strftime('%Y%m%dT%H%M%SZ')}-{secrets.token_hex(3)}.json"
+    write_json(path, {"queued_by": by[:100], "queued_at_utc": now.isoformat(timespec="seconds"), "reviews": entries},
+               None, f"{len(entries)} approved visitor review(s) queued by {by[:100]} in the admin panel")
+    return path
+
+
+def visitor_reviews_added() -> dict:
+    """{review id: {"batch", "at_utc", "note"}} for every queued review a pipeline run has added."""
+    added, _sha = read_json(VISITOR_ADDED_FILE, missing={})
+    return added
+
+
 def queue_batch_decision(batch: str, action: str, by: str) -> int:
     """Record accept / undo / restore for the next pipeline run to apply. Returns how many are waiting."""
     from datetime import datetime, timezone

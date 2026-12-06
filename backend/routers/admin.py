@@ -6,9 +6,11 @@ decision is recorded under the address that is really signed in. Owners share on
 password and each signs in with their own email (see backend/admin_auth.py).
 
 What an owner can do: read pending reviews, approve (a new place also needs a
-division) or reject with a reason, and add approved reviews to the dataset. The
-last one runs the pipeline in a background thread and reports progress; only one
-run can be active at a time.
+division) or reject with a reason, and add approved reviews to the dataset. On a
+computer without a GitHub connection the last one runs the pipeline in a
+background thread and reports progress (one run at a time). On the live site it
+sends the approved reviews to the repository instead, and the next pipeline run
+adds them.
 """
 
 from __future__ import annotations
@@ -115,10 +117,33 @@ def _public_record(record: dict) -> dict:
     return {k: v for k, v in record.items() if k != "text_hash"}
 
 
+_added_sync = {"at": 0.0}
+
+
+def _sync_added() -> None:
+    """Mark as added every queued review a pipeline run has added (read from the repository at most once a minute)."""
+    if not gh.configured() or time.time() - _added_sync["at"] < 60:
+        return
+    _added_sync["at"] = time.time()
+    if not any(r.get("queued_at_utc") for r in submissions.list_submissions("approved")):
+        return
+    try:
+        submissions.record_added(gh.visitor_reviews_added())
+    except gh.GitHubError:
+        pass  # GitHub problems are shown in the Pipeline box; this is tried again a minute later
+
+
 @router.get("/summary")
 def summary(_: str = Depends(require_admin)) -> dict:
+    _sync_added()
     counts = {state: len(list(submissions.folder(state).glob("V*.json"))) for state in submissions.STATES}
-    return {"counts": counts, "ingest": _job_snapshot()}
+    approved = submissions.list_submissions("approved")
+    return {"counts": counts, "ingest": _job_snapshot(),
+            # "pipeline": this server adds approved reviews through the next pipeline run (the live site);
+            # "here": it adds them itself (a computer with the research packages and no GitHub connection).
+            "mode": "pipeline" if gh.configured() else "here",
+            "queued": sum(1 for r in approved if r.get("queued_at_utc")),
+            "waiting": sum(1 for r in approved if not r.get("queued_at_utc"))}
 
 
 @router.get("/submissions")
@@ -226,8 +251,30 @@ def _run_job(by: str, offline: bool, skip_funnel: bool) -> None:
                         finished_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
 
 
+def _queue_for_pipeline(owner: str) -> dict:
+    """The live site has neither the research packages nor a disk that lasts, so approved reviews are written
+    to the repository and the next pipeline run adds them (scripts/process_submissions.py --from-queue)."""
+    waiting = submissions.waiting_to_queue()
+    if not waiting:
+        raise HTTPException(status_code=400, detail="There are no approved reviews waiting to be added.")
+    for r in waiting:
+        if r["is_new_place"] and not (r.get("geography") or {}).get("division"):
+            raise HTTPException(status_code=422, detail=f"{r['place_name']} is a new place without a division: "
+                                                        "approve it again and choose its division.")
+    try:
+        where = gh.queue_visitor_reviews([submissions.queue_entry(r) for r in waiting], owner)
+    except gh.GitHubError as exc:
+        raise HTTPException(status_code=502, detail=str(exc))
+    for r in waiting:
+        submissions.mark_queued(r["id"], owner, where)
+    return {"state": "queued", "queued": len(waiting), "file": where,
+            "next": "Sent. The next pipeline run adds them (a free refresh is enough); then they show on the site."}
+
+
 @router.post("/ingest", status_code=202)
 def start_ingest(payload: IngestIn, name: str = Depends(require_admin)) -> dict:
+    if gh.configured():
+        return _queue_for_pipeline(name)
     if not submissions.list_submissions("approved"):
         raise HTTPException(status_code=400, detail="There are no approved reviews waiting to be added.")
     if not payload.skip_funnel:
@@ -406,22 +453,67 @@ def pipeline_overview(_: str = Depends(require_admin)) -> dict:
     out.update(settings=settings, settings_source=source, estimate=rp.estimate(settings),
                steps=[{"id": s.id, "label": s.label, "uses": s.uses, "skip": reason}
                       for s, reason in rp.plan(settings, allow_paid=False)])
-    out["last_run"] = None
+    out["last_run"], out["failed_imports"] = None, []
     if gh.configured() and not out["error"]:
         try:
             out["keys"] = gh.keys_set()
             out["runs"] = gh.recent_runs(8)
             out["last_run"], _ = gh.read_json(LAST_RUN_FILE, missing={})
+            out["failed_imports"], _ = gh.read_json(FAILED_IMPORTS_FILE, missing=[])
         except gh.GitHubError as exc:
             out["error"] = str(exc)
-    elif (REPO_ROOT / LAST_RUN_FILE).exists():
-        out["last_run"] = json.loads((REPO_ROOT / LAST_RUN_FILE).read_text(encoding="utf-8"))
+    else:
+        if (REPO_ROOT / LAST_RUN_FILE).exists():
+            out["last_run"] = json.loads((REPO_ROOT / LAST_RUN_FILE).read_text(encoding="utf-8"))
+        if (REPO_ROOT / FAILED_IMPORTS_FILE).exists():
+            out["failed_imports"] = json.loads((REPO_ROOT / FAILED_IMPORTS_FILE).read_text(encoding="utf-8"))
     return out
 
 
 # The summary the last GitHub run saved: review counts before and after, and its warnings
 # (a collected batch that failed to import, say), which must not hide behind a green run.
+# A run that stopped early saves one too, saying where it stopped and what it kept.
 LAST_RUN_FILE = "data/pipeline_runs/latest.json"
+# Paid batches that failed to import; each pipeline run tries them again (scripts/import_apify_dataset.py).
+FAILED_IMPORTS_FILE = "data/pipeline_runs/failed_imports.json"
+
+
+@router.post("/pipeline/failed-imports/{index}/retry")
+def retry_failed_import(index: int, owner: str = Depends(require_admin)) -> dict:
+    """Queue a paid batch that was given up on for one more try at the next run, while Apify still keeps it."""
+    def requeue(entries: list) -> dict:
+        if not 0 <= index < len(entries):
+            raise HTTPException(status_code=404, detail="There is no such failed import.")
+        entry = entries[index]
+        if entry.get("status") not in ("gave up", "needs a person"):
+            raise HTTPException(status_code=409, detail=f"This batch is {entry.get('status')}; nothing to do.")
+        if not all(p.get("dataset_id") for p in entry.get("parts", [])):
+            raise HTTPException(status_code=409, detail="Apify did not say where it stored this batch, so it cannot "
+                                                        "be imported again from here.")
+        at = datetime.fromisoformat(str(entry.get("at")).replace("Z", "+00:00"))
+        if (datetime.now(timezone.utc) - at).total_seconds() > 6.5 * 86400:
+            raise HTTPException(status_code=409, detail="Apify deletes stored results after 7 days; this batch is gone.")
+        entry.update(status="waiting", attempts=0, retry_requested_by=owner,
+                     retry_requested_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        return entry
+
+    if gh.configured():
+        try:
+            if any(r.get("status") != "completed" for r in gh.recent_runs(3)):
+                raise HTTPException(status_code=409, detail="A pipeline run is in progress; try again when it ends.")
+            entries, sha = gh.read_json(FAILED_IMPORTS_FILE, missing=[])
+            entry = requeue(entries)
+            gh.write_json(FAILED_IMPORTS_FILE, entries, sha,
+                          f"Import of the {entry.get('source_name')} batch of {str(entry.get('at'))[:10]} "
+                          f"queued again by {owner[:100]} in the admin panel")
+        except gh.GitHubError as exc:
+            raise HTTPException(status_code=502, detail=str(exc))
+    else:
+        path = REPO_ROOT / FAILED_IMPORTS_FILE
+        entries = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        entry = requeue(entries)
+        path.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"entry": entry, "next": "The next pipeline run (a free refresh is enough) tries to import it again."}
 
 
 @router.put("/pipeline/settings")

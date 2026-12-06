@@ -27,4 +27,5 @@ data/collected/
 
 # Local pipeline runs (scripts/run_pipeline.py); GitHub runs commit latest.json
 data/pipeline_runs/latest_local.json
-data/pipeline_runs/_before.json
+# A run's own working files (_before.json, _warnings.jsonl, _collected.json, _failed_step.json)
+data/pipeline_runs/_*

@@ -50,6 +50,7 @@ def use_folder(tmp: Path) -> None:
     """Point every collector at a throwaway data folder."""
     col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR = tmp, tmp / "collection_state.json", tmp / "collected"
     col.WARNINGS_PATH = tmp / "pipeline_runs" / "_warnings.jsonl"
+    col.FAILED_IMPORTS_PATH = tmp / "pipeline_runs" / "failed_imports.json"
     gm.PLACES, gm.CLOSURES = tmp / "place_names.csv", tmp / "place_closures.csv"
     osm.OUT = tmp / "eat_listings.csv"
     shutil.copy(REPO_ROOT / "data" / "place_names.csv", tmp / "place_names.csv")
@@ -242,6 +243,10 @@ def test_google_maps_run(tmp: Path) -> None:
     check("the warning names Apify's stored copy, so it can be imported without paying again",
           any("DATASET-bn" in w["message"] for w in warnings))
     check("warnings are handed over once", col.take_warnings() == [])
+    failed = col.failed_imports()
+    check("both failed passes are listed for the next run to import again",
+          sorted(p["dataset_id"] for e in failed for p in e["parts"]) == ["DATASET-bn", "DATASET-en"]
+          and all(e["status"] == "waiting" for e in failed), str(failed))
 
 
 def test_other_sources(tmp: Path) -> None:
@@ -422,9 +427,17 @@ def test_pipeline_wiring() -> None:
     check("raw exports stay out of the repository", "data/collected/" in (REPO_ROOT / ".gitignore").read_text(encoding="utf-8"))
 
 
+def real_data_files() -> dict[str, tuple[int, int]]:
+    """Size and modification time of every file in the real data folder."""
+    root = REPO_ROOT / "data"
+    return {str(p.relative_to(root)): (p.stat().st_size, p.stat().st_mtime_ns) for p in root.rglob("*") if p.is_file()}
+
+
 def main() -> int:
     folder = Path(tempfile.mkdtemp())
-    saved = (col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR, gm.PLACES, gm.CLOSURES, osm.OUT)
+    before = real_data_files()
+    saved = (col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR, col.WARNINGS_PATH, col.FAILED_IMPORTS_PATH,
+             gm.PLACES, gm.CLOSURES, osm.OUT)
     try:
         use_folder(folder)
         test_osm(folder)
@@ -435,10 +448,14 @@ def main() -> int:
         test_youtube(folder)
         test_batch_decisions(folder)
     finally:
-        col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR, gm.PLACES, gm.CLOSURES, osm.OUT = saved
+        (col.DATA_DIR, col.STATE_PATH, col.COLLECTED_DIR, col.WARNINGS_PATH, col.FAILED_IMPORTS_PATH,
+         gm.PLACES, gm.CLOSURES, osm.OUT) = saved
         shutil.rmtree(folder, ignore_errors=True)
     test_closures_hide_places()
     test_pipeline_wiring()
+    after = real_data_files()
+    changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+    check("the real data folder is not touched by these tests", not changed, ", ".join(changed))
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     if FAILED:
         for label in FAILED:

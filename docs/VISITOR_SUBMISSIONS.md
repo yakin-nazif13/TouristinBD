@@ -25,7 +25,8 @@ address in memory only, for an hour, and never writes it down.)
 
 **Easiest: the admin panel.** Set the owners' shared password and add their emails with `scripts/manage_admins.py`,
 open `/admin`, sign in with your email, and approve or reject from the page. It can also add the approved reviews to
-the dataset. See [ADMIN_PANEL.md](ADMIN_PANEL.md).
+the dataset: on the live site it sends them to the repository (`data/visitor_queue/`) and the next pipeline run
+adds them (`process_submissions.py --from-queue`), so no computer is needed. See [ADMIN_PANEL.md](ADMIN_PANEL.md).
 
 **Or from the command line** (same result; both use the same code and the same safeguards):
 

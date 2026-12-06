@@ -55,6 +55,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The keep_collected step commits on the runner, so every commit of a run is made under this name.
+      - name: Set up git
+        run: |
+          git config user.name "TouristinBD pipeline"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Should this run?
         id: gate
         run: |
@@ -89,6 +95,12 @@ jobs:
       - name: "Check no collected review has been altered"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step verify_text $PAID_FLAG
+      - name: "Bring in paid batches that failed to import (free)"
+        if: steps.gate.outputs.go == 'true'
+        run: python scripts/run_pipeline.py --step retry_imports $PAID_FLAG
+      - name: "Add visitor reviews approved in the admin panel"
+        if: steps.gate.outputs.go == 'true'
+        run: python scripts/run_pipeline.py --step add_visitor_reviews $PAID_FLAG
       - name: "Update places to eat from OpenStreetMap (monthly)"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step collect_osm $PAID_FLAG
@@ -107,6 +119,9 @@ jobs:
       - name: "Collect Agoda reviews"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step collect_agoda $PAID_FLAG
+      - name: "Keep what was collected, even if a later step fails"
+        if: steps.gate.outputs.go == 'true'
+        run: python scripts/run_pipeline.py --step keep_collected $PAID_FLAG
       - name: "Clean the reviews and detect languages"
         if: steps.gate.outputs.go == 'true'
         run: python scripts/run_pipeline.py --step clean $PAID_FLAG
@@ -186,16 +201,18 @@ jobs:
         run: python scripts/run_pipeline.py --summary --requested-by "$REQUESTED_BY"
 
       - name: "Save the results"
+        id: save
         if: steps.gate.outputs.go == 'true'
         run: |
-          git config user.name "TouristinBD pipeline"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/ config/
-          if git diff --cached --quiet; then
+          if ! git diff --cached --quiet; then
+            git commit -m "Pipeline run requested by $REQUESTED_BY"
+          fi
+          # The keep_collected step may already have committed what was collected.
+          if [ -z "$(git log --oneline '@{u}..HEAD')" ]; then
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "Pipeline run requested by $REQUESTED_BY"
           # Someone may have pushed while this ran (a setting saved in the admin panel, a code
           # change): put this run's results on top of theirs and try again, so nothing is lost.
           for attempt in 1 2 3; do
@@ -208,4 +225,23 @@ jobs:
             fi
           done
           echo "Could not save the results after 3 tries. Run the pipeline again."
+          exit 1
+
+      # Only when a step failed. Processed results are never saved from a failed run, but reviews that were
+      # collected (perhaps paid for) are: keep_collected committed them before processing began. This step
+      # throws the half-processed files away, records where the run stopped (the admin panel shows it) and
+      # pushes. The live site reads only processed files, so it does not change; the next run processes them.
+      - name: "Keep what was collected (the run stopped early)"
+        if: failure() && steps.gate.outputs.go == 'true' && steps.save.outcome != 'failure'
+        run: |
+          python scripts/run_pipeline.py --keep-collected --requested-by "$REQUESTED_BY"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "The branch moved during the run; adding the kept reviews on top (try $attempt of 3)."
+            if ! git pull --rebase; then
+              git rebase --abort
+              echo "The new commits change the same files; nothing was kept. Apify keeps paid results for 7 days."
+              exit 1
+            fi
+          done
           exit 1

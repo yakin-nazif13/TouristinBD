@@ -283,11 +283,192 @@ def test_key_encryption() -> None:
         gh._request = saved
 
 
+def test_recovery_steps() -> None:
+    print("\nRecovery steps: where they sit, and what the workflow does after a failure")
+    ids = [s.id for s in rp.steps()]
+    first_collector = min(i for i, x in enumerate(ids) if x.startswith("collect_"))
+    last_collector = max(i for i, x in enumerate(ids) if x.startswith("collect_"))
+    check("failed paid imports are retried before anything new is collected",
+          ids.index("verify_text") < ids.index("retry_imports") < first_collector)
+    check("visitor reviews from the live site are added before processing",
+          ids.index("verify_text") < ids.index("add_visitor_reviews") < ids.index("clean"))
+    check("what was collected is committed after the last collector and before any processing",
+          last_collector < ids.index("keep_collected") == ids.index("clean") - 1)
+    check("retrying an import is free (no paid step, no confirmation)",
+          next(s for s in rp.steps() if s.id == "retry_imports").uses != "paid")
+    text = rp.WORKFLOW_PATH.read_text(encoding="utf-8")
+    keep = text[text.index('"Keep what was collected (the run stopped early)"'):]
+    check("after a failed step the workflow keeps what was collected",
+          "failure()" in keep.split("run:")[0] and "--keep-collected" in keep)
+    check("…but not when saving itself failed", "steps.save.outcome != 'failure'" in keep.split("run:")[0])
+    check("the save step pushes a collection commit even when nothing else changed",
+          "id: save" in text and "@{u}..HEAD" in text)
+    check("git knows who commits before any step runs",
+          text.index("git config user.name") < text.index(rp.STEPS_START))
+
+
+def _git(root: Path, *args: str) -> str:
+    import subprocess
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout
+
+
+def _scratch_repo(tmp: Path) -> Path:
+    root = tmp / "repo"
+    (root / "data" / "pipeline_runs").mkdir(parents=True)
+    (root / "config").mkdir()
+    _git(root, "init", "-q")
+    _git(root, "config", "user.name", "test")
+    _git(root, "config", "user.email", "test@example.com")
+    _git(root, "config", "core.autocrlf", "false")
+    (root / ".gitignore").write_text("data/pipeline_runs/_*\n", encoding="utf-8")
+    (root / "data" / "processed_reviews.csv").write_text("review_id\nr1\n", encoding="utf-8")
+    (root / "data" / "collection_state.json").write_text('{"spend": {}}\n', encoding="utf-8")
+    (root / "config" / "pipeline_settings.json").write_text("{}\n", encoding="utf-8")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-q", "-m", "start")
+    return root
+
+
+def test_keep_collected() -> None:
+    print("\nA run that fails after collecting keeps what it collected (scratch git repository)")
+    no_warnings = lambda: []  # noqa: E731 - never read or clear the real warnings file
+    with tempfile.TemporaryDirectory() as name:
+        # 1. collected, then a processing step failed
+        root = _scratch_repo(Path(name))
+        runs = root / "data" / "pipeline_runs"
+        (root / "data" / "real_reviews_gm_20261206_en.csv").write_text("review_id\ng1\ng2\n", encoding="utf-8")
+        (root / "data" / "collection_state.json").write_text('{"spend": {"2026-12": {"apify_usd": 0.7}}}\n', encoding="utf-8")
+        mark = rp.mark_collected(root, runs, on_github=True, by="owner@example.com")
+        check("the collection is committed before processing starts", mark["commit"] and
+              set(mark["files"]) == {"data/real_reviews_gm_20261206_en.csv", "data/collection_state.json"}, str(mark))
+        (root / "data" / "processed_reviews.csv").write_text("review_id\nr1\ng1\nHALF\n", encoding="utf-8")
+        (root / "data" / "phase4_new_output.csv").write_text("half done\n", encoding="utf-8")
+        (runs / rp.FAILED_STEP).write_text(json.dumps({"id": "find_mentions", "label": "Find places", "detail": "boom"}),
+                                           encoding="utf-8")
+        record = rp.keep_collected(root, runs, by="owner@example.com", settings=rp.load_settings(), take_warnings=no_warnings)
+        check("half-processed files are thrown away", "HALF" not in (root / "data" / "processed_reviews.csv").read_text()
+              and not (root / "data" / "phase4_new_output.csv").exists())
+        check("the collected batch and the spending record are kept",
+              (root / "data" / "real_reviews_gm_20261206_en.csv").exists() and "0.7" in _git(root, "show", "HEAD:data/collection_state.json"))
+        check("the run record says where it stopped and what it kept",
+              record["ok"] is False and record["stopped_at"] == "Find places"
+              and record["kept_batches"] == ["real_reviews_gm_20261206_en.csv"], str(record)[:200])
+        log = _git(root, "log", "--format=%s").splitlines()
+        check("two commits: what was collected, then the stopped run's record",
+              len(log) == 3 and log[0].startswith("Pipeline run requested by owner@example.com stopped at") and
+              log[1].startswith("Collected in the pipeline run"), str(log))
+        check("nothing is left uncommitted", _git(root, "status", "--porcelain") == "", _git(root, "status", "--porcelain"))
+        check("the run's own working files are cleared", not (runs / rp.FAILED_STEP).exists() and not (runs / rp.COLLECTED_MARK).exists())
+
+    with tempfile.TemporaryDirectory() as name:
+        # 2. stopped while collecting (the second collector failed): what the first one brought in is kept
+        root = _scratch_repo(Path(name))
+        runs = root / "data" / "pipeline_runs"
+        (root / "data" / "real_reviews_gm_20261206_en.csv").write_text("review_id\ng1\n", encoding="utf-8")
+        (runs / rp.FAILED_STEP).write_text(json.dumps({"id": "collect_youtube", "label": "Collect YouTube comments"}),
+                                           encoding="utf-8")
+        record = rp.keep_collected(root, runs, by="weekly schedule", settings=rp.load_settings(), take_warnings=no_warnings)
+        check("a failure during collection keeps the batches already imported",
+              "data/real_reviews_gm_20261206_en.csv" in _git(root, "show", "--name-only", "--format=", "HEAD~1")
+              and record["kept_batches"] == ["real_reviews_gm_20261206_en.csv"], str(record)[:200])
+
+    with tempfile.TemporaryDirectory() as name:
+        # 3. the integrity gate failed before anything was collected: keep nothing but the record
+        root = _scratch_repo(Path(name))
+        runs = root / "data" / "pipeline_runs"
+        (root / "data" / "collection_state.json").write_text('{"tampered": true}\n', encoding="utf-8")
+        (runs / rp.FAILED_STEP).write_text(json.dumps({"id": "verify_text", "label": "Check no collected review has been altered"}),
+                                           encoding="utf-8")
+        record = rp.keep_collected(root, runs, by="x", settings=rp.load_settings(), take_warnings=no_warnings)
+        check("when the integrity check fails, no data is committed, only the record",
+              _git(root, "show", "--name-only", "--format=", "HEAD").split() == ["data/pipeline_runs/latest.json"]
+              and "tampered" not in (root / "data" / "collection_state.json").read_text() and record["kept_files"] == 0,
+              _git(root, "show", "--name-only", "--format=", "HEAD"))
+
+    with tempfile.TemporaryDirectory() as name:
+        root = _scratch_repo(Path(name))
+        (root / "data" / "real_reviews_x.csv").write_text("review_id\nz\n", encoding="utf-8")
+        mark = rp.mark_collected(root, root / "data" / "pipeline_runs", on_github=False)
+        check("on a computer the step only notes the files and commits nothing",
+              mark["commit"] is None and len(_git(root, "log", "--format=%s").splitlines()) == 1)
+
+
+def test_retry_imports() -> None:
+    print("\nPaid batches that failed to import are imported again from Apify's stored copy")
+    import os
+    import collection as col
+    import import_apify_dataset as iad
+
+    saved = {n: getattr(col, n) for n in ("FAILED_IMPORTS_PATH", "WARNINGS_PATH", "STATE_PATH", "COLLECTED_DIR", "import_batch")}
+    saved_items, saved_token = iad.apify.dataset_items, os.environ.get("APIFY_TOKEN")
+    outcomes: list[str] = []
+    fetched: list[str] = []
+    with tempfile.TemporaryDirectory() as name:
+        tmp = Path(name)
+        col.FAILED_IMPORTS_PATH, col.WARNINGS_PATH = tmp / "failed_imports.json", tmp / "_warnings.jsonl"
+        col.STATE_PATH, col.COLLECTED_DIR = tmp / "collection_state.json", tmp / "collected"
+        col.import_batch = lambda path, source, name, rating_scale=5.0: outcomes.pop(0)
+        iad.apify.dataset_items = lambda dataset_id: (fetched.append(dataset_id),
+                                                      [{"publishedAtDate": "2026-12-05T10:00:00Z", "text": "ok"}])[1]
+        try:
+            entry = col.record_failed_import("google_maps", "Google Maps", "gm_20261206_en", [{"dataset_id": "DS1"}],
+                                             2, 0.5, "failed", {"lang": "en", "stamp": "20261206"})
+            check("a failed paid import is remembered with where Apify stored it",
+                  entry["status"] == "waiting" and col.failed_imports()[0]["parts"][0]["dataset_id"] == "DS1")
+            os.environ.pop("APIFY_TOKEN", None)
+            iad.retry_failed()
+            check("without an Apify key nothing is tried, and the owner is told",
+                  not fetched and col.failed_imports()[0]["status"] == "waiting" and "no Apify key" in col.WARNINGS_PATH.read_text())
+            os.environ["APIFY_TOKEN"] = "test-token-not-real"
+            outcomes[:] = ["failed"]
+            iad.retry_failed()
+            e = col.failed_imports()[0]
+            check("a retry that fails again stays waiting, counted", e["status"] == "waiting" and e["attempts"] == 1, str(e))
+            outcomes[:] = ["added"]
+            iad.retry_failed()
+            e = col.failed_imports()[0]
+            check("a retry that works marks it imported", e["status"] == "imported" and fetched == ["DS1", "DS1"], str(e))
+            check("…and moves the newest-review bookmark",
+                  json.loads(col.STATE_PATH.read_text())["sources"]["google_maps"]["newest_review_date"].startswith("2026-12-05"))
+            n = len(fetched)
+            iad.retry_failed()
+            check("an imported batch is not fetched again", len(fetched) == n)
+
+            col.record_failed_import("booking", "Booking.com", "booking_20261206", [{"dataset_id": "B1", "title": "Hotel", "url": "u"}],
+                                     5, 0.3, "rejected", {"rating_scale": 10.0, "stamp": "20261206"})
+            outcomes[:] = ["failed", "failed", "failed"]
+            for _ in range(3):
+                iad.retry_failed()
+            check("after 3 failed tries it gives up and says so", col.failed_imports()[1]["status"] == "gave up"
+                  and "no longer tried" in col.WARNINGS_PATH.read_text(), str(col.failed_imports()[1]))
+            col.record_failed_import("google_maps", "Google Maps", "gm_old", [{"dataset_id": "OLD"}], 9, 0.9, "failed",
+                                     {"lang": "bn"})
+            entries = col.failed_imports()
+            entries[2]["at"] = "2026-11-20T10:00:00+00:00"
+            col.save_failed_imports(entries)
+            iad.retry_failed()
+            check("a batch older than Apify's 7 days is marked lost, not fetched",
+                  col.failed_imports()[2]["status"] == "expired" and "OLD" not in fetched)
+            col.record_failed_import("google_maps", "Google Maps", "gm_x", [{"dataset_id": None}], 1, 0.1, "failed")
+            check("a batch without a stored-results id needs a person", col.failed_imports()[3]["status"] == "needs a person")
+        finally:
+            for n, v in saved.items():
+                setattr(col, n, v)
+            iad.apify.dataset_items = saved_items
+            if saved_token is None:
+                os.environ.pop("APIFY_TOKEN", None)
+            else:
+                os.environ["APIFY_TOKEN"] = saved_token
+
+
 def main() -> int:
     test_steps()
     test_topic_rule()
     test_settings()
     test_workflow()
+    test_recovery_steps()
+    test_keep_collected()
+    test_retry_imports()
     test_admin_routes()
     test_not_connected()
     test_key_encryption()

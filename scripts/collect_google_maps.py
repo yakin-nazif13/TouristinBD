@@ -178,10 +178,14 @@ def main() -> int:
             if dates:
                 newest = max([d for d in (newest, *dates) if d])
         else:
+            entry = col.record_failed_import("google_maps", "Google Maps", f"gm_{stamp}_{lang}",
+                                             [{"dataset_id": info.get("dataset_id")}], len(items), cost, outcome,
+                                             {"lang": lang, "stamp": stamp})
             col.warn("Google Maps", f"{len(items)} {lang} reviews were collected (${cost:.2f}) but the import "
-                     f"{outcome}, so none were added. The bookmark was not moved. Apify keeps them for 7 days "
-                     f"(dataset {info.get('dataset_id') or 'unknown'}): import them with "
-                     f"scripts/import_apify_dataset.py before the next run collects them again.")
+                     f"{outcome}, so none were added. The bookmark was not moved. "
+                     + ("The next pipeline run imports them again from Apify's stored copy (free; Apify keeps "
+                        f"them for 7 days, dataset {info.get('dataset_id')})." if entry["status"] == "waiting" else
+                        "Apify did not say where it stored them, so they cannot be imported again automatically."))
 
     if p["check_closures"]:
         print(f"Checking which of the {p['places']} places Google marks closed")

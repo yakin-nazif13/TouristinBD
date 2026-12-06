@@ -36,12 +36,24 @@ next full refresh re-draws every topic.
 
 If a step fails, the approved files stay where they are and --ingest can simply be
 run again; already-added reviews are skipped.
+
+On the live site an owner's "Add to dataset" button cannot run any of this (no
+research packages, and a disk that is erased), so it writes the approved reviews
+into data/visitor_queue/ in the repository instead. The pipeline's "Add visitor
+reviews approved in the admin panel" step runs --from-queue: it adds every queued
+review that is not in added.json yet (add + nothing else: the pipeline's own later
+steps do the rest) and records each one in data/visitor_queue/added.json, which the
+panel reads to mark them as added.
+
+    .venv/bin/python scripts/process_submissions.py --from-queue
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import subprocess
 import sys
 import textwrap
@@ -214,7 +226,7 @@ def release_lock() -> None:
 
 
 def run_ingest(offline: bool = False, skip_funnel: bool = False, dry_run: bool = False,
-               report=print, on_step=_noop) -> dict:
+               report=print, on_step=_noop, clean: bool = True) -> dict:
     """Add every approved review to the dataset and run the pipeline on it.
 
     Used by the command line (`--ingest`) and by the admin panel, so there is one
@@ -253,12 +265,12 @@ def run_ingest(offline: bool = False, skip_funnel: bool = False, dry_run: bool =
         report(f"error: {outcome['error']}")
         return outcome
     try:
-        return _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_step)
+        return _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_step, clean)
     finally:
         release_lock()
 
 
-def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_step) -> dict:
+def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_step, clean=True) -> dict:
     lookup = place_lookup()
     new_places = add_new_places(approved)
     outcome["new_places"] = new_places
@@ -295,8 +307,9 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
                                 # Each of these was approved by a person already, so a hold
                                 # (e.g. one emoji-only review) is accepted; a reject still stops.
                                 "--accept-warnings"]),
-        ("clean the text (phase 2)", [py, str(SCRIPTS / "run_phase2_preprocessing.py")]),
     ]
+    if clean:   # the pipeline's own "clean" step comes next, so --from-queue leaves it out
+        steps.append(("clean the text (phase 2)", [py, str(SCRIPTS / "run_phase2_preprocessing.py")]))
     if not skip_funnel:
         gazetteer = [py, str(SCRIPTS / "build_gazetteer.py")] + (["--offline"] if offline else [])
         steps += [
@@ -320,7 +333,12 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
             report("\nStopped. The approved files were left where they are — fix the problem and run it again.")
             return outcome
 
-    corpus_ids = set(pd.read_csv(data_dir() / "processed_reviews.csv", usecols=["review_id"])["review_id"].astype(str))
+    if clean:
+        corpus_ids = set(pd.read_csv(data_dir() / "processed_reviews.csv", usecols=["review_id"])["review_id"].astype(str))
+    else:   # not cleaned yet (the pipeline's clean step comes next): what reached the new batch file counts
+        batch_file = data_dir() / f"real_reviews_{batch}.csv"
+        corpus_ids = (set(pd.read_csv(batch_file, usecols=["review_id"])["review_id"].astype(str))
+                      if batch_file.exists() else set())
     dropped = []
     for r in approved:
         if r["id"] in corpus_ids:
@@ -337,6 +355,60 @@ def _ingest_locked(approved, batch, outcome, offline, skip_funnel, report, on_st
     report("  They count in listings, ratings, search and the Discoveries tab now.")
     report("  They get topics and preference evidence at the next full refresh (Phase 3 + Phase 4).")
     return outcome
+
+
+def queue_dir() -> Path:
+    return data_dir() / "visitor_queue"
+
+
+def ingest_queue(report=print) -> int:
+    """The pipeline step: add every review queued from the live site that is not in added.json yet."""
+    folder = queue_dir()
+    added_path = folder / "added.json"
+    added = json.loads(added_path.read_text(encoding="utf-8")) if added_path.exists() else {}
+    queued: dict[str, dict] = {}
+    for path in sorted(folder.glob("q*.json")):
+        for entry in json.loads(path.read_text(encoding="utf-8")).get("reviews", []):
+            if entry.get("id") and entry["id"] not in added:
+                queued.setdefault(entry["id"], entry)   # queued twice by accident: added once
+    if not queued:
+        report("No visitor reviews are waiting to be added.")
+        return 0
+    report(f"{len(queued)} visitor review(s) approved in the admin panel are waiting to be added.")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    handled: dict[str, dict] = {}          # outcomes decided without adding (never "added" by mistake)
+    for rid, entry in queued.items():
+        if not re.fullmatch(r"V[0-9T]+-[0-9a-f]{6}", rid) or not str(entry.get("review_text") or "").strip():
+            handled[rid] = {"batch": None, "at_utc": now, "note": "not added: not a valid visitor review"}
+            continue
+        try:
+            record, _ = submissions.find(rid)   # already on this computer (a local run): leave that copy alone
+            if record["status"] != "approved":
+                handled[rid] = {"batch": record.get("ingested_batch"), "at_utc": now,
+                                "note": f"not added here: it is {record['status']} on this computer"}
+            continue
+        except KeyError:
+            pass
+        record = {**entry, "status": "approved", "text_hash": submissions.text_fingerprint(entry["review_text"])}
+        target = submissions.folder("approved") / f"{rid}.json"
+        target.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    outcome = run_ingest(skip_funnel=True, clean=False, report=report) if len(handled) < len(queued) else \
+        {"ok": True, "batch": None, "dropped": []}
+    if not outcome["ok"]:
+        report(f"error: {outcome['error']}")
+        return 1
+    dropped = set(outcome["dropped"])
+    for rid in queued:
+        if rid in handled:
+            added[rid] = handled[rid]
+        elif outcome.get("batch"):
+            added[rid] = {"batch": outcome["batch"], "at_utc": now,
+                          **({"note": "not added: duplicate of an existing review or removed by cleaning"}
+                             if rid in dropped else {})}
+    folder.mkdir(parents=True, exist_ok=True)
+    added_path.write_text(json.dumps(added, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    report(f"Recorded in {added_path.relative_to(data_dir()).as_posix()}; the admin panel marks them as added.")
+    return 0
 
 
 def ingest(args: argparse.Namespace) -> int:
@@ -363,7 +435,12 @@ def main() -> int:
     parser.add_argument("--skip-funnel", action="store_true", help="with --ingest: add and clean only, skip the rest")
     parser.add_argument("--offline", action="store_true", help="with --ingest: skip live map lookups")
     parser.add_argument("--dry-run", action="store_true", help="with --ingest: show what would happen")
+    parser.add_argument("--from-queue", action="store_true",
+                        help="the pipeline step: add the reviews queued from the live site (data/visitor_queue/)")
     args = parser.parse_args()
+
+    if args.from_queue:
+        return ingest_queue()
 
     if args.show:
         return show_one(args.show)

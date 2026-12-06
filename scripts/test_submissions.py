@@ -406,6 +406,50 @@ def test_journey(tmp: Path) -> None:
     os.environ.pop("TOURISTINBD_DATA_DIR", None)
 
 
+def test_queue_from_live_site(tmp: Path) -> None:
+    """The pipeline step that adds reviews an owner queued on the live site (process_submissions --from-queue)."""
+    print("\nreviews queued on the live site are added by the next pipeline run")
+    real_before = fingerprint_dir(DATA_DIR)
+    data = copy_data(tmp / "queue")
+    # A visitor review already in the dataset under the same id (say, added by a run whose record of it was
+    # lost): add_reviews.py skips known ids. Repeated *texts* are removed later, by the cleaning step.
+    known = pd.read_csv(sorted(data.glob("real_reviews_visitor_*.csv"))[0]).iloc[0]
+    known = {"review_id": known["review_id"], "review_text_clean": known.get("review_text") or known.get("text")}
+    fresh = {"id": "V20261206T090000-aa11bb", "submitted_at_utc": "2026-12-06T09:00:00Z", "place_name": "Lalbagh Fort",
+             "review_text": "Go early on a weekday: the garden is empty and the guards let you sit by the old tank.",
+             "rating": 5, "kind": "review", "district": None, "is_new_place": False, "geography": None,
+             "decisions": [{"state": "approved", "by": "owner@example.com", "reason": "useful", "at_utc": "2026-12-06T09:30:00Z"}]}
+    copy = {**fresh, "id": str(known["review_id"]), "review_text": str(known["review_text_clean"])}
+    queue = data / "visitor_queue"
+    queue.mkdir()
+    (queue / "q20261206T093000Z-000001.json").write_text(json.dumps({"reviews": [fresh, copy]}), encoding="utf-8")
+    odd = {**fresh, "id": "../../etc/passwd"}
+    (queue / "q20261206T093500Z-000002.json").write_text(json.dumps({"reviews": [fresh, odd]}), encoding="utf-8")
+    r = run_script("process_submissions.py", "--from-queue", data_dir=data)
+    check("the queue step runs", r.returncode == 0, (r.stdout + r.stderr)[-600:])
+    added = json.loads((queue / "added.json").read_text(encoding="utf-8")) if (queue / "added.json").exists() else {}
+    check("every queued review is recorded once in added.json", set(added) == {fresh["id"], copy["id"], odd["id"]},
+          str(added)[:300])
+    check("an entry that is not a visitor review id is refused, never added",
+          added.get(odd["id"], {}).get("batch") is None and "not a valid" in added.get(odd["id"], {}).get("note", ""),
+          str(added.get(odd["id"])))
+    batch = added.get(fresh["id"], {}).get("batch", "")
+    batch_file = data / f"real_reviews_{batch}.csv"
+    rows = pd.read_csv(batch_file) if batch_file.exists() else pd.DataFrame(columns=["review_id"])
+    check("the new review is in a new visitor batch, once", list(rows["review_id"].astype(str)) == [fresh["id"]],
+          str(rows.get("review_id", "")))
+    check("a review already in the dataset is not added again, with a note saying why",
+          "duplicate" in added.get(copy["id"], {}).get("note", ""), str(added.get(copy["id"])))
+    check("…and the fresh one carries no such note", "note" not in added.get(fresh["id"], {}), "")
+    check("the step only adds: cleaning is left to the pipeline's next step",
+          fresh["id"] not in set(pd.read_csv(data / "processed_reviews.csv", usecols=["review_id"])["review_id"].astype(str)), "")
+    again = run_script("process_submissions.py", "--from-queue", data_dir=data)
+    check("running it again adds nothing", again.returncode == 0 and "No visitor reviews are waiting" in again.stdout
+          and len(list(data.glob("real_reviews_visitor_*.csv"))) == len(list(DATA_DIR.glob("real_reviews_visitor_*.csv"))) + 1,
+          again.stdout[-300:])
+    check("the real data folder was not touched", fingerprint_dir(DATA_DIR) == real_before, "")
+
+
 def main() -> None:
     print("Visitor submissions tests\n")
     with tempfile.TemporaryDirectory() as tmpname:
@@ -419,6 +463,7 @@ def main() -> None:
         test_storage(subs, tmp / "unit_uploads")
         test_api(client, subs, data, tmp / "api_uploads")
         test_journey(tmp)
+        test_queue_from_live_site(tmp)
 
     print(f"\n{len(PASSED)} passed, {len(FAILED)} failed")
     if FAILED:
