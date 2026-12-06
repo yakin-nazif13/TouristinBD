@@ -345,6 +345,7 @@ def move_batch(name: str, action: str, owner: str = Depends(require_admin)) -> d
 # Settings live in config/pipeline_settings.json in the repository; keys live in
 # GitHub's encrypted secrets and never come back to this server.
 from backend import github_actions as gh  # noqa: E402
+from backend import key_checks  # noqa: E402
 
 
 def _pipeline():
@@ -445,11 +446,15 @@ def save_pipeline_settings(payload: SettingsIn, owner: str = Depends(require_adm
 def save_pipeline_key(name: str, payload: KeyIn, _: str = Depends(require_admin)) -> dict:
     if name not in gh.KEY_NAMES:
         raise HTTPException(status_code=404, detail="That is not one of the keys the pipeline uses.")
+    # A GitHub secret can never be read back, so this is the only moment the key can be tested.
+    verdict, detail = key_checks.check(name, payload.value)
+    if verdict == "refused":
+        raise HTTPException(status_code=422, detail=f"Not saved: {detail}")
     try:
-        gh.set_key(name, payload.value)
+        gh.set_key(name, payload.value.strip())
     except gh.GitHubError as exc:
         raise HTTPException(status_code=502 if gh.configured() else 409, detail=str(exc))
-    return {"name": name, "set": True}   # the value is never sent back
+    return {"name": name, "set": True, "check": verdict, "detail": detail}   # the value is never sent back
 
 
 @router.post("/pipeline/run", status_code=202)

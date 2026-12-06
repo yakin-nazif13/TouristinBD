@@ -61,6 +61,8 @@ def boot(data_dir: Path, users_file: Path):
     """Start the API on `data_dir` with a fresh copy of every backend module."""
     os.environ["TOURISTINBD_DATA_DIR"] = str(data_dir)
     os.environ["TOURISTINBD_ADMIN_USERS_FILE"] = str(users_file)
+    for name in ("TOURISTINBD_ADMIN_PASSWORD", "TOURISTINBD_ADMIN_OWNERS"):   # accounts from hosting settings
+        os.environ.pop(name, None)
     for name in [m for m in sys.modules if m == "backend" or m.startswith("backend.") or m == "process_submissions"]:
         del sys.modules[name]
     from fastapi.testclient import TestClient
@@ -96,7 +98,12 @@ def test_accounts(auth, users_file: Path) -> None:
     check("the password is not stored as text", PASSWORD not in text and "horse" not in text, "")
     check("a salted hash is stored instead", '"hash"' in text and '"salt"' in text)
     mode = stat.S_IMODE(users_file.stat().st_mode)
-    check("the accounts file is readable by its owner only", mode & 0o077 == 0, oct(mode))
+    if os.name == "nt":
+        # Windows has no owner/group/other bits: chmod(0o600) only clears read-only, and st_mode always
+        # reports 0o666. The server runs on Linux (CI, Docker, Render), where this check does apply.
+        print(f"  skip  the accounts file is readable by its owner only — Windows reports {oct(mode)}")
+    else:
+        check("the accounts file is readable by its owner only", mode & 0o077 == 0, oct(mode))
     check("the same email twice is refused (any capitalisation)", refused(auth.add_owner, OWNER.upper()))
     check("emails are stored in lower case", auth.add_owner(OWNER2.upper()) == OWNER2)
 
@@ -166,6 +173,48 @@ def test_manage_command(tmp: Path) -> None:
     check("an owner can be removed", r.returncode == 0, r.stdout)
     help_text = run("--help").stdout + run("set-password", "--help").stdout
     check("there is no way to pass the password on the command line", "--password" not in help_text, help_text)
+
+
+def test_settings_accounts(tmp: Path) -> None:
+    """Accounts in the host's settings survive restarts that erase files (Render's free plan)."""
+    print("\naccounts from the hosting settings (no accounts file)")
+    users_file = tmp / "settings_users.json"
+    client, auth, _ = boot(tmp / "data", users_file)
+    os.environ["TOURISTINBD_ADMIN_OWNERS"] = f" {OWNER.upper()} , not-an-email, {OWNER2}"
+    os.environ["TOURISTINBD_ADMIN_PASSWORD"] = "short"
+    try:
+        check("owners without a valid password keep the panel off", not auth.enabled())
+        os.environ["TOURISTINBD_ADMIN_PASSWORD"] = PASSWORD
+        check("password and owners from the settings switch the panel on", auth.enabled())
+        check("bad emails in the settings are skipped",
+              sorted(o["email"] for o in auth.list_owners()) == sorted([OWNER, OWNER2]), str(auth.list_owners()))
+        check("an owner from the settings signs in", auth.verify(OWNER, PASSWORD) == OWNER)
+        check("a wrong password is refused", auth.verify(OWNER, PASSWORD + "x") is None)
+        check("an email not in the settings is refused", auth.verify(STRANGER, PASSWORD) is None)
+        check("nothing is written to disk", not users_file.exists())
+        login = client.post("/api/admin/login", json={"email": OWNER, "password": PASSWORD})
+        check("the sign-in page works with settings accounts", login.status_code == 200, str(login.status_code))
+        auth.add_owner(STRANGER)
+        text = users_file.read_text(encoding="utf-8")
+        check("adding an owner writes only that owner to the file",
+              STRANGER in text and OWNER not in text and PASSWORD not in text and "shared_password" not in text, text)
+        check("settings owners and file owners both sign in",
+              auth.verify(STRANGER, PASSWORD) == STRANGER and auth.verify(OWNER, PASSWORD) == OWNER)
+        try:
+            auth.remove_owner(OWNER)
+            removed = True
+        except auth.AuthError as err:
+            removed = "hosting settings" not in str(err)
+        check("an owner from the settings can only be removed in the settings", not removed)
+        auth.set_shared_password("a different long password")
+        check("a password set in the panel or CLI overrides the settings one",
+              auth.verify(OWNER, "a different long password") == OWNER and auth.verify(OWNER, PASSWORD) is None)
+        os.environ["TOURISTINBD_ADMIN_PASSWORD"] = "another long password"
+        check("the file's password still wins after the setting changes",
+              auth.verify(OWNER, "a different long password") == OWNER)
+    finally:
+        os.environ.pop("TOURISTINBD_ADMIN_PASSWORD", None)
+        os.environ.pop("TOURISTINBD_ADMIN_OWNERS", None)
 
 
 # ---------------------------------------------------------------------------
@@ -372,7 +421,8 @@ def test_ingest(client, auth, subs, data: Path, ctx: dict) -> None:
     again = client.post("/api/admin/ingest", headers=headers, json=body)
     check("a second run while one is active is refused (409)", again.status_code == 409, f"{again.status_code} {again.text[:120]}")
     status = wait_for(client, headers)
-    check("the run finishes successfully", status["state"] == "done", str(status)[:500])
+    check("the run finishes successfully", status["state"] == "done",
+          f"error: {status.get('error')} | last log: {(status.get('log') or [''])[-3:]} | {str(status)[:300]}")
     if status["state"] != "done":
         return
     check("progress was reported step by step",
@@ -451,6 +501,7 @@ def main() -> None:
         test_accounts(auth, users_file)
         users_file.unlink()
         test_manage_command(tmp)
+        test_settings_accounts(tmp)
         client, auth, subs = boot(data, users_file)
         ctx = test_api(client, auth, subs, data)
         test_ingest(client, auth, subs, data, ctx)

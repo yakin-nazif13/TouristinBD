@@ -70,7 +70,7 @@ def _hash(password: str, salt: bytes, params: dict | None = None) -> bytes:
                           dklen=p["dklen"], maxmem=128 * 1024 * 1024)
 
 
-def _load() -> dict:
+def _load_file() -> dict:
     path = users_file()
     if not path.exists():
         return {}
@@ -79,6 +79,52 @@ def _load() -> dict:
     except (OSError, ValueError):
         return {}
     return data if isinstance(data, dict) else {}
+
+
+# --- accounts from the hosting settings ---------------------------------------
+#
+# A host such as Render's free plan erases files on every restart, so an accounts file made with
+# manage_admins.py would vanish and switch the panel off. An owner can instead put the accounts in the
+# host's settings (secret environment variables), which survive restarts and need no terminal:
+#
+#   TOURISTINBD_ADMIN_PASSWORD   the shared password (at least MIN_PASSWORD characters)
+#   TOURISTINBD_ADMIN_OWNERS     owner emails, separated by commas
+#
+# The settings are the base; the accounts file, when there is one, can change the password and add owners.
+# The password is hashed in memory with a random salt and never written anywhere.
+
+_env_hash_cache: dict[str, dict] = {}
+
+
+def _env_accounts() -> dict:
+    password = os.environ.get("TOURISTINBD_ADMIN_PASSWORD", "")
+    owners = {}
+    for raw in os.environ.get("TOURISTINBD_ADMIN_OWNERS", "").split(","):
+        try:
+            address = normalize_email(raw)
+        except AuthError:
+            continue
+        owners[address] = {"email": address, "added_utc": "", "from_settings": True}
+    data: dict = {"owners": owners} if owners else {}
+    if MIN_PASSWORD <= len(password) <= MAX_PASSWORD:
+        if password not in _env_hash_cache:
+            _env_hash_cache.clear()
+            salt = secrets.token_bytes(16)
+            _env_hash_cache[password] = {"salt": salt.hex(), "hash": _hash(password, salt).hex(),
+                                         "params": dict(_SCRYPT), "from_settings": True}
+        data["shared_password"] = _env_hash_cache[password]
+    return data
+
+
+def _load() -> dict:
+    """The accounts in force: the hosting settings, with the accounts file on top."""
+    data, file_data = _env_accounts(), _load_file()
+    if file_data.get("shared_password"):
+        data["shared_password"] = file_data["shared_password"]
+    data["owners"] = {**data.get("owners", {}), **file_data.get("owners", {})}
+    if not data["owners"] and "shared_password" not in data:
+        return {}
+    return data
 
 
 def _save(data: dict) -> None:
@@ -111,7 +157,7 @@ def set_shared_password(password: str) -> None:
     """Set (or change) the one password every owner uses. Signs everyone out."""
     _check_password(password)
     salt = secrets.token_bytes(16)
-    data = _load()
+    data = _load_file()
     data["shared_password"] = {
         "salt": salt.hex(),
         "hash": _hash(password, salt).hex(),
@@ -126,10 +172,10 @@ def set_shared_password(password: str) -> None:
 def add_owner(email: str) -> str:
     """Allow this email to sign in. Returns the normalised address."""
     address = normalize_email(email)
-    data = _load()
-    owners = data.setdefault("owners", {})
-    if address in owners:
+    if address in _load().get("owners", {}):
         raise AuthError(f"{address} is already an owner.")
+    data = _load_file()
+    owners = data.setdefault("owners", {})
     owners[address] = {"email": address, "added_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     _save(data)
     return address
@@ -137,8 +183,10 @@ def add_owner(email: str) -> str:
 
 def remove_owner(email: str) -> None:
     address = normalize_email(email)
-    data = _load()
+    data = _load_file()
     if address not in data.get("owners", {}):
+        if address in _env_accounts().get("owners", {}):
+            raise AuthError(f"{address} is set in the hosting settings (TOURISTINBD_ADMIN_OWNERS); remove it there.")
         raise AuthError(f"{address} is not an owner.")
     del data["owners"][address]
     _save(data)
@@ -146,7 +194,9 @@ def remove_owner(email: str) -> None:
 
 
 def list_owners() -> list[dict]:
-    return [{"email": o["email"], "added_utc": o.get("added_utc", "")} for o in _load().get("owners", {}).values()]
+    return [{"email": o["email"], "added_utc": o.get("added_utc", ""),
+             **({"from_settings": True} if o.get("from_settings") else {})}
+            for o in _load().get("owners", {}).values()]
 
 
 def has_password() -> bool:

@@ -143,6 +143,20 @@ def test_admin_routes() -> None:
                                                  "keys_set", "set_key", "start_run", "recent_runs", "run_steps")}
     fake = FakeGitHub()
     fake.install(gh)
+    from backend import key_checks
+    saved_get = key_checks._get
+    asked: list[str] = []
+
+    def fake_provider(url, headers=None):
+        """Stands in for Apify / Google: a key containing GOOD is accepted, BAD refused, DOWN unreachable."""
+        asked.append(url.split("?")[0])
+        sent = url + json.dumps(headers or {})
+        if "DOWN" in sent:
+            raise OSError("no connection")
+        if "BAD" in sent:
+            return (400, {"error": {"status": "INVALID_ARGUMENT", "message": "API key not valid."}}) if "googleapis" in url else (401, {})
+        return 200, {"data": {"username": "someone", "plan": {"id": "FREE"}}}
+    key_checks._get = fake_provider
     client = TestClient(app)
     try:
         check("the pipeline needs a signed-in owner", client.get("/api/admin/pipeline").status_code == 401)
@@ -153,9 +167,23 @@ def test_admin_routes() -> None:
               {"settings", "keys", "estimate", "steps", "runs"} <= set(body) and body["connected"], str(sorted(body)))
         check("keys show only set / not set, never a value", set(body["keys"].values()) <= {True, False})
 
-        r = client.put("/api/admin/pipeline/keys/YOUTUBE_API_KEY", headers=h, json={"value": "AIzaFAKEKEY1234567890"})
+        r = client.put("/api/admin/pipeline/keys/YOUTUBE_API_KEY", headers=h, json={"value": "AIzaGOODKEY1234567890"})
         check("a key can be saved", r.status_code == 200 and fake.calls[-1][:2] == ("set_key", "YOUTUBE_API_KEY"))
         check("the saved key is not sent back", "AIza" not in r.text)
+        check("the key is checked with its provider first and the answer shown",
+              r.json().get("check") == "ok" and "youtube" in asked[-1], r.text)
+        n = len(fake.calls)
+        r = client.put("/api/admin/pipeline/keys/GEMINI_API_KEY", headers=h, json={"value": "AIzaBADKEY1234567890"})
+        check("a key the provider refuses is not saved, with a plain reason",
+              r.status_code == 422 and "Not saved" in r.text and len(fake.calls) == n, r.text)
+        check("the refused key is not echoed back", "AIzaBAD" not in r.text)
+        r = client.put("/api/admin/pipeline/keys/APIFY_TOKEN", headers=h, json={"value": "apify_api_BADTOKEN"})
+        check("a wrong Apify token is refused too", r.status_code == 422 and "Apify" in r.text, r.text)
+        r = client.put("/api/admin/pipeline/keys/APIFY_TOKEN", headers=h, json={"value": "apify_api_DOWNTOKEN"})
+        check("with no internet the key is saved but marked unchecked",
+              r.status_code == 200 and r.json().get("check") == "unchecked" and fake.calls[-1][:2] == ("set_key", "APIFY_TOKEN"), r.text)
+        r = client.put("/api/admin/pipeline/keys/APIFY_TOKEN", headers=h, json={"value": "  apify_api_GOODTOKEN \n"})
+        check("spaces and line breaks around a pasted key are removed", fake.calls[-1] == ("set_key", "APIFY_TOKEN", len("apify_api_GOODTOKEN")))
         check("only the pipeline's own keys can be written",
               client.put("/api/admin/pipeline/keys/GITHUB_TOKEN", headers=h, json={"value": "x" * 20}).status_code == 404)
 
@@ -187,6 +215,7 @@ def test_admin_routes() -> None:
     finally:
         for name, fn in saved.items():
             setattr(gh, name, fn)
+        key_checks._get = saved_get
 
 
 def test_not_connected() -> None:

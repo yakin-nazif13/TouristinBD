@@ -442,12 +442,13 @@ function renderKeys(keys, help){
         if(!input.value.trim()) return say('Paste the key first.');
         go.disabled = true;
         try{
-          await api('/api/admin/pipeline/keys/' + encodeURIComponent(name), {method: 'PUT', body: JSON.stringify({value: input.value})});
+          const saved = await api('/api/admin/pipeline/keys/' + encodeURIComponent(name), {method: 'PUT', body: JSON.stringify({value: input.value})});
           // Clear only this key's field and badge: redrawing the whole box would wipe keys
           // pasted into the other fields but not saved yet.
           input.value = '';
-          badge.textContent = 'set';
-          say(label.split(' (')[0] + ' key saved.', 'info');
+          badge.textContent = saved.check === 'ok' ? 'set · checked' : 'set · not checked';
+          // The provider's answer: accepted, or saved without a check (no internet). A refused key is an error above.
+          say(label.split(' (')[0] + ' key saved. ' + (saved.detail || ''), saved.check === 'ok' ? 'info' : undefined);
         }catch(err){ if(err.message !== 'signed out') say(err.message); }
         finally{ go.disabled = false; }
       }}, 'Save');
